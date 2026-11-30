@@ -1,0 +1,6 @@
+{"version":"../chronos-visual-audit/v13.html","timing":{"fps":60,"p95":16.700000000000273,"p99":16.800000000000182,"heap":11996560}}
+{"version":"/workspace/work/chronos-visual/dist/chronos.html","timing":{"fps":60.00272739669986,"p95":16.800000000000182,"p99":16.800000000000182,"heap":13915387}}
+{"version":"../chronos-visual-audit/v13.html","timing":{"fps":60.00272739669985,"p95":16.700000000000273,"p99":16.799999999999955,"heap":13192354}}
+{"version":"/workspace/work/chronos-visual/dist/chronos.html","timing":{"fps":59.55066317783994,"p95":16.700000000000273,"p99":16.799999999999955,"heap":13056651}}
+{"version":"../chronos-visual-audit/v13.html","timing":{"fps":60.00272739669985,"p95":16.799999999999727,"p99":16.800000000000182,"heap":13443359}}
+{"version":"/workspace/work/chronos-visual/dist/chronos.html","timing":{"fps":59.55334987593052,"p95":16.799999999999727,"p99":16.800000000000182,"heap":13549024}}

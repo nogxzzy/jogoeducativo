@@ -2,7 +2,7 @@
 
 ## Arquitetura
 
-A edição em desenvolvimento vem da árvore Project Infinity 13.0. A compilação continua usando Canvas 2D, HTML autocontido e os mesmos dados de mapa, salvamento e missões. O Orbe segue removido. O README mostra como extrair a referência executável V13 do commit anterior para `backup/visual-v13.html`.
+A edição em desenvolvimento vem da árvore Project Infinity 13.0. A compilação continua usando Canvas 2D, HTML autocontido e os mesmos dados de mapa, salvamento e missões. O Orbe segue removido. A referência executável V13 está em `backup/visual-v13.html`, com SHA-256 em `backup/visual-v13.sha256`.
 
 Os novos materiais são compostos por rampas de cor e formas em pixel art. Os módulos de arte e luz desenham as camadas no renderizador de produção. O projeto usa a perspectiva e a escala existentes. Ele mantém as referências originais de Björn e Agnes e acrescenta quadros com tronco, ombros, mãos, botas, cabelo, capa e equipamento tratados separadamente nas passadas em combate.
 

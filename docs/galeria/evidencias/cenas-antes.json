@@ -1,0 +1,167 @@
+[
+  {
+    "width": 584,
+    "height": 365,
+    "center": [
+      26,
+      25.5
+    ],
+    "weather": "Limpo",
+    "time": 17.2,
+    "region": "village",
+    "name": "rio",
+    "median": 1.599999999627471,
+    "p95": 3.599999999627471,
+    "cache": 28
+  },
+  {
+    "width": 584,
+    "height": 365,
+    "center": [
+      0,
+      46
+    ],
+    "weather": "Limpo",
+    "time": 12,
+    "region": "village",
+    "name": "vila",
+    "median": 1.400000000372529,
+    "p95": 2.300000000745058,
+    "cache": 28
+  },
+  {
+    "width": 584,
+    "height": 365,
+    "center": [
+      0,
+      20
+    ],
+    "weather": "Limpo",
+    "time": 7.4,
+    "region": "village",
+    "name": "ponte",
+    "median": 0.8000000007450581,
+    "p95": 1.400000000372529,
+    "cache": 34
+  },
+  {
+    "width": 584,
+    "height": 365,
+    "center": [
+      -18,
+      -29
+    ],
+    "weather": "Névoa Mística",
+    "time": 6.7,
+    "region": "goblin_forest",
+    "name": "floresta",
+    "median": 1.400000000372529,
+    "p95": 2.199999999254942,
+    "cache": 49
+  },
+  {
+    "width": 584,
+    "height": 365,
+    "center": [
+      -99,
+      -132
+    ],
+    "weather": "Limpo",
+    "time": 17.5,
+    "region": "frozen_mountains",
+    "name": "montanhas",
+    "median": 0.8000000007450581,
+    "p95": 1.3999999985098839,
+    "cache": 56
+  },
+  {
+    "width": 584,
+    "height": 365,
+    "center": [
+      36,
+      47
+    ],
+    "weather": "Limpo",
+    "time": 21,
+    "region": "knights_kingdom",
+    "name": "lago",
+    "median": 1.199999999254942,
+    "p95": 1.8999999985098839,
+    "cache": 56
+  },
+  {
+    "width": 584,
+    "height": 365,
+    "center": [
+      22,
+      27
+    ],
+    "weather": "Chuva Suave",
+    "time": 11.5,
+    "region": "village",
+    "name": "chuva",
+    "median": 1.400000000372529,
+    "p95": 2.800000000745058,
+    "cache": 56
+  },
+  {
+    "width": 584,
+    "height": 365,
+    "center": [
+      65,
+      51
+    ],
+    "weather": "Limpo",
+    "time": 7.3,
+    "region": "knights_kingdom",
+    "name": "castelo",
+    "median": 0.6999999992549419,
+    "p95": 0.8000000007450581,
+    "cache": 56
+  },
+  {
+    "width": 584,
+    "height": 365,
+    "center": [
+      -11,
+      29
+    ],
+    "weather": "Limpo",
+    "time": 20.2,
+    "region": "village",
+    "name": "interior",
+    "median": 1,
+    "p95": 1.300000000745058,
+    "cache": 56
+  },
+  {
+    "width": 584,
+    "height": 365,
+    "center": [
+      134,
+      -22
+    ],
+    "weather": "Névoa Mística",
+    "time": 19.5,
+    "region": "caverns",
+    "name": "cavernas",
+    "median": 0.2999999988824129,
+    "p95": 2.099999999627471,
+    "cache": 56
+  },
+  {
+    "width": 584,
+    "height": 365,
+    "center": [
+      2,
+      -84
+    ],
+    "weather": "Limpo",
+    "time": 18.2,
+    "region": "ruins",
+    "name": "ruinas",
+    "median": 0.6999999992549419,
+    "p95": 1.1000000014901161,
+    "cache": 56
+  }
+]

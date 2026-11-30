@@ -1,0 +1,3 @@
+{"version":"../chronos-visual-audit/v13.html","timing":{"fps":60,"p95":16.700000000000273,"p99":16.800000000000182,"heap":12238702}}
+{"version":"/workspace/work/chronos-visual/dist/chronos.html","timing":{"fps":60,"p95":16.700000000000273,"p99":16.800000000000182,"heap":12625715}}
+{"review":{"canvas2d":true,"direction":true,"shadowLength":true,"originals":true,"wheel":true,"river":true,"combatFrames":[8,8,5,8],"budget":true,"saves":true,"pixels":true},"mobile":true,"presets":5}
