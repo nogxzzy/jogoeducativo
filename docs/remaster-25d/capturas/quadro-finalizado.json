@@ -1,0 +1,42 @@
+[
+  {
+    "name": "clássico",
+    "width": 584,
+    "height": 365,
+    "samples": 8,
+    "medianMs": 37.4,
+    "maxMs": 75.6,
+    "softwareWebGL": null,
+    "error": null
+  },
+  {
+    "name": "baixo",
+    "width": 504,
+    "height": 315,
+    "samples": 8,
+    "medianMs": 1.4,
+    "maxMs": 22.3,
+    "softwareWebGL": true,
+    "error": 0
+  },
+  {
+    "name": "automático",
+    "width": 471,
+    "height": 294,
+    "samples": 8,
+    "medianMs": 1.05,
+    "maxMs": 20.4,
+    "softwareWebGL": true,
+    "error": 0
+  },
+  {
+    "name": "ultra",
+    "width": 820,
+    "height": 513,
+    "samples": 8,
+    "medianMs": 1,
+    "maxMs": 39.6,
+    "softwareWebGL": true,
+    "error": 0
+  }
+]

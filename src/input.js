@@ -386,6 +386,7 @@
     }
 
     function showStartupError() {
+      document.getElementById('game-loading').hidden=true;
       const message = document.getElementById('startup-error');
       message.textContent = 'Chronos não conseguiu iniciar. Recarregue a página em um navegador com suporte a Canvas 2D.';
       message.hidden = false;
@@ -419,5 +420,6 @@
         return;
       }
       document.getElementById('btn-new-game').disabled = false;
+      document.getElementById('game-loading').hidden=true;
       requestAnimationFrame(animate);
     });

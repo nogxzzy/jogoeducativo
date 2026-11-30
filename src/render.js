@@ -484,8 +484,8 @@
     class PixelPainter {
       constructor() {
         this.canvas = document.createElement('canvas');
-        this.canvas.setAttribute('aria-label', 'Mundo de Chronos em pixel art 2D');
-        this.ctx = this.canvas.getContext('2d', { alpha: false });
+        this.canvas.setAttribute('aria-label', 'Mundo de Chronos');
+        this.ctx = this.canvas.getContext('2d');
         if (!this.ctx) throw new Error('Canvas 2D indisponível');
         this.chunks = new Map();
         this.treeArt = new Map();
@@ -522,18 +522,81 @@
         this.top=Math.round(Math.max(-limit,Math.min(limit-this.height,center.z*tilePixels-this.height/2)));
       }
 
+      remasterScene() {
+        if (uiSettings.renderer !== 'classic' && this.remaster === undefined) {
+          try {
+            this.remaster=new RemasterScene();
+            this.canvas.before(this.remaster.canvas);
+          } catch (error) {
+            this.remaster=null;
+            SafeGuard.log('WARN','Renderizador 2.5D indisponível. Usando modo clássico.',error);
+          }
+        }
+        const selection=uiSettings.renderer;
+        const active=this.remaster&&!this.remaster.lost
+          &&(selection==='webgl'||selection==='auto'&&!this.remaster.software);
+        if(active&&!this.remaster.ready) {
+          try {
+            this.remaster.initialize();
+          } catch(error) {
+            this.remaster.lost=true;
+            this.remaster.canvas.hidden=true;
+            SafeGuard.log('WARN','Não foi possível iniciar os materiais 2.5D',error);
+            return null;
+          }
+        }
+        if(this.remaster) this.remaster.canvas.hidden=!active;
+        return active?this.remaster:null;
+      }
+
+      snapshot() {
+        if (!this.remaster || this.remaster.canvas.hidden) return this.canvas.toDataURL('image/png');
+        this.render(world,photoView?.focus||cameraFocus,currentSeasonIdx,performance.now()*.001);
+        const output=document.createElement('canvas');
+        output.width=this.remaster.canvas.width;
+        output.height=this.remaster.canvas.height;
+        const ctx=output.getContext('2d');
+        ctx.imageSmoothingEnabled=false;
+        if(!this.remaster.canvas.hidden) ctx.drawImage(this.remaster.canvas,0,0);
+        ctx.drawImage(this.canvas,0,0,output.width,output.height);
+        return output.toDataURL('image/png');
+      }
+
       screenPosition(pos, above = 0) {
+        const cx=(this.left+this.width/2)/tilePixels,cz=(this.top+this.height/2)/tilePixels;
+        const remastered=this.remaster&&!this.remaster.canvas.hidden;
+        const point=remastered?projectRelief(pos.x,pos.z,cx,cz):{x:pos.x-cx,z:pos.z-cz};
+        const lift=remastered?reliefFoot(world,pos.x,pos.z)*reliefSlope*tilePixels:0;
         return {
-          x: ((pos.x*tilePixels-this.left-this.width/2)*this.zoom+this.width/2)*this.screenWidth/this.width,
-          y: ((pos.z*tilePixels-this.top-above-this.height/2)*this.zoom+this.height/2)*this.screenHeight/this.height
+          x: (point.x*tilePixels*this.zoom+this.width/2)*this.screenWidth/this.width,
+          y: ((point.z*tilePixels-above-lift)*this.zoom+this.height/2)*this.screenHeight/this.height
         };
       }
 
       worldPosition(clientX, clientY) {
-        return new WorldPoint(
-          (this.left+this.width/2+(clientX/this.screenWidth-.5)*this.width/this.zoom)/tilePixels,
-          (this.top+this.height/2+(clientY/this.screenHeight-.5)*this.height/this.zoom)/tilePixels
-        );
+        const cx=(this.left+this.width/2)/tilePixels,cz=(this.top+this.height/2)/tilePixels;
+        const dx=(clientX/this.screenWidth-.5)*this.width/(tilePixels*this.zoom);
+        const dz=(clientY/this.screenHeight-.5)*this.height/(tilePixels*this.zoom);
+        if(this.remaster&&!this.remaster.canvas.hidden) {
+          let x=cx+dx*reliefCos+dz*reliefSin,z=cz-dx*reliefSin+dz*reliefCos;
+          for(let i=0;i<5;i++) {
+            const lift=reliefFoot(world,x,z)*reliefSlope;
+            x=cx+dx*reliefCos+(dz+lift)*reliefSin;
+            z=cz-dx*reliefSin+(dz+lift)*reliefCos;
+          }
+          return new WorldPoint(x,z);
+        }
+        return new WorldPoint(cx+dx,cz+dz);
+      }
+
+      paintWorldPlane(draw) {
+        const ctx=this.ctx;
+        ctx.save();
+        ctx.translate(this.width/2,this.height/2);
+        ctx.rotate(reliefYaw);
+        ctx.translate(-this.width/2,-this.height/2);
+        draw();
+        ctx.restore();
       }
 
       chunkAt(world, cx, cz, season) {
@@ -647,12 +710,31 @@
       }
 
       render(world, center, season, time, preview = false) {
+        const ctx=this.ctx;
+        try {
+          this.drawFrame(world,center,season,time,preview);
+        } catch(error) {
+          const scene=this.remaster;
+          if(!scene||scene.canvas.hidden) throw error;
+          this.ctx=ctx;
+          ctx.restore();
+          scene.lost=true;
+          scene.canvas.hidden=true;
+          SafeGuard.log('WARN','O renderizador 2.5D voltou ao modo clássico',error);
+          this.drawFrame(world,center,season,time,preview);
+        }
+      }
+
+      drawFrame(world, center, season, time, preview) {
         this.centerAt(center);
         if (!preview && uiSettings.camera && cameraPulse > 0) {
           this.left += Math.round(Math.sin(time*43) * cameraPulse);
           this.top += Math.round(Math.cos(time*36) * cameraPulse * 0.6);
         }
-        const ctx = this.ctx;
+        let ctx = this.ctx;
+        const mainContext=ctx;
+        const scene=this.remasterScene();
+        if(scene) ctx.clearRect(0,0,this.width,this.height);
         this.zoom=preview||!uiSettings.camera||reducedMotion?1:combatCameraZoom;
         ctx.save();
         if(this.zoom!==1){
@@ -666,28 +748,47 @@
         sampleFidelitySun(hour,preview);
         let indoor=false;
         const queue = [];
-        this.drawGround(world, season, time);
-        this.drawAmbientWater(uiSettings.environment?time:0);
-        paintFidelityGroundShadows(this,world,preview);
-        drawRuinsArena(this);
-        if (!preview) drawBattleTelegraphs(this);
-        const add = (x, z, draw, pad = 70) => {
-          if (this.visible(x, z, pad)) queue.push({ x, z, draw });
+        if(scene){
+          this.groundSeason=season;
+          scene.begin(this,world,season,time,night,preview);
+        } else {
+          this.drawGround(world, season, time);
+          this.drawAmbientWater(uiSettings.environment?time:0);
+          paintFidelityGroundShadows(this,world,preview);
+          drawRuinsArena(this);
+        }
+        if (!preview) {
+          if(scene) this.paintWorldPlane(()=>drawBattleTelegraphs(this));
+          else drawBattleTelegraphs(this);
+        }
+        if(scene) this.ctx=ctx=scene.atlasContext;
+        const add = (x, z, draw, pad = 70, billboard = null) => {
+          if (this.visible(x, z, pad)) queue.push({ x, z, draw, pad, billboard });
         };
 
-        queueHarborDetails(this,add,time);
-        addFidelityWaterwheel(this,add,time);
+        queueHarborDetails(this,add,time,Boolean(scene));
+        if(!scene) addFidelityWaterwheel(this,add,time);
         drawExpeditionStones(this,add,time);
         if(!preview) {drawEchoPlaces(this,add,time);drawInfinityRestPlaces(this,add,time);}
         queueRuinsBraziers(this,add,time);
-        queueLandscape(this,add,time,preview);
+        queueLandscape(this,add,time,preview,scene);
         paintPlazaBunting(this,time,add);
-        paintFidelityPlants(this,add,time,preview);
+        if(!scene) paintFidelityPlants(this,add,time,preview);
         for (const house of world.houses) {
           const inside = !preview && player.pos.x > house.minX && player.pos.x < house.maxX
             && player.pos.z > house.minZ && player.pos.z < house.maxZ;
           if (!this.visible(house.x, house.z, 135)) continue;
           const door = world.doors.find(d => d.id === `door_${house.id}`);
+          if(scene) {
+            scene.house(house,door,inside);
+            if(inside) indoor=true;
+            else if (house.id!=='h_abandoned'&&uiSettings.environment) {
+              add(house.x+house.w*.31,house.z-house.d*.21,(x,y)=>{
+                drawChimneySmoke(ctx,x,y-(house.id==='h_alchemist'?96:75),time,(house.x%7+7)/14);
+              },110);
+            }
+            continue;
+          }
           const paint = () => {
             const left = house.minX * tilePixels - this.left;
             const top = house.minZ * tilePixels - this.top;
@@ -702,6 +803,10 @@
         }
 
         for (const tree of world.trees) {
+          if (scene) {
+            if (this.visible(tree.x,tree.z,135)) scene.tree(tree);
+            continue;
+          }
           add(tree.x, tree.z, (x, y) => {
             ctx.save();
             if (!preview) {
@@ -718,12 +823,13 @@
 
         const prop = (kind,x,z,options) => {
           if(!this.visible(x,z)) return;
-          queue.push({x,z,draw:(cx,cy)=>{
+          if(scene?.prop(kind,x,z,options)) return;
+          add(x,z,(cx,cy)=>{
             if(kind==='well' && landscapeReady()){
               landSprite(ctx,'well',cx,cy+7,1);
               if(uiSettings.environment) pixelRect(ctx,'#b4ead4b0',cx-13+Math.floor(time*9)%22,cy-15,6,1);
             }else drawWorldProp(ctx,kind,cx,cy,{time,...options});
-          }});
+          });
         };
         for (const [kind, x, z, color] of villageProps) prop(kind, x, z, { color });
         paintLandmarks(this,add,prop,time);
@@ -748,7 +854,8 @@
           prop('lantern', 3.3, 25);
         }
         if (world.villageUpgrades.fountain) prop('crystal', 0, 47.3);
-        add(world.watchingTree.x, world.watchingTree.z, (x, y) => {
+        if(scene&&this.visible(world.watchingTree.x,world.watchingTree.z,120)) scene.watchingTree(world.watchingTree);
+        else if(!scene) add(world.watchingTree.x, world.watchingTree.z, (x, y) => {
           const key = `${season}/dark/true`;
           if (!this.treeArt.has(key)) this.treeArt.set(key, makeTreeArt('dark', season, true));
           ctx.drawImage(this.treeArt.get(key), x - 42, y - 68, 84, 82);
@@ -794,9 +901,14 @@
           if (!this.visible(crop.x, crop.z)) continue;
           const x = Math.round(crop.x * tilePixels - this.left);
           const y = Math.round(crop.z * tilePixels - this.top);
-          pixelRect(ctx, '#726047', x - 18, y - 17, 36, 34);
-          pixelRect(ctx, '#9b7a50', x - 16, y - 15, 32, 30);
-          for (let row = -12; row <= 12; row += 8) pixelRect(ctx, '#7d6248', x - 15, y + row, 30, 2);
+          if(scene) {
+            const base=reliefFoot(world,crop.x,crop.z);
+            scene.object('crop/'+crop.x+'/'+crop.z,mesh=>mesh.slab(crop.x,base-.085,crop.z,2.2,.13,2.1,'#84684e',R.soil),false,false);
+          } else {
+            pixelRect(ctx, '#726047', x - 18, y - 17, 36, 34);
+            pixelRect(ctx, '#9b7a50', x - 16, y - 15, 32, 30);
+            for (let row = -12; row <= 12; row += 8) pixelRect(ctx, '#7d6248', x - 15, y + row, 30, 2);
+          }
           add(crop.x, crop.z, (px, py) => {
             if(paintOrchardCrop(this,crop,px,py,time)) return;
             const h = Math.round(6 + crop.growth * 6);
@@ -828,6 +940,7 @@
 
         const actor = (entry, main = false) => {
           if (!entry.sprite?.visible) return;
+          const spritePixels=Math.round(entry.sprite.size*tilePixels);
           add(entry.pos.x, entry.pos.z, (x, y) => {
             if (main||entry===partyCompanion||entry.social) paintWaterSilhouette(this,entry,x,y,time);
             const swimming = world.isWaterAt(entry.pos.x, entry.pos.z);
@@ -869,7 +982,7 @@
               pixelRect(ctx, '#aececd', x - 11, y - 17, 3, 11);
               pixelRect(ctx, '#e5d198', x - 12, y - 19, 5, 3);
             }
-          });
+          },70,[Math.max(104,spritePixels*2),Math.max(95,spritePixels+65),Math.max(72,spritePixels+39)]);
         };
         for (const npc of legacyResidents) actor(npc);
         const residentsOnScreen = collectResidents(center.x,center.z,this.width/tilePixels/2+5,this.height/tilePixels/2+5,renderResidentCandidates);
@@ -882,7 +995,12 @@
         }
 
         queue.sort((a, b) => a.z - b.z);
-        for (const item of queue) item.draw(Math.round(item.x * tilePixels - this.left), Math.round(item.z * tilePixels - this.top));
+        if(scene) {
+          scene.render(queue);
+          this.ctx=ctx=mainContext;
+        } else {
+          for (const item of queue) item.draw(Math.round(item.x * tilePixels - this.left), Math.round(item.z * tilePixels - this.top));
+        }
         if (this.visible(35,40.4) && uiSettings.environment) {
           const x = 35 * tilePixels - this.left;
           const y = 40 * tilePixels - this.top;
@@ -893,10 +1011,16 @@
           pixelEllipse(ctx, '#a0d1c2ac', x, y + 15, 11, 3);
         }
 
-        if (!preview) { this.drawCombat(); drawBattleArt(this,time); }
-        paintHarborBirds(this,time);
-        paintFidelityAtmosphere(this,time,preview,indoor);
-        drawSkyAndLights(this,time,preview,true);
+        const drawWorldEffects=()=>{
+          if (!preview) { this.drawCombat(); drawBattleArt(this,time); }
+          paintHarborBirds(this,time);
+        };
+        if(scene) this.paintWorldPlane(drawWorldEffects);
+        else drawWorldEffects();
+        if(!scene) paintFidelityAtmosphere(this,time,preview,indoor);
+        if(scene) this.paintWorldPlane(()=>drawSkyAndLights(this,time,preview,true));
+        else drawSkyAndLights(this,time,preview,true);
+        if(scene) paintRemasterEffects(this,scene,time,preview);
         paintIceSky(this,time,preview);
         paintFlyingLife(this,time,preview);
         if (night && world.festivalDecorated) this.drawFireworks(time);

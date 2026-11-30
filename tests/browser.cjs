@@ -25,7 +25,7 @@ async function withBrowser(file, run) {
     await page.waitForFunction(() => typeof painter !== 'undefined' && painter?.frame > 1);
     return {page,context};
   }
-  try { await run(open, errors); }
+  try { return await run(open, errors); }
   finally { await browser.close(); }
 }
 

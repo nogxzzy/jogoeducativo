@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chronos · Comparação do remaster 2.5D</title>
+<style>
+  :root { color-scheme:dark; --gold:#e6c18b; --ink:#172826; --pale:#efe1c9; --edge:#987c55; }
+  * { box-sizing:border-box; }
+  body { margin:0;background:#11211f;color:var(--pale);font:1rem/1.55 system-ui,sans-serif; }
+  header { padding:2.7rem 5vw 1.5rem;border-bottom:1px solid var(--edge);background:#203632; }
+  h1,h2 { font:400 clamp(1.8rem,4.6vw,3.8rem)/1.12 Georgia,serif;color:var(--gold);margin:.2rem 0 .7rem; }
+  h2 { font-size:clamp(1.5rem,3vw,2.25rem); }
+  header p { margin:.75rem 0;max-width:75ch; }
+  main { width:min(1570px,94vw);margin:auto;padding:1.6rem 0 3rem; }
+  a { color:#b0dfc9; text-underline-offset:.2em; }
+  nav { display:flex;flex-wrap:wrap;gap:.6rem 1rem; }
+  section { margin:2rem 0 2.6rem; }
+  .pair { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem; }
+  figure { margin:0;background:var(--ink);border:1px solid #6d7560;padding:.4rem; }
+  figcaption { padding:.2rem .25rem .5rem;font-weight:600; }
+  img { display:block;width:100%;height:auto;background:#263d39; }
+  table { border-collapse:collapse;width:100%;max-width:58rem; }
+  th,td { text-align:left;padding:.42rem .58rem;border:1px solid #596659; }
+  tr:nth-child(even) { background:var(--ink); }
+  :focus-visible { outline:2px solid var(--gold);outline-offset:3px; }
+  @media(max-width:650px) { .pair { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+<h1>Chronos · Remaster 2.5D</h1>
+<p>Capturas reais de duas versões do jogo a 1.280 × 800 pixels. Cada par usa o mesmo ponto do mapa, zoom, horário e clima. A câmera nova tem um giro de 9°.</p>
+<p><a href="../../dist/chronos.html">Abrir o jogo</a> · <a href="README.md">Relatório e roteiro de teste</a> · <a href="ativos.tsv">Manifesto de ativos</a> · <a href="capa.html">Capa</a></p>
+</header>
+<main>
+<nav aria-label="Cenas">
+<a href="#vila">Vilarejo</a><a href="#cais">Cais</a><a href="#bosque">Bosque</a><a href="#ponte">Ponte</a><a href="#lago">Lago</a><a href="#chuva">Chuva</a><a href="#arquivo">Biblioteca</a><a href="#montanhas">Montanhas</a><a href="#caverna">Caverna</a><a href="#menu">Menu</a><a href="#medicoes">Medições</a>
+</nav>
+<section id="vila">
+<h2>Praça do vilarejo</h2>
+<p>Casas com fachadas e telhados modelados, poço, canteiros e mosaico em alvenaria.</p>
+<div class="pair">
+<figure><figcaption>Antes · Visual Fidelity</figcaption><a href="capturas/antes/vila.png"><img src="capturas/antes/vila.png" width="1280" height="800" loading="lazy" alt="Praça do vilarejo — Antes · Visual Fidelity"></a></figure>
+<figure><figcaption>Depois · Remaster 2.5D</figcaption><a href="capturas/depois/vila.png"><img src="capturas/depois/vila.png" width="1280" height="800" loading="lazy" alt="Praça do vilarejo — Depois · Remaster 2.5D"></a></figure>
+</div>
+</section>
+<section id="cais">
+<h2>Porto das Memórias</h2>
+<p>Roda tridimensional, barcos com velas curvas, cais, ondas por material e reflexos mascarados.</p>
+<div class="pair">
+<figure><figcaption>Antes · Visual Fidelity</figcaption><a href="capturas/antes/cais.png"><img src="capturas/antes/cais.png" width="1280" height="800" loading="lazy" alt="Porto das Memórias — Antes · Visual Fidelity"></a></figure>
+<figure><figcaption>Depois · Remaster 2.5D</figcaption><a href="capturas/depois/cais.png"><img src="capturas/depois/cais.png" width="1280" height="800" loading="lazy" alt="Porto das Memórias — Depois · Remaster 2.5D"></a></figure>
+</div>
+</section>
+<section id="bosque">
+<h2>Bosque Ancestral</h2>
+<p>Copas com volume, arco de pedra, relevos com musgo, vegetação baixa e bruma.</p>
+<div class="pair">
+<figure><figcaption>Antes · Visual Fidelity</figcaption><a href="capturas/antes/bosque.png"><img src="capturas/antes/bosque.png" width="1280" height="800" loading="lazy" alt="Bosque Ancestral — Antes · Visual Fidelity"></a></figure>
+<figure><figcaption>Depois · Remaster 2.5D</figcaption><a href="capturas/depois/bosque.png"><img src="capturas/depois/bosque.png" width="1280" height="800" loading="lazy" alt="Bosque Ancestral — Depois · Remaster 2.5D"></a></figure>
+</div>
+</section>
+<section id="ponte">
+<h2>Ponte central</h2>
+<p>Tabuleiro, parapeitos e pilares seguem a travessia original.</p>
+<div class="pair">
+<figure><figcaption>Antes · Visual Fidelity</figcaption><a href="capturas/antes/ponte.png"><img src="capturas/antes/ponte.png" width="1280" height="800" loading="lazy" alt="Ponte central — Antes · Visual Fidelity"></a></figure>
+<figure><figcaption>Depois · Remaster 2.5D</figcaption><a href="capturas/depois/ponte.png"><img src="capturas/depois/ponte.png" width="1280" height="800" loading="lazy" alt="Ponte central — Depois · Remaster 2.5D"></a></figure>
+</div>
+</section>
+<section id="lago">
+<h2>Lago à noite</h2>
+<p>Reflexos na água e contraste entre luar e luzes quentes.</p>
+<div class="pair">
+<figure><figcaption>Antes · Visual Fidelity</figcaption><a href="capturas/antes/lago.png"><img src="capturas/antes/lago.png" width="1280" height="800" loading="lazy" alt="Lago à noite — Antes · Visual Fidelity"></a></figure>
+<figure><figcaption>Depois · Remaster 2.5D</figcaption><a href="capturas/depois/lago.png"><img src="capturas/depois/lago.png" width="1280" height="800" loading="lazy" alt="Lago à noite — Depois · Remaster 2.5D"></a></figure>
+</div>
+</section>
+<section id="chuva">
+<h2>Cais sob chuva</h2>
+<p>O clima do jogo combinado com superfícies de água e materiais em 3D.</p>
+<div class="pair">
+<figure><figcaption>Antes · Visual Fidelity</figcaption><a href="capturas/antes/chuva.png"><img src="capturas/antes/chuva.png" width="1280" height="800" loading="lazy" alt="Cais sob chuva — Antes · Visual Fidelity"></a></figure>
+<figure><figcaption>Depois · Remaster 2.5D</figcaption><a href="capturas/depois/chuva.png"><img src="capturas/depois/chuva.png" width="1280" height="800" loading="lazy" alt="Cais sob chuva — Depois · Remaster 2.5D"></a></figure>
+</div>
+</section>
+<section id="arquivo">
+<h2>Biblioteca dos Cronistas</h2>
+<p>Interior aberto ao jogador, lamparinas e contraste noturno.</p>
+<div class="pair">
+<figure><figcaption>Antes · Visual Fidelity</figcaption><a href="capturas/antes/arquivo.png"><img src="capturas/antes/arquivo.png" width="1280" height="800" loading="lazy" alt="Biblioteca dos Cronistas — Antes · Visual Fidelity"></a></figure>
+<figure><figcaption>Depois · Remaster 2.5D</figcaption><a href="capturas/depois/arquivo.png"><img src="capturas/depois/arquivo.png" width="1280" height="800" loading="lazy" alt="Biblioteca dos Cronistas — Depois · Remaster 2.5D"></a></figure>
+</div>
+</section>
+<section id="montanhas">
+<h2>Montanhas congeladas</h2>
+<p>Pinheiros nevados, relevo frio e rochas facetadas.</p>
+<div class="pair">
+<figure><figcaption>Antes · Visual Fidelity</figcaption><a href="capturas/antes/montanhas.png"><img src="capturas/antes/montanhas.png" width="1280" height="800" loading="lazy" alt="Montanhas congeladas — Antes · Visual Fidelity"></a></figure>
+<figure><figcaption>Depois · Remaster 2.5D</figcaption><a href="capturas/depois/montanhas.png"><img src="capturas/depois/montanhas.png" width="1280" height="800" loading="lazy" alt="Montanhas congeladas — Depois · Remaster 2.5D"></a></figure>
+</div>
+</section>
+<section id="caverna">
+<h2>Sala dos Cristais</h2>
+<p>Malhas de cristais, rochas e atmosfera em tons azulados.</p>
+<div class="pair">
+<figure><figcaption>Antes · Visual Fidelity</figcaption><a href="capturas/antes/caverna.png"><img src="capturas/antes/caverna.png" width="1280" height="800" loading="lazy" alt="Sala dos Cristais — Antes · Visual Fidelity"></a></figure>
+<figure><figcaption>Depois · Remaster 2.5D</figcaption><a href="capturas/depois/caverna.png"><img src="capturas/depois/caverna.png" width="1280" height="800" loading="lazy" alt="Sala dos Cristais — Depois · Remaster 2.5D"></a></figure>
+</div>
+</section>
+<section id="menu">
+<h2>Menu principal</h2>
+<p>Tipografia e molduras aplicadas ao menu jogável.</p>
+<div class="pair">
+<figure><figcaption>Antes · Visual Fidelity</figcaption><a href="capturas/antes/menu.png"><img src="capturas/antes/menu.png" width="1280" height="800" loading="lazy" alt="Menu principal — Antes · Visual Fidelity"></a></figure>
+<figure><figcaption>Depois · Remaster 2.5D</figcaption><a href="capturas/depois/menu.png"><img src="capturas/depois/menu.png" width="1280" height="800" loading="lazy" alt="Menu principal — Depois · Remaster 2.5D"></a></figure>
+</div>
+</section>
+<section id="medicoes"><h2>Medições</h2><p>Amostras em Chromium headless. WebGL executado por SwiftShader sem GPU física. As medições incluem composição e enquadramento de desenvolvimento, conforme o relatório.</p>
+<p><a href="capturas/antes/medicoes.json">Dados da versão anterior</a> · <a href="capturas/depois/medicoes.json">Dados do remaster</a> · <a href="capturas/quadro-finalizado.json">Finalização de desenho</a></p>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,76 @@
+#game-canvas-container .remaster-world {
+  position:absolute;
+  inset:0;
+  image-rendering:auto;
+  pointer-events:none;
+}
+#game-canvas-container canvas:last-child {position:relative;}
+#game-canvas-container .remaster-world[hidden] {display:none;}
+#renderer-status {margin:0 0 .32rem;font-size:.85rem;color:#c9dad2;}
+#game-loading {margin:.45rem 0;color:#d5c6a3;font-size:.9rem;}
+
+:root {
+  --remaster-frame:#a58757;
+  --remaster-line:#b3946266;
+  --remaster-text:#f0e4ca;
+  --remaster-gold:#e5bf7a;
+  --remaster-night:#142624;
+}
+#title-screen .title-card,
+.ro-panel.modal-window,
+#bottom-hud,#status-hud,#duo-hud,#quest-tracker,#minimap-box,#dialogue-box {
+  background:linear-gradient(142deg,#304641f7,#172b2af7 61%,#142321fc);
+  border-color:var(--remaster-frame);
+  box-shadow:inset 0 0 0 2px #132825,inset 0 0 0 3px #b4976246,0 6px 22px #10231fad;
+}
+#title-screen .title-card {
+  isolation:isolate;
+  border-width:2px;
+  background:linear-gradient(151deg,#263e37f5,#111f23f7);
+  box-shadow:inset 0 0 0 5px #baa17125,0 16px 65px #0b1817aa;
+}
+.title-card h1 {
+  color:#f9dd9e;
+  font-family:Georgia,serif;
+  font-weight:500;
+  letter-spacing:.105em;
+  line-height:.95;
+  text-shadow:0 3px #0e211f,0 0 25px #f5c57a36;
+}
+.title-card h2 {
+  color:#e7c995;
+  font-family:Georgia,serif;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+}
+.title-intro {max-width:42ch;margin-inline:auto;color:var(--remaster-text);}
+.ro-panel.modal-window>.ro-panel-header {
+  background:linear-gradient(104deg,#314b45,#203633);
+  border-bottom:1px solid var(--remaster-line);
+  color:var(--remaster-gold);
+  padding:.66rem .92rem;
+}
+.ro-panel.modal-window>.ro-panel-header .font-medieval,
+#dlg-npc-name {
+  font-family:Georgia,serif;
+  font-weight:600;
+  letter-spacing:.03em;
+}
+.ro-panel.modal-window :is(.chronos-card,.chronos-options,.echo-detail) {
+  border-color:var(--remaster-line);
+  background-color:#172b2b;
+}
+.ro-panel.modal-window .ro-btn {min-height:34px;}
+.ro-panel.modal-window :is(select,input[type="search"]) {background:#10231f;border-color:#aa9470;color:#f0e4ca;}
+#minimap-box {padding:.52rem;}
+#wayfinder-minimap {border:1px solid #d5b576;outline:1px solid #6e7053;outline-offset:2px;}
+.bar-track {border-color:#a58d5e66;box-shadow:inset 0 1px 4px #101f22;}
+.bar-label {text-shadow:0 1px 2px #13252a;}
+#bottom-hud :is(.ro-btn,.hot-slot) {border-color:#ae986362;}
+#bottom-hud .ro-btn:not(.ro-btn-spectral):not(.ro-btn-festival) {background:#2a4039;}
+#bottom-hud .ro-btn:hover {border-color:var(--remaster-gold);}
+#intro-guide {background:#162a27;border-color:#ac905d;}
+.chronos-high-contrast :is(.ro-panel.modal-window,#title-screen .title-card) {background:#111e1d;border-color:#e1c18b;}
+@media (pointer:coarse) {
+  .ro-panel.modal-window>.ro-panel-header .ro-btn {min-width:44px;min-height:44px;}
+}

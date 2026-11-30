@@ -24,7 +24,7 @@
       particles: reducedMotion ? 0 : qualityPresets.high.particles,
       environment: !reducedMotion,
       camera: !reducedMotion,
-      flashes: false, contrast:false, hitStop:!reducedMotion, adaptiveEffects:false, season:'auto',
+      flashes: false, contrast:false, hitStop:!reducedMotion, adaptiveEffects:true, season:'auto', renderer:'auto',
       size: 100,
       music: 55, ambience: 42, effects: 65, muted: false,
       keys: {}
@@ -40,6 +40,7 @@
       }
       if(Object.hasOwn(difficultyModes,raw.difficulty)) uiSettings.difficulty=raw.difficulty;
       if(seasonModes.includes(raw.season)) uiSettings.season=raw.season;
+      if(['auto','webgl','classic'].includes(raw.renderer)) uiSettings.renderer=raw.renderer;
       for (const key of ['environment','camera','flashes','muted','contrast','hitStop','adaptiveEffects','immersiveHud','enableGamepad']) if (typeof raw[key] === 'boolean') uiSettings[key] = raw[key];
       if (raw.keys && typeof raw.keys === 'object') {
         const desired = Object.fromEntries(Object.keys(bindingOptions).map(key => [key,
@@ -113,9 +114,30 @@
     function renderGraphicPreferences() {
       const root=document.getElementById('graphic-options');
       root.innerHTML=`<label>Qualidade <select id="pref-quality">
-        <option value="custom">Personalizada</option><option value="low">Desempenho</option><option value="medium">Equilibrado</option>
+        <option value="custom">Personalizada</option><option value="low">Baixo · Desempenho</option><option value="medium">Médio · Equilibrado</option>
         <option value="high">Alto</option><option value="ultra">Ultra cinematográfico</option><option value="auto">Automático adaptativo</option>
-      </select></label>`;
+      </select></label>
+      <label>Cenário <select id="pref-renderer"><option value="auto">Automático</option>
+        <option value="webgl">Remaster 2.5D</option>
+        <option value="classic">Pixel art clássica</option></select></label>
+      <p id="renderer-status" role="status"></p>`;
+      const renderer=document.getElementById('pref-renderer');
+      const rendererStatus=document.getElementById('renderer-status');
+      const showRenderer=()=>{
+        const scene=painter?.remaster;
+        rendererStatus.textContent=uiSettings.renderer==='classic'?'Canvas 2D ativo.':
+          scene&&!scene.canvas.hidden?'WebGL 2 ativo.':
+          scene?.software&&uiSettings.renderer==='auto'?'Canvas 2D ativo. O navegador usa renderização por software.':
+          'Canvas 2D ativo por compatibilidade.';
+      };
+      renderer.value=uiSettings.renderer;
+      renderer.onchange=()=>{
+        uiSettings.renderer=renderer.value;
+        persistSettings();
+        painter?.remasterScene();
+        showRenderer();
+      };
+      showRenderer();
       const preset=document.getElementById('pref-quality');
       const updatePreset=()=>{
         if(uiSettings.adaptiveEffects){preset.value='auto';return;}

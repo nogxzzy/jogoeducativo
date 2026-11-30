@@ -226,11 +226,11 @@
       return art;
     }
 
-    function queueHarborDetails(painter,add,time) {
+    function queueHarborDetails(painter,add,time,useModels=false) {
       if(!painter.visible(25,29,255)) return;
       const ctx=painter.ctx;
       const motion=uiSettings.environment?time:0;
-      for(const boat of harborMoorings) add(boat.x,boat.z,(x,y)=>{
+      if(!useModels) for(const boat of harborMoorings) add(boat.x,boat.z,(x,y)=>{
         const art=harborCanvas(painter,boat.scheme,()=>makeHarborShip(boat.scheme));
         const w=Math.round(art.width*boat.scale),h=Math.round(art.height*boat.scale);
         const bob=Math.round(Math.sin(motion*2.7+boat.beat)*1.1);
@@ -241,10 +241,10 @@
           pixelRect(ctx,'#d0e5bf5e',x+7-phase*12,y+16,8,1);
         }
       },110);
-      for(const [x,z,size] of [[18.4,29.1,15],[18.8,29.5,12],[27.9,29.1,13],[28.45,29.3,15],[31,32.8,13],[30.6,33,11],[25.05,34,14],[29.1,34.6,11]]) {
+      if(!useModels) for(const [x,z,size] of [[18.4,29.1,15],[18.8,29.5,12],[27.9,29.1,13],[28.45,29.3,15],[31,32.8,13],[30.6,33,11],[25.05,34,14],[29.1,34.6,11]]) {
         add(x,z,(px,py)=>paintHarborCrate(ctx,px,py,size));
       }
-      for(const [x,z] of harborLamps) add(x,z,(px,py)=>{
+      if(!useModels) for(const [x,z] of harborLamps) add(x,z,(px,py)=>{
         pixelRect(ctx,'#52463b',px-1,py-26,3,25);
         pixelRect(ctx,'#ad9366',px-1,py-24,1,22);
         pixelRect(ctx,'#544538',px-4,py-28,9,3);
