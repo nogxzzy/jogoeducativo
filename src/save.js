@@ -234,7 +234,7 @@
         const px = SafeGuard.clampNum(data.pos?.x, -164, 164, 0);
         const pz = SafeGuard.clampNum(data.pos?.z, -164, 164, 54);
         const validPosition = !world.isPointBlocked(px, pz, 0.42);
-        const refuge=validPosition?null:frontierArrival(px,pz);
+        const refuge=validPosition?null:studioLotArrival(world,px,pz)||frontierArrival(px,pz);
         const x = validPosition ? px : refuge?.x??0;
         const z = validPosition ? pz : refuge?.z??54;
         player.pos.set(x, z);

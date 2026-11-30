@@ -5312,7 +5312,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       }
 
       isWaterAt(x, z) {
-        return lakeRelief(x,z)<1 || (riverDepth(this,x,z)<1 && !this.isBridgeAt(x,z) && !this.isCrystalCrossing(x,z));
+        return waterBasinRelief(x,z)<1 || (riverDepth(this,x,z)<1 && !this.isBridgeAt(x,z) && !this.isCrystalCrossing(x,z));
       }
 
       isPointBlocked(x, z, radius = 0.45) {
@@ -5444,7 +5444,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
 
     function groundAt(world, x, z, season) {
       if (Math.abs(x) >= worldLimit || Math.abs(z) >= worldLimit) return 'edge';
-      const lakeSq = lakeRelief(x,z);
+      const lakeSq = waterBasinRelief(x,z);
       const river=riverDepth(world,x,z);
       if (lakeSq < .6724 || river < .76) return 'water';
       if (lakeSq < 1 || river < 1) return 'shallow';
@@ -5873,7 +5873,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         this.screenWidth = width;
         this.screenHeight = height;
         this.height=Math.max(1,Math.min(viewHeight,height));
-        this.width=Math.max(1,Math.round(this.height*width/height));
+        this.width=Math.max(1,this.height*width/height);
         const resolution=uiSettings.resolution/100;
         this.canvas.width=Math.max(1,Math.round(this.width*resolution));
         this.canvas.height=Math.max(1,Math.round(this.height*resolution));
@@ -5881,10 +5881,19 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         this.ctx.imageSmoothingEnabled=false;
       }
 
-      centerAt(center) {
+      centerAt(center,remastered=Boolean(this.remaster&&!this.remaster.canvas.hidden)) {
         const limit=(worldLimit+frontierViewMargin)*tilePixels;
-        this.left=Math.round(Math.max(-limit,Math.min(limit-this.width,center.x*tilePixels-this.width/2)));
-        this.top=Math.round(Math.max(-limit,Math.min(limit-this.height,center.z*tilePixels-this.height/2)));
+        if(!remastered){
+          this.left=Math.min(limit-this.width,Math.round(Math.max(-limit,center.x*tilePixels-this.width/2)));
+          this.top=Math.min(limit-this.height,Math.round(Math.max(-limit,center.z*tilePixels-this.height/2)));
+          return;
+        }
+        const halfX=Math.min(limit,this.width/(2*this.zoom));
+        const halfZ=Math.min(limit,this.height/(2*this.zoom*reliefGroundScale));
+        const x=Math.max(-limit+halfX,Math.min(limit-halfX,center.x*tilePixels));
+        const z=Math.max(-limit+halfZ,Math.min(limit-halfZ,center.z*tilePixels));
+        this.left=x-this.width/2;
+        this.top=z-this.height/2;
       }
 
       remasterScene() {
@@ -5899,7 +5908,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         }
         const selection=uiSettings.renderer;
         const active=this.remaster&&!this.remaster.lost
-          &&(selection==='webgl'||selection==='auto'&&!this.remaster.software);
+          &&(selection==='webgl'||selection==='auto'&&(!this.remaster.software||showStudioGeometry));
         if(active&&!this.remaster.ready) {
           try {
             this.remaster.initialize();
@@ -5930,26 +5939,21 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       screenPosition(pos, above = 0) {
         const cx=(this.left+this.width/2)/tilePixels,cz=(this.top+this.height/2)/tilePixels;
         const remastered=this.remaster&&!this.remaster.canvas.hidden;
-        const point=remastered?projectRelief(pos.x,pos.z,cx,cz):{x:pos.x-cx,z:pos.z-cz};
-        const lift=remastered?reliefFoot(world,pos.x,pos.z)*reliefSlope*tilePixels:0;
+        const point=remastered?projectRelief(pos.x,pos.z,cx,cz,reliefFoot(world,pos.x,pos.z)):{x:pos.x-cx,z:pos.z-cz};
         return {
           x: (point.x*tilePixels*this.zoom+this.width/2)*this.screenWidth/this.width,
-          y: ((point.z*tilePixels-above-lift)*this.zoom+this.height/2)*this.screenHeight/this.height
+          y: ((point.z*tilePixels-above)*this.zoom+this.height/2)*this.screenHeight/this.height
         };
       }
 
       worldPosition(clientX, clientY) {
         const cx=(this.left+this.width/2)/tilePixels,cz=(this.top+this.height/2)/tilePixels;
-        const dx=(clientX/this.screenWidth-.5)*this.width/(tilePixels*this.zoom);
-        const dz=(clientY/this.screenHeight-.5)*this.height/(tilePixels*this.zoom);
+        const rect=this.canvas.getBoundingClientRect();
+        const dx=((clientX-rect.left)/rect.width-.5)*this.width/(tilePixels*this.zoom);
+        const dz=((clientY-rect.top)/rect.height-.5)*this.height/(tilePixels*this.zoom);
         if(this.remaster&&!this.remaster.canvas.hidden) {
-          let x=cx+dx*reliefCos+dz*reliefSin,z=cz-dx*reliefSin+dz*reliefCos;
-          for(let i=0;i<5;i++) {
-            const lift=reliefFoot(world,x,z)*reliefSlope;
-            x=cx+dx*reliefCos+(dz+lift)*reliefSin;
-            z=cz-dx*reliefSin+(dz+lift)*reliefCos;
-          }
-          return new WorldPoint(x,z);
+          const x=cx+dx,plane=cz+dz/reliefGroundScale;
+          return new WorldPoint(x,reliefRayGroundZ(world,x,plane));
         }
         return new WorldPoint(cx+dx,cz+dz);
       }
@@ -5958,10 +5962,16 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         const ctx=this.ctx;
         ctx.save();
         ctx.translate(this.width/2,this.height/2);
-        ctx.rotate(reliefYaw);
+        ctx.scale(1,reliefGroundScale);
         ctx.translate(-this.width/2,-this.height/2);
         draw();
         ctx.restore();
+      }
+
+      groundPlaneY(x,z) {
+        const projected=this.remaster&&!this.remaster.canvas.hidden;
+        const height=projected?reliefFoot(world,x,z)*reliefHeightScale/reliefGroundScale:0;
+        return (z-height)*tilePixels-this.top;
       }
 
       chunkAt(world, cx, cz, season) {
@@ -5980,8 +5990,11 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
 
       visible(worldX, worldZ, pad = 70) {
         const x = worldX * tilePixels - this.left;
-        const y = worldZ * tilePixels - this.top;
-        return x >= -pad && x <= this.width + pad && y >= -pad && y <= this.height + pad;
+        const remastered=this.remaster&&!this.remaster.canvas.hidden;
+        const y=remastered?(worldZ*tilePixels-this.top-this.height/2)*reliefGroundScale+this.height/2
+          : worldZ*tilePixels-this.top;
+        const offsetX=this.width/2*(1-1/this.zoom),offsetY=this.height/2*(1-1/this.zoom);
+        return x >= offsetX-pad && x <= this.width-offsetX+pad && y >= offsetY-pad && y <= this.height-offsetY+pad;
       }
 
       drawGround(world, season, time) {
@@ -6091,16 +6104,16 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       }
 
       drawFrame(world, center, season, time, preview) {
-        this.centerAt(center);
+        const scene=this.remasterScene();
+        this.zoom=preview||!uiSettings.camera||reducedMotion?1:combatCameraZoom;
+        this.centerAt(center,Boolean(scene));
         if (!preview && uiSettings.camera && cameraPulse > 0) {
           this.left += Math.round(Math.sin(time*43) * cameraPulse);
           this.top += Math.round(Math.cos(time*36) * cameraPulse * 0.6);
         }
         let ctx = this.ctx;
         const mainContext=ctx;
-        const scene=this.remasterScene();
         if(scene) ctx.clearRect(0,0,this.width,this.height);
-        this.zoom=preview||!uiSettings.camera||reducedMotion?1:combatCameraZoom;
         ctx.save();
         if(this.zoom!==1){
           ctx.translate(this.width/2,this.height/2);
@@ -6127,8 +6140,8 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
           else drawBattleTelegraphs(this);
         }
         if(scene) this.ctx=ctx=scene.atlasContext;
-        const add = (x, z, draw, pad = 70, billboard = null) => {
-          if (this.visible(x, z, pad)) queue.push({ x, z, draw, pad, billboard });
+        const add = (x, z, draw, pad = 70, billboard = null, actorInfo = null) => {
+          if (this.visible(x, z, pad)) queue.push({ x, z, draw, pad, billboard, actorInfo });
         };
 
         queueHarborDetails(this,add,time,Boolean(scene));
@@ -6167,11 +6180,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
           else add(house.x, house.maxZ, paint, 135);
         }
 
-        for (const tree of world.trees) {
-          if (scene) {
-            if (this.visible(tree.x,tree.z,135)) scene.tree(tree);
-            continue;
-          }
+        if(!scene) for (const tree of world.trees) {
           add(tree.x, tree.z, (x, y) => {
             ctx.save();
             if (!preview) {
@@ -6306,13 +6315,15 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         const actor = (entry, main = false) => {
           if (!entry.sprite?.visible) return;
           const spritePixels=Math.round(entry.sprite.size*tilePixels);
+          const swimming=world.isWaterAt(entry.pos.x,entry.pos.z);
+          const actorInfo=scene?{essential:main||entry===partyCompanion||entry===focusedInteraction?.obj,
+            shadow:!swimming,spriteSize:entry.sprite.size}:null;
           add(entry.pos.x, entry.pos.z, (x, y) => {
             if (main||entry===partyCompanion||entry.social) paintWaterSilhouette(this,entry,x,y,time);
-            const swimming = world.isWaterAt(entry.pos.x, entry.pos.z);
             if (swimming) {
               pixelEllipse(ctx, '#7bbdb18a', x, y + 1, 9, 3);
               pixelEllipse(ctx, '#397c88', x, y, 6, 1);
-            } else {
+            } else if(!scene) {
               if (actorShadowVisible(entry)) fidelityShadow(ctx,x,y,entry.boss?19:12,entry.sprite.size*14,'actor');
               pixelEllipse(ctx, '#23364579', x, y, entry.boss ? 12 : 8, 3);
             }
@@ -6347,10 +6358,11 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
               pixelRect(ctx, '#aececd', x - 11, y - 17, 3, 11);
               pixelRect(ctx, '#e5d198', x - 12, y - 19, 5, 3);
             }
-          },70,[Math.max(104,spritePixels*2),Math.max(95,spritePixels+65),Math.max(72,spritePixels+39)]);
+          },70,[Math.max(76,spritePixels+40),Math.max(85,spritePixels+50),Math.max(67,spritePixels+33)],actorInfo);
         };
         for (const npc of legacyResidents) actor(npc);
-        const residentsOnScreen = collectResidents(center.x,center.z,this.width/tilePixels/2+5,this.height/tilePixels/2+5,renderResidentCandidates);
+        const residentsOnScreen = collectResidents(center.x,center.z,this.width/tilePixels/2+5,
+          this.height/tilePixels/2/(scene?reliefGroundScale:1)+5,renderResidentCandidates);
         for (const npc of residentsOnScreen) if (this.visible(npc.pos.x,npc.pos.z,70)) actor(npc);
         if (!preview) {
           for (const enemy of enemies) actor(enemy);
@@ -6385,7 +6397,8 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         if(!scene) paintFidelityAtmosphere(this,time,preview,indoor);
         if(scene) this.paintWorldPlane(()=>drawSkyAndLights(this,time,preview,true));
         else drawSkyAndLights(this,time,preview,true);
-        if(scene) paintRemasterEffects(this,scene,time,preview);
+        if(scene&&showStudioGeometry) paintStudioGeometry(this,scene);
+        else if(scene) paintRemasterEffects(this,scene,time,preview);
         paintIceSky(this,time,preview);
         paintFlyingLife(this,time,preview);
         if (night && world.festivalDecorated) this.drawFireworks(time);
@@ -6401,7 +6414,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         for (const projectile of projectiles) {
           if (!this.visible(projectile.pos.x,projectile.pos.z,40)) continue;
           const x = projectile.pos.x * tilePixels - this.left;
-          const y = projectile.pos.z * tilePixels - this.top - 11;
+          const y = this.groundPlaneY(projectile.pos.x,projectile.pos.z)-11;
           const enchanted=projectile.kind==='link';
           const color=projectile.kind==='staff'?'#d0a1ed':projectile.kind==='special'?'#94d9d2':enchanted?'#a8f3d9':'#f4d290';
           if (combatEffectTier<2 && uiSettings.particles)
@@ -6417,7 +6430,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         }
         for (const slash of combatEffects) {
           const x = slash.pos.x * tilePixels - this.left;
-          const y = slash.pos.z * tilePixels - this.top - 8;
+          const y = this.groundPlaneY(slash.pos.x,slash.pos.z)-8;
           const radius = slash.scale * (20 + (0.22 - slash.life) * 42);
           ctx.save();
           ctx.globalAlpha = Math.min(1, slash.life * 7);
@@ -8476,7 +8489,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       for(const enemy of enemies) {
         const cast=enemy.cast, move=cast?.move;
         if(enemy.state!=='WINDUP'||!move||!enemy.sprite.visible||!painter.visible(cast.center.x,cast.center.z,190)) continue;
-        const x=Math.round(cast.center.x*tilePixels-painter.left),y=Math.round(cast.center.z*tilePixels-painter.top);
+        const x=Math.round(cast.center.x*tilePixels-painter.left),y=Math.round(painter.groundPlaneY(cast.center.x,cast.center.z));
         const r=move.radius*tilePixels;
         const colors=battleColors[move.art];
         const fill=1-Math.max(0,cast.remaining)/(cast.duration||move.wind);
@@ -8542,7 +8555,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       const motion=uiSettings.camera && uiSettings.environment;
       for(const fx of battleParticles) {
         if(!painter.visible(fx.x,fx.z,175)) continue;
-        const x=fx.x*tilePixels-painter.left,y=fx.z*tilePixels-painter.top;
+        const x=fx.x*tilePixels-painter.left,y=painter.groundPlaneY(fx.x,fx.z);
         const t=fx.age/fx.life,r=fx.radius*tilePixels;
         const colors=battleColors[fx.kind];
         ctx.save();
@@ -9811,7 +9824,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         const px = SafeGuard.clampNum(data.pos?.x, -164, 164, 0);
         const pz = SafeGuard.clampNum(data.pos?.z, -164, 164, 54);
         const validPosition = !world.isPointBlocked(px, pz, 0.42);
-        const refuge=validPosition?null:frontierArrival(px,pz);
+        const refuge=validPosition?null:studioLotArrival(world,px,pz)||frontierArrival(px,pz);
         const x = validPosition ? px : refuge?.x??0;
         const z = validPosition ? pz : refuge?.z??54;
         player.pos.set(x, z);
@@ -10747,6 +10760,15 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
     let lastFrameTime = performance.now();
     const titleFocus = new WorldPoint();
     let nextDraw=0,lastDrawInterval=0;
+    let studioSimulationTime=0;
+    const studioFixedStep=1/60;
+    function stepStudioSimulation(dt) {
+      studioSimulationTime=Math.min(.10,studioSimulationTime+dt);
+      while(studioSimulationTime>=studioFixedStep){
+        updateSimulation(studioFixedStep);
+        studioSimulationTime-=studioFixedStep;
+      }
+    }
     function canDrawFrame(now,paused) {
       const interval=paused?125:uiSettings.fps?1000/uiSettings.fps:0;
       if(interval!==lastDrawInterval){
@@ -10760,19 +10782,22 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
     }
     function animate(now) {
       requestAnimationFrame(animate);
-      const dt = Math.min(0.05, (now - lastFrameTime) * 0.001);
+      const dt = Math.max(0,Math.min(.10,(now - lastFrameTime)*.001));
       lastFrameTime = now;
-      if (document.hidden) return;
+      if (document.hidden) {studioSimulationTime=0;return;}
       SafeGuard.safeRun('animate', () => {
         if(chronosDiagnostics && gameRunning) updateChronosDiagnostics(now);
-        const time = now * 0.001;
+        const time=showStudioGeometry?0:now*.001;
         if (gameRunning) {
           pollInfinityGamepad();
-          const paused=isAnyModalOpen()||Boolean(photoView);
-          if (!paused) updateSimulation(dt);
-          else if (wayfinder.search && document.getElementById('map-modal').style.display==='flex') {
-            updateWayfinder(dt);
-            if (!wayfinder.search) renderWayfinderMap();
+          const paused=isAnyModalOpen()||Boolean(photoView)||showStudioGeometry;
+          if(!paused) stepStudioSimulation(dt);
+          else {
+            studioSimulationTime=0;
+            if(wayfinder.search&&document.getElementById('map-modal').style.display==='flex'){
+              updateWayfinder(dt);
+              if(!wayfinder.search) renderWayfinderMap();
+            }
           }
           updateBattleOutcome(now);
           if(canDrawFrame(now,paused&&!photoView)) {
@@ -11636,7 +11661,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
     };
 
     function getBankKind(world,x,z){
-      const lake=lakeRelief(x,z);
+      const lake=waterBasinRelief(x,z);
       const river=riverDepth(world,x,z);
       if(lake<0.49 || river<.57) return 0;
       if(lake<0.74 || river<.84) return 1;
@@ -12060,6 +12085,16 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         +((dz+0.73*Math.sin(dx*0.53)+0.18*Math.cos(dx*1.54))/8.5)**2;
     }
 
+    function studioPoolRelief(x,z){
+      const dx=x+27.1,dz=z+34.6;
+      if(Math.abs(dx)>3.2||Math.abs(dz)>4.5)return Infinity;
+      return ((dx+.32*Math.sin(dz*1.04)+.11*Math.cos(dz*2.3))/2.32)**2
+        +((dz-.31*Math.sin(dx*1.18))/3.78)**2;
+    }
+
+    function waterBasinRelief(x,z){
+      return Math.min(lakeRelief(x,z),studioPoolRelief(x,z));
+    }
     function specialtyGround(x,z){
       for(const t of landscapeTerrain){
         if(Math.abs(x-t.x)<t.rx && Math.abs(z-t.z)<t.rz && ((x-t.x)/t.rx)**2+((z-t.z)/t.rz)**2<1) return t.kind;
@@ -13105,9 +13140,17 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       {id:'h_player',name:'Residência do aventureiro',x:-8,z:66.5,w:4.9,d:4.2,prop:'home'}
     ];
 
+    const studioHousePlans=[
+      {id:'h_studio_glazier',name:'Ateliê dos Vidreiros',x:-23,z:42,w:4.65,d:3.5,prop:'crates',studio:'market'},
+      {id:'h_studio_gardener',name:'Casa da Jardineira',x:-27,z:52,w:4.05,d:3.35,prop:'home',studio:'cottage'},
+      {id:'h_studio_carver',name:'Oficina do Entalhador',x:13,z:71,w:4.75,d:3.5,prop:'home',studio:'workshop'},
+      {id:'h_studio_guard',name:'Pouso da Guarda',x:73,z:39,w:4.75,d:3.5,prop:'armory',studio:'stone'},
+      {id:'h_studio_trail',name:'Abrigo do Bosque',x:-27,z:-42,w:4.40,d:3.2,prop:'home',studio:'lodge'}
+    ];
+
     function buildChapterDistricts(world) {
       world.houses=[...world.houses];
-      for (const plan of chapterBuildings) {
+      for (const plan of [...chapterBuildings,...studioHousePlans]) {
         const {x,z,w,d}=plan;
         const house={...plan,minX:x-w/2,maxX:x+w/2,minZ:z-d/2,maxZ:z+d/2};
         const add=(cx,cz,radius)=>{const shape={x:cx,z:cz,radius,active:true};world.colliders.push(shape);return shape;};
@@ -13122,6 +13165,18 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         world.houses.push(house);
         world.doors.push({id:`door_${plan.id}`,houseName:plan.name,x,z:house.maxZ,isOpen:false,collider:add(x,house.maxZ,0.70)});
       }
+    }
+
+    function studioLotArrival(world,x,z) {
+      const margin=.9;
+      const house=world.houses.find(site=>site.studio&&x>=site.minX-margin&&x<=site.maxX+margin
+        &&z>=site.minZ-margin&&z<=site.maxZ+margin);
+      if(!house) return null;
+      const candidates=[{x:house.x,z:house.maxZ+1.35}];
+      for(const px of [house.minX-1.1,house.maxX+1.1]) candidates.push({x:px,z});
+      candidates.push({x,z:house.minZ-1.1});
+      candidates.sort((a,b)=>Math.hypot(a.x-x,a.z-z)-Math.hypot(b.x-x,b.z-z));
+      return candidates.find(p=>!world.isPointBlocked(p.x,p.z,.42)&&!world.isWaterAt(p.x,p.z))||null;
     }
 
     function updateLandmarks() {
@@ -17185,10 +17240,11 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       ctx.restore();
     }
     // Coordinates share the simulation's x/z grid. Heights are purely visual.
-    const reliefSlope = .86;
-    const reliefYaw = Math.PI/20;
-    const reliefCos = Math.cos(reliefYaw);
-    const reliefSin = Math.sin(reliefYaw);
+    // One orthonormal camera basis for meshes, billboards, overlays and input.
+    const reliefPitch = 55*Math.PI/180;
+    const reliefGroundScale = Math.sin(reliefPitch);
+    const reliefHeightScale = Math.cos(reliefPitch);
+    const reliefDepthRange = 125;
     const remasterMaterial = { ground:0, stone:1, timber:2, plaster:3, tile:4, leaf:5, light:6, cloth:7, water:8, grass:9, soil:10, metal:11, paving:12 };
     const R = remasterMaterial;
     const remasterColors = new Map();
@@ -17203,7 +17259,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
     }
 
     function reliefHeight(world,x,z) {
-      const river=riverDepth(world,x,z), lake=lakeRelief(x,z);
+      const river=riverDepth(world,x,z), lake=waterBasinRelief(x,z);
       const natural=Math.sin(x*.21+z*.12)*.09 + Math.sin(z*.37-x*.15)*.066;
       const wooded=Math.max(0,1-Math.hypot((x+20)/23,(z+31)/23));
       const forest=wooded*(.30+Math.sin(x*.27+z*.39)*.22);
@@ -17212,18 +17268,73 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       return bank<1.25 ? Math.max(0,bank-1)*natural-.73*Math.max(0,1-bank/1.25) : natural+forest+alpine;
     }
 
+    function reliefSurfaceAt(world,x,z) {
+      // Match the two triangles in each one-unit terrain cell.
+      const ix=Math.floor(x),iz=Math.floor(z),dx=x-ix,dz=z-iz;
+      const a=reliefHeight(world,ix,iz),c=reliefHeight(world,ix+1,iz+1);
+      if(dx>=dz) return a*(1-dx)+reliefHeight(world,ix+1,iz)*(dx-dz)+c*dz;
+      return a*(1-dz)+c*dx+reliefHeight(world,ix,iz+1)*(dz-dx);
+    }
+
+    const reliefFoundations=new WeakMap();
+    function reliefFoundation(world,house) {
+      const cached=reliefFoundations.get(house);
+      if(cached) return cached;
+      let bottom=Infinity,top=-Infinity;
+      const w=Math.ceil(house.w),d=Math.ceil(house.d);
+      for(let i=0;i<=w;i++) for(let j=0;j<=d;j++){
+        const x=house.minX+house.w*i/w,z=house.minZ+house.d*j/d;
+        const ground=reliefSurfaceAt(world,x,z);
+        bottom=Math.min(bottom,ground);
+        top=Math.max(top,ground);
+      }
+      const foundation={bottom:bottom-.13,floor:top+.11};
+      reliefFoundations.set(house,foundation);
+      return foundation;
+    }
+
     function reliefFoot(world,x,z) {
       if (world.isBridgeAt(x,z)||world.isCrystalCrossing(x,z)) return .11;
       if (isHarborDeck(x,z)) return .18;
       if (world.isWaterAt(x,z)) return -.14;
       const interior=world.houses.find(h=>x>h.minX&&x<h.maxX&&z>h.minZ&&z<h.maxZ);
-      if(interior) return reliefHeight(world,interior.x,interior.z)+.23;
-      return reliefHeight(world,x,z);
+      if(interior) return reliefFoundation(world,interior).floor;
+      return reliefSurfaceAt(world,x,z);
     }
 
-    function projectRelief(x,z,centerX,centerZ) {
-      const dx=x-centerX,dz=z-centerZ;
-      return {x:dx*reliefCos-dz*reliefSin,z:dx*reliefSin+dz*reliefCos};
+    function projectRelief(x,z,centerX,centerZ,height=0) {
+      const dz=z-centerZ;
+      return {x:x-centerX,z:dz*reliefGroundScale-height*reliefHeightScale,
+        depth:-(dz*reliefHeightScale+height*reliefGroundScale)/reliefDepthRange};
+    }
+
+    function reliefRayGroundZ(world,x,plane) {
+      const ratio=reliefHeightScale/reliefGroundScale;
+      let ground=plane;
+      for(let i=0;i<8;i++) ground=plane+ratio*reliefSurfaceAt(world,x,ground);
+      // Decks, water and room floors lie on constant heights and can overlap
+      // the projected terrain at their edges. Choose the frontmost valid hit.
+      const levels=[-.14,.11,.18];
+      for(const house of world.houses){
+        if(x<=house.minX||x>=house.maxX||plane<house.minZ-2||plane>house.maxZ+2)continue;
+        levels.push(reliefFoundation(world,house).floor);
+      }
+      const correct=z=>Math.abs(z-plane-ratio*reliefFoot(world,x,z))<.001;
+      let hit=correct(ground)?ground:-Infinity;
+      for(const height of levels){
+        const z=plane+ratio*height;
+        if(z>hit&&correct(z)) hit=z;
+      }
+      if(Number.isFinite(hit)) return hit;
+      // The vertical step between surfaces projects to a small interval. A
+      // click there should land on the edge rather than bounce between floors.
+      let lo=plane-2,hi=plane+2;
+      for(let i=0;i<16;i++){
+        const z=(lo+hi)/2;
+        if(z-plane-ratio*reliefFoot(world,x,z)>0)hi=z;
+        else lo=z;
+      }
+      return (lo+hi)/2;
     }
 
     class RemasterMesh {
@@ -17243,9 +17354,9 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         const x0=x-w/2,x1=x+w/2,y1=y+h,z0=z-d/2,z1=z+d/2;
         const a=[x0,y,z0],b=[x1,y,z0],c=[x1,y,z1],e=[x0,y,z1];
         const f=[x0,y1,z0],g=[x1,y1,z0],i=[x1,y1,z1],j=[x0,y1,z1];
-        this.quad(a,b,g,f,color,m); this.quad(b,c,i,g,color,m);
-        this.quad(c,e,j,i,color,m); this.quad(e,a,f,j,color,m);
-        this.quad(f,g,i,j,color,m);
+        this.quad(a,f,g,b,color,m); this.quad(b,g,i,c,color,m);
+        this.quad(c,i,j,e,color,m); this.quad(e,j,f,a,color,m);
+        this.quad(f,j,i,g,color,m);
       }
 
       between(a,b,ra,rb,side,color,mat,phase=0) {
@@ -17277,9 +17388,9 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
           const k=(i+1)%detail;
           const gain=.84+(seededPixel(i,j,seed+5)%31)/100;
           const shade=paint.map(value=>value*gain);
-          this.quad(vertices[j][i],vertices[j][k],vertices[j+1][k],vertices[j+1][i],shade,material);
+          this.quad(vertices[j][i],vertices[j+1][i],vertices[j+1][k],vertices[j][k],shade,material);
         }
-        for(let i=0;i<detail;i++) this.triangle([x,y+height,z],vertices[4][i],vertices[4][(i+1)%detail],paint,material);
+        for(let i=0;i<detail;i++) this.triangle([x,y+height,z],vertices[4][(i+1)%detail],vertices[4][i],paint,material);
       }
     }
 
@@ -17292,20 +17403,31 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       mesh.slab(x,y-.095,z+.077,w+.36,.09,.27,'#b3a185',R.stone);
     }
 
-    function meshHouse(mesh,house,y,open,inside,night) {
+    const studioHouseStyles={
+      market:{roof:'#598680',wall:'#ccb59a',height:2.92,rise:1.96,shop:true},
+      cottage:{roof:'#9e6b56',wall:'#d9c09a',height:2.50,rise:2.03},
+      workshop:{roof:'#585b69',wall:'#bd9e7d',height:2.66,rise:1.54},
+      stone:{roof:'#627784',wall:'#a8a79c',height:3.22,rise:1.85,stone:true},
+      lodge:{roof:'#6c7758',wall:'#a89771',height:2.33,rise:1.33,stone:true}
+    };
+
+    function meshHouse(mesh,house,y,open,inside,night,bottom=y-.15,season=0) {
       const {x,z,id,w,d}=house;
       const a=x-w/2,b=x+w/2,n=z-d/2,s=z+d/2;
       const civic=['h_priory','h_archive','h_keep','h_knights'].includes(id);
       const tower=id==='h_alchemist';
-      const store=['h_merchant','h_quay','h_bakery'].includes(id);
+      const style=studioHouseStyles[house.studio];
+      const store=['h_merchant','h_quay','h_bakery'].includes(id)||style?.shop;
       const iron=id==='h_blacksmith';
-      const h=tower?4.15:civic?3.62:iron?2.65:3.05;
-      const roof=(roofPalettes[id]||roofPalettes.h_hamlet)[0];
-      const wall=civic?'#c3b79e':iron?'#a99989':store?'#d5b58b':'#dfc9a2';
-      const oak='#674838', stone='#9b927f', sill=y+.22;
+      const h=style?.height??(tower?4.15:civic?3.62:iron?2.65:3.05);
+      const tile=meshColor(style?.roof||(roofPalettes[id]||roofPalettes.h_hamlet)[0]);
+      const roof=season===3?tile.map((value,index)=>value*.69+[.12,.155,.17][index]):tile;
+      const wall=style?.wall||(civic?'#c3b79e':iron?'#a99989':store?'#d5b58b':'#dfc9a2');
+      const wallMaterial=style?.stone?R.stone:R.plaster;
+      const oak='#674838', stone='#9b927f', sill=y;
       const doorWidth=1.74;
       const front=(x0,x1,base,top,mat,color)=>mesh.quad([x0,base,s],[x1,base,s],[x1,top,s],[x0,top,s],color,mat);
-      mesh.slab(x,y-.15,z,w+.16,.31,d+.16,stone,R.stone);
+      mesh.slab(x,bottom,z,w+.16,sill-bottom,d+.16,stone,R.stone);
       if (inside) {
         mesh.slab(x,sill-.07,z,w-.16,.07,d-.16,'#9b7550',R.timber);
         mesh.slab(x,sill,n+.1,w,.65,.22,stone,R.stone);
@@ -17317,17 +17439,18 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         mesh.slab(x,sill+.007,z+.8,1.54,.012,2.37,'#636487',R.cloth);
         return;
       }
-      for(const px of [a,b]) mesh.slab(px,sill,z,.17,h,d,wall,R.plaster);
-      mesh.slab(x,sill,n,w,h,.19,wall,R.plaster);
-      front(a,x-doorWidth/2,sill,sill+h,R.plaster,wall);
-      front(x+doorWidth/2,b,sill,sill+h,R.plaster,wall);
-      front(x-doorWidth/2,x+doorWidth/2,sill+2.01,sill+h,R.plaster,wall);
+      for(const px of [a,b]) mesh.slab(px,sill,z,.17,h,d,wall,wallMaterial);
+      mesh.slab(x,sill,n,w,h,.19,wall,wallMaterial);
+      front(a,x-doorWidth/2,sill,sill+h,wallMaterial,wall);
+      front(x+doorWidth/2,b,sill,sill+h,wallMaterial,wall);
+      front(x-doorWidth/2,x+doorWidth/2,sill+2.01,sill+h,wallMaterial,wall);
       if (!open) mesh.slab(x,sill,s-.11,1.53,2.03,.14,'#79503b',R.timber);
       else mesh.slab(x-.72,sill,s-.65,.12,2,1.30,'#79503b',R.timber);
       for(const px of [a+.1,b-.1,x-.86,x+.86]) mesh.slab(px,sill,s+.015,.17,Math.abs(px-x)<1?2.1:h,.23,oak,R.timber);
       mesh.slab(x,sill+1.96,s+.02,1.96,.23,.27,oak,R.timber);
-      mesh.slab(x,y-.05,s+.25,2.03,.16,.53,stone,R.stone);
-      mesh.slab(x,y+.09,s+.11,1.86,.10,.44,'#b4a38a',R.stone);
+      const stepBase=Math.min(sill-.07,bottom+.05);
+      mesh.slab(x,stepBase,s+.30,2.03,sill-stepBase-.065,.60,stone,R.stone);
+      mesh.slab(x,sill-.14,s+.11,1.86,.14,.44,'#b4a38a',R.stone);
       if (!open) mesh.slab(x+.53,sill+.99,s-.007,.11,.14,.12,'#c59b59',R.metal);
       for(const side of [-1,1]) {
         const px=x+side*w*.32;
@@ -17339,14 +17462,18 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         }
       }
       for (const level of [.07,h-.15]) mesh.slab(x,sill+level,s+.037,w+.12,.12,.23,oak,R.timber);
-      const eave=sill+h,peak=eave+(tower?3:iron?1.72:2.16),over=.43;
+      const eave=sill+h,peak=eave+(style?.rise??(tower?3:iron?1.72:2.16)),over=.43;
       const facets=[[a-over,eave-.12],[a+.1,eave+.18],[x-w*.27,eave+(peak-eave)*.63],[x,peak],[x+w*.27,eave+(peak-eave)*.63],[b-.1,eave+.18],[b+over,eave-.12]];
       for(let i=0;i<facets.length-1;i++) {
         const [lx,ly]=facets[i],[rx,ry]=facets[i+1];
         const overhang=store?.58:iron?.63:over;
-        mesh.quad([lx,ly,n-over],[rx,ry,n-over],[rx,ry,s+overhang],[lx,ly,s+overhang],roof,R.tile);
-        mesh.quad([lx,eave-.14,s+.02],[rx,eave-.14,s+.02],[rx,ry,s+.02],[lx,ly,s+.02],wall,R.plaster);
-        mesh.quad([lx,eave-.14,n-.02],[rx,eave-.14,n-.02],[rx,ry,n-.02],[lx,ly,n-.02],wall,R.plaster);
+        mesh.quad([lx,ly,n-over],[lx,ly,s+overhang],[rx,ry,s+overhang],[rx,ry,n-over],roof,R.tile);
+        const wallLeft=Math.max(a,lx),wallRight=Math.min(b,rx);
+        const roofAt=value=>ly+(ry-ly)*(value-lx)/(rx-lx);
+        if(wallLeft<wallRight){
+          for(const edge of [s,n]) mesh.quad([wallLeft,eave-.015,edge],[wallRight,eave-.015,edge],
+            [wallRight,roofAt(wallRight),edge],[wallLeft,roofAt(wallLeft),edge],wall,R.plaster);
+        }
         mesh.between([lx,ly,s+overhang],[rx,ry,s+overhang],.10,.105,6,'#4c3832',R.timber);
       }
       mesh.between([x,peak+.025,n-.44],[x,peak+.025,s+.44],.10,.10,7,roof,R.tile);
@@ -17473,20 +17600,19 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
     function meshProp(mesh,kind,x,y,z,color,night,seed) {
       const wood='#8e6749',stone='#a49b87';
       if(kind==='well') {
-        for(let i=0;i<12;i++){
-          const p=i*Math.PI/6,q=(i+1)*Math.PI/6;
+        for(let i=0;i<16;i++){
+          const p=i*Math.PI/8,q=(i+1)*Math.PI/8;
           const ring=(a,r,h)=>[x+Math.cos(a)*r,y+h,z+Math.sin(a)*r];
-          mesh.quad(ring(p,1.12,0),ring(q,1.12,0),ring(q,1.12,.94),ring(p,1.12,.94),stone,R.stone);
-          mesh.quad(ring(p,.74,.24),ring(q,.74,.24),ring(q,.74,.94),ring(p,.74,.94),'#655f59',R.stone);
-          mesh.quad(ring(p,.71,.93),ring(q,.71,.93),ring(q,1.2,.93),ring(p,1.2,.93),'#bcb09a',R.paving);
-          mesh.triangle([x,y+.28,z],ring(p,.76,.28),ring(q,.76,.28),'#578f90',R.water);
+          mesh.quad(ring(p,1.15,0),ring(q,1.15,0),ring(q,1.08,.72),ring(p,1.08,.72),stone,R.stone);
+          mesh.quad(ring(p,1.20,.11),ring(q,1.20,.11),ring(q,1.18,.21),ring(p,1.18,.21),'#8a8a7f',R.stone);
+          mesh.quad(ring(p,.77,.24),ring(q,.77,.24),ring(q,.77,.72),ring(p,.77,.72),'#655f59',R.stone);
+          mesh.quad(ring(p,.76,.72),ring(q,.76,.72),ring(q,1.14,.72),ring(p,1.14,.72),'#bcb09a',R.paving);
+          mesh.triangle([x,y+.48,z],ring(p,.80,.48),ring(q,.80,.48),'#528e8a',R.water);
         }
-        for(const n of [-1,1]) mesh.slab(x+n*.93,y+.40,z,.15,1.74,.15,wood,R.timber);
-        mesh.between([x-.93,y+1.7,z],[x+.93,y+1.7,z],.10,.10,8,wood,R.timber);
-        const peak=y+2.64,base=y+2.0;
-        mesh.quad([x-1.32,base,z-.76],[x+1.32,base,z-.76],[x+1.32,peak,z],[x-1.32,peak,z],'#648477',R.tile);
-        mesh.quad([x-1.32,peak,z],[x+1.32,peak,z],[x+1.32,base,z+.76],[x-1.32,base,z+.76],'#648477',R.tile);
-        mesh.between([x,y+.57,z],[x,y+1.70,z],.028,.028,4,wood,R.timber);
+        mesh.between([x,y+.43,z],[x,y+1.11,z],.24,.18,10,'#827b6e',R.stone);
+        mesh.between([x,y+1.02,z],[x,y+1.15,z],.22,.35,12,'#b2a990',R.stone);
+        mesh.between([x,y+1.13,z],[x,y+1.17,z],.26,.26,12,'#7fb5ad',R.water);
+        mesh.between([x,y+1.17,z],[x,y+1.36,z],.038,.015,6,'#a9d2c0',R.water);
       } else if(kind==='rock') {
         mesh.pile(x,y-.09,z,.75+(seed%21)*.018,.65+(seed%7)*.058,.55,stone,R.stone,seed,8);
         mesh.pile(x-.62,y-.11,z+.19,.30,.37,.27,'#798267',R.stone,seed+12,6);
@@ -17529,20 +17655,19 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       }
     }
 
-    function meshRing(mesh,x,y,z,radius,width,color,material,segments=28) {
-      const endpoint=(i,r)=>[x+Math.cos(i*Math.PI*2/segments)*r,y,z+Math.sin(i*Math.PI*2/segments)*r];
-      for(let i=0;i<segments;i++) mesh.quad(endpoint(i,radius-width),endpoint(i+1,radius-width),
-        endpoint(i+1,radius),endpoint(i,radius),color,material);
-    }
-
     function meshPlaza(mesh,world) {
-      const y=reliefHeight(world,0,46)+.24;
+      const p=(angle,r)=>{
+        const x=Math.cos(angle)*r,z=46+Math.sin(angle)*r;
+        return [x,reliefSurfaceAt(world,x,z)+.022,z];
+      };
       for(const [r,w,color] of [[.80,.12,'#925f48'],[1.24,.15,'#a77b51'],[1.92,.20,'#746b58'],[2.14,.07,'#c1a276']]) {
-        meshRing(mesh,0,y,46,r,w,color,R.paving,44);
+        for(let i=0;i<44;i++){
+          const a=i*Math.PI/22,b=(i+1)*Math.PI/22;
+          mesh.quad(p(a,r-w),p(b,r-w),p(b,r),p(a,r),color,R.paving);
+        }
       }
       for(let i=0;i<12;i++) {
         const angle=i*Math.PI/6,tip=i%3===0?1.96:1.78;
-        const p=(a,r)=>[Math.cos(a)*r,y,46+Math.sin(a)*r];
         mesh.triangle(p(angle,tip),p(angle-.24,.58),p(angle,.16),i%3===0?'#c3a373':'#887d68',R.paving);
         mesh.triangle(p(angle,tip),p(angle+.24,.65),p(angle,.16),i%3===0?'#766b56':'#b3a48b',R.paving);
       }
@@ -17729,9 +17854,11 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         let r=1,g=1,b=1,m=roughness[k];
         if(k===1||k===4||k===12) {
           const rows=k===4?8:k===12?8:9,cols=k===4?9:k===12?7:6;
-          const row=Math.floor(v*rows),column=u*cols+(row%2)*.5;
-          const fx=column-Math.floor(column),fy=v*rows-row;
-          const grout=Math.min(fx,1-fx,fy,1-fy)<.056;
+          const displaced=k===12?v+(coarse-.5)*.039:v;
+          const row=Math.floor(displaced*rows),column=u*cols+(row%2)*.5+(k===12?(fine-.5)*.22:0);
+          const fx=column-Math.floor(column),fy=displaced*rows-row;
+          const bevel=k===12?.055*Math.abs(fx-.5):0;
+          const grout=Math.min(fx,1-fx,fy,1-fy)-bevel<.052;
           const grain=seededPixel(Math.floor(column)%cols,row,78)%99/98;
           shade=.77+.225*grain+.115*fine-(grout?.30:0);
           if(k===4) shade-=Math.min(.12,fy*.12);
@@ -17786,6 +17913,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       layout(location=2) in float aMaterial;
       uniform vec2 uCenter;
       uniform vec2 uHalfView;
+      uniform vec2 uProjection;
       uniform float uTime;
       uniform bool uWind;
       out vec3 vPosition;
@@ -17815,8 +17943,8 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
           if(uWind) p.x+=sin(p.z*5.1+uTime*2.8+p.y*9.7)*.17;
         }
         vec3 q = p - vec3(uCenter.x,0.0,uCenter.y);
-        q.xz=mat2(.98768834,.15643447,-.15643447,.98768834)*q.xz;
-        gl_Position=vec4(q.x/uHalfView.x,(.86*q.y-q.z)/uHalfView.y,-(q.z+q.y/.86)/125.0,1.0);
+        gl_Position=vec4(q.x/uHalfView.x,(uProjection.y*q.y-uProjection.x*q.z)/uHalfView.y,
+          -(q.z*uProjection.y+q.y*uProjection.x)/125.0,1.0);
       }
     `;
     const remasterShadowVertex = `#version 300 es
@@ -17852,12 +17980,14 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       flat in float vMaterial;
       uniform vec2 uCenter;
       uniform vec2 uHalfView;
+      uniform vec2 uProjection;
       uniform vec3 uSun;
       uniform vec3 uSunColor;
       uniform vec3 uAmbient;
       uniform vec4 uShadowArea;
       uniform vec2 uSunTangent;
       uniform vec3 uHero;
+      uniform vec4 uSight[3];
       uniform vec4 uLamps[8];
       uniform sampler2DShadow uShadow;
       uniform sampler2DArray uMaterials;
@@ -17871,6 +18001,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       uniform float uTime;
       uniform float uDaylight;
       uniform float uMist;
+      uniform bool uGlen;
       uniform vec3 uFogColor;
       out vec4 color;
 
@@ -17887,6 +18018,10 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       }
       void main(){
         vec3 p=vPosition;
+        if(vMaterial==13.0){
+          color=vec4(.047,.064,.055,vColor.r);
+          return;
+        }
         if(uReflection){
           if(p.y<-.125) discard;
           float band=sin(p.z*13.0+uTime*.82+p.x*1.41)*.5+.5;
@@ -17895,14 +18030,14 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
           return;
         }
         vec3 normal=normalize(cross(dFdx(p),dFdy(p)));
-        if(uFade && p.y>uHero.y+.32 && distance(p.xz,uHero.xz)<5.9) {
-          vec3 d=p-uHero;
-          vec2 view=mat2(.98768834,.15643447,-.15643447,.98768834)*d.xz;
-          if(view.y+d.y/.86>.31) {
-            vec2 opening=vec2(view.x/.75,(view.y-.86*d.y+1.24)/.86);
-            float shape=dot(opening,opening);
-            if(shape<.88 || shape<1.16 && mod(floor(gl_FragCoord.x)+2.0*floor(gl_FragCoord.y),4.0)>1.0) discard;
-          }
+        if(uFade) for(int i=0;i<3;i++){
+          if(uSight[i].w==0.0) continue;
+          vec3 d=p-uSight[i].xyz;
+          if(abs(d.x)>.94 || d.y<.17 || abs(d.z)>8.0 || dot(d.yz,uProjection)<.24) continue;
+          float relativeY=d.z*uProjection.x-d.y*uProjection.y;
+          vec2 opening=vec2(d.x/.94,(relativeY+uSight[i].w*.46)/(uSight[i].w*.51));
+          float shape=dot(opening,opening);
+          if(shape<.87 || shape<1.0 && mod(floor(gl_FragCoord.x)+2.0*floor(gl_FragCoord.y),4.0)>1.0) discard;
         }
 
         vec2 world=p.xz;
@@ -17922,6 +18057,17 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         }
 
         float main=max(0.0,dot(normal,uSun));
+        float glenLight=0.0;
+        if(uGlen){
+          float path=-22.8+1.5*sin((p.z+34.0)*.32);
+          float clearing=1.0-smoothstep(.65,4.6,abs(p.x-path));
+          float breaks=.66+.34*sin(p.x*2.25+p.z*.54)*sin(p.z*1.72);
+          glenLight=clearing*breaks*clamp(uDaylight*1.35,0.0,1.0);
+          if(vMaterial==0.0 || vMaterial==5.0 || vMaterial==9.0 || vMaterial==10.0){
+            vec3 shade=vMaterial==5.0 ? vec3(.38,.49,.43) : vec3(.47,.59,.55);
+            base*=mix(shade,vec3(1.34,1.12,.72),glenLight);
+          }
+        }
         if(uMaterialQuality==0){
           vec3 lit=vMaterial==6.0?vColor*1.30:base*(uAmbient+uSunColor*main*.56);
           float air=smoothstep(2.0,uHalfView.y*1.5+2.0,uCenter.y-p.z)*uMist;
@@ -17934,6 +18080,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         shine*=shine;
         shine*=shine;
         vec3 radiance=base*(uAmbient*(.80+.20*normal.y)+uSunColor*(main*.76+shine*(1.0-pigment.a)*.27)*(shadow*.78+.22));
+        if(uGlen&&vMaterial<6.0) radiance+=glenLight*base*vec3(.33,.23,.06);
         if(uDaylight<.74) {
           int count=uMaterialQuality>1 ? 8 : 3;
           for(int i=0;i<count;i++){
@@ -18003,7 +18150,8 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         const kind=groundAt(world,x,z,season);
         const i=row*(count+1)+col;
         const a=lattice[i],b=lattice[i+1],c=lattice[i+count+2],d=lattice[i+count+1];
-        const mat=kind==='plaza'?R.paving:kind==='path'||kind==='bank'?R.soil:R.ground;
+        const townLane=kind==='path'&&z>41&&z<55&&Math.abs(x)<33;
+        const mat=kind==='plaza'||townLane?R.paving:kind==='path'||kind==='bank'?R.soil:R.ground;
         for(const node of [a,b,c,a,c,d]) mesh.vertices.push(...node.pos,...node.color,mat);
       }
       return mesh;
@@ -18025,23 +18173,23 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       return mesh;
     }
 
-    function meshReliefLake() {
-      const mesh=new RemasterMesh(), center=[35,-.128,48];
+    function meshReliefLake(x=35,z=48,depth=lakeRelief,forest=false) {
+      const mesh=new RemasterMesh(), center=[x,-.128,z];
       let edge=[];
       for(let i=0;i<112;i++){
         const angle=i*Math.PI*2/112,dx=Math.cos(angle),dz=Math.sin(angle);
         let lo=0,hi=14;
         for(let j=0;j<12;j++){
           const mid=(lo+hi)*.5;
-          if(lakeRelief(35+dx*mid,48+dz*mid)<1) lo=mid; else hi=mid;
+          if(depth(x+dx*mid,z+dz*mid)<1) lo=mid; else hi=mid;
         }
-        edge.push([35+dx*lo,-.128,48+dz*lo]);
+        edge.push([x+dx*lo,-.128,z+dz*lo]);
       }
       for(let band=0;band<3;band++) {
         const scale=[0,.74,.90,1];
         const point=(v,n)=>[center[0]+(v[0]-center[0])*scale[n],center[1],center[2]+(v[2]-center[2])*scale[n]];
         for(let i=0;i<edge.length;i++){
-          const a=edge[i],b=edge[(i+1)%edge.length],color=['#397c81','#498b87','#76a48a'][band];
+          const a=edge[i],b=edge[(i+1)%edge.length],color=(forest?['#356b65','#598f79','#88a78a']:['#397c81','#498b87','#76a48a'])[band];
           mesh.quad(point(a,band),point(b,band),point(b,band+1),point(a,band+1),color,R.water);
         }
       }
@@ -18060,12 +18208,14 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         if(!floraPalettes[kind]||world.isPointBlocked(x,z,.32)||world.isWaterAt(x,z)) continue;
         const grove=z<-7&&z>-55&&Math.abs(x)<44;
         if(!grove&&Math.sin(x*.81+z*.69)+Math.cos(z*.94-x*.24)<-.24)continue;
-        const y=reliefHeight(world,x,z), width=grove?.26:.17;
+        const y=reliefSurfaceAt(world,x,z), width=grove?.26:.17;
         for(let j=0;j<(grove?5:4);j++) {
           const angle=j*2.39+seed,k=.11+((seed>>>j)%13)*.027;
           const dx=Math.cos(angle),dz=Math.sin(angle);
           const tip=[x+dx*width,y+k,z+dz*width];
-          mesh.triangle([x-dz*.057,y,z+dx*.057],tip,[x+dz*.057,y,z-dx*.057],j%2?green:floraPalettes[kind][1],R.grass);
+          const ax=x-dz*.057,az=z+dx*.057,bx=x+dz*.057,bz=z-dx*.057;
+          mesh.triangle([ax,reliefSurfaceAt(world,ax,az)-.012,az],tip,
+            [bx,reliefSurfaceAt(world,bx,bz)-.012,bz],j%2?green:floraPalettes[kind][1],R.grass);
         }
         if (seed%13===0&&season!==3) {
           const c=seed%2?'#d1aa7e':'#c795a5',h=y+.32;
@@ -18142,13 +18292,15 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       initialize(){
         const gl=this.gl;
         this.mesh=makeRemasterPipeline(gl,remasterMeshVertex,remasterMeshFragment,
-          ['Center','HalfView','Time','Wind','Sun','SunColor','Ambient','ShadowArea','SunTangent','Shadow','ShadowStep','Materials',
-           'ShadowQuality','WaterQuality','MaterialQuality','Hero','Fade','Reflection','Rotor','Daylight','Mist','FogColor','Lamps[0]']);
+          ['Center','HalfView','Projection','Time','Wind','Sun','SunColor','Ambient','ShadowArea','SunTangent','Shadow','ShadowStep','Materials',
+           'ShadowQuality','WaterQuality','MaterialQuality','Hero','Sight[0]','Fade','Reflection','Rotor','Daylight','Mist','Glen','FogColor','Lamps[0]']);
         this.light=makeRemasterPipeline(gl,remasterShadowVertex,remasterShadowFragment,['ShadowArea','SunTangent','Time','Wind','Rotor']);
         this.sprite=makeRemasterPipeline(gl,remasterSpriteVertex,remasterSpriteFragment,['HalfView','Atlas','Tint','Fog']);
         this.materialTexture=makeRemasterMaterials(gl);
         this.spritesBuffer=gl.createBuffer();
         this.spriteLayout=remasterLayout(gl,this.spritesBuffer,6,[3,2,1]);
+        this.contactBuffer=gl.createBuffer();
+        this.contactLayout=remasterLayout(gl,this.contactBuffer,7,[3,3,1]);
         this.spriteTexture=gl.createTexture();
         gl.bindTexture(gl.TEXTURE_2D,this.spriteTexture);
         gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA8,this.atlas.width,this.atlas.height);
@@ -18158,12 +18310,14 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
         this.terrain=new Map();
         this.models=new Map();
+        this.houseBounds=new Map();
         this.shadowSize=0;
         this.shadowTarget=null;
         this.shadowDepth=null;
         this.shadowKey='';
         this.lamps = new Float32Array(8*4);
-        this.stats={drawCalls:0,triangles:0,billboards:0,shadows:0,reflections:0,resolution:100};
+        this.sight = new Float32Array(3*4);
+        this.stats={drawCalls:0,triangles:0,billboards:0,spriteOverflow:0,shadows:0,reflections:0,resolution:100};
         this.frameModels=[];
         this.ready=true;
       }
@@ -18211,21 +18365,23 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         this.z=(painter.top+painter.height/2)/tilePixels;
         this.halfX=painter.width/(2*tilePixels*painter.zoom);
         this.halfZ=painter.height/(2*tilePixels*painter.zoom);
-        this.wind=uiSettings.environment&&!reducedMotion;
+        this.wind=uiSettings.environment&&!reducedMotion&&!showStudioGeometry;
         const requested=uiSettings.shadows>1?3:uiSettings.lighting>1?2:uiSettings.environment?1:0;
         this.adaptiveLevel=uiSettings.adaptiveEffects?(this.software?2:combatEffectTier):0;
         this.detail=Math.max(0,requested-this.adaptiveLevel);
         this.sunlight=preview?1:daylight;
         this.inForest=this.z<7&&this.z>-66&&Math.abs(this.x)<46;
-        this.mist=uiSettings.lighting?(this.inForest?.25:.12)+(weatherState==='Névoa Mística'?.27:weatherState==='Chuva Suave'?.10:0):.035;
-        this.fog=meshColor(this.sunlight<.41?'#697993':this.inForest?'#b7c7a0':'#c9ccaa');
+        this.mist=showStudioGeometry?0:uiSettings.lighting?(this.inForest?.25:.12)
+          +(weatherState==='Névoa Mística'?.27:weatherState==='Chuva Suave'?.10:0):.035;
+        this.fog=meshColor(this.sunlight<.41?'#697993':this.inForest?'#789e95':'#c9ccaa');
         this.frameModels.length=0;
-        Object.assign(this.stats,{drawCalls:0,triangles:0,billboards:0,shadows:0,reflections:0});
+        Object.assign(this.stats,{drawCalls:0,triangles:0,billboards:0,spriteOverflow:0,shadows:0,reflections:0});
         const adaptive=[1,.84,.70][this.adaptiveLevel];
         const factor=[.82,.86,.92,1][this.detail]*uiSettings.resolution*.01*adaptive;
         const limit=this.software?820:1600;
         const maxHeight=this.software?540:1100;
-        const sizing=Math.min(1,limit/painter.screenWidth,maxHeight/painter.screenHeight)*factor;
+        const pixelRatio=this.software?1:Math.max(1,Math.min(1.5,window.devicePixelRatio||1));
+        const sizing=Math.min(pixelRatio,limit/painter.screenWidth,maxHeight/painter.screenHeight)*factor;
         const width=Math.max(1,Math.round(painter.screenWidth*sizing));
         const height=Math.max(1,Math.round(painter.screenHeight*sizing));
         if(this.canvas.width!==width||this.canvas.height!==height) {
@@ -18239,25 +18395,29 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       visibleLandscape(){
         const {world,season,painter}=this;
         const span=reliefChunkSize;
-        const halfX=this.halfX+this.halfZ*reliefSin+2,halfZ=this.halfZ+this.halfX*reliefSin+2;
+        const halfX=this.halfX+2,halfZ=this.halfZ/reliefGroundScale+2;
         const x0=Math.floor((this.x-halfX)/span),x1=Math.floor((this.x+halfX)/span);
         const z0=Math.floor((this.z-halfZ)/span),z1=Math.floor((this.z+halfZ+1)/span);
         for(let cz=z0;cz<=z1;cz++) for(let cx=x0;cx<=x1;cx++){
           // Keep a single tessellation across a frame so neighbouring tiles share their edges.
-          const terrain=this.buffer(this.terrain,season+'/'+cx+'/'+cz,remasterTerrainBudget,()=>meshReliefTerrain(world,cx,cz,season,true));
+          const near=Math.abs((cx+.5)*span-this.x)<halfX&&Math.abs((cz+.5)*span-this.z)<halfZ;
+          const cover=near?this.detail:0;
+          const terrain=this.buffer(this.terrain,season+'/'+cx+'/'+cz+'/'+cover,remasterTerrainBudget,()=>{
+            const mesh=meshReliefTerrain(world,cx,cz,season,true);
+            if(cover>0)mesh.vertices.push(...meshReliefPlants(world,cx,cz,season,cover>=2).vertices);
+            return mesh;
+          });
           this.frameModels.push({model:terrain,fade:false,cast:false,layer:'ground'});
-          if(this.detail>0){
-            const near=Math.abs((cx+.5)*span-this.x)<this.halfX+2&&Math.abs((cz+.5)*span-this.z)<this.halfZ+2;
-            if(near) this.object('plants/'+season+'/'+cx+'/'+cz+'/'+this.detail,
-              mesh=>{mesh.vertices=meshReliefPlants(world,cx,cz,season,this.detail>=2).vertices;},false,false,'ground');
-          }
         }
-        if(this.z-this.halfZ<=29.5&&this.z+this.halfZ>=10) {
+        this.drawTreeSectors(world.trees);
+        if(this.z-halfZ<=29.5&&this.z+halfZ>=10) {
           for(let cx=x0;cx<=x1;cx++) if(Math.abs((cx+.5)*span)<151) {
             this.object('water/'+cx,mesh=>{mesh.vertices=meshReliefWater(world,cx).vertices;},false,false,'water');
           }
         }
         if(painter.visible(35,48,205)) this.object('lake',mesh=>{mesh.vertices=meshReliefLake().vertices;},false,false,'water');
+        if(painter.visible(-27.1,-34.6,90)) this.object('studio-pool',
+          mesh=>{mesh.vertices=meshReliefLake(-27.1,-34.6,studioPoolRelief,true).vertices;},false,false,'water');
         if(painter.visible(0,46,66)) this.object('plaza',mesh=>meshPlaza(mesh,world),false,false);
         for(const x of bridgeCenters) {
           const z=world.getRiverZ(x);
@@ -18297,17 +18457,57 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       }
 
       house(house,door,inside) {
-        const y=reliefHeight(this.world,house.x,house.z);
-        const key='house/'+house.id+'/'+Boolean(door?.isOpen)+'/'+inside+'/'+this.night;
-        this.object(key,mesh=>meshHouse(mesh,house,y,Boolean(door?.isOpen),inside,this.night),!inside);
+        const {floor,bottom}=reliefFoundation(this.world,house);
+        const key='house/'+house.id+'/'+Boolean(door?.isOpen)+'/'+inside+'/'+this.night+'/'+(this.season===3);
+        this.object(key,mesh=>{
+          meshHouse(mesh,house,floor,Boolean(door?.isOpen),inside,this.night,bottom,this.season);
+          if(!showStudioGeometry)return;
+          const bound={minX:Infinity,maxX:-Infinity,minZ:Infinity,maxZ:-Infinity,maxY:-Infinity};
+          for(let i=0;i<mesh.vertices.length;i+=7){
+            const [x,y,z]=[mesh.vertices[i],mesh.vertices[i+1],mesh.vertices[i+2]];
+            bound.minX=Math.min(bound.minX,x);bound.maxX=Math.max(bound.maxX,x);
+            bound.minZ=Math.min(bound.minZ,z);bound.maxZ=Math.max(bound.maxZ,z);
+            bound.maxY=Math.max(bound.maxY,y);
+          }
+          this.houseBounds.set(house.id,bound);
+        },!inside);
       }
 
       tree(tree) {
         const {x,z}=tree;
         const coarse=this.detail===0||this.detail<3&&Math.hypot(x-this.x,z-this.z)>(this.detail===1?10:14);
         const key='tree/'+x+'/'+z+'/'+this.season+'/'+coarse;
-        const reflect=riverDepth(this.world,x,z)<2.2||lakeRelief(x,z)<1.8;
-        this.object(key,mesh=>meshTree(mesh,tree,reliefHeight(this.world,x,z),this.season,coarse),true,true,'solid',reflect);
+        const reflect=riverDepth(this.world,x,z)<2.2||waterBasinRelief(x,z)<1.8;
+        this.object(key,mesh=>meshTree(mesh,tree,reliefSurfaceAt(this.world,x,z),this.season,coarse),true,true,'solid',reflect);
+      }
+
+      drawTreeSectors(trees){
+        if(this.trees!==trees){
+          this.trees=trees;
+          this.treeSectors=new Map();
+          for(const tree of trees){
+            const cx=Math.floor(tree.x/8),cz=Math.floor(tree.z/8);
+            const reflect=riverDepth(this.world,tree.x,tree.z)<2.2||waterBasinRelief(tree.x,tree.z)<1.8;
+            const key=cx+'/'+cz+'/'+reflect;
+            if(!this.treeSectors.has(key))this.treeSectors.set(key,{x:cx*8+4,z:cz*8+4,reflect,trees:[],size:0});
+            const sector=this.treeSectors.get(key);
+            sector.trees.push(tree);
+            sector.size=Math.max(sector.size,tree.size);
+          }
+        }
+        for(const [key,sector] of this.treeSectors){
+          const crown=4+sector.size*3.4;
+          const lift=(1+sector.size*5.9)*reliefHeightScale;
+          const offset=(sector.z-this.z)*reliefGroundScale;
+          const shadowMargin=uiSettings.shadows?3:0;
+          if(Math.abs(sector.x-this.x)>this.halfX+crown+shadowMargin||
+            offset+crown*reliefGroundScale+shadowMargin < -this.halfZ||
+            offset-crown*reliefGroundScale-lift-shadowMargin > this.halfZ) continue;
+          const coarse=this.detail===0||this.detail<3&&Math.hypot(sector.x-this.x,sector.z-this.z)>21;
+          this.object('trees/'+key+'/'+this.season+'/'+coarse,mesh=>{
+            for(const tree of sector.trees) meshTree(mesh,tree,reliefSurfaceAt(this.world,tree.x,tree.z),this.season,coarse);
+          },true,true,'solid',sector.reflect);
+        }
       }
 
       fixture(id,x,z,scale){
@@ -18423,7 +18623,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         const gl=this.gl;
         let fade=null, rotor=null;
         for(const item of items) {
-          const nextFade=Boolean(!this.preview&&item.fade);
+          const nextFade=Boolean(!this.preview&&!showStudioGeometry&&item.fade);
           const nextRotor=item.layer==='rotor'&&this.wind;
           if(u.Fade&&fade!==nextFade){gl.uniform1i(u.Fade,nextFade);fade=nextFade;}
           if(rotor!==nextRotor){
@@ -18437,7 +18637,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       drawWaterAndReflections(water,u){
         if(!water.length) return;
         const gl=this.gl;
-        const reflected=uiSettings.reflections===2&&combatEffectTier===0&&this.adaptiveLevel===0
+        const reflected=!showStudioGeometry&&uiSettings.reflections===2&&combatEffectTier===0&&this.adaptiveLevel===0
           ? this.frameModels.filter(item=>item.reflect) : [];
         if(!reflected.length){this.drawWorldModels(water,u);return;}
         gl.enable(gl.STENCIL_TEST);
@@ -18468,7 +18668,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         gl.disable(gl.BLEND);
         gl.depthMask(true);
         gl.depthFunc(gl.LEQUAL);
-        const shadow=uiSettings.lighting?Math.max(0,uiSettings.shadows-this.adaptiveLevel):0;
+        const shadow=uiSettings.lighting&&!showStudioGeometry?Math.max(0,uiSettings.shadows-this.adaptiveLevel):0;
         this.shadowPass(shadow);
         gl.viewport(0,0,this.canvas.width,this.canvas.height);
         gl.clearColor(.22,.32,.29,1);
@@ -18477,6 +18677,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         const {u}=this.mesh;
         gl.uniform2f(u.Center,this.x,this.z);
         gl.uniform2f(u.HalfView,this.halfX,this.halfZ);
+        gl.uniform2f(u.Projection,reliefGroundScale,reliefHeightScale);
         gl.uniform1f(u.Time,this.wind?this.time:0);
         gl.uniform1i(u.Wind,this.wind);
         gl.uniform3fv(u.Sun,this.sun);
@@ -18485,11 +18686,21 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         gl.uniform3fv(u.FogColor,this.fog);
         gl.uniform1f(u.Daylight,this.sunlight);
         gl.uniform1f(u.Mist,this.mist);
+        gl.uniform1i(u.Glen,this.inForest&&!showStudioGeometry&&Boolean(uiSettings.lighting));
         gl.uniform1i(u.WaterQuality,Math.max(0,uiSettings.reflections-Math.max(combatEffectTier,this.adaptiveLevel)));
         gl.uniform1i(u.MaterialQuality,this.detail);
         gl.uniform1i(u.Reflection,false);
         gl.uniform4fv(u['Lamps[0]'],this.lamps);
         gl.uniform3f(u.Hero,player.pos.x,reliefFoot(this.world,player.pos.x,player.pos.z),player.pos.z);
+        this.sight.fill(0);
+        const targets=[player,duoEnabled?partyCompanion:null,focusedInteraction?.obj];
+        for(let i=0;i<targets.length;i++){
+          const actor=targets[i];
+          if(!actor?.pos||!actor.sprite?.visible) continue;
+          const {x,z}=actor.pos;
+          this.sight.set([x,reliefFoot(this.world,x,z),z,Math.max(1.6,actor.sprite.size)],i*4);
+        }
+        gl.uniform4fv(u['Sight[0]'],this.sight);
         gl.uniform4fv(u.ShadowArea,this.shadowArea||[0,0,1,1]);
         gl.uniform2fv(u.SunTangent,this.sunTangent||[0,0]);
         gl.uniform1i(u.ShadowQuality,shadow);
@@ -18503,7 +18714,33 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         this.drawWorldModels(this.frameModels.filter(item=>item.layer==='ground'),u);
         this.drawWaterAndReflections(this.frameModels.filter(item=>item.layer==='water'),u);
         this.drawWorldModels(this.frameModels.filter(item=>item.layer==='solid'||item.layer==='rotor'),u);
+        this.drawContactShadows(queue,u);
         this.billboardPass(queue);
+      }
+
+      drawContactShadows(queue,u){
+        const mesh=new RemasterMesh();
+        for(const {actorInfo,x,z} of queue){
+          if(!actorInfo?.shadow) continue;
+          const size=actorInfo.spriteSize*.25;
+          const y=reliefFoot(this.world,x,z)+.024;
+          for(const [radius,opacity] of [[1.13,.12],[.71,.20]]){
+            const vertex=i=>[x+Math.cos(i*Math.PI/6)*size*radius,y,z+Math.sin(i*Math.PI/6)*size*.71*radius];
+            for(let i=0;i<12;i++) mesh.triangle([x,y,z],vertex(i),vertex(i+1),[opacity,0,0],13);
+          }
+        }
+        if(!mesh.vertices.length) return;
+        const gl=this.gl;
+        gl.uniform1i(u.Fade,false);
+        gl.uniform4f(u.Rotor,0,0,0,0);
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+        gl.depthMask(false);
+        gl.bindBuffer(gl.ARRAY_BUFFER,this.contactBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(mesh.vertices),gl.DYNAMIC_DRAW);
+        this.drawMesh({vao:this.contactLayout,count:mesh.vertices.length/7});
+        gl.depthMask(true);
+        gl.disable(gl.BLEND);
       }
 
       billboardPass(queue){
@@ -18512,9 +18749,11 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         const {painter}=this;
         const slots=queue.map(item=>{
           const size=item.billboard|| (item.pad<=25?[48,64,45]:item.pad>=100?[240,198,151]:[85,112,83]);
-          return {item,w:size[0],h:size[1],pivot:size[2]};
+          return {item,w:size[0],h:size[1],pivot:size[2],
+            point:projectRelief(item.x,item.z,this.x,this.z,reliefFoot(this.world,item.x,item.z))};
         });
-        const packing=[...slots].sort((a,b)=>b.h-a.h);
+        const packing=[...slots].sort((a,b)=>Number(Boolean(b.item.actorInfo?.essential))
+          -Number(Boolean(a.item.actorInfo?.essential))||b.h-a.h);
         let x=1,y=1,band=0;
         for(const slot of packing){
           if(x+slot.w+1>this.atlas.width){x=1;y+=band+2;band=0;}
@@ -18530,8 +18769,9 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         ctx.setTransform(1,0,0,1,0,0);
         ctx.clearRect(0,0,atlasW,Math.min(atlasH,y+band+2));
         ctx.imageSmoothingEnabled=false;
+        slots.sort((a,b)=>b.point.depth-a.point.depth);
         for(const slot of slots){
-          if(!slot.x||offset+36>metrics.length) continue;
+          if(!slot.x||offset+36>metrics.length){this.stats.spriteOverflow++;continue;}
           const {item,w,h,pivot}=slot;
           const sx=Math.round(item.x*tilePixels-painter.left),sy=Math.round(item.z*tilePixels-painter.top);
           ctx.save();
@@ -18541,11 +18781,10 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
           ctx.translate(slot.x+Math.floor(w/2)-sx,slot.y+pivot-sy);
           item.draw(sx,sy);
           ctx.restore();
-          const lift=reliefFoot(this.world,item.x,item.z) * reliefSlope;
-          const point=projectRelief(item.x,item.z,this.x,this.z);
+          const point=slot.point;
           const left=point.x-Math.floor(w/2)/tilePixels,right=left+w/tilePixels;
-          const top=point.z-lift-pivot/tilePixels,bottom=top+h/tilePixels;
-          const depth=-(point.z+lift/(reliefSlope*reliefSlope)+.028)/125;
+          const top=point.z-pivot/tilePixels,bottom=top+h/tilePixels;
+          const depth=point.depth-.028/reliefDepthRange;
           const mist=Math.min(.66,Math.max(0,(this.z-item.z-4)/(this.halfZ*1.4+2))*this.mist);
           const u0=slot.x/atlasW,u1=(slot.x+w)/atlasW,v0=slot.y/atlasH,v1=(slot.y+h)/atlasH;
           metrics.set([left,top,depth,u0,v0,mist,right,top,depth,u1,v0,mist,right,bottom,depth,u1,v1,mist,
@@ -18567,7 +18806,9 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         gl.uniform3fv(u.Fog,this.fog.map(i=>i**(1/2.2)));
         gl.enable(gl.BLEND);
         gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+        gl.depthMask(false);
         gl.drawArrays(gl.TRIANGLES,0,offset/6);
+        gl.depthMask(true);
         gl.disable(gl.BLEND);
         this.stats.drawCalls++;
         this.stats.triangles+=offset/18;
@@ -18580,19 +18821,22 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       const visibility=uiSettings.particles===2?1:.59;
       ctx.save();
       if (scene.inForest&&uiSettings.lighting>1&&scene.sunlight>.64&&uiSettings.environment) {
-        const glow=ctx.createLinearGradient(width*.1,0,width*.67,height*.76);
-        glow.addColorStop(0,'#ecd38e20');
-        glow.addColorStop(.56,'#efcf8e0c');
+        const glen=projectRelief(-23,-34,scene.x,scene.z,reliefSurfaceAt(scene.world,-23,-34));
+        const destinationX=width*.5+glen.x*tilePixels,destinationY=height*.5+glen.z*tilePixels;
+        const endpoint=Math.max(height*.18,Math.min(height*.83,destinationY));
+        const glow=ctx.createLinearGradient(0,0,0,endpoint);
+        glow.addColorStop(0,'#f7db9045');
+        glow.addColorStop(.45,'#edd79124');
         glow.addColorStop(1,'#edda9500');
         ctx.fillStyle=glow;
         ctx.globalCompositeOperation='screen';
         for(let i=0;i<3;i++) {
-          const origin=width*(.04+i*.285);
+          const origin=destinationX-height*.46+i*width*.065;
           ctx.beginPath();
           ctx.moveTo(origin,-6);
-          ctx.lineTo(origin+13,-6);
-          ctx.lineTo(origin+height*.60,height*.83);
-          ctx.lineTo(origin+height*.47,height*.83);
+          ctx.lineTo(origin+5+i*4,-6);
+          ctx.lineTo(origin+endpoint*.73+22,endpoint);
+          ctx.lineTo(origin+endpoint*.73-18,endpoint);
           ctx.fill();
         }
         ctx.globalCompositeOperation='source-over';
@@ -18618,9 +18862,8 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         const phase=burst.age/burst.life;
         const colors=battleColors[burst.kind];
         if(!colors||phase>.83||!painter.visible(burst.x,burst.z,100)) continue;
-        const view=projectRelief(burst.x,burst.z,scene.x,scene.z);
-        const ground=reliefFoot(scene.world,burst.x,burst.z)*reliefSlope;
-        const x=width*.5+view.x*tilePixels,y=height*.5+(view.z-ground)*tilePixels-8;
+        const view=projectRelief(burst.x,burst.z,scene.x,scene.z,reliefFoot(scene.world,burst.x,burst.z));
+        const x=width*.5+view.x*tilePixels,y=height*.5+view.z*tilePixels-8;
         const radius=8+phase*Math.min(burst.radius*tilePixels,37);
         ctx.globalAlpha=(1-phase)*.47*visibility;
         ctx.strokeStyle=colors[1];
@@ -18636,6 +18879,109 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
           ctx.fillRect(Math.round(x+dx),Math.round(y+dz-lift),i%3===0?2:1,1);
         }
       }
+      ctx.restore();
+    }
+    const showStudioGeometry=new URLSearchParams(location.search).has('geometria');
+
+    function studioGeometryReport(world){
+      return world.houses.map(house=>{
+        const foundation=reliefFoundation(world,house);
+        const door=world.doors.find(item=>item.id==='door_'+house.id);
+        const local=new RemasterMesh();
+        meshHouse(local,house,foundation.floor,false,false,false,foundation.bottom);
+        let minY=Infinity,maxY=-Infinity,finite=true;
+        for(let i=0;i<local.vertices.length;i+=7){
+          const x=local.vertices[i],y=local.vertices[i+1],z=local.vertices[i+2];
+          minY=Math.min(minY,y);
+          maxY=Math.max(maxY,y);
+          finite&&=Number.isFinite(x)&&Number.isFinite(y)&&Number.isFinite(z);
+        }
+        let gap=0,buried=0;
+        for(let i=0;i<=12;i++) for(let j=0;j<=12;j++){
+          const height=reliefSurfaceAt(world,house.minX+house.w*i/12,house.minZ+house.d*j/12);
+          gap=Math.max(gap,minY-height);
+          buried=Math.max(buried,height-foundation.floor);
+        }
+        return {id:house.id,gap,buried,finite,minY,maxY,doorAligned:!door||
+          Math.abs(door.x-house.x)<.001&&Math.abs(door.z-house.maxZ)<.001};
+      });
+    }
+
+    function paintStudioGeometry(painter,scene){
+      const {ctx,width,height}=painter,{x,z,world}=scene;
+      const point=(x1,y1,z1)=>{
+        const p=projectRelief(x1,z1,x,z,y1);
+        return [width/2+p.x*tilePixels,height/2+p.z*tilePixels];
+      };
+      const line=(a,b,color)=>{
+        ctx.beginPath();
+        ctx.strokeStyle=color;
+        ctx.moveTo(...point(...a));
+        ctx.lineTo(...point(...b));
+        ctx.stroke();
+      };
+      const grid=2;
+      ctx.save();
+      ctx.lineWidth=.65;
+      const minX=Math.floor((x-scene.halfX-1)/grid)*grid,maxX=x+scene.halfX+1;
+      const radiusZ=scene.halfZ/reliefGroundScale+1;
+      const minZ=Math.floor((z-radiusZ)/grid)*grid,maxZ=z+radiusZ;
+      for(let ix=minX;ix<maxX;ix+=grid)for(let iz=minZ;iz<maxZ;iz+=grid){
+        const q=[ix,reliefSurfaceAt(world,ix,iz)+.025,iz];
+        const east=[ix+grid,reliefSurfaceAt(world,ix+grid,iz)+.025,iz];
+        const south=[ix,reliefSurfaceAt(world,ix,iz+grid)+.025,iz+grid];
+        line(q,east,'#c4e8d76b');
+        line(q,south,'#c4e8d76b');
+      }
+      const mark=(worldX,worldY,worldZ,label,color)=>{
+        ctx.fillStyle=color;
+        const [px,py]=point(worldX,worldY,worldZ);
+        ctx.fillText(label,px+3,py-4);
+      };
+      const axesX=x+Math.min(scene.halfX*.61,8),axesZ=z+radiusZ*.61;
+      const axesY=reliefSurfaceAt(world,axesX,axesZ);
+      const base=[axesX,axesY,axesZ],ends=[[axesX+2,axesY,axesZ],[axesX,axesY+2,axesZ],
+        [axesX,axesY,axesZ-2]];
+      ctx.font='bold 8px system-ui';
+      ctx.lineWidth=1.2;
+      for(let i=0;i<ends.length;i++){
+        const color=['#ffa58d','#95f49f','#8fd6ff'][i];
+        line(base,ends[i],color);
+        mark(...ends[i],['X','Y','−Z'][i],color);
+      }
+      const bounds=(a,b,y,n,s,top,color)=>{
+        for(const ix of [a,b])for(const iz of [n,s])line([ix,y,iz],[ix,top,iz],color);
+        for(const height of [y,top]){
+          for(const ix of [a,b])line([ix,height,n],[ix,height,s],color);
+          for(const iz of [n,s])line([a,height,iz],[b,height,iz],color);
+        }
+      };
+      bounds(axesX-.5,axesX+.5,axesY,axesZ-.5,axesZ+.5,axesY+1,'#f8ed9f');
+      for(const house of world.houses){
+        if(!painter.visible(house.x,house.z,120)) continue;
+        const {floor,bottom}=reliefFoundation(world,house);
+        const model=scene.houseBounds.get(house.id);
+        if(!model)continue;
+        bounds(model.minX,model.maxX,bottom,model.minZ,model.maxZ,model.maxY,'#ffcf86');
+        mark(house.x,floor,house.z,'+','#ffe2a7');
+        const y=floor+1;
+        line([house.x,y,house.maxZ],[house.x,y,house.maxZ+.95],'#93d8ff');
+        mark(house.x,model.maxY,house.maxZ,house.id.replace('h_',''),'#ffdfac');
+      }
+      ctx.strokeStyle='#f7a896a8';
+      ctx.lineWidth=.6;
+      for(const collider of world.colliders){
+        if(!collider.active||!painter.visible(collider.x,collider.z,24)) continue;
+        const [sx,sy]=point(collider.x,reliefSurfaceAt(world,collider.x,collider.z)+.03,collider.z);
+        ctx.beginPath();
+        ctx.ellipse(sx,sy,collider.radius*tilePixels,collider.radius*tilePixels*reliefGroundScale,0,0,Math.PI*2);
+        ctx.stroke();
+      }
+      ctx.fillStyle='#12291deb';
+      ctx.fillRect(12,14,196,31);
+      ctx.fillStyle='#f7ebbc';
+      ctx.fillText('GEOMETRIA · câmera fixa a 55°',19,27);
+      ctx.fillText('Âmbar: limites e pivôs · rosa: colisão',19,38);
       ctx.restore();
     }
   </script>

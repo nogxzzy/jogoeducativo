@@ -99,7 +99,8 @@ function buildGLB(assets) {
         paint(mesh);
         items.push({ name, origin, vertices: mesh.vertices });
       };
-      for (const id of ['h_elder', 'h_merchant', 'h_blacksmith', 'h_alchemist', 'h_archive', 'h_quay']) {
+      for (const id of ['h_elder', 'h_merchant', 'h_blacksmith', 'h_alchemist', 'h_archive', 'h_quay',
+        ...studioHousePlans.map(plan=>plan.id)]) {
         const house = world.houses.find(h => h.id === id);
         model(house.name, mesh => meshHouse(mesh, { ...house, x: 0, z: 0 }, 0, false, false, false));
       }
@@ -109,7 +110,7 @@ function buildGLB(assets) {
       model('Carvalho', mesh => meshTree(mesh, { x: 0, z: 0, size: 1.1, style: 'oak' }, 0, 0, false));
       model('Pinheiro nevado', mesh => meshTree(mesh, { x: 0, z: 0, size: 1.2, style: 'pine' }, 0, 3, false));
       model('Arco Ancestral', mesh => meshArch(mesh, 0, 0, 0, 1.1));
-      for (const [asset, name] of [['well', 'Poço do Vilarejo'], ['lantern', 'Lanterna do Cais'], ['stall', 'Barraca da Feira']]) {
+      for (const [asset, name] of [['well', 'Fonte do Vilarejo'], ['lantern', 'Lanterna do Cais'], ['stall', 'Barraca da Feira']]) {
         model(name, mesh => meshProp(mesh, asset, 0, 0, 0, '#658681', true, 123));
       }
       for (const [asset, name] of [['fern', 'Samambaia'], ['cargo', 'Carga do Cais'], ['mossCliff', 'Rochedo com Musgo']]) {

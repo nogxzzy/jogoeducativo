@@ -337,6 +337,15 @@
     let lastFrameTime = performance.now();
     const titleFocus = new WorldPoint();
     let nextDraw=0,lastDrawInterval=0;
+    let studioSimulationTime=0;
+    const studioFixedStep=1/60;
+    function stepStudioSimulation(dt) {
+      studioSimulationTime=Math.min(.10,studioSimulationTime+dt);
+      while(studioSimulationTime>=studioFixedStep){
+        updateSimulation(studioFixedStep);
+        studioSimulationTime-=studioFixedStep;
+      }
+    }
     function canDrawFrame(now,paused) {
       const interval=paused?125:uiSettings.fps?1000/uiSettings.fps:0;
       if(interval!==lastDrawInterval){
@@ -350,19 +359,22 @@
     }
     function animate(now) {
       requestAnimationFrame(animate);
-      const dt = Math.min(0.05, (now - lastFrameTime) * 0.001);
+      const dt = Math.max(0,Math.min(.10,(now - lastFrameTime)*.001));
       lastFrameTime = now;
-      if (document.hidden) return;
+      if (document.hidden) {studioSimulationTime=0;return;}
       SafeGuard.safeRun('animate', () => {
         if(chronosDiagnostics && gameRunning) updateChronosDiagnostics(now);
-        const time = now * 0.001;
+        const time=showStudioGeometry?0:now*.001;
         if (gameRunning) {
           pollInfinityGamepad();
-          const paused=isAnyModalOpen()||Boolean(photoView);
-          if (!paused) updateSimulation(dt);
-          else if (wayfinder.search && document.getElementById('map-modal').style.display==='flex') {
-            updateWayfinder(dt);
-            if (!wayfinder.search) renderWayfinderMap();
+          const paused=isAnyModalOpen()||Boolean(photoView)||showStudioGeometry;
+          if(!paused) stepStudioSimulation(dt);
+          else {
+            studioSimulationTime=0;
+            if(wayfinder.search&&document.getElementById('map-modal').style.display==='flex'){
+              updateWayfinder(dt);
+              if(!wayfinder.search) renderWayfinderMap();
+            }
           }
           updateBattleOutcome(now);
           if(canDrawFrame(now,paused&&!photoView)) {

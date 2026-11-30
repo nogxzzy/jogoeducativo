@@ -22,7 +22,8 @@
         const kind=groundAt(world,x,z,season);
         const i=row*(count+1)+col;
         const a=lattice[i],b=lattice[i+1],c=lattice[i+count+2],d=lattice[i+count+1];
-        const mat=kind==='plaza'?R.paving:kind==='path'||kind==='bank'?R.soil:R.ground;
+        const townLane=kind==='path'&&z>41&&z<55&&Math.abs(x)<33;
+        const mat=kind==='plaza'||townLane?R.paving:kind==='path'||kind==='bank'?R.soil:R.ground;
         for(const node of [a,b,c,a,c,d]) mesh.vertices.push(...node.pos,...node.color,mat);
       }
       return mesh;
@@ -44,23 +45,23 @@
       return mesh;
     }
 
-    function meshReliefLake() {
-      const mesh=new RemasterMesh(), center=[35,-.128,48];
+    function meshReliefLake(x=35,z=48,depth=lakeRelief,forest=false) {
+      const mesh=new RemasterMesh(), center=[x,-.128,z];
       let edge=[];
       for(let i=0;i<112;i++){
         const angle=i*Math.PI*2/112,dx=Math.cos(angle),dz=Math.sin(angle);
         let lo=0,hi=14;
         for(let j=0;j<12;j++){
           const mid=(lo+hi)*.5;
-          if(lakeRelief(35+dx*mid,48+dz*mid)<1) lo=mid; else hi=mid;
+          if(depth(x+dx*mid,z+dz*mid)<1) lo=mid; else hi=mid;
         }
-        edge.push([35+dx*lo,-.128,48+dz*lo]);
+        edge.push([x+dx*lo,-.128,z+dz*lo]);
       }
       for(let band=0;band<3;band++) {
         const scale=[0,.74,.90,1];
         const point=(v,n)=>[center[0]+(v[0]-center[0])*scale[n],center[1],center[2]+(v[2]-center[2])*scale[n]];
         for(let i=0;i<edge.length;i++){
-          const a=edge[i],b=edge[(i+1)%edge.length],color=['#397c81','#498b87','#76a48a'][band];
+          const a=edge[i],b=edge[(i+1)%edge.length],color=(forest?['#356b65','#598f79','#88a78a']:['#397c81','#498b87','#76a48a'])[band];
           mesh.quad(point(a,band),point(b,band),point(b,band+1),point(a,band+1),color,R.water);
         }
       }
@@ -79,12 +80,14 @@
         if(!floraPalettes[kind]||world.isPointBlocked(x,z,.32)||world.isWaterAt(x,z)) continue;
         const grove=z<-7&&z>-55&&Math.abs(x)<44;
         if(!grove&&Math.sin(x*.81+z*.69)+Math.cos(z*.94-x*.24)<-.24)continue;
-        const y=reliefHeight(world,x,z), width=grove?.26:.17;
+        const y=reliefSurfaceAt(world,x,z), width=grove?.26:.17;
         for(let j=0;j<(grove?5:4);j++) {
           const angle=j*2.39+seed,k=.11+((seed>>>j)%13)*.027;
           const dx=Math.cos(angle),dz=Math.sin(angle);
           const tip=[x+dx*width,y+k,z+dz*width];
-          mesh.triangle([x-dz*.057,y,z+dx*.057],tip,[x+dz*.057,y,z-dx*.057],j%2?green:floraPalettes[kind][1],R.grass);
+          const ax=x-dz*.057,az=z+dx*.057,bx=x+dz*.057,bz=z-dx*.057;
+          mesh.triangle([ax,reliefSurfaceAt(world,ax,az)-.012,az],tip,
+            [bx,reliefSurfaceAt(world,bx,bz)-.012,bz],j%2?green:floraPalettes[kind][1],R.grass);
         }
         if (seed%13===0&&season!==3) {
           const c=seed%2?'#d1aa7e':'#c795a5',h=y+.32;
@@ -161,13 +164,15 @@
       initialize(){
         const gl=this.gl;
         this.mesh=makeRemasterPipeline(gl,remasterMeshVertex,remasterMeshFragment,
-          ['Center','HalfView','Time','Wind','Sun','SunColor','Ambient','ShadowArea','SunTangent','Shadow','ShadowStep','Materials',
-           'ShadowQuality','WaterQuality','MaterialQuality','Hero','Fade','Reflection','Rotor','Daylight','Mist','FogColor','Lamps[0]']);
+          ['Center','HalfView','Projection','Time','Wind','Sun','SunColor','Ambient','ShadowArea','SunTangent','Shadow','ShadowStep','Materials',
+           'ShadowQuality','WaterQuality','MaterialQuality','Hero','Sight[0]','Fade','Reflection','Rotor','Daylight','Mist','Glen','FogColor','Lamps[0]']);
         this.light=makeRemasterPipeline(gl,remasterShadowVertex,remasterShadowFragment,['ShadowArea','SunTangent','Time','Wind','Rotor']);
         this.sprite=makeRemasterPipeline(gl,remasterSpriteVertex,remasterSpriteFragment,['HalfView','Atlas','Tint','Fog']);
         this.materialTexture=makeRemasterMaterials(gl);
         this.spritesBuffer=gl.createBuffer();
         this.spriteLayout=remasterLayout(gl,this.spritesBuffer,6,[3,2,1]);
+        this.contactBuffer=gl.createBuffer();
+        this.contactLayout=remasterLayout(gl,this.contactBuffer,7,[3,3,1]);
         this.spriteTexture=gl.createTexture();
         gl.bindTexture(gl.TEXTURE_2D,this.spriteTexture);
         gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA8,this.atlas.width,this.atlas.height);
@@ -177,12 +182,14 @@
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
         this.terrain=new Map();
         this.models=new Map();
+        this.houseBounds=new Map();
         this.shadowSize=0;
         this.shadowTarget=null;
         this.shadowDepth=null;
         this.shadowKey='';
         this.lamps = new Float32Array(8*4);
-        this.stats={drawCalls:0,triangles:0,billboards:0,shadows:0,reflections:0,resolution:100};
+        this.sight = new Float32Array(3*4);
+        this.stats={drawCalls:0,triangles:0,billboards:0,spriteOverflow:0,shadows:0,reflections:0,resolution:100};
         this.frameModels=[];
         this.ready=true;
       }
@@ -230,21 +237,23 @@
         this.z=(painter.top+painter.height/2)/tilePixels;
         this.halfX=painter.width/(2*tilePixels*painter.zoom);
         this.halfZ=painter.height/(2*tilePixels*painter.zoom);
-        this.wind=uiSettings.environment&&!reducedMotion;
+        this.wind=uiSettings.environment&&!reducedMotion&&!showStudioGeometry;
         const requested=uiSettings.shadows>1?3:uiSettings.lighting>1?2:uiSettings.environment?1:0;
         this.adaptiveLevel=uiSettings.adaptiveEffects?(this.software?2:combatEffectTier):0;
         this.detail=Math.max(0,requested-this.adaptiveLevel);
         this.sunlight=preview?1:daylight;
         this.inForest=this.z<7&&this.z>-66&&Math.abs(this.x)<46;
-        this.mist=uiSettings.lighting?(this.inForest?.25:.12)+(weatherState==='Névoa Mística'?.27:weatherState==='Chuva Suave'?.10:0):.035;
-        this.fog=meshColor(this.sunlight<.41?'#697993':this.inForest?'#b7c7a0':'#c9ccaa');
+        this.mist=showStudioGeometry?0:uiSettings.lighting?(this.inForest?.25:.12)
+          +(weatherState==='Névoa Mística'?.27:weatherState==='Chuva Suave'?.10:0):.035;
+        this.fog=meshColor(this.sunlight<.41?'#697993':this.inForest?'#789e95':'#c9ccaa');
         this.frameModels.length=0;
-        Object.assign(this.stats,{drawCalls:0,triangles:0,billboards:0,shadows:0,reflections:0});
+        Object.assign(this.stats,{drawCalls:0,triangles:0,billboards:0,spriteOverflow:0,shadows:0,reflections:0});
         const adaptive=[1,.84,.70][this.adaptiveLevel];
         const factor=[.82,.86,.92,1][this.detail]*uiSettings.resolution*.01*adaptive;
         const limit=this.software?820:1600;
         const maxHeight=this.software?540:1100;
-        const sizing=Math.min(1,limit/painter.screenWidth,maxHeight/painter.screenHeight)*factor;
+        const pixelRatio=this.software?1:Math.max(1,Math.min(1.5,window.devicePixelRatio||1));
+        const sizing=Math.min(pixelRatio,limit/painter.screenWidth,maxHeight/painter.screenHeight)*factor;
         const width=Math.max(1,Math.round(painter.screenWidth*sizing));
         const height=Math.max(1,Math.round(painter.screenHeight*sizing));
         if(this.canvas.width!==width||this.canvas.height!==height) {
@@ -258,25 +267,29 @@
       visibleLandscape(){
         const {world,season,painter}=this;
         const span=reliefChunkSize;
-        const halfX=this.halfX+this.halfZ*reliefSin+2,halfZ=this.halfZ+this.halfX*reliefSin+2;
+        const halfX=this.halfX+2,halfZ=this.halfZ/reliefGroundScale+2;
         const x0=Math.floor((this.x-halfX)/span),x1=Math.floor((this.x+halfX)/span);
         const z0=Math.floor((this.z-halfZ)/span),z1=Math.floor((this.z+halfZ+1)/span);
         for(let cz=z0;cz<=z1;cz++) for(let cx=x0;cx<=x1;cx++){
           // Keep a single tessellation across a frame so neighbouring tiles share their edges.
-          const terrain=this.buffer(this.terrain,season+'/'+cx+'/'+cz,remasterTerrainBudget,()=>meshReliefTerrain(world,cx,cz,season,true));
+          const near=Math.abs((cx+.5)*span-this.x)<halfX&&Math.abs((cz+.5)*span-this.z)<halfZ;
+          const cover=near?this.detail:0;
+          const terrain=this.buffer(this.terrain,season+'/'+cx+'/'+cz+'/'+cover,remasterTerrainBudget,()=>{
+            const mesh=meshReliefTerrain(world,cx,cz,season,true);
+            if(cover>0)mesh.vertices.push(...meshReliefPlants(world,cx,cz,season,cover>=2).vertices);
+            return mesh;
+          });
           this.frameModels.push({model:terrain,fade:false,cast:false,layer:'ground'});
-          if(this.detail>0){
-            const near=Math.abs((cx+.5)*span-this.x)<this.halfX+2&&Math.abs((cz+.5)*span-this.z)<this.halfZ+2;
-            if(near) this.object('plants/'+season+'/'+cx+'/'+cz+'/'+this.detail,
-              mesh=>{mesh.vertices=meshReliefPlants(world,cx,cz,season,this.detail>=2).vertices;},false,false,'ground');
-          }
         }
-        if(this.z-this.halfZ<=29.5&&this.z+this.halfZ>=10) {
+        this.drawTreeSectors(world.trees);
+        if(this.z-halfZ<=29.5&&this.z+halfZ>=10) {
           for(let cx=x0;cx<=x1;cx++) if(Math.abs((cx+.5)*span)<151) {
             this.object('water/'+cx,mesh=>{mesh.vertices=meshReliefWater(world,cx).vertices;},false,false,'water');
           }
         }
         if(painter.visible(35,48,205)) this.object('lake',mesh=>{mesh.vertices=meshReliefLake().vertices;},false,false,'water');
+        if(painter.visible(-27.1,-34.6,90)) this.object('studio-pool',
+          mesh=>{mesh.vertices=meshReliefLake(-27.1,-34.6,studioPoolRelief,true).vertices;},false,false,'water');
         if(painter.visible(0,46,66)) this.object('plaza',mesh=>meshPlaza(mesh,world),false,false);
         for(const x of bridgeCenters) {
           const z=world.getRiverZ(x);
@@ -316,17 +329,57 @@
       }
 
       house(house,door,inside) {
-        const y=reliefHeight(this.world,house.x,house.z);
-        const key='house/'+house.id+'/'+Boolean(door?.isOpen)+'/'+inside+'/'+this.night;
-        this.object(key,mesh=>meshHouse(mesh,house,y,Boolean(door?.isOpen),inside,this.night),!inside);
+        const {floor,bottom}=reliefFoundation(this.world,house);
+        const key='house/'+house.id+'/'+Boolean(door?.isOpen)+'/'+inside+'/'+this.night+'/'+(this.season===3);
+        this.object(key,mesh=>{
+          meshHouse(mesh,house,floor,Boolean(door?.isOpen),inside,this.night,bottom,this.season);
+          if(!showStudioGeometry)return;
+          const bound={minX:Infinity,maxX:-Infinity,minZ:Infinity,maxZ:-Infinity,maxY:-Infinity};
+          for(let i=0;i<mesh.vertices.length;i+=7){
+            const [x,y,z]=[mesh.vertices[i],mesh.vertices[i+1],mesh.vertices[i+2]];
+            bound.minX=Math.min(bound.minX,x);bound.maxX=Math.max(bound.maxX,x);
+            bound.minZ=Math.min(bound.minZ,z);bound.maxZ=Math.max(bound.maxZ,z);
+            bound.maxY=Math.max(bound.maxY,y);
+          }
+          this.houseBounds.set(house.id,bound);
+        },!inside);
       }
 
       tree(tree) {
         const {x,z}=tree;
         const coarse=this.detail===0||this.detail<3&&Math.hypot(x-this.x,z-this.z)>(this.detail===1?10:14);
         const key='tree/'+x+'/'+z+'/'+this.season+'/'+coarse;
-        const reflect=riverDepth(this.world,x,z)<2.2||lakeRelief(x,z)<1.8;
-        this.object(key,mesh=>meshTree(mesh,tree,reliefHeight(this.world,x,z),this.season,coarse),true,true,'solid',reflect);
+        const reflect=riverDepth(this.world,x,z)<2.2||waterBasinRelief(x,z)<1.8;
+        this.object(key,mesh=>meshTree(mesh,tree,reliefSurfaceAt(this.world,x,z),this.season,coarse),true,true,'solid',reflect);
+      }
+
+      drawTreeSectors(trees){
+        if(this.trees!==trees){
+          this.trees=trees;
+          this.treeSectors=new Map();
+          for(const tree of trees){
+            const cx=Math.floor(tree.x/8),cz=Math.floor(tree.z/8);
+            const reflect=riverDepth(this.world,tree.x,tree.z)<2.2||waterBasinRelief(tree.x,tree.z)<1.8;
+            const key=cx+'/'+cz+'/'+reflect;
+            if(!this.treeSectors.has(key))this.treeSectors.set(key,{x:cx*8+4,z:cz*8+4,reflect,trees:[],size:0});
+            const sector=this.treeSectors.get(key);
+            sector.trees.push(tree);
+            sector.size=Math.max(sector.size,tree.size);
+          }
+        }
+        for(const [key,sector] of this.treeSectors){
+          const crown=4+sector.size*3.4;
+          const lift=(1+sector.size*5.9)*reliefHeightScale;
+          const offset=(sector.z-this.z)*reliefGroundScale;
+          const shadowMargin=uiSettings.shadows?3:0;
+          if(Math.abs(sector.x-this.x)>this.halfX+crown+shadowMargin||
+            offset+crown*reliefGroundScale+shadowMargin < -this.halfZ||
+            offset-crown*reliefGroundScale-lift-shadowMargin > this.halfZ) continue;
+          const coarse=this.detail===0||this.detail<3&&Math.hypot(sector.x-this.x,sector.z-this.z)>21;
+          this.object('trees/'+key+'/'+this.season+'/'+coarse,mesh=>{
+            for(const tree of sector.trees) meshTree(mesh,tree,reliefSurfaceAt(this.world,tree.x,tree.z),this.season,coarse);
+          },true,true,'solid',sector.reflect);
+        }
       }
 
       fixture(id,x,z,scale){
@@ -442,7 +495,7 @@
         const gl=this.gl;
         let fade=null, rotor=null;
         for(const item of items) {
-          const nextFade=Boolean(!this.preview&&item.fade);
+          const nextFade=Boolean(!this.preview&&!showStudioGeometry&&item.fade);
           const nextRotor=item.layer==='rotor'&&this.wind;
           if(u.Fade&&fade!==nextFade){gl.uniform1i(u.Fade,nextFade);fade=nextFade;}
           if(rotor!==nextRotor){
@@ -456,7 +509,7 @@
       drawWaterAndReflections(water,u){
         if(!water.length) return;
         const gl=this.gl;
-        const reflected=uiSettings.reflections===2&&combatEffectTier===0&&this.adaptiveLevel===0
+        const reflected=!showStudioGeometry&&uiSettings.reflections===2&&combatEffectTier===0&&this.adaptiveLevel===0
           ? this.frameModels.filter(item=>item.reflect) : [];
         if(!reflected.length){this.drawWorldModels(water,u);return;}
         gl.enable(gl.STENCIL_TEST);
@@ -487,7 +540,7 @@
         gl.disable(gl.BLEND);
         gl.depthMask(true);
         gl.depthFunc(gl.LEQUAL);
-        const shadow=uiSettings.lighting?Math.max(0,uiSettings.shadows-this.adaptiveLevel):0;
+        const shadow=uiSettings.lighting&&!showStudioGeometry?Math.max(0,uiSettings.shadows-this.adaptiveLevel):0;
         this.shadowPass(shadow);
         gl.viewport(0,0,this.canvas.width,this.canvas.height);
         gl.clearColor(.22,.32,.29,1);
@@ -496,6 +549,7 @@
         const {u}=this.mesh;
         gl.uniform2f(u.Center,this.x,this.z);
         gl.uniform2f(u.HalfView,this.halfX,this.halfZ);
+        gl.uniform2f(u.Projection,reliefGroundScale,reliefHeightScale);
         gl.uniform1f(u.Time,this.wind?this.time:0);
         gl.uniform1i(u.Wind,this.wind);
         gl.uniform3fv(u.Sun,this.sun);
@@ -504,11 +558,21 @@
         gl.uniform3fv(u.FogColor,this.fog);
         gl.uniform1f(u.Daylight,this.sunlight);
         gl.uniform1f(u.Mist,this.mist);
+        gl.uniform1i(u.Glen,this.inForest&&!showStudioGeometry&&Boolean(uiSettings.lighting));
         gl.uniform1i(u.WaterQuality,Math.max(0,uiSettings.reflections-Math.max(combatEffectTier,this.adaptiveLevel)));
         gl.uniform1i(u.MaterialQuality,this.detail);
         gl.uniform1i(u.Reflection,false);
         gl.uniform4fv(u['Lamps[0]'],this.lamps);
         gl.uniform3f(u.Hero,player.pos.x,reliefFoot(this.world,player.pos.x,player.pos.z),player.pos.z);
+        this.sight.fill(0);
+        const targets=[player,duoEnabled?partyCompanion:null,focusedInteraction?.obj];
+        for(let i=0;i<targets.length;i++){
+          const actor=targets[i];
+          if(!actor?.pos||!actor.sprite?.visible) continue;
+          const {x,z}=actor.pos;
+          this.sight.set([x,reliefFoot(this.world,x,z),z,Math.max(1.6,actor.sprite.size)],i*4);
+        }
+        gl.uniform4fv(u['Sight[0]'],this.sight);
         gl.uniform4fv(u.ShadowArea,this.shadowArea||[0,0,1,1]);
         gl.uniform2fv(u.SunTangent,this.sunTangent||[0,0]);
         gl.uniform1i(u.ShadowQuality,shadow);
@@ -522,7 +586,33 @@
         this.drawWorldModels(this.frameModels.filter(item=>item.layer==='ground'),u);
         this.drawWaterAndReflections(this.frameModels.filter(item=>item.layer==='water'),u);
         this.drawWorldModels(this.frameModels.filter(item=>item.layer==='solid'||item.layer==='rotor'),u);
+        this.drawContactShadows(queue,u);
         this.billboardPass(queue);
+      }
+
+      drawContactShadows(queue,u){
+        const mesh=new RemasterMesh();
+        for(const {actorInfo,x,z} of queue){
+          if(!actorInfo?.shadow) continue;
+          const size=actorInfo.spriteSize*.25;
+          const y=reliefFoot(this.world,x,z)+.024;
+          for(const [radius,opacity] of [[1.13,.12],[.71,.20]]){
+            const vertex=i=>[x+Math.cos(i*Math.PI/6)*size*radius,y,z+Math.sin(i*Math.PI/6)*size*.71*radius];
+            for(let i=0;i<12;i++) mesh.triangle([x,y,z],vertex(i),vertex(i+1),[opacity,0,0],13);
+          }
+        }
+        if(!mesh.vertices.length) return;
+        const gl=this.gl;
+        gl.uniform1i(u.Fade,false);
+        gl.uniform4f(u.Rotor,0,0,0,0);
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+        gl.depthMask(false);
+        gl.bindBuffer(gl.ARRAY_BUFFER,this.contactBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(mesh.vertices),gl.DYNAMIC_DRAW);
+        this.drawMesh({vao:this.contactLayout,count:mesh.vertices.length/7});
+        gl.depthMask(true);
+        gl.disable(gl.BLEND);
       }
 
       billboardPass(queue){
@@ -531,9 +621,11 @@
         const {painter}=this;
         const slots=queue.map(item=>{
           const size=item.billboard|| (item.pad<=25?[48,64,45]:item.pad>=100?[240,198,151]:[85,112,83]);
-          return {item,w:size[0],h:size[1],pivot:size[2]};
+          return {item,w:size[0],h:size[1],pivot:size[2],
+            point:projectRelief(item.x,item.z,this.x,this.z,reliefFoot(this.world,item.x,item.z))};
         });
-        const packing=[...slots].sort((a,b)=>b.h-a.h);
+        const packing=[...slots].sort((a,b)=>Number(Boolean(b.item.actorInfo?.essential))
+          -Number(Boolean(a.item.actorInfo?.essential))||b.h-a.h);
         let x=1,y=1,band=0;
         for(const slot of packing){
           if(x+slot.w+1>this.atlas.width){x=1;y+=band+2;band=0;}
@@ -549,8 +641,9 @@
         ctx.setTransform(1,0,0,1,0,0);
         ctx.clearRect(0,0,atlasW,Math.min(atlasH,y+band+2));
         ctx.imageSmoothingEnabled=false;
+        slots.sort((a,b)=>b.point.depth-a.point.depth);
         for(const slot of slots){
-          if(!slot.x||offset+36>metrics.length) continue;
+          if(!slot.x||offset+36>metrics.length){this.stats.spriteOverflow++;continue;}
           const {item,w,h,pivot}=slot;
           const sx=Math.round(item.x*tilePixels-painter.left),sy=Math.round(item.z*tilePixels-painter.top);
           ctx.save();
@@ -560,11 +653,10 @@
           ctx.translate(slot.x+Math.floor(w/2)-sx,slot.y+pivot-sy);
           item.draw(sx,sy);
           ctx.restore();
-          const lift=reliefFoot(this.world,item.x,item.z) * reliefSlope;
-          const point=projectRelief(item.x,item.z,this.x,this.z);
+          const point=slot.point;
           const left=point.x-Math.floor(w/2)/tilePixels,right=left+w/tilePixels;
-          const top=point.z-lift-pivot/tilePixels,bottom=top+h/tilePixels;
-          const depth=-(point.z+lift/(reliefSlope*reliefSlope)+.028)/125;
+          const top=point.z-pivot/tilePixels,bottom=top+h/tilePixels;
+          const depth=point.depth-.028/reliefDepthRange;
           const mist=Math.min(.66,Math.max(0,(this.z-item.z-4)/(this.halfZ*1.4+2))*this.mist);
           const u0=slot.x/atlasW,u1=(slot.x+w)/atlasW,v0=slot.y/atlasH,v1=(slot.y+h)/atlasH;
           metrics.set([left,top,depth,u0,v0,mist,right,top,depth,u1,v0,mist,right,bottom,depth,u1,v1,mist,
@@ -586,7 +678,9 @@
         gl.uniform3fv(u.Fog,this.fog.map(i=>i**(1/2.2)));
         gl.enable(gl.BLEND);
         gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+        gl.depthMask(false);
         gl.drawArrays(gl.TRIANGLES,0,offset/6);
+        gl.depthMask(true);
         gl.disable(gl.BLEND);
         this.stats.drawCalls++;
         this.stats.triangles+=offset/18;

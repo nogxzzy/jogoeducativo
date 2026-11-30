@@ -79,7 +79,7 @@
 
     function groundAt(world, x, z, season) {
       if (Math.abs(x) >= worldLimit || Math.abs(z) >= worldLimit) return 'edge';
-      const lakeSq = lakeRelief(x,z);
+      const lakeSq = waterBasinRelief(x,z);
       const river=riverDepth(world,x,z);
       if (lakeSq < .6724 || river < .76) return 'water';
       if (lakeSq < 1 || river < 1) return 'shallow';
@@ -508,7 +508,7 @@
         this.screenWidth = width;
         this.screenHeight = height;
         this.height=Math.max(1,Math.min(viewHeight,height));
-        this.width=Math.max(1,Math.round(this.height*width/height));
+        this.width=Math.max(1,this.height*width/height);
         const resolution=uiSettings.resolution/100;
         this.canvas.width=Math.max(1,Math.round(this.width*resolution));
         this.canvas.height=Math.max(1,Math.round(this.height*resolution));
@@ -516,10 +516,19 @@
         this.ctx.imageSmoothingEnabled=false;
       }
 
-      centerAt(center) {
+      centerAt(center,remastered=Boolean(this.remaster&&!this.remaster.canvas.hidden)) {
         const limit=(worldLimit+frontierViewMargin)*tilePixels;
-        this.left=Math.round(Math.max(-limit,Math.min(limit-this.width,center.x*tilePixels-this.width/2)));
-        this.top=Math.round(Math.max(-limit,Math.min(limit-this.height,center.z*tilePixels-this.height/2)));
+        if(!remastered){
+          this.left=Math.min(limit-this.width,Math.round(Math.max(-limit,center.x*tilePixels-this.width/2)));
+          this.top=Math.min(limit-this.height,Math.round(Math.max(-limit,center.z*tilePixels-this.height/2)));
+          return;
+        }
+        const halfX=Math.min(limit,this.width/(2*this.zoom));
+        const halfZ=Math.min(limit,this.height/(2*this.zoom*reliefGroundScale));
+        const x=Math.max(-limit+halfX,Math.min(limit-halfX,center.x*tilePixels));
+        const z=Math.max(-limit+halfZ,Math.min(limit-halfZ,center.z*tilePixels));
+        this.left=x-this.width/2;
+        this.top=z-this.height/2;
       }
 
       remasterScene() {
@@ -534,7 +543,7 @@
         }
         const selection=uiSettings.renderer;
         const active=this.remaster&&!this.remaster.lost
-          &&(selection==='webgl'||selection==='auto'&&!this.remaster.software);
+          &&(selection==='webgl'||selection==='auto'&&(!this.remaster.software||showStudioGeometry));
         if(active&&!this.remaster.ready) {
           try {
             this.remaster.initialize();
@@ -565,26 +574,21 @@
       screenPosition(pos, above = 0) {
         const cx=(this.left+this.width/2)/tilePixels,cz=(this.top+this.height/2)/tilePixels;
         const remastered=this.remaster&&!this.remaster.canvas.hidden;
-        const point=remastered?projectRelief(pos.x,pos.z,cx,cz):{x:pos.x-cx,z:pos.z-cz};
-        const lift=remastered?reliefFoot(world,pos.x,pos.z)*reliefSlope*tilePixels:0;
+        const point=remastered?projectRelief(pos.x,pos.z,cx,cz,reliefFoot(world,pos.x,pos.z)):{x:pos.x-cx,z:pos.z-cz};
         return {
           x: (point.x*tilePixels*this.zoom+this.width/2)*this.screenWidth/this.width,
-          y: ((point.z*tilePixels-above-lift)*this.zoom+this.height/2)*this.screenHeight/this.height
+          y: ((point.z*tilePixels-above)*this.zoom+this.height/2)*this.screenHeight/this.height
         };
       }
 
       worldPosition(clientX, clientY) {
         const cx=(this.left+this.width/2)/tilePixels,cz=(this.top+this.height/2)/tilePixels;
-        const dx=(clientX/this.screenWidth-.5)*this.width/(tilePixels*this.zoom);
-        const dz=(clientY/this.screenHeight-.5)*this.height/(tilePixels*this.zoom);
+        const rect=this.canvas.getBoundingClientRect();
+        const dx=((clientX-rect.left)/rect.width-.5)*this.width/(tilePixels*this.zoom);
+        const dz=((clientY-rect.top)/rect.height-.5)*this.height/(tilePixels*this.zoom);
         if(this.remaster&&!this.remaster.canvas.hidden) {
-          let x=cx+dx*reliefCos+dz*reliefSin,z=cz-dx*reliefSin+dz*reliefCos;
-          for(let i=0;i<5;i++) {
-            const lift=reliefFoot(world,x,z)*reliefSlope;
-            x=cx+dx*reliefCos+(dz+lift)*reliefSin;
-            z=cz-dx*reliefSin+(dz+lift)*reliefCos;
-          }
-          return new WorldPoint(x,z);
+          const x=cx+dx,plane=cz+dz/reliefGroundScale;
+          return new WorldPoint(x,reliefRayGroundZ(world,x,plane));
         }
         return new WorldPoint(cx+dx,cz+dz);
       }
@@ -593,10 +597,16 @@
         const ctx=this.ctx;
         ctx.save();
         ctx.translate(this.width/2,this.height/2);
-        ctx.rotate(reliefYaw);
+        ctx.scale(1,reliefGroundScale);
         ctx.translate(-this.width/2,-this.height/2);
         draw();
         ctx.restore();
+      }
+
+      groundPlaneY(x,z) {
+        const projected=this.remaster&&!this.remaster.canvas.hidden;
+        const height=projected?reliefFoot(world,x,z)*reliefHeightScale/reliefGroundScale:0;
+        return (z-height)*tilePixels-this.top;
       }
 
       chunkAt(world, cx, cz, season) {
@@ -615,8 +625,11 @@
 
       visible(worldX, worldZ, pad = 70) {
         const x = worldX * tilePixels - this.left;
-        const y = worldZ * tilePixels - this.top;
-        return x >= -pad && x <= this.width + pad && y >= -pad && y <= this.height + pad;
+        const remastered=this.remaster&&!this.remaster.canvas.hidden;
+        const y=remastered?(worldZ*tilePixels-this.top-this.height/2)*reliefGroundScale+this.height/2
+          : worldZ*tilePixels-this.top;
+        const offsetX=this.width/2*(1-1/this.zoom),offsetY=this.height/2*(1-1/this.zoom);
+        return x >= offsetX-pad && x <= this.width-offsetX+pad && y >= offsetY-pad && y <= this.height-offsetY+pad;
       }
 
       drawGround(world, season, time) {
@@ -726,16 +739,16 @@
       }
 
       drawFrame(world, center, season, time, preview) {
-        this.centerAt(center);
+        const scene=this.remasterScene();
+        this.zoom=preview||!uiSettings.camera||reducedMotion?1:combatCameraZoom;
+        this.centerAt(center,Boolean(scene));
         if (!preview && uiSettings.camera && cameraPulse > 0) {
           this.left += Math.round(Math.sin(time*43) * cameraPulse);
           this.top += Math.round(Math.cos(time*36) * cameraPulse * 0.6);
         }
         let ctx = this.ctx;
         const mainContext=ctx;
-        const scene=this.remasterScene();
         if(scene) ctx.clearRect(0,0,this.width,this.height);
-        this.zoom=preview||!uiSettings.camera||reducedMotion?1:combatCameraZoom;
         ctx.save();
         if(this.zoom!==1){
           ctx.translate(this.width/2,this.height/2);
@@ -762,8 +775,8 @@
           else drawBattleTelegraphs(this);
         }
         if(scene) this.ctx=ctx=scene.atlasContext;
-        const add = (x, z, draw, pad = 70, billboard = null) => {
-          if (this.visible(x, z, pad)) queue.push({ x, z, draw, pad, billboard });
+        const add = (x, z, draw, pad = 70, billboard = null, actorInfo = null) => {
+          if (this.visible(x, z, pad)) queue.push({ x, z, draw, pad, billboard, actorInfo });
         };
 
         queueHarborDetails(this,add,time,Boolean(scene));
@@ -802,11 +815,7 @@
           else add(house.x, house.maxZ, paint, 135);
         }
 
-        for (const tree of world.trees) {
-          if (scene) {
-            if (this.visible(tree.x,tree.z,135)) scene.tree(tree);
-            continue;
-          }
+        if(!scene) for (const tree of world.trees) {
           add(tree.x, tree.z, (x, y) => {
             ctx.save();
             if (!preview) {
@@ -941,13 +950,15 @@
         const actor = (entry, main = false) => {
           if (!entry.sprite?.visible) return;
           const spritePixels=Math.round(entry.sprite.size*tilePixels);
+          const swimming=world.isWaterAt(entry.pos.x,entry.pos.z);
+          const actorInfo=scene?{essential:main||entry===partyCompanion||entry===focusedInteraction?.obj,
+            shadow:!swimming,spriteSize:entry.sprite.size}:null;
           add(entry.pos.x, entry.pos.z, (x, y) => {
             if (main||entry===partyCompanion||entry.social) paintWaterSilhouette(this,entry,x,y,time);
-            const swimming = world.isWaterAt(entry.pos.x, entry.pos.z);
             if (swimming) {
               pixelEllipse(ctx, '#7bbdb18a', x, y + 1, 9, 3);
               pixelEllipse(ctx, '#397c88', x, y, 6, 1);
-            } else {
+            } else if(!scene) {
               if (actorShadowVisible(entry)) fidelityShadow(ctx,x,y,entry.boss?19:12,entry.sprite.size*14,'actor');
               pixelEllipse(ctx, '#23364579', x, y, entry.boss ? 12 : 8, 3);
             }
@@ -982,10 +993,11 @@
               pixelRect(ctx, '#aececd', x - 11, y - 17, 3, 11);
               pixelRect(ctx, '#e5d198', x - 12, y - 19, 5, 3);
             }
-          },70,[Math.max(104,spritePixels*2),Math.max(95,spritePixels+65),Math.max(72,spritePixels+39)]);
+          },70,[Math.max(76,spritePixels+40),Math.max(85,spritePixels+50),Math.max(67,spritePixels+33)],actorInfo);
         };
         for (const npc of legacyResidents) actor(npc);
-        const residentsOnScreen = collectResidents(center.x,center.z,this.width/tilePixels/2+5,this.height/tilePixels/2+5,renderResidentCandidates);
+        const residentsOnScreen = collectResidents(center.x,center.z,this.width/tilePixels/2+5,
+          this.height/tilePixels/2/(scene?reliefGroundScale:1)+5,renderResidentCandidates);
         for (const npc of residentsOnScreen) if (this.visible(npc.pos.x,npc.pos.z,70)) actor(npc);
         if (!preview) {
           for (const enemy of enemies) actor(enemy);
@@ -1020,7 +1032,8 @@
         if(!scene) paintFidelityAtmosphere(this,time,preview,indoor);
         if(scene) this.paintWorldPlane(()=>drawSkyAndLights(this,time,preview,true));
         else drawSkyAndLights(this,time,preview,true);
-        if(scene) paintRemasterEffects(this,scene,time,preview);
+        if(scene&&showStudioGeometry) paintStudioGeometry(this,scene);
+        else if(scene) paintRemasterEffects(this,scene,time,preview);
         paintIceSky(this,time,preview);
         paintFlyingLife(this,time,preview);
         if (night && world.festivalDecorated) this.drawFireworks(time);
@@ -1036,7 +1049,7 @@
         for (const projectile of projectiles) {
           if (!this.visible(projectile.pos.x,projectile.pos.z,40)) continue;
           const x = projectile.pos.x * tilePixels - this.left;
-          const y = projectile.pos.z * tilePixels - this.top - 11;
+          const y = this.groundPlaneY(projectile.pos.x,projectile.pos.z)-11;
           const enchanted=projectile.kind==='link';
           const color=projectile.kind==='staff'?'#d0a1ed':projectile.kind==='special'?'#94d9d2':enchanted?'#a8f3d9':'#f4d290';
           if (combatEffectTier<2 && uiSettings.particles)
@@ -1052,7 +1065,7 @@
         }
         for (const slash of combatEffects) {
           const x = slash.pos.x * tilePixels - this.left;
-          const y = slash.pos.z * tilePixels - this.top - 8;
+          const y = this.groundPlaneY(slash.pos.x,slash.pos.z)-8;
           const radius = slash.scale * (20 + (0.22 - slash.life) * 42);
           ctx.save();
           ctx.globalAlpha = Math.min(1, slash.life * 7);

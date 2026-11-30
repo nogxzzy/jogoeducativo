@@ -14,6 +14,7 @@
       layout(location=2) in float aMaterial;
       uniform vec2 uCenter;
       uniform vec2 uHalfView;
+      uniform vec2 uProjection;
       uniform float uTime;
       uniform bool uWind;
       out vec3 vPosition;
@@ -43,8 +44,8 @@
           if(uWind) p.x+=sin(p.z*5.1+uTime*2.8+p.y*9.7)*.17;
         }
         vec3 q = p - vec3(uCenter.x,0.0,uCenter.y);
-        q.xz=mat2(.98768834,.15643447,-.15643447,.98768834)*q.xz;
-        gl_Position=vec4(q.x/uHalfView.x,(.86*q.y-q.z)/uHalfView.y,-(q.z+q.y/.86)/125.0,1.0);
+        gl_Position=vec4(q.x/uHalfView.x,(uProjection.y*q.y-uProjection.x*q.z)/uHalfView.y,
+          -(q.z*uProjection.y+q.y*uProjection.x)/125.0,1.0);
       }
     `;
     const remasterShadowVertex = `#version 300 es
@@ -80,12 +81,14 @@
       flat in float vMaterial;
       uniform vec2 uCenter;
       uniform vec2 uHalfView;
+      uniform vec2 uProjection;
       uniform vec3 uSun;
       uniform vec3 uSunColor;
       uniform vec3 uAmbient;
       uniform vec4 uShadowArea;
       uniform vec2 uSunTangent;
       uniform vec3 uHero;
+      uniform vec4 uSight[3];
       uniform vec4 uLamps[8];
       uniform sampler2DShadow uShadow;
       uniform sampler2DArray uMaterials;
@@ -99,6 +102,7 @@
       uniform float uTime;
       uniform float uDaylight;
       uniform float uMist;
+      uniform bool uGlen;
       uniform vec3 uFogColor;
       out vec4 color;
 
@@ -115,6 +119,10 @@
       }
       void main(){
         vec3 p=vPosition;
+        if(vMaterial==13.0){
+          color=vec4(.047,.064,.055,vColor.r);
+          return;
+        }
         if(uReflection){
           if(p.y<-.125) discard;
           float band=sin(p.z*13.0+uTime*.82+p.x*1.41)*.5+.5;
@@ -123,14 +131,14 @@
           return;
         }
         vec3 normal=normalize(cross(dFdx(p),dFdy(p)));
-        if(uFade && p.y>uHero.y+.32 && distance(p.xz,uHero.xz)<5.9) {
-          vec3 d=p-uHero;
-          vec2 view=mat2(.98768834,.15643447,-.15643447,.98768834)*d.xz;
-          if(view.y+d.y/.86>.31) {
-            vec2 opening=vec2(view.x/.75,(view.y-.86*d.y+1.24)/.86);
-            float shape=dot(opening,opening);
-            if(shape<.88 || shape<1.16 && mod(floor(gl_FragCoord.x)+2.0*floor(gl_FragCoord.y),4.0)>1.0) discard;
-          }
+        if(uFade) for(int i=0;i<3;i++){
+          if(uSight[i].w==0.0) continue;
+          vec3 d=p-uSight[i].xyz;
+          if(abs(d.x)>.94 || d.y<.17 || abs(d.z)>8.0 || dot(d.yz,uProjection)<.24) continue;
+          float relativeY=d.z*uProjection.x-d.y*uProjection.y;
+          vec2 opening=vec2(d.x/.94,(relativeY+uSight[i].w*.46)/(uSight[i].w*.51));
+          float shape=dot(opening,opening);
+          if(shape<.87 || shape<1.0 && mod(floor(gl_FragCoord.x)+2.0*floor(gl_FragCoord.y),4.0)>1.0) discard;
         }
 
         vec2 world=p.xz;
@@ -150,6 +158,17 @@
         }
 
         float main=max(0.0,dot(normal,uSun));
+        float glenLight=0.0;
+        if(uGlen){
+          float path=-22.8+1.5*sin((p.z+34.0)*.32);
+          float clearing=1.0-smoothstep(.65,4.6,abs(p.x-path));
+          float breaks=.66+.34*sin(p.x*2.25+p.z*.54)*sin(p.z*1.72);
+          glenLight=clearing*breaks*clamp(uDaylight*1.35,0.0,1.0);
+          if(vMaterial==0.0 || vMaterial==5.0 || vMaterial==9.0 || vMaterial==10.0){
+            vec3 shade=vMaterial==5.0 ? vec3(.38,.49,.43) : vec3(.47,.59,.55);
+            base*=mix(shade,vec3(1.34,1.12,.72),glenLight);
+          }
+        }
         if(uMaterialQuality==0){
           vec3 lit=vMaterial==6.0?vColor*1.30:base*(uAmbient+uSunColor*main*.56);
           float air=smoothstep(2.0,uHalfView.y*1.5+2.0,uCenter.y-p.z)*uMist;
@@ -162,6 +181,7 @@
         shine*=shine;
         shine*=shine;
         vec3 radiance=base*(uAmbient*(.80+.20*normal.y)+uSunColor*(main*.76+shine*(1.0-pigment.a)*.27)*(shadow*.78+.22));
+        if(uGlen&&vMaterial<6.0) radiance+=glenLight*base*vec3(.33,.23,.06);
         if(uDaylight<.74) {
           int count=uMaterialQuality>1 ? 8 : 3;
           for(int i=0;i<count;i++){

@@ -37,7 +37,7 @@ file.write_text(html)
 print(f'{file.name} · {file.stat().st_size} bytes')
 
 guide = """CHRONOS · CRÔNICAS DO VALE
-Remaster 2.5D
+Remaster 2.5D · Ultimate Studio Edition 2.0
 
 1. Extraia o ZIP e abra Chronos Remaster 2.5D.html no Chrome ou Edge.
 2. Selecione Björn, Agnes ou a dupla e inicie uma aventura.
@@ -45,6 +45,8 @@ Remaster 2.5D
 4. Marque a Pedra da Cheia para começar a investigação do rio.
 
 Em Configurações, escolha a qualidade ou alterne para a pixel art clássica.
+Acrescente ?diagnostico ao endereço para ver FPS e métricas do renderizador.
+Acrescente ?geometria para abrir o modo de inspeção com simulação congelada.
 O jogo funciona offline e aceita partidas exportadas das versões anteriores.
 """
 archive = dist/'Chronos-Remaster-25D.zip'

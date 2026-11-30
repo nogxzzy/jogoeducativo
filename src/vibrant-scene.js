@@ -84,6 +84,16 @@
         +((dz+0.73*Math.sin(dx*0.53)+0.18*Math.cos(dx*1.54))/8.5)**2;
     }
 
+    function studioPoolRelief(x,z){
+      const dx=x+27.1,dz=z+34.6;
+      if(Math.abs(dx)>3.2||Math.abs(dz)>4.5)return Infinity;
+      return ((dx+.32*Math.sin(dz*1.04)+.11*Math.cos(dz*2.3))/2.32)**2
+        +((dz-.31*Math.sin(dx*1.18))/3.78)**2;
+    }
+
+    function waterBasinRelief(x,z){
+      return Math.min(lakeRelief(x,z),studioPoolRelief(x,z));
+    }
     function specialtyGround(x,z){
       for(const t of landscapeTerrain){
         if(Math.abs(x-t.x)<t.rx && Math.abs(z-t.z)<t.rz && ((x-t.x)/t.rx)**2+((z-t.z)/t.rz)**2<1) return t.kind;

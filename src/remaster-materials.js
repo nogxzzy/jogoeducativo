@@ -21,9 +21,11 @@
         let r=1,g=1,b=1,m=roughness[k];
         if(k===1||k===4||k===12) {
           const rows=k===4?8:k===12?8:9,cols=k===4?9:k===12?7:6;
-          const row=Math.floor(v*rows),column=u*cols+(row%2)*.5;
-          const fx=column-Math.floor(column),fy=v*rows-row;
-          const grout=Math.min(fx,1-fx,fy,1-fy)<.056;
+          const displaced=k===12?v+(coarse-.5)*.039:v;
+          const row=Math.floor(displaced*rows),column=u*cols+(row%2)*.5+(k===12?(fine-.5)*.22:0);
+          const fx=column-Math.floor(column),fy=displaced*rows-row;
+          const bevel=k===12?.055*Math.abs(fx-.5):0;
+          const grout=Math.min(fx,1-fx,fy,1-fy)-bevel<.052;
           const grain=seededPixel(Math.floor(column)%cols,row,78)%99/98;
           shade=.77+.225*grain+.115*fine-(grout?.30:0);
           if(k===4) shade-=Math.min(.12,fy*.12);

@@ -7,21 +7,22 @@ const gameURL = 'http://chronos.local/';
 async function withBrowser(file, run) {
   const browser = await chromium.launch({
     ...(process.env.CHRONOS_CHROMIUM ? {executablePath:process.env.CHRONOS_CHROMIUM}:{}),
-    args:['--no-sandbox',...(process.env.CHRONOS_WEBGL==='1'?['--enable-unsafe-swiftshader','--use-angle=swiftshader']:['--disable-webgl'])]
+    args:['--no-sandbox',...(process.env.CHRONOS_WEBGL==='1'?['--enable-unsafe-swiftshader','--use-angle=swiftshader']
+      :process.env.CHRONOS_WEBGL==='native'?[]:['--disable-webgl'])]
   });
   const source = fs.readFileSync(file);
   const errors = [];
-  async function open(options = {}, setup = null) {
+  async function open(options = {}, setup = null, search = '') {
     const context = await browser.newContext({viewport:{width:1200,height:760},acceptDownloads:true,...options});
     if (setup) await context.addInitScript(setup);
     await context.route('http://chronos.local/**', route =>
-      route.request().url() === gameURL
+      new URL(route.request().url()).pathname === '/'
         ? route.fulfill({body:source,contentType:'text/html; charset=utf-8'})
         : route.fulfill({status:204,body:''}));
     const page = await context.newPage();
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', message => { if(message.type()==='error') errors.push(message.text()); });
-    await page.goto(gameURL);
+    await page.goto(gameURL + search);
     await page.waitForFunction(() => typeof painter !== 'undefined' && painter?.frame > 1);
     return {page,context};
   }

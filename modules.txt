@@ -68,3 +68,4 @@ remaster-materials
 remaster-shaders
 remaster-renderer
 remaster-effects
+studio-geometry

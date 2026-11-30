@@ -18,6 +18,8 @@
     "gallery:combat": "node tests/combat-gallery.cjs",
     "test:project-infinity": "node tests/project-infinity.cjs",
     "test:remaster": "node tests/remaster-25d.cjs",
+    "test:studio": "node tests/studio-qa.cjs",
+    "bench:studio": "node tools/studio-benchmark.cjs",
     "test:visual": "node tests/visual-fidelity.cjs"
   },
   "devDependencies": {

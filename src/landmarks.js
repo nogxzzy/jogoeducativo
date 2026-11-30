@@ -17,9 +17,17 @@
       {id:'h_player',name:'Residência do aventureiro',x:-8,z:66.5,w:4.9,d:4.2,prop:'home'}
     ];
 
+    const studioHousePlans=[
+      {id:'h_studio_glazier',name:'Ateliê dos Vidreiros',x:-23,z:42,w:4.65,d:3.5,prop:'crates',studio:'market'},
+      {id:'h_studio_gardener',name:'Casa da Jardineira',x:-27,z:52,w:4.05,d:3.35,prop:'home',studio:'cottage'},
+      {id:'h_studio_carver',name:'Oficina do Entalhador',x:13,z:71,w:4.75,d:3.5,prop:'home',studio:'workshop'},
+      {id:'h_studio_guard',name:'Pouso da Guarda',x:73,z:39,w:4.75,d:3.5,prop:'armory',studio:'stone'},
+      {id:'h_studio_trail',name:'Abrigo do Bosque',x:-27,z:-42,w:4.40,d:3.2,prop:'home',studio:'lodge'}
+    ];
+
     function buildChapterDistricts(world) {
       world.houses=[...world.houses];
-      for (const plan of chapterBuildings) {
+      for (const plan of [...chapterBuildings,...studioHousePlans]) {
         const {x,z,w,d}=plan;
         const house={...plan,minX:x-w/2,maxX:x+w/2,minZ:z-d/2,maxZ:z+d/2};
         const add=(cx,cz,radius)=>{const shape={x:cx,z:cz,radius,active:true};world.colliders.push(shape);return shape;};
@@ -34,6 +42,18 @@
         world.houses.push(house);
         world.doors.push({id:`door_${plan.id}`,houseName:plan.name,x,z:house.maxZ,isOpen:false,collider:add(x,house.maxZ,0.70)});
       }
+    }
+
+    function studioLotArrival(world,x,z) {
+      const margin=.9;
+      const house=world.houses.find(site=>site.studio&&x>=site.minX-margin&&x<=site.maxX+margin
+        &&z>=site.minZ-margin&&z<=site.maxZ+margin);
+      if(!house) return null;
+      const candidates=[{x:house.x,z:house.maxZ+1.35}];
+      for(const px of [house.minX-1.1,house.maxX+1.1]) candidates.push({x:px,z});
+      candidates.push({x,z:house.minZ-1.1});
+      candidates.sort((a,b)=>Math.hypot(a.x-x,a.z-z)-Math.hypot(b.x-x,b.z-z));
+      return candidates.find(p=>!world.isPointBlocked(p.x,p.z,.42)&&!world.isWaterAt(p.x,p.z))||null;
     }
 
     function updateLandmarks() {

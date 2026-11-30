@@ -1,8 +1,9 @@
     // Coordinates share the simulation's x/z grid. Heights are purely visual.
-    const reliefSlope = .86;
-    const reliefYaw = Math.PI/20;
-    const reliefCos = Math.cos(reliefYaw);
-    const reliefSin = Math.sin(reliefYaw);
+    // One orthonormal camera basis for meshes, billboards, overlays and input.
+    const reliefPitch = 55*Math.PI/180;
+    const reliefGroundScale = Math.sin(reliefPitch);
+    const reliefHeightScale = Math.cos(reliefPitch);
+    const reliefDepthRange = 125;
     const remasterMaterial = { ground:0, stone:1, timber:2, plaster:3, tile:4, leaf:5, light:6, cloth:7, water:8, grass:9, soil:10, metal:11, paving:12 };
     const R = remasterMaterial;
     const remasterColors = new Map();
@@ -17,7 +18,7 @@
     }
 
     function reliefHeight(world,x,z) {
-      const river=riverDepth(world,x,z), lake=lakeRelief(x,z);
+      const river=riverDepth(world,x,z), lake=waterBasinRelief(x,z);
       const natural=Math.sin(x*.21+z*.12)*.09 + Math.sin(z*.37-x*.15)*.066;
       const wooded=Math.max(0,1-Math.hypot((x+20)/23,(z+31)/23));
       const forest=wooded*(.30+Math.sin(x*.27+z*.39)*.22);
@@ -26,18 +27,73 @@
       return bank<1.25 ? Math.max(0,bank-1)*natural-.73*Math.max(0,1-bank/1.25) : natural+forest+alpine;
     }
 
+    function reliefSurfaceAt(world,x,z) {
+      // Match the two triangles in each one-unit terrain cell.
+      const ix=Math.floor(x),iz=Math.floor(z),dx=x-ix,dz=z-iz;
+      const a=reliefHeight(world,ix,iz),c=reliefHeight(world,ix+1,iz+1);
+      if(dx>=dz) return a*(1-dx)+reliefHeight(world,ix+1,iz)*(dx-dz)+c*dz;
+      return a*(1-dz)+c*dx+reliefHeight(world,ix,iz+1)*(dz-dx);
+    }
+
+    const reliefFoundations=new WeakMap();
+    function reliefFoundation(world,house) {
+      const cached=reliefFoundations.get(house);
+      if(cached) return cached;
+      let bottom=Infinity,top=-Infinity;
+      const w=Math.ceil(house.w),d=Math.ceil(house.d);
+      for(let i=0;i<=w;i++) for(let j=0;j<=d;j++){
+        const x=house.minX+house.w*i/w,z=house.minZ+house.d*j/d;
+        const ground=reliefSurfaceAt(world,x,z);
+        bottom=Math.min(bottom,ground);
+        top=Math.max(top,ground);
+      }
+      const foundation={bottom:bottom-.13,floor:top+.11};
+      reliefFoundations.set(house,foundation);
+      return foundation;
+    }
+
     function reliefFoot(world,x,z) {
       if (world.isBridgeAt(x,z)||world.isCrystalCrossing(x,z)) return .11;
       if (isHarborDeck(x,z)) return .18;
       if (world.isWaterAt(x,z)) return -.14;
       const interior=world.houses.find(h=>x>h.minX&&x<h.maxX&&z>h.minZ&&z<h.maxZ);
-      if(interior) return reliefHeight(world,interior.x,interior.z)+.23;
-      return reliefHeight(world,x,z);
+      if(interior) return reliefFoundation(world,interior).floor;
+      return reliefSurfaceAt(world,x,z);
     }
 
-    function projectRelief(x,z,centerX,centerZ) {
-      const dx=x-centerX,dz=z-centerZ;
-      return {x:dx*reliefCos-dz*reliefSin,z:dx*reliefSin+dz*reliefCos};
+    function projectRelief(x,z,centerX,centerZ,height=0) {
+      const dz=z-centerZ;
+      return {x:x-centerX,z:dz*reliefGroundScale-height*reliefHeightScale,
+        depth:-(dz*reliefHeightScale+height*reliefGroundScale)/reliefDepthRange};
+    }
+
+    function reliefRayGroundZ(world,x,plane) {
+      const ratio=reliefHeightScale/reliefGroundScale;
+      let ground=plane;
+      for(let i=0;i<8;i++) ground=plane+ratio*reliefSurfaceAt(world,x,ground);
+      // Decks, water and room floors lie on constant heights and can overlap
+      // the projected terrain at their edges. Choose the frontmost valid hit.
+      const levels=[-.14,.11,.18];
+      for(const house of world.houses){
+        if(x<=house.minX||x>=house.maxX||plane<house.minZ-2||plane>house.maxZ+2)continue;
+        levels.push(reliefFoundation(world,house).floor);
+      }
+      const correct=z=>Math.abs(z-plane-ratio*reliefFoot(world,x,z))<.001;
+      let hit=correct(ground)?ground:-Infinity;
+      for(const height of levels){
+        const z=plane+ratio*height;
+        if(z>hit&&correct(z)) hit=z;
+      }
+      if(Number.isFinite(hit)) return hit;
+      // The vertical step between surfaces projects to a small interval. A
+      // click there should land on the edge rather than bounce between floors.
+      let lo=plane-2,hi=plane+2;
+      for(let i=0;i<16;i++){
+        const z=(lo+hi)/2;
+        if(z-plane-ratio*reliefFoot(world,x,z)>0)hi=z;
+        else lo=z;
+      }
+      return (lo+hi)/2;
     }
 
     class RemasterMesh {
@@ -57,9 +113,9 @@
         const x0=x-w/2,x1=x+w/2,y1=y+h,z0=z-d/2,z1=z+d/2;
         const a=[x0,y,z0],b=[x1,y,z0],c=[x1,y,z1],e=[x0,y,z1];
         const f=[x0,y1,z0],g=[x1,y1,z0],i=[x1,y1,z1],j=[x0,y1,z1];
-        this.quad(a,b,g,f,color,m); this.quad(b,c,i,g,color,m);
-        this.quad(c,e,j,i,color,m); this.quad(e,a,f,j,color,m);
-        this.quad(f,g,i,j,color,m);
+        this.quad(a,f,g,b,color,m); this.quad(b,g,i,c,color,m);
+        this.quad(c,i,j,e,color,m); this.quad(e,j,f,a,color,m);
+        this.quad(f,j,i,g,color,m);
       }
 
       between(a,b,ra,rb,side,color,mat,phase=0) {
@@ -91,9 +147,9 @@
           const k=(i+1)%detail;
           const gain=.84+(seededPixel(i,j,seed+5)%31)/100;
           const shade=paint.map(value=>value*gain);
-          this.quad(vertices[j][i],vertices[j][k],vertices[j+1][k],vertices[j+1][i],shade,material);
+          this.quad(vertices[j][i],vertices[j+1][i],vertices[j+1][k],vertices[j][k],shade,material);
         }
-        for(let i=0;i<detail;i++) this.triangle([x,y+height,z],vertices[4][i],vertices[4][(i+1)%detail],paint,material);
+        for(let i=0;i<detail;i++) this.triangle([x,y+height,z],vertices[4][(i+1)%detail],vertices[4][i],paint,material);
       }
     }
 
@@ -106,20 +162,31 @@
       mesh.slab(x,y-.095,z+.077,w+.36,.09,.27,'#b3a185',R.stone);
     }
 
-    function meshHouse(mesh,house,y,open,inside,night) {
+    const studioHouseStyles={
+      market:{roof:'#598680',wall:'#ccb59a',height:2.92,rise:1.96,shop:true},
+      cottage:{roof:'#9e6b56',wall:'#d9c09a',height:2.50,rise:2.03},
+      workshop:{roof:'#585b69',wall:'#bd9e7d',height:2.66,rise:1.54},
+      stone:{roof:'#627784',wall:'#a8a79c',height:3.22,rise:1.85,stone:true},
+      lodge:{roof:'#6c7758',wall:'#a89771',height:2.33,rise:1.33,stone:true}
+    };
+
+    function meshHouse(mesh,house,y,open,inside,night,bottom=y-.15,season=0) {
       const {x,z,id,w,d}=house;
       const a=x-w/2,b=x+w/2,n=z-d/2,s=z+d/2;
       const civic=['h_priory','h_archive','h_keep','h_knights'].includes(id);
       const tower=id==='h_alchemist';
-      const store=['h_merchant','h_quay','h_bakery'].includes(id);
+      const style=studioHouseStyles[house.studio];
+      const store=['h_merchant','h_quay','h_bakery'].includes(id)||style?.shop;
       const iron=id==='h_blacksmith';
-      const h=tower?4.15:civic?3.62:iron?2.65:3.05;
-      const roof=(roofPalettes[id]||roofPalettes.h_hamlet)[0];
-      const wall=civic?'#c3b79e':iron?'#a99989':store?'#d5b58b':'#dfc9a2';
-      const oak='#674838', stone='#9b927f', sill=y+.22;
+      const h=style?.height??(tower?4.15:civic?3.62:iron?2.65:3.05);
+      const tile=meshColor(style?.roof||(roofPalettes[id]||roofPalettes.h_hamlet)[0]);
+      const roof=season===3?tile.map((value,index)=>value*.69+[.12,.155,.17][index]):tile;
+      const wall=style?.wall||(civic?'#c3b79e':iron?'#a99989':store?'#d5b58b':'#dfc9a2');
+      const wallMaterial=style?.stone?R.stone:R.plaster;
+      const oak='#674838', stone='#9b927f', sill=y;
       const doorWidth=1.74;
       const front=(x0,x1,base,top,mat,color)=>mesh.quad([x0,base,s],[x1,base,s],[x1,top,s],[x0,top,s],color,mat);
-      mesh.slab(x,y-.15,z,w+.16,.31,d+.16,stone,R.stone);
+      mesh.slab(x,bottom,z,w+.16,sill-bottom,d+.16,stone,R.stone);
       if (inside) {
         mesh.slab(x,sill-.07,z,w-.16,.07,d-.16,'#9b7550',R.timber);
         mesh.slab(x,sill,n+.1,w,.65,.22,stone,R.stone);
@@ -131,17 +198,18 @@
         mesh.slab(x,sill+.007,z+.8,1.54,.012,2.37,'#636487',R.cloth);
         return;
       }
-      for(const px of [a,b]) mesh.slab(px,sill,z,.17,h,d,wall,R.plaster);
-      mesh.slab(x,sill,n,w,h,.19,wall,R.plaster);
-      front(a,x-doorWidth/2,sill,sill+h,R.plaster,wall);
-      front(x+doorWidth/2,b,sill,sill+h,R.plaster,wall);
-      front(x-doorWidth/2,x+doorWidth/2,sill+2.01,sill+h,R.plaster,wall);
+      for(const px of [a,b]) mesh.slab(px,sill,z,.17,h,d,wall,wallMaterial);
+      mesh.slab(x,sill,n,w,h,.19,wall,wallMaterial);
+      front(a,x-doorWidth/2,sill,sill+h,wallMaterial,wall);
+      front(x+doorWidth/2,b,sill,sill+h,wallMaterial,wall);
+      front(x-doorWidth/2,x+doorWidth/2,sill+2.01,sill+h,wallMaterial,wall);
       if (!open) mesh.slab(x,sill,s-.11,1.53,2.03,.14,'#79503b',R.timber);
       else mesh.slab(x-.72,sill,s-.65,.12,2,1.30,'#79503b',R.timber);
       for(const px of [a+.1,b-.1,x-.86,x+.86]) mesh.slab(px,sill,s+.015,.17,Math.abs(px-x)<1?2.1:h,.23,oak,R.timber);
       mesh.slab(x,sill+1.96,s+.02,1.96,.23,.27,oak,R.timber);
-      mesh.slab(x,y-.05,s+.25,2.03,.16,.53,stone,R.stone);
-      mesh.slab(x,y+.09,s+.11,1.86,.10,.44,'#b4a38a',R.stone);
+      const stepBase=Math.min(sill-.07,bottom+.05);
+      mesh.slab(x,stepBase,s+.30,2.03,sill-stepBase-.065,.60,stone,R.stone);
+      mesh.slab(x,sill-.14,s+.11,1.86,.14,.44,'#b4a38a',R.stone);
       if (!open) mesh.slab(x+.53,sill+.99,s-.007,.11,.14,.12,'#c59b59',R.metal);
       for(const side of [-1,1]) {
         const px=x+side*w*.32;
@@ -153,14 +221,18 @@
         }
       }
       for (const level of [.07,h-.15]) mesh.slab(x,sill+level,s+.037,w+.12,.12,.23,oak,R.timber);
-      const eave=sill+h,peak=eave+(tower?3:iron?1.72:2.16),over=.43;
+      const eave=sill+h,peak=eave+(style?.rise??(tower?3:iron?1.72:2.16)),over=.43;
       const facets=[[a-over,eave-.12],[a+.1,eave+.18],[x-w*.27,eave+(peak-eave)*.63],[x,peak],[x+w*.27,eave+(peak-eave)*.63],[b-.1,eave+.18],[b+over,eave-.12]];
       for(let i=0;i<facets.length-1;i++) {
         const [lx,ly]=facets[i],[rx,ry]=facets[i+1];
         const overhang=store?.58:iron?.63:over;
-        mesh.quad([lx,ly,n-over],[rx,ry,n-over],[rx,ry,s+overhang],[lx,ly,s+overhang],roof,R.tile);
-        mesh.quad([lx,eave-.14,s+.02],[rx,eave-.14,s+.02],[rx,ry,s+.02],[lx,ly,s+.02],wall,R.plaster);
-        mesh.quad([lx,eave-.14,n-.02],[rx,eave-.14,n-.02],[rx,ry,n-.02],[lx,ly,n-.02],wall,R.plaster);
+        mesh.quad([lx,ly,n-over],[lx,ly,s+overhang],[rx,ry,s+overhang],[rx,ry,n-over],roof,R.tile);
+        const wallLeft=Math.max(a,lx),wallRight=Math.min(b,rx);
+        const roofAt=value=>ly+(ry-ly)*(value-lx)/(rx-lx);
+        if(wallLeft<wallRight){
+          for(const edge of [s,n]) mesh.quad([wallLeft,eave-.015,edge],[wallRight,eave-.015,edge],
+            [wallRight,roofAt(wallRight),edge],[wallLeft,roofAt(wallLeft),edge],wall,R.plaster);
+        }
         mesh.between([lx,ly,s+overhang],[rx,ry,s+overhang],.10,.105,6,'#4c3832',R.timber);
       }
       mesh.between([x,peak+.025,n-.44],[x,peak+.025,s+.44],.10,.10,7,roof,R.tile);
@@ -287,20 +359,19 @@
     function meshProp(mesh,kind,x,y,z,color,night,seed) {
       const wood='#8e6749',stone='#a49b87';
       if(kind==='well') {
-        for(let i=0;i<12;i++){
-          const p=i*Math.PI/6,q=(i+1)*Math.PI/6;
+        for(let i=0;i<16;i++){
+          const p=i*Math.PI/8,q=(i+1)*Math.PI/8;
           const ring=(a,r,h)=>[x+Math.cos(a)*r,y+h,z+Math.sin(a)*r];
-          mesh.quad(ring(p,1.12,0),ring(q,1.12,0),ring(q,1.12,.94),ring(p,1.12,.94),stone,R.stone);
-          mesh.quad(ring(p,.74,.24),ring(q,.74,.24),ring(q,.74,.94),ring(p,.74,.94),'#655f59',R.stone);
-          mesh.quad(ring(p,.71,.93),ring(q,.71,.93),ring(q,1.2,.93),ring(p,1.2,.93),'#bcb09a',R.paving);
-          mesh.triangle([x,y+.28,z],ring(p,.76,.28),ring(q,.76,.28),'#578f90',R.water);
+          mesh.quad(ring(p,1.15,0),ring(q,1.15,0),ring(q,1.08,.72),ring(p,1.08,.72),stone,R.stone);
+          mesh.quad(ring(p,1.20,.11),ring(q,1.20,.11),ring(q,1.18,.21),ring(p,1.18,.21),'#8a8a7f',R.stone);
+          mesh.quad(ring(p,.77,.24),ring(q,.77,.24),ring(q,.77,.72),ring(p,.77,.72),'#655f59',R.stone);
+          mesh.quad(ring(p,.76,.72),ring(q,.76,.72),ring(q,1.14,.72),ring(p,1.14,.72),'#bcb09a',R.paving);
+          mesh.triangle([x,y+.48,z],ring(p,.80,.48),ring(q,.80,.48),'#528e8a',R.water);
         }
-        for(const n of [-1,1]) mesh.slab(x+n*.93,y+.40,z,.15,1.74,.15,wood,R.timber);
-        mesh.between([x-.93,y+1.7,z],[x+.93,y+1.7,z],.10,.10,8,wood,R.timber);
-        const peak=y+2.64,base=y+2.0;
-        mesh.quad([x-1.32,base,z-.76],[x+1.32,base,z-.76],[x+1.32,peak,z],[x-1.32,peak,z],'#648477',R.tile);
-        mesh.quad([x-1.32,peak,z],[x+1.32,peak,z],[x+1.32,base,z+.76],[x-1.32,base,z+.76],'#648477',R.tile);
-        mesh.between([x,y+.57,z],[x,y+1.70,z],.028,.028,4,wood,R.timber);
+        mesh.between([x,y+.43,z],[x,y+1.11,z],.24,.18,10,'#827b6e',R.stone);
+        mesh.between([x,y+1.02,z],[x,y+1.15,z],.22,.35,12,'#b2a990',R.stone);
+        mesh.between([x,y+1.13,z],[x,y+1.17,z],.26,.26,12,'#7fb5ad',R.water);
+        mesh.between([x,y+1.17,z],[x,y+1.36,z],.038,.015,6,'#a9d2c0',R.water);
       } else if(kind==='rock') {
         mesh.pile(x,y-.09,z,.75+(seed%21)*.018,.65+(seed%7)*.058,.55,stone,R.stone,seed,8);
         mesh.pile(x-.62,y-.11,z+.19,.30,.37,.27,'#798267',R.stone,seed+12,6);
@@ -343,20 +414,19 @@
       }
     }
 
-    function meshRing(mesh,x,y,z,radius,width,color,material,segments=28) {
-      const endpoint=(i,r)=>[x+Math.cos(i*Math.PI*2/segments)*r,y,z+Math.sin(i*Math.PI*2/segments)*r];
-      for(let i=0;i<segments;i++) mesh.quad(endpoint(i,radius-width),endpoint(i+1,radius-width),
-        endpoint(i+1,radius),endpoint(i,radius),color,material);
-    }
-
     function meshPlaza(mesh,world) {
-      const y=reliefHeight(world,0,46)+.24;
+      const p=(angle,r)=>{
+        const x=Math.cos(angle)*r,z=46+Math.sin(angle)*r;
+        return [x,reliefSurfaceAt(world,x,z)+.022,z];
+      };
       for(const [r,w,color] of [[.80,.12,'#925f48'],[1.24,.15,'#a77b51'],[1.92,.20,'#746b58'],[2.14,.07,'#c1a276']]) {
-        meshRing(mesh,0,y,46,r,w,color,R.paving,44);
+        for(let i=0;i<44;i++){
+          const a=i*Math.PI/22,b=(i+1)*Math.PI/22;
+          mesh.quad(p(a,r-w),p(b,r-w),p(b,r),p(a,r),color,R.paving);
+        }
       }
       for(let i=0;i<12;i++) {
         const angle=i*Math.PI/6,tip=i%3===0?1.96:1.78;
-        const p=(a,r)=>[Math.cos(a)*r,y,46+Math.sin(a)*r];
         mesh.triangle(p(angle,tip),p(angle-.24,.58),p(angle,.16),i%3===0?'#c3a373':'#887d68',R.paving);
         mesh.triangle(p(angle,tip),p(angle+.24,.65),p(angle,.16),i%3===0?'#766b56':'#b3a48b',R.paving);
       }

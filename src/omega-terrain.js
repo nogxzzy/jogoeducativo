@@ -21,7 +21,7 @@
     };
 
     function getBankKind(world,x,z){
-      const lake=lakeRelief(x,z);
+      const lake=waterBasinRelief(x,z);
       const river=riverDepth(world,x,z);
       if(lake<0.49 || river<.57) return 0;
       if(lake<0.74 || river<.84) return 1;

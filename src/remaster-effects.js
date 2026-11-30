@@ -4,19 +4,22 @@
       const visibility=uiSettings.particles===2?1:.59;
       ctx.save();
       if (scene.inForest&&uiSettings.lighting>1&&scene.sunlight>.64&&uiSettings.environment) {
-        const glow=ctx.createLinearGradient(width*.1,0,width*.67,height*.76);
-        glow.addColorStop(0,'#ecd38e20');
-        glow.addColorStop(.56,'#efcf8e0c');
+        const glen=projectRelief(-23,-34,scene.x,scene.z,reliefSurfaceAt(scene.world,-23,-34));
+        const destinationX=width*.5+glen.x*tilePixels,destinationY=height*.5+glen.z*tilePixels;
+        const endpoint=Math.max(height*.18,Math.min(height*.83,destinationY));
+        const glow=ctx.createLinearGradient(0,0,0,endpoint);
+        glow.addColorStop(0,'#f7db9045');
+        glow.addColorStop(.45,'#edd79124');
         glow.addColorStop(1,'#edda9500');
         ctx.fillStyle=glow;
         ctx.globalCompositeOperation='screen';
         for(let i=0;i<3;i++) {
-          const origin=width*(.04+i*.285);
+          const origin=destinationX-height*.46+i*width*.065;
           ctx.beginPath();
           ctx.moveTo(origin,-6);
-          ctx.lineTo(origin+13,-6);
-          ctx.lineTo(origin+height*.60,height*.83);
-          ctx.lineTo(origin+height*.47,height*.83);
+          ctx.lineTo(origin+5+i*4,-6);
+          ctx.lineTo(origin+endpoint*.73+22,endpoint);
+          ctx.lineTo(origin+endpoint*.73-18,endpoint);
           ctx.fill();
         }
         ctx.globalCompositeOperation='source-over';
@@ -42,9 +45,8 @@
         const phase=burst.age/burst.life;
         const colors=battleColors[burst.kind];
         if(!colors||phase>.83||!painter.visible(burst.x,burst.z,100)) continue;
-        const view=projectRelief(burst.x,burst.z,scene.x,scene.z);
-        const ground=reliefFoot(scene.world,burst.x,burst.z)*reliefSlope;
-        const x=width*.5+view.x*tilePixels,y=height*.5+(view.z-ground)*tilePixels-8;
+        const view=projectRelief(burst.x,burst.z,scene.x,scene.z,reliefFoot(scene.world,burst.x,burst.z));
+        const x=width*.5+view.x*tilePixels,y=height*.5+view.z*tilePixels-8;
         const radius=8+phase*Math.min(burst.radius*tilePixels,37);
         ctx.globalAlpha=(1-phase)*.47*visibility;
         ctx.strokeStyle=colors[1];

@@ -920,7 +920,7 @@
       }
 
       isWaterAt(x, z) {
-        return lakeRelief(x,z)<1 || (riverDepth(this,x,z)<1 && !this.isBridgeAt(x,z) && !this.isCrystalCrossing(x,z));
+        return waterBasinRelief(x,z)<1 || (riverDepth(this,x,z)<1 && !this.isBridgeAt(x,z) && !this.isCrystalCrossing(x,z));
       }
 
       isPointBlocked(x, z, radius = 0.45) {
