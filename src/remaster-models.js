@@ -78,7 +78,8 @@
         if(x<=house.minX||x>=house.maxX||plane<house.minZ-2||plane>house.maxZ+2)continue;
         levels.push(reliefFoundation(world,house).floor);
       }
-      const correct=z=>Math.abs(z-plane-ratio*reliefFoot(world,x,z))<.001;
+      const residual=z=>z-plane-ratio*reliefFoot(world,x,z);
+      const correct=z=>Math.abs(residual(z))<.001;
       let hit=correct(ground)?ground:-Infinity;
       for(const height of levels){
         const z=plane+ratio*height;
@@ -90,10 +91,10 @@
       let lo=plane-2,hi=plane+2;
       for(let i=0;i<16;i++){
         const z=(lo+hi)/2;
-        if(z-plane-ratio*reliefFoot(world,x,z)>0)hi=z;
+        if(residual(z)>0)hi=z;
         else lo=z;
       }
-      return (lo+hi)/2;
+      return Math.abs(residual(lo))<=Math.abs(residual(hi))?lo:hi;
     }
 
     class RemasterMesh {

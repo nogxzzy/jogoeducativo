@@ -19,6 +19,7 @@
     "test:project-infinity": "node tests/project-infinity.cjs",
     "test:remaster": "node tests/remaster-25d.cjs",
     "test:studio": "node tests/studio-qa.cjs",
+    "test:studio-aim": "node tests/studio-aim.cjs",
     "bench:studio": "node tools/studio-benchmark.cjs",
     "test:visual": "node tests/visual-fidelity.cjs"
   },
