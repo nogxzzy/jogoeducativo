@@ -31,10 +31,10 @@
     #save-slot-state { color:var(--text-muted); }
     #landmark-hud { max-width:168px; margin:0; font-size:10.5px; font-weight:600; color:#e4cf9d; }
     #landmark-hud:empty { display:none; }
-    #intro-guide[hidden] { display:none; }
+    #intro-guide[hidden], #intro-echo-button[hidden] { display:none; }
     #intro-guide { position:absolute; left:50%; bottom:122px; transform:translateX(-50%);
       padding:7px 10px; display:flex; align-items:center; gap:8px; pointer-events:auto; white-space:nowrap; font-size:12px; }
-    #intro-guide .ro-btn { padding:2px 6px; }
+    #intro-guide .ro-btn { padding:4px 8px; }
     #hud-layer:has(#interact-prompt[style*="flex"]) #intro-guide { bottom:165px; }
     #chapter-body, #history-body, #quests-list-body { display:grid; gap:8px; }
     #chapter-body .chronos-card p, #history-body p, #quests-list-body p, #landmark-list p { line-height:1.52; }
@@ -44,6 +44,7 @@
     .chronos-card .ro-btn + .ro-btn, #quests-list-body .ro-btn + .ro-btn { margin-left:6px; }
     @media (max-width:820px), (pointer:coarse) {
       #intro-guide { bottom:205px; white-space:normal; width:max-content; max-width:calc(100vw - 24px); text-align:center; }
+      #intro-guide .ro-btn { min-height:44px; }
       #hud-layer:has(#interact-prompt[style*="flex"]) #intro-guide { bottom:216px; }
       #landmark-hud { max-width:130px; }
     }

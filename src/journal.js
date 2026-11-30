@@ -117,14 +117,36 @@
     }
 
     let introTravel=0, introHidden=false;
+
+    function followFirstEcho() {
+      const entry=echoesById.get('river');
+      const place=echoPlaces[entry.place];
+      if (atEchoPlace(entry)) return openEchoPlace(entry.place);
+      if (mapWaypoint?.name===place.label) return toggleModal('map-modal');
+      if (!setWayfinderDestination(place,place.label,true)) return showToast('Abra o mapa para localizar a Pedra da Cheia.');
+      showToast('Rota marcada. Siga a linha verde no minimapa.');
+      updateIntro(0);
+    }
+
     function updateIntro(travel) {
       introTravel+=travel;
       const element=document.getElementById('intro-guide');
-      element.hidden=introHidden || quests[0].status==='completed' || chronicle.water.phase!=='untouched' || isWorldInputBlocked();
-      if (element.hidden) return;
-      const text=introTravel<2
+      const firstEcho=!echoLedger.solved.river;
+      const firstQuest=quests[0].status!=='completed' && chronicle.water.phase==='untouched';
+      const hidden=introHidden || (!firstQuest && !firstEcho) || isWorldInputBlocked();
+      if (element.hidden!==hidden) element.hidden=hidden;
+      if (hidden) return;
+      const place=echoPlaces.river;
+      const atStone=firstEcho && atEchoPlace(echoesById.get('river'));
+      const onRoute=firstEcho && mapWaypoint?.name===place.label;
+      const text=atStone ? 'Leia as duas memórias gravadas na pedra.' : introTravel<2
         ? (matchMedia('(pointer: coarse)').matches?'Use as setas de toque para caminhar.':`Caminhe com ${['KeyW','KeyA','KeyS','KeyD'].map(labelForKey).join('/')} ou setas.`)
+        : firstEcho ? 'Encontre a Pedra da Cheia, junto ao rio.'
         : focusedInteraction?.obj.id==='elder' ? `Fale com Aldric usando ${labelForKey('KeyE')} ou o botão de interação.` : 'Siga até o poço. Aldric tem notícias sobre a água.';
       const label=document.getElementById('intro-guide-text');
+      const action=document.getElementById('intro-echo-button');
+      const actionText=atStone?'Abrir investigação':onRoute?'Ver rota no mapa':'Marcar Pedra da Cheia';
       if (label.textContent!==text) label.textContent=text;
+      if (action.textContent!==actionText) action.textContent=actionText;
+      if (action.hidden===firstEcho) action.hidden=!firstEcho;
     }

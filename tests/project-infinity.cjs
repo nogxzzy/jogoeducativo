@@ -87,6 +87,12 @@ async function riverScreenshot(page,name){
     }
     const riverIssues=await page.evaluate(()=>echoSitesForPlayer().length);
     assert.equal(riverIssues,1);
+    const guide=page.locator('#intro-guide');
+    await guide.getByRole('button',{name:'Marcar Pedra da Cheia'}).click();
+    await page.waitForFunction(()=>mapWaypoint?.name===echoPlaces.river.label&&wayfinder.status==='ready');
+    await guide.getByRole('button',{name:'Ver rota no mapa'}).click();
+    assert.ok(await page.locator('#map-modal').isVisible());
+    await page.keyboard.press('Escape');
     if (priorSave) assert.ok(await page.evaluate(encoded=>{
       const old=decodeSave(encoded);
       return old&&loadGameProgress(old)&&duoEnabled&&Object.keys(echoLedger.solved).length===0;
@@ -101,15 +107,29 @@ async function riverScreenshot(page,name){
     await lens.getByRole('button',{name:'Próxima pista'}).click();
     assert.match(await lens.locator('p').allTextContents().then(p=>p.join(' ')),/Pista 3 de 3/);
     await lens.getByRole('button',{name:'Passado',exact:true}).click();
+    assert.ok(await lens.getByText('1 de 2 evidências coletadas.').isVisible());
+    assert.equal(await lens.getByRole('button',{name:'Registrar interpretação'}).count(),0);
     await lens.getByRole('button',{name:'Presente',exact:true}).click();
+    assert.ok(await lens.getByText('2 de 2 evidências coletadas.',{exact:false}).isVisible());
+    assert.equal(await lens.locator('.echo-evidence-card p').count(),2);
+    assert.match(await lens.locator('[data-era="0"]').textContent(),/marca da cheia/);
+    assert.match(await lens.locator('[data-era="1"]').textContent(),/Mila encontra/);
+    assert.equal(await lens.locator('[data-era="1"]').evaluate(node=>node===document.activeElement),true);
+    await lens.getByRole('button',{name:'Registrar interpretação'}).click();
+    assert.ok(await lens.getByText('Escolha uma interpretação para registrar.').isVisible());
     await lens.locator('select').first().selectOption({label:'A idade da pedra pela altura dos riscos.'});
     await lens.getByRole('button',{name:'Registrar interpretação'}).click();
     assert.ok(await lens.getByText(/tente outra interpretação/).isVisible());
     await lens.locator('select').first().selectOption({label:'O nível da cheia em relação ao canal.'});
     await lens.getByRole('button',{name:'Registrar interpretação'}).click();
     assert.ok(await lens.getByText(/Cópia pública no local/).isVisible());
+    assert.ok(await lens.getByText(/O espaçamento dos riscos/).isVisible());
+    assert.ok(await clock.locator('#echo-current-site').getByText('Concluída').isVisible());
     await screenshot('relogio');
+    await lens.getByRole('button',{name:'Próxima investigação'}).click();
+    assert.equal(await lens.locator('h3').textContent(),'A Biblioteca Esquecida');
     await page.keyboard.press('Escape');
+    await guide.locator('#intro-echo-button').waitFor({state:'hidden'});
 
     const completion=await page.evaluate(()=>{
       const solved=[],issues=[];
@@ -219,7 +239,9 @@ async function riverScreenshot(page,name){
 
     const mobile=await open({viewport:{width:390,height:800},isMobile:true,hasTouch:true},muted);
     await start(mobile.page);
-    await mobile.page.evaluate(()=>toggleModal('echo-modal'));
+    await mobile.page.getByRole('button',{name:'Marcar Pedra da Cheia'}).tap();
+    await place(mobile.page,'river');
+    await mobile.page.getByRole('button',{name:'Abrir investigação'}).tap();
     assert.ok(await mobile.page.locator('#echo-modal').isVisible());
     assert.ok(await mobile.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await mobile.context.close();

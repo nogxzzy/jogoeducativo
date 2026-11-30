@@ -20,7 +20,7 @@
     <div class="ro-panel title-card">
       <h1 class="font-medieval">Chronos</h1>
       <h2 class="font-medieval">Crônicas do Vale</h2>
-      <p class="title-intro">Conheça os moradores do vale, explore 11 regiões e participe das oito provas do Festival da Vila.</p>
+      <p class="title-intro">Explore o vale e compare pistas do passado e do presente para desvendar os Ecos de Chronos.</p>
 
       <label for="hero-name-input" class="hero-name">Nome do herói</label>
       <input id="hero-name-input" type="text" maxlength="18" value="Agnes" autocomplete="off">
@@ -254,6 +254,7 @@
     </div>
 
     <div id="intro-guide" class="ro-panel" hidden><span id="intro-guide-text"></span>
+      <button id="intro-echo-button" type="button" class="ro-btn ro-btn-primary" onclick="followFirstEcho()" hidden>Marcar Pedra da Cheia</button>
       <button class="ro-btn" aria-label="Ocultar dica" onclick="introHidden=true;this.parentElement.hidden=true">✕</button></div>
     <div id="mobile-controls" aria-label="Controles de toque">
       <div class="mobile-dpad" role="group" aria-label="Movimento">

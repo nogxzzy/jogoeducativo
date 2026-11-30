@@ -79,7 +79,7 @@
       checkInfinityTitles();
       emitFeedback('task');
       audio?.playQuest();
-      showSpecialDiscoveryBanner('◈',entry.title,'Fragmento recuperado · '+Object.keys(echoLedger.solved).length+'/15.');
+      showSpecialDiscoveryBanner('◈',entry.title,'Fragmento recuperado · '+Object.keys(echoLedger.solved).length+'/'+echoCases.length+'.');
       saveGameProgress(true);
       return true;
     }
@@ -107,8 +107,12 @@
       const body=document.createElement('section');
       body.className='echo-detail';
       for (const entry of echoCases) {
-        const status=echoLedger.solved[entry.id]?'✓ ':echoUnlocked(entry)?'◈ ':'· ';
-        const button=journalButton(status+entry.title,()=>{selectedEcho=entry.id;addEchoPanel();});
+        const status=echoLedger.solved[entry.id]?'Concluída':echoUnlocked(entry)?'Disponível':'Bloqueada';
+        const button=journalButton(entry.title,()=>selectEchoCase(entry.id));
+        const state=document.createElement('small');
+        state.textContent=status;
+        button.dataset.status=status;
+        button.append(state);
         button.setAttribute('aria-pressed',String(entry.id===selectedEcho));
         if (entry.id===selectedEcho) button.id='echo-current-site';
         list.append(button);
@@ -120,43 +124,52 @@
       renderEchoDetail(body,echoesById.get(selectedEcho)||echoCases[0]);
     }
 
+    function selectEchoCase(id,focusDetail=false) {
+      selectedEcho=id;
+      addEchoPanel();
+      const active=document.getElementById('echo-current-site');
+      active?.scrollIntoView({block:'nearest'});
+      const target=focusDetail?document.querySelector('.echo-detail h3'):active;
+      target?.focus();
+    }
+
     function renderEchoDetail(body,entry) {
       const place=echoPlaces[entry.place],complete=echoLedger.solved[entry.id],open=echoUnlocked(entry),near=atEchoPlace(entry);
       const text=(tag,content)=>{const el=document.createElement(tag);el.textContent=content;body.append(el);return el;};
-      text('h3',entry.title);
+      text('h3',entry.title).tabIndex=-1;
       if (!open) {
         text('p','Pré-requisitos · '+entry.requires.map(id=>echoesById.get(id).title).join(' · '));
         return;
       }
       text('p',place.label);
       if (!near) {
-        text('p','Examine o local indicado para consultar suas épocas.');
-        body.append(journalButton('Traçar rota',()=>{
-          if (!setWayfinderDestination(place,place.label,true)) return showToast('O ponto ainda está inacessível.');
-          toggleModal('map-modal');
+        if (!complete) text('p','Visite este local para examinar as memórias.');
+        const status=text('div','');
+        status.setAttribute('role','status');
+        status.before(journalButton('Traçar rota',()=>{
+          if (setWayfinderDestination(place,place.label,true)) toggleModal('map-modal');
+          else status.textContent='Ainda não há um ponto acessível perto deste local.';
         },true));
-      } else {
-        const tabs=document.createElement('div');
-        tabs.className='infinity-buttons';
-        body.append(tabs);
-        const memory=text('p','Escolha uma época para ler a memória do local.');
-        memory.setAttribute('role','status');
-        for (const [era,label] of echoEras.entries()) {
-          const btn=journalButton(label,()=>{
-            if (!inspectEchoEra(entry.id,era)) return;
-            renderEchoDetailReplace(body,entry);
-          },echoLens?.caseId===entry.id&&echoLens.era===era);
-          btn.disabled=era===2&&!echoLedger.solved.clock;
-          tabs.append(btn);
-        }
-        if (echoLens?.caseId===entry.id) memory.textContent=entry.scenes[echoLens.era];
       }
-      const note=text('p','As memórias e o futuro possível pertencem à ficção de Chronos.');
-      note.className='infinity-record';
+      renderEchoEvidence(body,entry,near);
       if (!complete) renderEchoHints(body,entry);
       if (complete) {
+        const debrief=document.createElement('div');
+        debrief.className='echo-debrief';
+        const heading=document.createElement('h4');
+        heading.tabIndex=-1;
+        heading.textContent='Fragmento recuperado';
+        const explanation=document.createElement('p');
+        explanation.textContent=entry.explanation;
+        debrief.append(heading,explanation);
+        body.append(debrief);
         text('p',complete==='public'?'Fragmento exposto · Cópia pública no local.':'Fragmento preservado · Original no acervo de Leonor.');
-        body.append(journalButton('Consultar contexto histórico',()=>openHistory(entry.record)));
+        const actions=document.createElement('div');
+        actions.className='infinity-buttons';
+        actions.append(journalButton('Consultar contexto histórico',()=>openHistory(entry.record)));
+        const next=echoCases.find(other=>other.requires.includes(entry.id)&&echoUnlocked(other)&&!echoLedger.solved[other.id]);
+        if (next) actions.append(journalButton('Próxima investigação',()=>selectEchoCase(next.id,true),true));
+        body.append(actions);
       } else if (near && echoLedger.clues[entry.id]===3) {
         const label=text('label',entry.question+' ');
         const answer=document.createElement('select');
@@ -171,9 +184,60 @@
         const feedback=text('p','');
         feedback.setAttribute('role','status');
         body.append(journalButton('Registrar interpretação',()=>{
-          if (solveEcho(entry.id,answer.value,choice.value)) return renderEchoDetailReplace(body,entry);
-          feedback.textContent='Releia as evidências do Passado e do Presente e tente outra interpretação.';
+          if (!answer.value) {
+            feedback.textContent='Escolha uma interpretação para registrar.';
+            answer.focus();
+          } else if (solveEcho(entry.id,answer.value,choice.value)) {
+            addEchoPanel();
+            document.querySelector('.echo-debrief h4')?.focus();
+          } else {
+            feedback.textContent='Compare as duas memórias acima e tente outra interpretação.';
+          }
         },true));
+      }
+    }
+
+    function renderEchoEvidence(body,entry,near) {
+      const clues=echoLedger.clues[entry.id]||0;
+      if (!near&&!clues) return;
+      const section=document.createElement('section');
+      section.className='echo-evidence';
+      const heading=document.createElement('h4');
+      heading.textContent='Memórias de Chronos';
+      const progress=document.createElement('p');
+      progress.className='echo-progress';
+      const count=Number(Boolean(clues&1))+Number(Boolean(clues&2));
+      progress.textContent=count===2?'2 de 2 evidências coletadas. Compare as duas memórias.':count+' de 2 evidências coletadas.';
+      const cards=document.createElement('div');
+      cards.className='echo-evidence-grid';
+      const note=document.createElement('p');
+      note.className='infinity-record';
+      note.textContent='As memórias pertencem à ficção de Chronos.';
+      section.append(heading,progress,cards,note);
+      body.append(section);
+      for (const [era,label] of echoEras.entries()) {
+        if (era===2&&(!near||!echoLedger.solved.clock)) continue;
+        const seen=era<2?Boolean(clues&(1<<era)):echoLens?.caseId===entry.id&&echoLens.era===era;
+        if (!near&&!seen) continue;
+        const card=document.createElement('div');
+        card.className='echo-evidence-card';
+        const title=document.createElement('h5');
+        title.textContent=label;
+        const memory=document.createElement('p');
+        memory.textContent=seen?entry.scenes[era]:era===2?'Veja como o lugar poderia mudar.':'Examine a memória para revelar a evidência.';
+        memory.tabIndex=-1;
+        memory.dataset.era=era;
+        card.append(title,memory);
+        if (near && (!seen||echoLens?.caseId!==entry.id||echoLens.era!==era)) {
+          const button=journalButton(label,()=>{
+            if (!inspectEchoEra(entry.id,era)) return;
+            body.replaceChildren();
+            renderEchoDetail(body,entry);
+            body.querySelector(`[data-era="${era}"]`)?.focus();
+          });
+          card.append(button);
+        }
+        cards.append(card);
       }
     }
 
@@ -200,8 +264,6 @@
       body.append(button,hint);
       update();
     }
-
-    function renderEchoDetailReplace(body,entry) {body.replaceChildren();renderEchoDetail(body,entry);}
 
     function openEchoPlace(place) {
       const nearby=echoCases.filter(entry=>entry.place===place&&echoUnlocked(entry));
