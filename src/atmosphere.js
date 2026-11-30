@@ -79,10 +79,10 @@
       ctx.restore();
     }
 
-    function drawSkyAndLights(painter,time,preview) {
+    function drawSkyAndLights(painter,time,preview,localOnly=false) {
       const {ctx,width,height}=painter;
       const shadow=preview?0:1-daylight;
-      if(uiSettings.lighting && !preview) {
+      if(!localOnly && uiSettings.lighting && !preview) {
         ctx.save();
         ctx.globalAlpha=skyOpacity;
         pixelRect(ctx,skyColor,0,0,width,height);
@@ -92,7 +92,7 @@
         }
         ctx.restore();
       }
-      if(uiSettings.lighting>1 && uiSettings.environment && shadow<0.32){
+      if(!localOnly && uiSettings.lighting>1 && uiSettings.environment && shadow<0.32){
         const y=Math.round(height*0.34);
         for(let i=0;i<3;i++){
           const x=Math.floor((time*(2+i*0.45)+i*177+180)%(width+180)-90);

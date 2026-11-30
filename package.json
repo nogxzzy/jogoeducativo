@@ -1,10 +1,10 @@
 {
   "name": "chronos-cronicas-do-vale",
-  "version": "13.0.0",
+  "version": "14.0.0",
   "private": true,
   "scripts": {
     "build": "python3 build.py",
-    "test": "node tests/stability.cjs dist/chronos.html && node tests/systems.cjs && node tests/story.cjs && node tests/quality.cjs && node tests/edges.cjs && node tests/render-check.cjs && node tests/omega-bugs.cjs && node tests/omega-play.cjs && node tests/vibrant.cjs && node tests/personagens.cjs && node tests/genesis.cjs && node tests/genesis-routines.cjs && node tests/infinity.cjs && node tests/infinity-stress.cjs && node tests/living.cjs && node tests/evolution.cjs && node tests/combat-evolution.cjs && node tests/project-infinity.cjs",
+    "test": "node tests/stability.cjs dist/chronos.html && node tests/systems.cjs && node tests/story.cjs && node tests/quality.cjs && node tests/edges.cjs && node tests/render-check.cjs && node tests/omega-bugs.cjs && node tests/omega-play.cjs && node tests/vibrant.cjs && node tests/personagens.cjs && node tests/genesis.cjs && node tests/genesis-routines.cjs && node tests/infinity.cjs && node tests/infinity-stress.cjs && node tests/living.cjs && node tests/evolution.cjs && node tests/combat-evolution.cjs && node tests/project-infinity.cjs && node tests/visual-fidelity.cjs",
     "test:baseline": "node tests/baseline.cjs",
     "test:omega-before": "node tests/omega-bugs.cjs --before",
     "bench:omega": "node tests/omega-compare.cjs",
@@ -16,7 +16,8 @@
     "test:combat": "node tests/combat-evolution.cjs",
     "bench:combat": "node tests/combat-bench.cjs",
     "gallery:combat": "node tests/combat-gallery.cjs",
-    "test:project-infinity": "node tests/project-infinity.cjs"
+    "test:project-infinity": "node tests/project-infinity.cjs",
+    "test:visual": "node tests/visual-fidelity.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1"

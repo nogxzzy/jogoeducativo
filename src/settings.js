@@ -113,8 +113,8 @@
     function renderGraphicPreferences() {
       const root=document.getElementById('graphic-options');
       root.innerHTML=`<label>Qualidade <select id="pref-quality">
-        <option value="custom">Personalizada</option><option value="low">Desempenho</option><option value="medium">Médio</option>
-        <option value="high">Alto</option><option value="ultra">Ultra</option><option value="auto">Automática</option>
+        <option value="custom">Personalizada</option><option value="low">Desempenho</option><option value="medium">Equilibrado</option>
+        <option value="high">Alto</option><option value="ultra">Ultra cinematográfico</option><option value="auto">Automático adaptativo</option>
       </select></label>`;
       const preset=document.getElementById('pref-quality');
       const updatePreset=()=>{
@@ -126,7 +126,7 @@
         if(preset.value!=='auto'&&!Object.hasOwn(qualityPresets,preset.value)) return;
         uiSettings.adaptiveEffects=preset.value==='auto';
         combatEffectTier=0;
-        if(!uiSettings.adaptiveEffects) Object.assign(uiSettings,qualityPresets[preset.value]);
+        Object.assign(uiSettings,qualityPresets[uiSettings.adaptiveEffects?'high':preset.value]);
         persistSettings();
         renderPreferences();
         document.getElementById('pref-quality').focus();

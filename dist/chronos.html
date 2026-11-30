@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chronos — Crônicas do Vale | Project Infinity</title>
+  <title>Chronos — Crônicas do Vale | Visual Fidelity</title>
   <link rel="icon" href="data:,">
   <style>
     :root {
@@ -1210,6 +1210,41 @@ body:has(#map-modal[style*='flex']) #discovery-banner {visibility:hidden;}
 body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
 .wayfinder-legend {list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:3px 8px;margin:6px 0;padding:0;font-size:.8em;}
 .wayfinder-legend li {display:flex;align-items:center;gap:5px;}
+
+:root {
+  --fidelity-panel:#142631;
+  --fidelity-line:#9d8460;
+  --fidelity-gold:#eacd91;
+}
+#status-hud,#duo-hud,#ally-hud,#boss-hud,#quest-tracker,#bottom-hud,#region-display,.ro-panel.modal-window {
+  border-color:var(--fidelity-line);
+  background:linear-gradient(151deg,#263a3ef7,var(--fidelity-panel));
+  box-shadow:inset 0 1px #edc18433,0 3px 12px #101d2590;
+}
+#status-hud,#duo-hud,#quest-tracker,#boss-hud {border-top:2px solid #c4a575;}
+#hud-portrait,#duo-portrait {background:#192d33;border:1px solid #b89462;}
+.ro-panel-header {
+  background:linear-gradient(90deg,#273b3e,#30464b);
+  border-bottom-color:#b397655f;
+}
+.ro-panel.modal-window .modal-body {line-height:1.48;}
+#hud-nav .ro-btn,#bottom-hud .hot-slot {border-color:#af996f75;}
+#hud-nav .ro-btn:hover,:is(.ro-panel,#hud-layer) :is(button,a,input,select,summary):focus-visible {
+  outline:2px solid var(--fidelity-gold);
+  outline-offset:2px;
+}
+#wayfinder-minimap {border-color:#d0ad76;}
+.infinity-photo :is(#bottom-hud,.quickbar,#action-feedback) {visibility:hidden;}
+.chronos-high-contrast .ro-panel.modal-window {background:#131e27;border-color:#dcc08b;}
+#title-screen .title-card {
+  background:linear-gradient(155deg,#243c40f5,#152831f5);
+  border-color:#ba9b65;
+  box-shadow:0 14px 55px #162533ad,inset 0 0 0 2px #dfbf7f21;
+}
+.title-card h1 {color:#f2d9a0;text-shadow:2px 3px #192b32;}
+@media (max-width:820px), (pointer:coarse) {
+  #bottom-hud.nav-open ~ #mobile-controls {visibility:hidden;pointer-events:none;}
+}
   </style>
 </head>
 <body>
@@ -5353,7 +5388,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
             baseKind = groundAt(world, tx + (dx + 0.5) / 4, tz + (dz + 0.5) / 4, season);
             const subX=tx+(dx+0.5)/4,subZ=tz+(dz+0.5)/4;
             const depth=getBankKind(world,subX,subZ);
-            const palette=depth>=0?waterColors(subX,subZ,depth):groundPalettes[baseKind];
+            const palette=depth>=0?waterColors(subX,subZ,depth):(fidelityGround[baseKind]||groundPalettes[baseKind]);
             pixelRect(ctx,palette[random%3],x+dx*4,y+dz*4,4,4);
             if(depth===2 && seededPixel(tx*4+dx,tz*4+dz,12)%4===0) {
               pixelRect(ctx,'#96cbbb',x+dx*4,y+dz*4+2,3,1);
@@ -5364,7 +5399,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       }
 
       const depth=getBankKind(world,tx+0.5,tz+0.5);
-      const colors=depth>=0?waterColors(tx+.5,tz+.5,depth):groundPalettes[kind];
+      const colors=depth>=0?waterColors(tx+.5,tz+.5,depth):(fidelityGround[kind]||groundPalettes[kind]);
       const patch=seededPixel(Math.floor(tx/3),Math.floor(tz/3),11);
       pixelRect(ctx,colors[depth>=0 || kind==='plaza'?random%3:(random%5 ? patch%3 : random%3)],x,y,16,16);
       if (kind === 'plaza') {
@@ -5390,6 +5425,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       }
       pixelRect(ctx, colors[3], x + 2 + (random >>> 9) % 10, y + 3 + random % 9, 2, 1);
       paintTerrainDetails(ctx,kind,tx,tz,x,y,random);
+      paintFidelityGround(ctx,kind,tx,tz,x,y,random);
       paintSeasonGround(ctx,kind,tx,tz,x,y,season,random);
     }
 
@@ -5441,7 +5477,6 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
 
     function drawHouse(ctx, left, top, width, depth, house, door, interior, night) {
       const R = (...args) => pixelRect(ctx, ...args);
-      const [roof, shine, roofDark, edge] = roofPalettes[house.id] || ['#8b714e','#ac925f','#69563f','#56483a'];
       const floorZ = top + depth;
       const doorW = 19;
       const half = left + width / 2;
@@ -5505,35 +5540,13 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         R('#694c3a', half + 3, wallTop + 5, 1, 16);
         R('#edc573', half + 4, wallTop + 13, 2, 2);
       }
-      const roofTop = top - 8, roofHeight = wallTop - roofTop + 5;
-      R(edge, left - 4, roofTop + 1, width + 8, roofHeight);
-      R(roof, left - 2, roofTop + 3, width + 4, roofHeight - 6);
-      for (let row = 0; row < roofHeight - 8; row += 6) {
-        const y = roofTop + 4 + row;
-        R(roofDark, left - 2, y + 3, width + 4, 2);
-        for (let x = (row / 6 % 2) * 4; x < width - 2; x += 8) {
-          R(shine, left + x, y, Math.min(6, width - x), 1);
-          R(roofDark, left + x - 1, y + 1, 1, 3);
-        }
-      }
-      R(shine, left + 2, roofTop + 1, width - 4, 2);
-      R(edge, left - 6, wallTop + 1, width + 12, 5);
-      R(roofDark, left - 4, wallTop + 1, width + 8, 2);
+      paintFidelityRoof(ctx,left,top,width,depth,house,currentSeasonIdx);
+      paintFidelityFacade(ctx,left,top,width,depth,house,night);
       if(house.prop==='warehouse'){
-        R('#586756',left+3,wallTop+1,width-6,3);
-        R('#6a4d3d',left+3,wallTop+3,4,18);
-        R('#6a4d3d',left+width-7,wallTop+3,4,18);
         R('#715543',half-13,wallTop+1,26,6);
         R('#e3bf81',half-12,wallTop+2,24,3);
         R('#496f64',half-5,wallTop+3,10,1);
-        R('#6baf9a',left+13,roofTop+2,13,5);
-        R('#e1ce95',left+14,roofTop+3,10,1);
       }
-      const chimneyX = left + width * 0.72;
-      R('#5f4b45', chimneyX, roofTop + 7, 11, 14);
-      R('#a17a64', chimneyX + 1, roofTop + 8, 7, 10);
-      R('#6c4f41', chimneyX - 1, roofTop + 5, 13, 4);
-      R('#c2916e', chimneyX, roofTop + 5, 10, 1);
       if (house.prop === 'anvil' || house.prop === 'cauldron' || house.prop === 'bakery') {
         R('#46382f', half - 9, wallTop + 2, 18, 6);
         R('#f2c374', half - 6, wallTop + 4, 12, 2);
@@ -5750,6 +5763,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         this.harborArt = new Map();
         this.facadeArt = new Map();
         this.lightArt = new Map();
+        this.plantSites = new Map();
         this.rainRipples = [];
         this.groundSeason = 0;
         this.frame = 0;
@@ -5825,8 +5839,8 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
           }
         }
         paintLandscapeGround(this,time);
-        paintWaterPatterns(this,time);
-        paintRiverCurrents(this,time);
+        paintWaterPatterns(this,time,landscapeReady());
+        paintFidelityWater(this,world,time,this.visualPreview);
         paintLivingWater(this,world,time);
         drawHarborGround(this,time);
         paintMarketInlay(this);
@@ -5836,6 +5850,11 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
           if (!this.visible(bx, z, 100)) continue;
           const x = Math.round((bx - 3.33) * tilePixels) - this.left;
           const y = Math.round((z - 4.5) * tilePixels) - this.top;
+          if (bx===0) {
+            const masonry=harborCanvas(this,'stoneBridge',makeFidelityBridge);
+            ctx.drawImage(masonry,x-4,y-3);
+            continue;
+          }
           const w = 106, h = 144;
           pixelRect(ctx, '#465b5370', x + 3, y + 3, w + 4, h);
           pixelRect(ctx, '#775842', x, y, w, h);
@@ -5913,10 +5932,14 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
           ctx.translate(-this.width/2,-this.height/2);
         }
         const hour = worldClockMinutes / 60;
-        const night = !preview && (hour >= 20 || hour < 5);
+        const night = !preview && (hour >= 19 || hour < 5.65);
+        this.visualPreview=preview;
+        sampleFidelitySun(hour,preview);
+        let indoor=false;
         const queue = [];
         this.drawGround(world, season, time);
         this.drawAmbientWater(uiSettings.environment?time:0);
+        paintFidelityGroundShadows(this,world,preview);
         drawRuinsArena(this);
         if (!preview) drawBattleTelegraphs(this);
         const add = (x, z, draw, pad = 70) => {
@@ -5924,11 +5947,13 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         };
 
         queueHarborDetails(this,add,time);
+        addFidelityWaterwheel(this,add,time);
         drawExpeditionStones(this,add,time);
         if(!preview) {drawEchoPlaces(this,add,time);drawInfinityRestPlaces(this,add,time);}
         queueRuinsBraziers(this,add,time);
         queueLandscape(this,add,time,preview);
         paintPlazaBunting(this,time,add);
+        paintFidelityPlants(this,add,time,preview);
         for (const house of world.houses) {
           const inside = !preview && player.pos.x > house.minX && player.pos.x < house.maxX
             && player.pos.z > house.minZ && player.pos.z < house.maxZ;
@@ -5938,10 +5963,10 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
             const left = house.minX * tilePixels - this.left;
             const top = house.minZ * tilePixels - this.top;
             const width = Math.round(house.w * tilePixels);
-            if(!inside) drawBuildingShadow(ctx,left,top,width,Math.round(house.d*tilePixels),preview);
+            if(inside) indoor=true;
             houseFacade(this,house,door,inside,night,left,top,width,Math.round(house.d*tilePixels));
             paintSeasonHouse(ctx,house,left,top,width,Math.round(house.d*tilePixels),season,inside,night,time);
-            if (!inside && house.id !== 'h_abandoned' && uiSettings.environment) drawChimneySmoke(ctx,left+width*0.72+5,top-3,time,(house.x%7+7)/14);
+            if (!inside && house.id !== 'h_abandoned' && uiSettings.environment) drawChimneySmoke(ctx,left+width*0.72+5,top-14,time,(house.x%7+7)/14);
           };
           if (inside) paint();
           else add(house.x, house.maxZ, paint, 135);
@@ -5949,25 +5974,15 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
 
         for (const tree of world.trees) {
           add(tree.x, tree.z, (x, y) => {
-            const s=tree.size;
-            drawTreeShadow(this,x,y,s,preview);
             ctx.save();
             if (!preview) {
-              const behind=pos=>pos.z<tree.z&&tree.z-pos.z<2.75&&Math.abs(pos.x-tree.x)<1.55;
-              if (behind(player.pos)||(duoEnabled&&behind(partyCompanion.pos))) ctx.globalAlpha=.48;
+              const behind=pos=>pos.z<tree.z&&tree.z-pos.z<4&&Math.abs(pos.x-tree.x)<1.75;
+              if (behind(player.pos)||(duoEnabled&&behind(partyCompanion.pos))) ctx.globalAlpha=.54;
             }
-            if(renderVibrantTree(this,tree,x,y,season,time)){
-              ctx.restore();
-              return;
+            pixelEllipse(ctx,'#273e4360',x,y,Math.round(15*tree.size),4);
+            if (!(tree.style==='pine'&&season===3&&renderVibrantTree(this,tree,x,y,season,time))) {
+              drawFidelityTree(this,tree,x,y,season,time);
             }
-            const variant=(seededPixel(Math.floor(tree.x),Math.floor(tree.z))&1)===0;
-            const key = `${season}/${tree.style}/${variant}`;
-            if (!this.treeArt.has(key)) this.treeArt.set(key, makeTreeArt(tree.style, season, variant));
-            const art = this.treeArt.get(key);
-            const left = Math.round(x - 35 * s), top = Math.round(y - 60 * s), width = Math.round(70 * s);
-            const sway = uiSettings.environment ? Math.round(Math.sin(time*1.9 + tree.x*0.4) * (weatherState === 'Brisa do Vale' ? 2 : 1)) : 0;
-            ctx.drawImage(art,0,48,70,24,left,top+Math.round(48*s),width,Math.round(24*s));
-            ctx.drawImage(art,0,0,70,48,left+sway,top,width,Math.round(48*s));
             ctx.restore();
           });
         }
@@ -6091,7 +6106,8 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
               pixelEllipse(ctx, '#7bbdb18a', x, y + 1, 9, 3);
               pixelEllipse(ctx, '#397c88', x, y, 6, 1);
             } else {
-              pixelEllipse(ctx, '#2b483b69', x, y, entry.boss ? 12 : 8, 3);
+              if (actorShadowVisible(entry)) fidelityShadow(ctx,x,y,entry.boss?19:12,entry.sprite.size*14,'actor');
+              pixelEllipse(ctx, '#23364579', x, y, entry.boss ? 12 : 8, 3);
             }
             const hero=main||entry===partyCompanion;
             const living=(hero || Boolean(entry.social)) && !entry.sprite.spectral;
@@ -6150,8 +6166,8 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
 
         if (!preview) { this.drawCombat(); drawBattleArt(this,time); }
         paintHarborBirds(this,time);
-        drawForestShafts(this,time,preview);
-        drawSkyAndLights(this,time,preview);
+        paintFidelityAtmosphere(this,time,preview,indoor);
+        drawSkyAndLights(this,time,preview,true);
         paintIceSky(this,time,preview);
         paintFlyingLife(this,time,preview);
         if (night && world.festivalDecorated) this.drawFireworks(time);
@@ -7823,6 +7839,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
           target.lastHitId=action.id;
           const {dmg,mult}=computeWeaponDamageAgainstEnemy(target,cat,baseAtk,isCrit);
           damageEnemy(target,dmg,isCrit?'#ffd166':mult>1.2?'#64dfdf':'#ffffff',isCrit?`${dmg}!`:mult>1.2?`${dmg}✦`:`${dmg}`);
+          if (eligibleBattleTarget(target)) markPartyInitiator(target);
           recordTeamHit('bjorn',target);
           hit=true;
         }
@@ -7854,6 +7871,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
           }
           const {dmg}=computeWeaponDamageAgainstEnemy(target,cat,power,false);
           damageEnemy(target,dmg,'#70a1ff',`${dmg}★`);
+          if (eligibleBattleTarget(target)) markPartyInitiator(target);
           recordTeamHit('bjorn',target);
         }
       });
@@ -8390,6 +8408,11 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       if(!ruinsFloor) ruinsFloor=makeRuinsFloor();
       const cx=ruinsArena.x*tilePixels-painter.left,cy=ruinsArena.z*tilePixels-painter.top;
       ctx.drawImage(ruinsFloor,cx-176,cy-136);
+      const rune=harborCanvas(painter,'ruinsInlay',()=>makeSquareInlay());
+      ctx.save();
+      ctx.globalAlpha=.52;
+      ctx.drawImage(rune,Math.round(cx-107),Math.round(cy-78),214,156);
+      ctx.restore();
       const active=Boolean(currentBossHud?.id==='grakthar'&&currentBossHud.phase2);
       const colors=active?battleColors.rune:battleColors.earth;
       ctx.save();
@@ -10705,8 +10728,8 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
     function renderGraphicPreferences() {
       const root=document.getElementById('graphic-options');
       root.innerHTML=`<label>Qualidade <select id="pref-quality">
-        <option value="custom">Personalizada</option><option value="low">Desempenho</option><option value="medium">Médio</option>
-        <option value="high">Alto</option><option value="ultra">Ultra</option><option value="auto">Automática</option>
+        <option value="custom">Personalizada</option><option value="low">Desempenho</option><option value="medium">Equilibrado</option>
+        <option value="high">Alto</option><option value="ultra">Ultra cinematográfico</option><option value="auto">Automático adaptativo</option>
       </select></label>`;
       const preset=document.getElementById('pref-quality');
       const updatePreset=()=>{
@@ -10718,7 +10741,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         if(preset.value!=='auto'&&!Object.hasOwn(qualityPresets,preset.value)) return;
         uiSettings.adaptiveEffects=preset.value==='auto';
         combatEffectTier=0;
-        if(!uiSettings.adaptiveEffects) Object.assign(uiSettings,qualityPresets[preset.value]);
+        Object.assign(uiSettings,qualityPresets[uiSettings.adaptiveEffects?'high':preset.value]);
         persistSettings();
         renderPreferences();
         document.getElementById('pref-quality').focus();
@@ -11003,10 +11026,10 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       ctx.restore();
     }
 
-    function drawSkyAndLights(painter,time,preview) {
+    function drawSkyAndLights(painter,time,preview,localOnly=false) {
       const {ctx,width,height}=painter;
       const shadow=preview?0:1-daylight;
-      if(uiSettings.lighting && !preview) {
+      if(!localOnly && uiSettings.lighting && !preview) {
         ctx.save();
         ctx.globalAlpha=skyOpacity;
         pixelRect(ctx,skyColor,0,0,width,height);
@@ -11016,7 +11039,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         }
         ctx.restore();
       }
-      if(uiSettings.lighting>1 && uiSettings.environment && shadow<0.32){
+      if(!localOnly && uiSettings.lighting>1 && uiSettings.environment && shadow<0.32){
         const y=Math.round(height*0.34);
         for(let i=0;i<3;i++){
           const x=Math.floor((time*(2+i*0.45)+i*177+180)%(width+180)-90);
@@ -11164,6 +11187,15 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       paintHarborStone(ctx,282,49);
       ctx.restore();
 
+      for (let i=0;i<9;i++){
+        const px=X(17.75)+i*31,py=Z(29.2);
+        pixelRect(ctx,'#4b514f',px,py+4,29,12);
+        pixelRect(ctx,'#7c7d6a',px,py+2,28,4);
+        pixelRect(ctx,'#a6a18a',px,py+2,6,2);
+        pixelRect(ctx,'#303d3d',px+6,py+8,16,8);
+        pixelRect(ctx,'#586357',px+7,py+5,13,3);
+        pixelRect(ctx,'#8d8770',px+2,py+11,3,5);
+      }
       paintHarborDeck(ctx,X(17.75),Z(27.85),282,22,11);
       paintHarborDeck(ctx,X(21.1),Z(25.5),21,38,23);
       paintHarborDeck(ctx,X(30.45),Z(25.6),22,36,39);
@@ -11195,7 +11227,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       const canvas=document.createElement('canvas');
       canvas.width=104; canvas.height=76;
       const ctx=canvas.getContext('2d');
-      const sail={vermilion:['#82475a','#cd6b73','#ec9b7c','#ffcc98'],jade:['#2c616d','#469792','#83c3aa','#c7e1a7'],
+      const sail={vermilion:['#824651','#bb625c','#e9a27c','#ffcc98'],jade:['#2e595e','#4b8f87','#83c4ae','#d6e2ad'],
         indigo:['#5c4d7c','#7a6ba6','#a49cc5','#d3c7d6']}[scheme];
       const shape=(color,points)=>paintPixelShape(ctx,color,points);
       if(reflection){
@@ -11230,7 +11262,13 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       shape(sail[2],[[38,15],[69,13],[67,27],[59,31],[35,29],[37,25]]);
       pixelLine(ctx,sail[3],34,15,71,12);
       for(let i=0;i<4;i++) pixelLine(ctx,sail[0]+'82',38+i*8,16,35+i*8,32);
+      pixelLine(ctx,'#473439',75,18,94,35);
+      shape(sail[0],[[76,18],[90,33],[79,35]]);
+      shape(sail[2],[[77,20],[88,32],[79,33]]);
+      pixelLine(ctx,sail[3],78,22,84,30);
       pixelLine(ctx,'#d8b681',32,12,77,10,2);
+      pixelLine(ctx,'#cbb07f',51,11,48,37);
+      for(let i=0;i<3;i++) pixelRect(ctx,sail[3],46+i*5,22+i%2,3,1);
       shape('#e4c484',[[52,4],[67,4],[63,7],[57,8],[52,7]]);
       return canvas;
     }
@@ -11333,23 +11371,8 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         },100);
       }
     }
-    const riverPalette=[
-      ['#316886','#306d89','#33748c','#407d93'],
-      ['#3a858f','#3b8d94','#44959a','#508f96'],
-      ['#579e9b','#5fa5a0','#67aaa3','#79b8a8']
-    ];
-    const harborWater=[
-      ['#196486','#1c6d8e','#237595','#32849c'],
-      ['#238f9e','#2c9ba5','#2fa4a8','#51b8b2'],
-      ['#59bcb0','#60c4b4','#69cabb','#8bd9c6']
-    ];
-    const lakeWater=[
-      ['#2b628a','#2d6b92','#32759b','#4185a3'],
-      ['#288fa7','#3398ad','#40a5b3','#61bbbc'],
-      ['#61bdb4','#73c9bc','#7ed0bd','#a0dcc5']
-    ];
     function waterColors(x,z,depth){
-      return (x>13 && x<42 && z<31 ? harborWater : x>23 && x<47 && z>39 ? lakeWater : riverPalette)[depth];
+      return (x>13 && x<42 && z<31 ? harborFidelityWater : fidelityWater)[depth];
     }
     const floraPalettes={
       glen:['#205147','#70aa66','#edc77e','#d884a1'],
@@ -11411,30 +11434,31 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       }
     }
 
-    function paintWaterPatterns(painter,time){
+    function paintWaterPatterns(painter,time,rainOnly=false){
       if(!uiSettings.environment || uiSettings.reflections===0) return;
       const frame=Math.floor(time*11);
       const {ctx,left,top}=painter;
-      const spanX=Math.floor((left+painter.width)/chunkPixels);
-      const spanZ=Math.floor((top+painter.height)/chunkPixels);
-      const margin=uiSettings.reflections===2;
-      ctx.fillStyle=daylight>0.55?seasonLooks[painter.groundSeason].water:'#8cc1c84b';
-      ctx.beginPath();
-      for(let cz=Math.floor(top/chunkPixels);cz<=spanZ;cz++){
-        for(let cx=Math.floor(left/chunkPixels);cx<=spanX;cx++){
-          const chunk=painter.chunks.get(`${painter.groundSeason}/${cx}/${cz}`);
-          const dx=cx*chunkPixels-left,dz=cz*chunkPixels-top;
-          for(const mark of chunk.waterMarks){
-            const phase=(frame+mark.phase)%48;
-            if(phase>20 || (!margin && mark.extra)) continue;
-            const x=mark.x+dx+Math.floor(phase/3);
-            const y=mark.y+dz+(phase>10?1:0);
-            ctx.rect(x,y,mark.w-Math.floor(Math.abs(phase-10)/4),1);
+      if (!rainOnly) {
+        const spanX=Math.floor((left+painter.width)/chunkPixels);
+        const spanZ=Math.floor((top+painter.height)/chunkPixels);
+        ctx.fillStyle=daylight>0.55?seasonLooks[painter.groundSeason].water:'#8cc1c84b';
+        ctx.beginPath();
+        for(let cz=Math.floor(top/chunkPixels);cz<=spanZ;cz++){
+          for(let cx=Math.floor(left/chunkPixels);cx<=spanX;cx++){
+            const chunk=painter.chunks.get(`${painter.groundSeason}/${cx}/${cz}`);
+            const dx=cx*chunkPixels-left,dz=cz*chunkPixels-top;
+            for(const mark of chunk.waterMarks){
+              const phase=(frame+mark.phase)%48;
+              if(phase>20 || (uiSettings.reflections!==2 && mark.extra)) continue;
+              const x=mark.x+dx+Math.floor(phase/3);
+              const y=mark.y+dz+(phase>10?1:0);
+              ctx.rect(x,y,mark.w-Math.floor(Math.abs(phase-10)/4),1);
+            }
           }
         }
+        ctx.fill();
       }
-      ctx.fill();
-      if(!margin || !weatherState.startsWith('Chuva')) return;
+      if(uiSettings.reflections!==2 || !weatherState.startsWith('Chuva')) return;
       ctx.fillStyle='#b4d9d676';
       ctx.beginPath();
       for(const ripple of painter.rainRipples){
@@ -11465,6 +11489,8 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
           canvas.rainRipples.push({x:cx*chunkPixels+px,y:cz*chunkPixels+pz,phase:random%13});
         }
       }
+      paintFidelityShore(ctx,world,cx,cz);
+      paintFidelityLakeBank(ctx,cx,cz);
       paintFrontierChunk(ctx,cx,cz,season);
       return canvas;
     }
@@ -11473,7 +11499,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       canvas.width=canvas.height=216;
       const ctx=canvas.getContext('2d');
       const M=108;
-      const palette=['#8e9279','#a0a081','#cfc6a1','#b4ab8d','#a08570'];
+      const palette=['#827e70','#a79e84','#dfcda4','#bcb29e','#837369'];
       for(let y=-106;y<=106;y+=2){
         for(let x=-106;x<=106;x+=2){
           const radius=x*x+y*y;
@@ -11482,6 +11508,10 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
           const innerRing=radius>=47*47 && radius<51*51;
           if(innerRing) pixelRect(ctx,palette[1],M+x,M+y,2,2);
           if(radius>52*52 || radius<11*11) continue;
+          const r=Math.sqrt(radius), angle=Math.atan2(y,x);
+          if(r>41&&r<48) pixelRect(ctx,Math.sin(angle*14)>.26?'#617d77':'#85968a',M+x,M+y,2,2);
+          if(r>17&&r<34&&Math.cos(angle*4+(r-25)*.07)>.43)
+            pixelRect(ctx,Math.sin(angle*12)>.65?palette[2]:'#657d75',M+x,M+y,2,2);
           if(Math.abs(x)<8-Math.abs(y)*0.145 || Math.abs(y)<8-Math.abs(x)*0.145) {
             pixelRect(ctx,palette[x+y<0?2:4],M+x,M+y,2,2);
           }
@@ -11503,15 +11533,16 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         drawHouse(ctx,left,top,width,depth,house,door,inside,night);
         return;
       }
-      const key=house.id+'|'+Number(Boolean(door?.isOpen))+'|'+Number(night);
+      const key=painter.groundSeason+'|'+house.id+'|'+Number(Boolean(door?.isOpen))+'|'+Number(night);
       let facade=painter.facadeArt.get(key);
       if(!facade){
         facade=document.createElement('canvas');
-        facade.width=width+32;facade.height=depth+32;
-        drawHouse(facade.getContext('2d'),16,16,width,depth,house,door,false,night);
+        facade.width=width+48;facade.height=depth+48;
+        drawHouse(facade.getContext('2d'),24,24,width,depth,house,door,false,night);
         painter.facadeArt.set(key,facade);
+        if(painter.facadeArt.size>68) painter.facadeArt.delete(painter.facadeArt.keys().next().value);
       }
-      ctx.drawImage(facade,Math.round(left)-16,Math.round(top)-16);
+      ctx.drawImage(facade,Math.round(left)-24,Math.round(top)-24);
     }
 
     function paintHarborBirds(painter,time){
@@ -11884,7 +11915,10 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
             const sway=uiSettings.environment && isTree ? Math.round(Math.sin(time*1.45+x*z*.36)*1.55) : 0;
             const cover=isTree && !preview && z-player.pos.z>0 && z-player.pos.z<5.9 && Math.abs(x-player.pos.x)<3.5;
             if(cover) ctx.globalAlpha=.5;
-            landSprite(ctx,id,px+sway,py+2,scale);
+            if (isTree&&id!=='apple'&&id!=='bluePine'&&!(id==='pine'&&painter.groundSeason===3)) {
+              const preset={x,z,size:scale*1.34,style:id.toLowerCase().includes('pine')?'pine':'oak'};
+              drawFidelityTree(painter,preset,px,py+2,id==='goldOak'?2:painter.groundSeason,time);
+            } else landSprite(ctx,id,px+sway,py+2,scale);
             if(cover) ctx.globalAlpha=1;
           },150);
         }
@@ -14667,7 +14701,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
     }
     const combatTimeline = {
       nextId:1, active:0, encounter:0, engaged:false, focus:null,
-      visualPause:0, cameraAccent:0, defeats:0
+      visualPause:0, cameraAccent:0, defeats:0, partyInitiator:null
     };
 
     function startCombatAction(actor, kind, duration, marker, resolve) {
@@ -14684,6 +14718,16 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
     function touchCombat() {
       combatTimeline.active=2.75;
       combatTimeline.engaged=true;
+    }
+
+    function markPartyInitiator(enemy) {
+      if (duoEnabled) combatTimeline.partyInitiator=enemy;
+    }
+
+    function isPartyEncounterStarted() {
+      const target=combatTimeline.partyInitiator;
+      return Boolean(target&&combatTimeline.engaged&&eligibleBattleTarget(target)&&
+        (target.pos.x-player.pos.x)**2+(target.pos.z-player.pos.z)**2<=13**2);
     }
 
     function stepCombatAction(actor,dt) {
@@ -14704,6 +14748,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       combatTimeline.active=0;
       combatTimeline.engaged=false;
       combatTimeline.focus=null;
+      combatTimeline.partyInitiator=null;
       combatTimeline.defeats=0;
       combatTimeline.visualPause=combatTimeline.cameraAccent=0;
       player.action=null;
@@ -14733,6 +14778,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       }
       if (combatTimeline.engaged && !combatTimeline.active) {
         combatTimeline.engaged=false;
+        combatTimeline.partyInitiator=null;
         if (combatTimeline.defeats>0) {
           player.victoryPose=.85;
           if (duoEnabled && partyCompanion.hp>0) partyCompanion.victoryPose=.85;
@@ -14789,6 +14835,10 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
             const {dmg,mult}=computeWeaponDamageAgainstEnemy(target,cat,shot.damage,shot.isCrit);
             damageEnemy(target,dmg,shot.kind==='staff'?'#c084fc':shot.kind==='link'?'#a2f5d4':'#ffd166',shot.isCrit?`${dmg}!`:mult>1.2?`${dmg}✦`:`${dmg}`);
             if (shot.kind==='companion'||shot.kind==='link') recordTeamHit('agnes',target);
+            else {
+              if (eligibleBattleTarget(target)) markPartyInitiator(target);
+              recordTeamHit('bjorn',target);
+            }
             audio?.playHit();
             ended=true;
             break;
@@ -14941,7 +14991,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       const a=partyCompanion;
       let chosen=null,score=Infinity;
       for (const enemy of enemies) {
-        if (!eligibleBattleTarget(enemy)) continue;
+        if (!eligibleBattleTarget(enemy) || (enemy!==combatTimeline.partyInitiator && enemy.state==='IDLE')) continue;
         const p=(enemy.pos.x-player.pos.x)**2+(enemy.pos.z-player.pos.z)**2;
         const d=(enemy.pos.x-a.pos.x)**2+(enemy.pos.z-a.pos.z)**2;
         if (p>11**2 || d>9.9**2 || world.isWaterAt(a.pos.x,a.pos.z)) continue;
@@ -14966,6 +15016,10 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
 
     function commandCompanion(id,explicit=true) {
       if (isWorldInputBlocked() || !companionCanAct(id)) return false;
+      if (id!=='ward'&&!isPartyEncounterStarted()) {
+        if (explicit) showToast('Agnes aguarda Björn acertar o primeiro golpe.');
+        return false;
+      }
       const a=partyCompanion,skill=companionActions[id];
       const target=id==='ward'?null:companionTarget();
       if (id!=='ward'&&!target) {
@@ -15088,7 +15142,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       a.sprite.facing=a.facing;
       a.sprite.update(dt);
       companionDecision-=dt;
-      if (companionDecision>0||companionMode==='manual'||!combatTimeline.active) return;
+      if (companionDecision>0||companionMode==='manual'||!isPartyEncounterStarted()) return;
       companionDecision=.23;
       const safe=player.hp/player.getMaxHP();
       if (safe<(companionMode==='support'?.78:.48) && commandCompanion('ward',false)) return;
@@ -15097,7 +15151,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
     const jointAtlas=new Map();
     const combatPoseNames={
       idle:'Em guarda',attack:'Golpe',heavy:'Golpe pesado',special:'Habilidade',cast:'Conjuração',
-      bow:'Arco',support:'Proteção',block:'Defesa',hurt:'Reação',dodge:'Esquiva',victory:'Vitória'
+      bow:'Arco',stride:'Deslocamento',support:'Proteção',block:'Defesa',hurt:'Reação',dodge:'Esquiva',victory:'Vitória'
     };
 
     function combatPose(actor,time) {
@@ -15113,6 +15167,9 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       if (state==='hurt'||state==='dodge') return {kind:state,index:actor.sprite.timer>.13?5:2,facing:actor.facing};
       if (actor.victoryPose>0) return {kind:'victory',index:actor.victoryPose>.35?4:7,facing:actor.facing};
       if (actor.blocking) return {kind:'block',index:3,facing:actor.facing};
+      if (state==='walk'&&combatTimeline.active) {
+        return {kind:'stride',index:Math.floor(actor.sprite.timer*12)%8,facing:actor.facing};
+      }
       if (state==='idle'&&combatTimeline.active) {
         return {kind:'idle',index:reducedMotion?0:Math.floor(time*4+(actor===player?0:3))%8,facing:actor.facing};
       }
@@ -15123,6 +15180,9 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
     const attackHands=[[-4,1],[-8,-2],[-13,-4],[-16,-6],[17,-4],[15,2],[8,5],[2,8]];
     const bowHands=[[-2,8],[1,5],[5,1],[9,-1],[11,-1],[12,-2],[9,0],[4,5]];
     const poseBreath=[0,0,-1,-1,-1,-1,0,0];
+    const strideBoots=[[-3,3,0,1],[-2,3,2,0],[0,2,4,0],[2,0,2,0],
+      [3,-3,1,0],[3,-2,0,2],[2,0,0,4],[0,2,0,2]];
+    const strideArms=[-5,-4,-2,1,5,4,2,-1];
 
     function makeJointFrame(outfit,weapon,row,kind,i) {
       const canvas=document.createElement('canvas');
@@ -15139,12 +15199,13 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       const drawing=kind==='bow';
       const attack=['attack','heavy','special','cast'].includes(kind);
       const support=kind==='support'||kind==='victory';
-      const lean=kind==='dodge'?3:kind==='hurt'?-3:attack?attackShoulders[i]:drawing?(i<4?-1:1):0;
-      const lift=kind==='dodge'?3:kind==='idle'?poseBreath[i]:attack&&i===4?-1:0;
+      const stride=kind==='stride',swing=stride?strideArms[i]:0;
+      const lean=kind==='dodge'?3:kind==='hurt'?-3:attack?attackShoulders[i]:drawing?(i<4?-1:1):stride?2:0;
+      const lift=kind==='dodge'?3:kind==='idle'?poseBreath[i]:attack&&i===4?-1:stride&&i%4===2?-2:0;
       const center=32+lean*dir, chest=36+lift;
-      const arms=attack?attackHands[i]:drawing?bowHands[i]:support?[6,-10]:kind==='block'?[6,-2]:kind==='hurt'?[-5,5]:[1,i<4?8:7];
+      const arms=attack?attackHands[i]:drawing?bowHands[i]:support?[6,-10]:kind==='block'?[6,-2]:kind==='hurt'?[-5,5]:[1+swing,i<4?8:7];
       const handX=center+arms[0]*dir,handY=chest+arms[1];
-      const otherX=drawing?center+(i<4?-7:-2)*dir:support?center-8*dir:center-7*dir;
+      const otherX=drawing?center+(i<4?-7:-2)*dir:support?center-8*dir:center-(7+swing)*dir;
       const otherY=drawing?chest+(i<4?0:4):support?chest-5:chest+10;
       const centerOffset=side?2:5;
       const imageX=row*64;
@@ -15155,14 +15216,20 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       }
 
       // Coat, knees and boots are drawn separately so the stance can settle on the ground.
-      const clothTail=lean+((kind==='idle'&&i>3)?1:0);
+      const clothTail=lean+((kind==='idle'&&i>3)?1:0)-Math.round(swing*.68);
       pixelPolygon(ctx,outline,[[center-8,chest-3],[center+8,chest-3],[41-clothTail*dir,53],[37-clothTail*dir,56],[31,52],[22-clothTail*dir,56],[21-clothTail*dir,50]]);
       pixelPolygon(ctx,shadow,[[center-7,chest-2],[center+6,chest-2],[39-clothTail*dir,52],[36-clothTail*dir,54],[30,49],[23-clothTail*dir,54]]);
       pixelLine(ctx,trim,23-clothTail*dir,53,30,49,1);
       const step=kind==='dodge'?3:attack&&i===4?2:0;
-      cut(24,49,8,12,24-step*dir,49);
-      cut(32,49,8,12,32+step*dir,49-Math.max(0,lift));
-      if (side) cut(23,49,16,12,23+step*dir,49);
+      if (stride) {
+        const [left,right,liftLeft,liftRight]=strideBoots[i];
+        cut(24,49,8,12,24+left*dir,49-liftLeft);
+        cut(32,49,8,12,32+right*dir,49-liftRight);
+      } else {
+        cut(24,49,8,12,24-step*dir,49);
+        cut(32,49,8,12,32+step*dir,49-Math.max(0,lift));
+        if (side) cut(23,49,16,12,23+step*dir,49);
+      }
 
       const drawArm=(sx,sy,hx,hy,far=false)=>{
         const ex=Math.round((sx+hx)/2+(far?-2:2)*dir);
@@ -15179,7 +15246,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       if (back) cut(24,34,16,17,center-8,34+lift);
       cut(16,6,32,26,16+lean*dir,6+lift);
       if (outfit==='agnes') {
-        const hair=i%4===2?1:0;
+        const hair=stride?Math.round(swing/3):i%4===2?1:0;
         cut(row===1?35:18,28,6,9,(row===1?35:18)+lean*dir-hair*dir,28+lift);
       }
       if (!back && kind==='idle' && i===6 && !side)
@@ -16138,6 +16205,621 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       if (!uiSettings.enableGamepad||!navigator.getGamepads||!document.hasFocus()) {readGamepad(null);return;}
       const pad=Array.from(navigator.getGamepads()).find(Boolean);
       readGamepad(pad);
+    }
+    // Original Chronos art. These are color ramps for lit, half-lit and occluded surfaces.
+    const fidelityGround = {
+      spring:['#5a8050','#5c8251','#648950','#476e4a'],summer:['#668a46','#759747','#719049','#507849'],
+      fall:['#8b814d','#a39057','#997f4b','#695f46'],winter:['#9db9ba','#b6c8c5','#a9c1c5','#6b94a1'],
+      forest:['#3a6250','#3d6553','#406950','#284e47'],court:['#6b8769','#789673','#718e70','#536f61'],
+      farm:['#778747','#819250','#819851','#546d42'],cemetery:['#545363','#5b586a','#665c70','#403c52'],
+      haunted:['#405165','#414f61','#4a5a69','#34394c'],swamp:['#41685d','#476b59','#507463','#34564e'],
+      ruin:['#6c7763','#78806b','#828b71','#575d52'],snow:['#a7bbd0','#bccdda','#c3d1da','#6f95b2'],
+      ash:['#684858','#704b59','#7e5260','#493744'],cave:['#424a64','#4b506e','#4f5675','#333a53'],
+      path:['#ae8e66','#b9976b','#b59365','#876a56'],plaza:['#a49785','#b0a391','#baaa95','#7c726b'],
+      bank:['#9b946b','#b0a473','#a6a26f','#5d795b'],glen:['#315a42','#3b6848','#406a47','#204c40'],
+      ridge:['#a4bbcf','#bdd1e1','#a9c5d7','#7596b5'],edge:['#344b4a','#354947','#3c514d','#293b3e']
+    };
+    const foliagePalettes={
+      spring:['#173b39','#25524a','#326848','#4b8152','#6d9c60','#96ad64','#bbc486'],
+      summer:['#203f39','#305646','#476a42','#5b824a','#819350','#a9aa5e','#c6bd83'],
+      fall:['#4b3740','#69443a','#895537','#ab6a3b','#c5894c','#d7a961','#e5c581'],
+      winter:['#284553','#40596a','#577987','#7294a0','#a2b9ba','#bbcbd1','#dee1d5'],
+      pine:['#203d45','#2b5057','#3b6266','#537c7b','#74968a','#91a99d','#bcc5ac'],
+      dark:['#203845','#294752','#365866','#4b6e76','#6b8b84','#88a298','#bbc6a4'],
+      blossom:['#3d414a','#4d515c','#6f576b','#916c83','#b68296','#d6a3ae','#e9c3b3']
+    };
+    const fidelityGrass = new Set(['spring','summer','fall','forest','court','farm','swamp','ruin','glen']);
+    const fidelityWater=[
+      ['#1d4558','#204b60','#23516c','#366e83'],
+      ['#2e6671','#356e77','#3d7e80','#619591'],
+      ['#668d7c','#749584','#899c86','#a1b497']
+    ];
+    const harborFidelityWater=[
+      ['#174158','#1d4c65','#225772','#397d91'],
+      ['#2e7785','#36838c','#439195','#73a4a0'],
+      ['#539f98','#66ac9c','#78b6aa','#a2c6ab']
+    ];
+
+    function paintFidelityGround(ctx,kind,tx,tz,x,y,random) {
+      if (kind==='path') {
+        const ox=3+(random>>>6)%10,oy=3+(random>>>10)%10;
+        pixelRect(ctx,'#80695580',x+ox,y+oy,3,2);
+        pixelRect(ctx,'#d6b985ba',x+ox,y+oy-1,3,1);
+        if (random%3===0) pixelRect(ctx,'#866e5b66',x+2,y+13,5,1);
+        return;
+      }
+      if (!fidelityGrass.has(kind) || random%8>2) return;
+      // Grass clusters use a correlated seed, so the field reads as small meadows rather than tile noise.
+      const field=seededPixel(Math.floor(tx/3),Math.floor(tz/3),77);
+      const sx=(random>>>6)%10+3,sy=(random>>>12)%9+4;
+      const tone=fidelityGround[kind][3];
+      pixelRect(ctx,tone,x+sx-2,y+sy,5,1);
+      pixelRect(ctx,tone,x+sx,y+sy-2,1,3);
+      pixelRect(ctx,tone,x+sx+2,y+sy-1,1,2);
+      if (field%4===0) {
+        pixelRect(ctx,kind==='fall'?'#d3a563':'#b3b97e',x+sx,y+sy-3,1,1);
+        pixelRect(ctx,kind==='glen'?'#e1bda8':'#e1cf9d',x+sx+4,y+sy-1,1,1);
+      }
+    }
+
+    function makeFidelityTree(family,variant) {
+      const canvas=document.createElement('canvas');
+      canvas.width=112;canvas.height=118;
+      const ctx=canvas.getContext('2d');
+      const colors=foliagePalettes[family];
+      let seed=649183+variant*24841+Object.keys(foliagePalettes).indexOf(family)*34579;
+      const random=()=> (seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
+      const pine=family==='pine'||family==='winter';
+      const X=55,base=109,lean=variant%2?-7:7;
+      const bark=family==='winter'?['#364653','#53646a','#899790']:['#303936','#504a3b','#756249'];
+      const branch=(pts,depth)=>{
+        for(let i=1;i<pts.length;i++){
+          const [x,y]=pts[i-1],[nx,ny]=pts[i];
+          pixelLine(ctx,bark[0],x-depth/2,y,nx-depth/2,ny,depth);
+          pixelLine(ctx,bark[1],x-depth/2+1,y,nx-depth/2+1,ny,Math.max(1,depth-3));
+          pixelLine(ctx,bark[2],x-depth/2+1,y,nx-depth/2+1,ny,1);
+        }
+      };
+      branch([[X,base],[X-3,86],[X+lean,58],[X+lean-2,37]],9);
+      branch([[X-2,base-1],[X-10,base+3],[X-20,base+4]],4);
+      branch([[X+2,base-2],[X+10,base-2],[X+17,base+2]],4);
+      branch([[X-2,83],[X-12,64],[X-27,51]],5);
+      branch([[X+2,74],[X+16,64],[X+31,51]],5);
+      const crowns=pine
+        ? [[55,72,30,16],[55,56,25,17],[55,41,21,16],[55,27,15,15],[55,13,8,11]]
+        : [[31,62,20,18],[74,62,25,21],[53,67,28,17],[18,47,16,17],[42,40,22,24],[70,42,22,23],[88,49,17,17],[30,28,15,16],[55,22,23,20],[70,20,17,14]];
+      // Model each tuft with a jagged silhouette and nested shaded planes.
+      const tuft=(cx,cy,rx,ry,tone)=>{
+        const points=[];
+        for(let i=0;i<16;i++){
+          const angle=i*Math.PI/8,scale=.82+random()*.26;
+          points.push([Math.round(cx+Math.cos(angle)*rx*scale),Math.round(cy+Math.sin(angle)*ry*scale)]);
+        }
+        pixelPolygon(ctx,tone,points);
+      };
+      for (const [ox,oy,rx,ry] of crowns) {
+        const cx=ox+Math.round((random()-.5)*9)+lean/3;
+        const cy=oy+Math.round((random()-.5)*8);
+        tuft(cx,cy,rx+1,ry+1,colors[0]);
+        tuft(cx-1,cy-2,rx-1,ry-1,colors[1]);
+        tuft(cx-4,cy-5,rx*.83,ry*.77,colors[2]);
+        tuft(cx-5,cy-7,rx*.66,ry*.52,colors[3]);
+        for (let i=0;i<17;i++) {
+          const angle=random()*Math.PI*2, r=Math.sqrt(random())*.82;
+          const dx=Math.cos(angle)*rx*r,dy=Math.sin(angle)*ry*r;
+          const inset=(dy<-ry*.16&&dx<rx*.18);
+          const w=2+Math.floor(random()*5), h=1+Math.floor(random()*3);
+          const tx=cx+dx-w/2,ty=cy+dy-h/2;
+          pixelRect(ctx,colors[inset?4:2],tx,ty,w,h);
+          if (inset && i%2===0) pixelRect(ctx,colors[i%6?5:6],tx+1,ty-1,Math.max(1,w-2),1);
+        }
+      }
+      return canvas;
+    }
+
+    function fidelityTreeArt(painter,tree,season) {
+      const seed=seededPixel(Math.floor(tree.x),Math.floor(tree.z),73);
+      const family=tree.style==='pine'?(season===3?'winter':'pine'):tree.style==='dark'?'dark':
+        season===0&&tree.z>26&&seed%5===0?'blossom':['spring','summer','fall','winter'][season];
+      const variant=seed%4,key='fidelity/'+family+'/'+variant;
+      if (!painter.treeArt.has(key)) painter.treeArt.set(key,makeFidelityTree(family,variant));
+      return painter.treeArt.get(key);
+    }
+
+    function drawFidelityTree(painter,tree,x,y,season,time) {
+      const art=fidelityTreeArt(painter,tree,season), ctx=painter.ctx;
+      const scale=Math.max(.48,tree.size*.74),step=uiSettings.environment&&!reducedMotion;
+      const phase=time*(.82+(tree.x*tree.x%5)*.14)+tree.z*.3;
+      const sway=step?Math.round(Math.sin(phase)*(weatherState==='Brisa do Vale'?3:1.8)):0;
+      const left=Math.round(x-55*scale), top=Math.round(y-109*scale);
+      ctx.drawImage(art,0,80,112,38,left,top+Math.round(80*scale),Math.round(112*scale),Math.round(38*scale));
+      ctx.drawImage(art,0,0,112,80,left+sway,top,Math.round(112*scale),Math.round(80*scale));
+    }
+
+    function paintFidelityRoof(ctx,left,top,w,depth,house,season) {
+      const [mid,light,dark,edge]=roofPalettes[house.id]||['#82634b','#af8b5b','#5b4b46','#423a38'];
+      const gable=house.prop==='keep'||house.prop==='chapel'||house.prop==='books';
+      const state=seededPixel(Math.floor(house.x),Math.floor(house.z),162);
+      const ridge=Math.round(w*(gable?.43:.54));
+      const y0=Math.round(top-12), y1=Math.round(top+depth-22);
+      const yPeak=y0-(gable?11:6),x=Math.round(left),height=y1-yPeak;
+      if (height<12) return;
+      const span=(y)=>{
+        const f=Math.min(1,(y-yPeak)/Math.max(1,y0-yPeak+7));
+        return [Math.floor(x+ridge-(ridge+5)*f),Math.ceil(x+ridge+(w-ridge+6)*f)];
+      };
+      for(let y=yPeak;y<y1;y++){
+        const [a,b]=span(y);
+        pixelRect(ctx,edge,a,y,b-a,1);
+        if (b-a<5 || y===y1-1) continue;
+        const seam=x+ridge+Math.round((y-yPeak)*.12);
+        const shadeStart=Math.min(b-2,seam);
+        pixelRect(ctx,mid,a+2,y,shadeStart-a-2,1);
+        if (b>shadeStart) pixelRect(ctx,dark,shadeStart,y,b-shadeStart-1,1);
+        if((y-yPeak)%4===0){
+          const row=(y-yPeak)>>2;
+          for (let xx=a+3+row%2;xx<b-3;xx+=7){
+            const tile=seededPixel(xx-x,row,state%120);
+            const tone=season===3&&tile%11<3?'#c3d4d3':xx<seam&&tile%11<7?light:mid;
+            pixelRect(ctx,tone,xx,y,Math.min(4,b-xx-2),1);
+          }
+        }
+      }
+      pixelLine(ctx,light,x+ridge,yPeak,x+ridge+Math.round(height*.12),y1-4);
+      pixelRect(ctx,edge,x-6,y1,w+12,3);
+      pixelRect(ctx,dark,x-5,y1+1,w+10,1);
+      const chimneyX=x+Math.round(w*.72);
+      pixelRect(ctx,'#4c4a46',chimneyX,y0-3,11,18);
+      pixelRect(ctx,'#837666',chimneyX,y0-2,6,16);
+      pixelRect(ctx,'#a39273',chimneyX-1,y0-4,13,3);
+      pixelRect(ctx,'#393a38',chimneyX+2,y0-4,7,1);
+    }
+
+    function paintFidelityFacade(ctx,left,top,width,depth,house,night) {
+      const floor=top+depth,half=left+width/2;
+      const stone=house.prop==='keep'||house.prop==='chapel'||house.id==='h_blacksmith';
+      if(stone) {
+        for(let j=0;j<2;j++) for(let i=4+j*4;i<width-8;i+=12){
+          if(Math.abs(left+i-half)<15 || (j===0 && (i<24 || i>width-25))) continue;
+          const y=floor-8-j*7;
+          pixelRect(ctx,'#8e786b',left+i,y,8,3);
+          pixelRect(ctx,'#c4b494',left+i,y-1,7,1);
+        }
+      } else {
+        for (const offset of [4,width-8]){
+          pixelRect(ctx,'#59473e',left+offset,floor-20,3,16);
+          pixelRect(ctx,'#92795a',left+offset+1,floor-20,1,13);
+        }
+        pixelRect(ctx,'#5d5047',left+2,floor-5,width-4,2);
+        for (const x of [left+8,left+width-23]){
+          pixelRect(ctx,'#654939',x-1,floor-4,17,3);
+          pixelRect(ctx,'#3e694c',x+1,floor-6,13,3);
+          for(let j=0;j<4;j++) pixelRect(ctx,j%2?'#c88892':'#e4b47c',x+2+j*3,floor-7-j%2,2,2);
+          if(night) pixelRect(ctx,'#ffffbf',x+4,floor-13,3,1);
+        }
+      }
+    }
+
+    function paintFidelityPlants(painter,add,time,preview) {
+      const ctx=painter.ctx;
+      const hero=player.pos;
+      const firstX=Math.floor(painter.left/tilePixels/3),lastX=Math.ceil((painter.left+painter.width)/tilePixels/3);
+      const firstZ=Math.floor(painter.top/tilePixels/3),lastZ=Math.ceil((painter.top+painter.height)/tilePixels/3);
+      for(let bz=firstZ;bz<=lastZ;bz++) for(let bx=firstX;bx<=lastX;bx++){
+        const key=bx+'/'+bz+'/'+painter.groundSeason;
+        if(!painter.plantSites.has(key)){
+          painter.plantSites.set(key,fidelityPlantSite(bx,bz,painter.groundSeason));
+          if(painter.plantSites.size>640) painter.plantSites.delete(painter.plantSites.keys().next().value);
+        }
+        const site=painter.plantSites.get(key);
+        if(!site) continue;
+        const {x,z,seed,isBank}=site;
+        const art=fidelityTuft(painter,seed,isBank);
+        add(x,z,(px,py)=>{
+          const lean=!preview&&Math.abs(hero.x-x)<1.3&&Math.abs(hero.z-z)<1.1?2:0;
+          const wind=uiSettings.environment&&!reducedMotion?Math.round(Math.sin(time*1.8+seed%93)*1.5):0;
+          ctx.drawImage(art,0,14,28,6,px-14,py-4,28,6);
+          ctx.drawImage(art,0,0,28,14,px-14+lean+wind,py-18,28,14);
+        },14);
+      }
+    }
+
+    function paintFidelityShore(ctx,world,cx,cz) {
+      const left=cx*chunkPixels,top=cz*chunkPixels,lo=top/tilePixels,hi=lo+tilesPerChunk;
+      if(lo>29.5||hi<10.5) return;
+      const stone=['#756b61','#888372','#9b9680','#676964'];
+      const moss=['#63805a','#7b9365','#9a9f70','#57765e'];
+      for(let lx=0;lx<chunkPixels;lx+=2) {
+        const wx=(left+lx+1)/tilePixels,wz=world.getRiverZ(wx);
+        const half=riverCrossSection(wx), grain=seededPixel((left+lx)>>1,39,39);
+        if(half<.15||world.isBridgeAt(wx,wz)) continue;
+        const scarp=10+Math.sin(wx*.46)*4+Math.cos(wx*.91)*3;
+        const bank=Math.round((wz-half)*tilePixels)-top;
+        if(bank>-25&&bank<chunkPixels+17){
+          pixelRect(ctx, '#3d695d',lx,bank-Math.round(scarp)-4,2,Math.round(scarp)+5);
+          pixelRect(ctx, moss[grain%4],lx,bank-Math.round(scarp)-2,2,4+(grain>>>8)%4);
+          pixelRect(ctx, stone[(Math.floor((left+lx)/9)+grain%2)%4],lx,bank-Math.round(scarp)+3,2,Math.round(scarp)+1);
+          pixelRect(ctx, '#455e5a',lx,bank,2,2);
+          if(grain%7<4) pixelRect(ctx,'#a0c8b486',lx,bank+2,2,1);
+        }
+        const lip=Math.round((wz+half)*tilePixels)-top;
+        if(lip>-12&&lip<chunkPixels+8) {
+          pixelRect(ctx,'#548883',lx,lip-2,2,3);
+          pixelRect(ctx,'#a7aa82',lx,lip+1,2,2+grain%5);
+          if(grain%7===0) pixelRect(ctx,'#d4c39b',lx,lip+2+grain%5,2,2);
+        }
+      }
+      for(let lx=8;lx<chunkPixels;lx+=13) {
+        const wx=(left+lx)/tilePixels,wz=world.getRiverZ(wx),half=riverCrossSection(wx);
+        const seed=seededPixel(Math.round(wx*6),19,57);
+        if(half<.5||world.isBridgeAt(wx,wz)||seed%7>3) continue;
+        const y=Math.round((wz-half)*tilePixels)-top;
+        if(y< -12||y>=chunkPixels||lx>=chunkPixels-8) continue;
+        const r=4+seed%5;
+        pixelPolygon(ctx,'#455d59',[[lx-r,y],[lx-r+2,y-4],[lx+1,y-6],[lx+6,y-3],[lx+r,y+2],[lx+2,y+4],[lx-r,y+2]]);
+        pixelRect(ctx,'#9ca08b',lx-r+2,y-3,r+3,2);
+        pixelRect(ctx,'#6d876c',lx-r+3,y-4,4,2);
+      }
+    }
+
+    function fidelityPlantSite(bx,bz,season){
+      const seed=seededPixel(bx,bz,81);
+      if(seed%5>1) return null;
+      const x=bx*3+.2+(seed%17)*.15,z=bz*3+.1+((seed>>>7)%17)*.14;
+      const kind=groundAt(world,x,z,season);
+      if((!fidelityGrass.has(kind)&&kind!=='bank')||world.isPointBlocked(x,z,.15)) return null;
+      return {x,z,seed,isBank:kind==='bank'};
+    }
+
+    function fidelityTuft(painter,seed,isBank) {
+      const id='tuft/'+seed%16+'/'+isBank;
+      if(painter.treeArt.has(id)) return painter.treeArt.get(id);
+      const canvas=document.createElement('canvas');canvas.width=28;canvas.height=20;
+      const ctx=canvas.getContext('2d'), leaf=isBank?'#93aa74':'#8a9e63';
+      for(let i=-2;i<=2;i++){
+        const height=(isBank?10:5)+((seed>>(i+3))&3);
+        const base=14+i*3,tip=base+i;
+        pixelLine(ctx,'#35574a',base,18,tip,18-height,2);
+        pixelLine(ctx,leaf,base,16,tip,18-height);
+        if(isBank) pixelRect(ctx,'#8b684e',tip,15-height,2,4);
+        else if ((seed>>>(i+3))%3===0) {
+          pixelRect(ctx,'#ca9294',tip-1,16-height,3,2);
+          pixelRect(ctx,'#f4d7a9',tip,15-height,1,1);
+        }
+      }
+      painter.treeArt.set(id,canvas);
+      return canvas;
+    }
+
+    function makeRiverWheel(frame) {
+      const art=document.createElement('canvas');
+      art.width=64;art.height=63;
+      const ctx=art.getContext('2d'),x=32,y=28,r=20;
+      pixelEllipse(ctx,'#182b36a0',x,51,25,6);
+      pixelEllipse(ctx,'#382d30',x,y,r,r);
+      pixelEllipse(ctx,'#8a6044',x-1,y-1,r-2,r-2);
+      pixelEllipse(ctx,'#af8155',x-1,y-1,r-3,r-3);
+      pixelEllipse(ctx,'#557773',x,y,r-6,r-6);
+      pixelEllipse(ctx,'#416866',x+1,y+1,r-7,r-7);
+      for(let j=0;j<8;j++){
+        const angle=j*Math.PI/4+frame*Math.PI/96;
+        const cos=Math.cos(angle),sin=Math.sin(angle);
+        const px=Math.round(x+cos*(r+1)),py=Math.round(y+sin*(r+1));
+        pixelLine(ctx,'#563d37',x,y,px,py,3);
+        pixelLine(ctx,'#c49b6e',x-1,y-1,px-1,py-1);
+        pixelLine(ctx,'#4c3936',px+sin*2,py-cos*2,px-sin*3,py+cos*3,3);
+        pixelRect(ctx,'#e0be83',px,py,2,2);
+      }
+      pixelEllipse(ctx,'#493635',x,y,6,6);
+      pixelEllipse(ctx,'#b28b67',x-1,y-1,4,4);
+      pixelRect(ctx,'#e2bc84',x-1,y-2,2,2);
+      pixelRect(ctx,'#b1c9b3a0',14,50,8,1);
+      pixelRect(ctx,'#e3d7b0a0',37,54,9,1);
+      return art;
+    }
+
+    function addFidelityWaterwheel(painter,add,time) {
+      add(18.6,25.9,(x,y)=>{
+        const frame=uiSettings.environment&&!reducedMotion?Math.floor(time*10)%24:0;
+        const key='riverWheel/'+frame;
+        const art=harborCanvas(painter,key,()=>makeRiverWheel(frame));
+        const c=painter.ctx;
+        pixelLine(c,'#403b37',x-38,y-11,x-1,y-11,9);
+        pixelLine(c,'#91694d',x-36,y-11,x,y-11,4);
+        pixelRect(c,'#75543e',x-33,y-12,4,20);
+        pixelRect(c,'#ad8761',x-33,y-11,1,17);
+        c.drawImage(art,x-32,y-40);
+        if (uiSettings.environment&&!reducedMotion){
+          c.globalAlpha=.6;
+          c.fillStyle='#b8d2b6';
+          c.beginPath();
+          for(let i=0;i<5;i++){
+            const seed=seededPixel(i,15,62);
+            const age=(time*.8+i*.212)%1;
+            c.rect(Math.round(x-9+seed%20+age*20),Math.round(y+10+age*10),3+Math.floor(age*6),1);
+          }
+          c.fill();c.globalAlpha=1;
+        }
+      },60);
+    }
+
+    function makeFidelityBridge() {
+      const art=document.createElement('canvas');art.width=118;art.height=153;
+      const ctx=art.getContext('2d');
+      const stone=['#8d8175','#a89b80','#b9aa8c','#988f80','#b5ab96'];
+      pixelRect(ctx,'#23394171',9,5,109,146);
+      pixelRect(ctx,'#635e5d',4,3,107,144);
+      for(let y=4;y<146;y+=8){
+        for(let x=6-7*(y%16<8);x<109;x+=13){
+          const h=seededPixel(x,y,41);
+          const a=Math.max(6,x), b=Math.min(109,x+12);
+          if(b<=a) continue;
+          pixelRect(ctx,stone[h%stone.length],a,y,b-a,7);
+          pixelRect(ctx,'#e0c9a980',a,y,b-a,1);
+          if(h%3===0) pixelRect(ctx,'#8e8d71',a+1,y+5,Math.min(4,b-a-1),1);
+        }
+      }
+      for(const side of [4,104]) {
+        pixelRect(ctx,'#5d5756',side,2,7,146);
+        pixelRect(ctx,'#c2b698',side,1,6,143);
+        pixelRect(ctx,'#998774',side+4,2,2,143);
+        for(let y=7;y<147;y+=19){
+          pixelRect(ctx,'#6d6767',side-3,y,11,9);
+          pixelRect(ctx,'#b5ab90',side-3,y,11,6);
+          pixelRect(ctx,'#e8d5b1',side-2,y,9,2);
+          pixelRect(ctx,'#7f7667',side+5,y+2,3,4);
+        }
+      }
+      return art;
+    }
+
+    function paintFidelityLakeBank(ctx,cx,cz) {
+      const left=cx*tilesPerChunk,top=cz*tilesPerChunk;
+      if (left>=48 || left+tilesPerChunk<22 || top>=59 || top+tilesPerChunk<37) return;
+      for(let y=0;y<chunkPixels;y+=2) for(let x=0;x<chunkPixels;x+=2) {
+        const wx=left+(x+1)/tilePixels,wz=top+(y+1)/tilePixels;
+        const relief=lakeRelief(wx,wz);
+        if (relief<.89||relief>1.14) continue;
+        const seed=seededPixel(Math.floor(wx*13),Math.floor(wz*9),114);
+        const coast=Math.abs(Math.sin(wx*1.7+wz*.53))*.04;
+        const palette=relief<.98-coast?['#41918e','#418686','#68a19b']:
+          relief<1.04+coast?['#94afa1','#80a397','#9aa88b']:['#aaa375','#a59d78','#8e9a72'];
+        pixelRect(ctx,palette[seed%3],x,y,2,2);
+        if(seed%29===0)pixelRect(ctx,'#c7c9a5',x,y,2,1);
+      }
+    }
+    const fidelitySun={
+      x:.6,z:.25,length:20,alpha:.25,low:0,
+      tone:'#edd7a0',color:'#f8d790'
+    };
+    const fidelityLocalLights=[
+      [-11,31.5,'#ffd184',78], [21.3,28.9,'#89eac8',43], [35,40.4,'#b4dfb8',50],
+      [-19.7,54.1,'#ffbb65',54], [132,-19,'#a4c3fa',75], [10,-74,'#caabf4',56],
+      [65,48,'#ffd993',68]
+    ];
+
+    function sampleFidelitySun(hour,preview) {
+      const h=preview?8.3:hour,azimuth=Math.max(-1,Math.min(1,(h-12.25)/6.25));
+      fidelitySun.x=azimuth;
+      fidelitySun.z=.28+Math.abs(azimuth)*.13;
+      fidelitySun.length=16+Math.abs(azimuth)*42;
+      fidelitySun.alpha=.18+(preview?1:daylight)*.25;
+      fidelitySun.low=Math.max(0,1-Math.abs(h-(h<12?6.7:17.8))/3.3);
+      fidelitySun.tone=h>18.7||h<5.5?'#112248':h>15||h<8?'#e4aa74':'#e8d39a';
+      fidelitySun.color=h>12?'#ffcb8d':'#f5e0a4';
+    }
+
+    function actorShadowVisible(entry) {
+      return combatEffectTier<2&&(uiSettings.shadows===2 || entry===player||entry===partyCompanion||entry.boss);
+    }
+
+    function fidelityShadow(ctx,x,y,w,h,kind) {
+      if (!uiSettings.shadows) return;
+      const {x:angle,z,length,alpha}=fidelitySun;
+      const d=length*h/73,k=kind==='tree'?.85:1;
+      const tx=x+angle*d,tz=y+z*d;
+      ctx.save();
+      ctx.globalAlpha=alpha*(kind==='actor'?.72:1);
+      ctx.fillStyle='#253e44';
+      ctx.beginPath();
+      if(kind==='house'){
+        ctx.moveTo(Math.round(x-w/2),Math.round(y));ctx.lineTo(Math.round(x+w/2),Math.round(y));
+        ctx.lineTo(Math.round(tx+w*.59),Math.round(tz+3));ctx.lineTo(Math.round(tx-w*.54),Math.round(tz+3));
+      }
+      else{
+        const a=w*.26,b=w*.53,c=w*.39;
+        ctx.moveTo(Math.round(x-a),Math.round(y));ctx.lineTo(Math.round(x+a),Math.round(y));
+        ctx.lineTo(Math.round(tx+b),Math.round(tz-4*k));ctx.lineTo(Math.round(tx+c),Math.round(tz+2*k));
+        ctx.lineTo(Math.round(tx-c),Math.round(tz+3*k));ctx.lineTo(Math.round(tx-b),Math.round(tz-1*k));
+      }
+      ctx.closePath();ctx.fill();ctx.restore();
+    }
+
+    function paintFidelityGroundShadows(painter,world,preview) {
+      if(!uiSettings.shadows) return;
+      const ctx=painter.ctx;
+      for (const tree of world.trees) if(painter.visible(tree.x,tree.z,45))
+        fidelityShadow(ctx,Math.round(tree.x*tilePixels-painter.left),Math.round(tree.z*tilePixels-painter.top),34*tree.size,72*tree.size,'tree');
+      for (const h of world.houses) if(painter.visible(h.x,h.z,105)&&
+        (preview || player.pos.x<=h.minX||player.pos.x>=h.maxX||player.pos.z<=h.minZ||player.pos.z>=h.maxZ))
+        fidelityShadow(ctx,h.x*tilePixels-painter.left,h.maxZ*tilePixels-painter.top,h.w*tilePixels,84,'house');
+    }
+
+    // Water contour uses the original navigable geometry. The main river clip uses vertical strips
+    // and the irregular lake is traced once at half-tile resolution.
+    let fidelityLakeEdges;
+    function fidelityWaterMask(painter,world) {
+      const {left,top,width,height}=painter;
+      const prior=painter.waterMask;
+      if(prior&&prior.left===left&&prior.top===top&&prior.width===width&&prior.height===height&&prior.crystal===world.invisibleIslandUnlocked)
+        return prior.path;
+      const path=new Path2D();
+      const minX=Math.max(-150,Math.floor(left/tilePixels)),maxX=Math.min(150,Math.ceil((left+width)/tilePixels));
+      if (top/tilePixels<29.1 && (top+height)/tilePixels>11) {
+        for(let wx=minX;wx<maxX;wx+=.5){
+          const mid=wx+.25,center=world.getRiverZ(mid),half=riverCrossSection(mid);
+          if(half>0&&!world.isBridgeAt(mid,center)&&!world.isCrystalCrossing(mid,center))
+            path.rect(wx*tilePixels-left,Math.round((center-half)*tilePixels-top),8,Math.round(half*tilePixels*2));
+        }
+      }
+      if (painter.visible(35,48,190)) {
+        if (!fidelityLakeEdges) {
+          fidelityLakeEdges=[];
+          for(let z=38;z<58;z+=.25){
+            let start=null,end=null;
+            for(let x=23;x<47;x+=.25) if(lakeRelief(x+.125,z+.125)<1){
+              start??=x;end=x+.25;
+            }
+            if(start!==null) fidelityLakeEdges.push([start,z,end]);
+          }
+        }
+        for(const [a,z,b] of fidelityLakeEdges) path.rect(a*tilePixels-left,z*tilePixels-top,(b-a)*tilePixels,4);
+      }
+      painter.waterMask={left,top,width,height,crystal:world.invisibleIslandUnlocked,path};
+      return path;
+    }
+
+    function paintFidelityWater(painter,world,time,preview) {
+      const {ctx,left,top,width,height}=painter;
+      if (!(top/tilePixels<29.1&&(top+height)/tilePixels>11)&&!painter.visible(35,48,190)) return;
+      const swaying=uiSettings.environment&&!reducedMotion,t=swaying?time:5;
+      const waves=uiSettings.reflections>0&&combatEffectTier<2;
+      ctx.save();
+      ctx.clip(fidelityWaterMask(painter,world));
+      ctx.globalAlpha=.3;
+      const gradient=ctx.createLinearGradient(0,0,width*.65,height);
+      gradient.addColorStop(0,'#97bdab');
+      gradient.addColorStop(.5,'#193e61');
+      gradient.addColorStop(1,'#447c8c');
+      ctx.fillStyle=gradient;
+      ctx.fillRect(0,0,width,height);
+      if (waves && combatEffectTier===0 && uiSettings.reflections===2) {
+        ctx.globalAlpha=.28;
+        for (const tree of world.trees) {
+          if(!painter.visible(tree.x,tree.z,16)) continue;
+          if (!world.isWaterAt(tree.x,tree.z+1.8)&&!world.isWaterAt(tree.x,tree.z+3.2)) continue;
+          const a=fidelityTreeArt(painter,tree,painter.groundSeason), s=tree.size*.69;
+          const x=Math.round(tree.x*tilePixels-left+Math.sin(t*1.3+tree.x)*1.5);
+          const y=Math.round(tree.z*tilePixels-top);
+          ctx.save();ctx.translate(x,y);ctx.scale(1,-.51);
+          ctx.drawImage(a,Math.round(-55*s),Math.round(-109*s),Math.round(112*s),Math.round(118*s));
+          ctx.restore();
+        }
+        for (const h of world.houses) {
+          if ((!world.isWaterAt(h.x,h.maxZ+2.5)&&!world.isWaterAt(h.x,h.maxZ+4.5))||!painter.visible(h.x,h.maxZ,24)) continue;
+          const w=h.w*tilePixels,x=h.x*tilePixels-left,y=h.maxZ*tilePixels-top;
+          ctx.fillStyle=roofPalettes[h.id]?.[2]||'#4e4e60';
+          ctx.fillRect(Math.round(x-w*.45),Math.round(y+4),Math.round(w*.9),18);
+          ctx.fillStyle=roofPalettes[h.id]?.[0]||'#708083';
+          ctx.fillRect(Math.round(x-w*.31),Math.round(y+19),Math.round(w*.62),9);
+        }
+      }
+      const x0=Math.floor(left/24),x1=Math.ceil((left+width)/24),z0=Math.floor(top/9),z1=Math.ceil((top+height)/9);
+      const night=!preview&&daylight<.42;
+      const nearlight=Math.round(width*(.43+fidelitySun.x*.16));
+      if (daylight<.44){
+        const reflection=ctx.createLinearGradient(nearlight-width*.30,0,nearlight+width*.30,0);
+        reflection.addColorStop(0,'#b7c7f000');reflection.addColorStop(.48,'#83b5e275');
+        reflection.addColorStop(.54,'#d6def3b4');reflection.addColorStop(1,'#83b5e200');
+        ctx.globalAlpha=(.44-daylight)*1.28;ctx.fillStyle=reflection;ctx.fillRect(0,0,width,height);
+      }
+      ctx.globalAlpha=night?.45:.62;
+      for (let layer=0;layer<(waves?(combatEffectTier===1?2:3):1);layer++){
+        ctx.fillStyle=[night?'#81aec2':'#77acac',night?'#a7d0e0':'#b0d4bd',night?'#c4d9ef':'#f5d996'][layer];
+        ctx.beginPath();
+        for(let j=z0;j<z1;j++) for(let i=x0;i<x1;i++){
+          const seed=seededPixel(i,j,69+layer);
+          if(seed%(2+layer)!==0) continue;
+          const wy=j*9+(seed>>>15)%7,wx=i*24+seed%23;
+          const wz=wy/tilePixels;
+          if (!((wz>11&&wz<30)||(wz>38&&wz<58))) continue;
+          const dx=Math.floor(t*(layer+1)*5+(seed>>>6)%17)%22;
+          const x=wx-left+dx-10,y=wy-top;
+          if(layer===2 && (Math.abs(x-nearlight)>width*.22||seed%7>3)) continue;
+          const line=4+(seed>>>20)%16;
+          ctx.rect(x,y,line,1);
+          if (layer===1&&seed%4===0) ctx.rect(x+7,y+1,5,1);
+        }
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function paintFidelityAtmosphere(painter,time,preview,interior) {
+      if (!uiSettings.lighting) return;
+      const {ctx,width,height,left,top}=painter;
+      const low=fidelitySun.low;
+      const night=preview?0:Math.max(0,1-daylight);
+      const biome=groundAt(world,(left+width*.5)/tilePixels,(top+height*.5)/tilePixels,painter.groundSeason);
+      const woods=['glen','forest','haunted','swamp'].includes(biome);
+      ctx.save();
+      ctx.globalCompositeOperation='multiply';
+      ctx.globalAlpha=night*(biome==='water'?.48:.61);
+      ctx.fillStyle='#6885b4';
+      ctx.fillRect(0,0,width,height);
+      ctx.globalCompositeOperation='source-over';
+      ctx.globalAlpha=night*.27+low*.06;
+      ctx.fillStyle=fidelitySun.tone;
+      ctx.fillRect(0,0,width,height);
+      if (uiSettings.lighting===2 && low>.28 && night<.58) {
+        const sunSize=Math.round(width*.73);
+        ctx.globalCompositeOperation='screen';
+        ctx.globalAlpha=low*(woods?.45:.66)*(1-night);
+        const lx=Math.round(width*(fidelitySun.x<0?.09:.84));
+        ctx.drawImage(lightStencil(painter,fidelitySun.color),lx-sunSize/2,-height*.52,sunSize,height);
+        ctx.globalCompositeOperation='source-over';
+      }
+      if(uiSettings.lighting===2) {
+        const shade=ctx.createLinearGradient(0,0,width*.7,height);
+        shade.addColorStop(0,woods?'#a4be8056':'#ffdb9c6e');
+        shade.addColorStop(.38,'#00000000');
+        shade.addColorStop(.76,'#00000000');
+        shade.addColorStop(1,'#1728384c');
+        ctx.globalAlpha=.8;
+        ctx.fillStyle=shade;
+        ctx.fillRect(0,0,width,height);
+      }
+      ctx.globalCompositeOperation='screen';
+      if (interior) {
+        ctx.globalAlpha=.32;ctx.fillStyle='#f6d098';
+        const x=Math.round(player.pos.x*tilePixels-left),y=Math.round(player.pos.z*tilePixels-top);
+        ctx.drawImage(lightStencil(painter,'#f2b773'),x-92,y-78,150,103);
+      }
+      const lampStrength=night*.9+(interior?.53:0);
+      if(lampStrength>.08) {
+        for(const [wx,wz,color,r] of fidelityLocalLights) {
+          if(!painter.visible(wx,wz,r)) continue;
+          const x=Math.round(wx*tilePixels-left),y=Math.round(wz*tilePixels-top);
+          const flicker=uiSettings.environment&&!reducedMotion?1+Math.sin(time*4.2+wx)*.08:1;
+          ctx.globalAlpha=Math.min(1,lampStrength*flicker);
+          ctx.drawImage(lightStencil(painter,color),x-r,y-Math.round(r*.62),r*2,Math.round(r*1.45));
+        }
+      }
+      if(uiSettings.lighting===2 && combatEffectTier<2 && (woods||low>.35||interior) && night<.65) {
+        const rayCount=combatEffectTier===0?3:1;
+        for(let i=0;i<rayCount;i++){
+          const spacing=width*.28,parallax=Math.floor(-left*.18)%spacing;
+          const stem=width*.12+i*spacing+parallax,fall=width*.31;
+          const beam=ctx.createLinearGradient(stem,0,stem+fall,height*.82);
+          beam.addColorStop(0,woods?'#f8e8a264':'#fff0b837');
+          beam.addColorStop(.58,'#efdaa726');beam.addColorStop(1,'#dcc9a900');
+          ctx.globalAlpha=(woods?.83:.44)*(1-night);
+          ctx.fillStyle=beam;
+          ctx.beginPath();
+          ctx.moveTo(stem-7,0);ctx.lineTo(stem+12,0);
+          ctx.lineTo(stem+fall+40,height*.84);ctx.lineTo(stem+fall-10,height*.84);
+          ctx.fill();
+        }
+      }
+      if (mistAmount>.03&&uiSettings.lighting===2&&!interior) {
+        const band=ctx.createLinearGradient(0,0,0,height*.68);
+        band.addColorStop(0,woods?'#a8c5cc8a':'#a2c5cc69');
+        band.addColorStop(.45,'#87a6b641');
+        band.addColorStop(1,'#8da7b300');
+        ctx.fillStyle=band;ctx.globalAlpha=mistAmount*2;
+        ctx.fillRect(0,0,width,height*.68);
+      }
+      ctx.restore();
     }
   </script>
 </body>

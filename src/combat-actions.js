@@ -1,6 +1,6 @@
     const combatTimeline = {
       nextId:1, active:0, encounter:0, engaged:false, focus:null,
-      visualPause:0, cameraAccent:0, defeats:0
+      visualPause:0, cameraAccent:0, defeats:0, partyInitiator:null
     };
 
     function startCombatAction(actor, kind, duration, marker, resolve) {
@@ -17,6 +17,16 @@
     function touchCombat() {
       combatTimeline.active=2.75;
       combatTimeline.engaged=true;
+    }
+
+    function markPartyInitiator(enemy) {
+      if (duoEnabled) combatTimeline.partyInitiator=enemy;
+    }
+
+    function isPartyEncounterStarted() {
+      const target=combatTimeline.partyInitiator;
+      return Boolean(target&&combatTimeline.engaged&&eligibleBattleTarget(target)&&
+        (target.pos.x-player.pos.x)**2+(target.pos.z-player.pos.z)**2<=13**2);
     }
 
     function stepCombatAction(actor,dt) {
@@ -37,6 +47,7 @@
       combatTimeline.active=0;
       combatTimeline.engaged=false;
       combatTimeline.focus=null;
+      combatTimeline.partyInitiator=null;
       combatTimeline.defeats=0;
       combatTimeline.visualPause=combatTimeline.cameraAccent=0;
       player.action=null;
@@ -66,6 +77,7 @@
       }
       if (combatTimeline.engaged && !combatTimeline.active) {
         combatTimeline.engaged=false;
+        combatTimeline.partyInitiator=null;
         if (combatTimeline.defeats>0) {
           player.victoryPose=.85;
           if (duoEnabled && partyCompanion.hp>0) partyCompanion.victoryPose=.85;

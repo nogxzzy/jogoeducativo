@@ -1,7 +1,7 @@
     const jointAtlas=new Map();
     const combatPoseNames={
       idle:'Em guarda',attack:'Golpe',heavy:'Golpe pesado',special:'Habilidade',cast:'Conjuração',
-      bow:'Arco',support:'Proteção',block:'Defesa',hurt:'Reação',dodge:'Esquiva',victory:'Vitória'
+      bow:'Arco',stride:'Deslocamento',support:'Proteção',block:'Defesa',hurt:'Reação',dodge:'Esquiva',victory:'Vitória'
     };
 
     function combatPose(actor,time) {
@@ -17,6 +17,9 @@
       if (state==='hurt'||state==='dodge') return {kind:state,index:actor.sprite.timer>.13?5:2,facing:actor.facing};
       if (actor.victoryPose>0) return {kind:'victory',index:actor.victoryPose>.35?4:7,facing:actor.facing};
       if (actor.blocking) return {kind:'block',index:3,facing:actor.facing};
+      if (state==='walk'&&combatTimeline.active) {
+        return {kind:'stride',index:Math.floor(actor.sprite.timer*12)%8,facing:actor.facing};
+      }
       if (state==='idle'&&combatTimeline.active) {
         return {kind:'idle',index:reducedMotion?0:Math.floor(time*4+(actor===player?0:3))%8,facing:actor.facing};
       }
@@ -27,6 +30,9 @@
     const attackHands=[[-4,1],[-8,-2],[-13,-4],[-16,-6],[17,-4],[15,2],[8,5],[2,8]];
     const bowHands=[[-2,8],[1,5],[5,1],[9,-1],[11,-1],[12,-2],[9,0],[4,5]];
     const poseBreath=[0,0,-1,-1,-1,-1,0,0];
+    const strideBoots=[[-3,3,0,1],[-2,3,2,0],[0,2,4,0],[2,0,2,0],
+      [3,-3,1,0],[3,-2,0,2],[2,0,0,4],[0,2,0,2]];
+    const strideArms=[-5,-4,-2,1,5,4,2,-1];
 
     function makeJointFrame(outfit,weapon,row,kind,i) {
       const canvas=document.createElement('canvas');
@@ -43,12 +49,13 @@
       const drawing=kind==='bow';
       const attack=['attack','heavy','special','cast'].includes(kind);
       const support=kind==='support'||kind==='victory';
-      const lean=kind==='dodge'?3:kind==='hurt'?-3:attack?attackShoulders[i]:drawing?(i<4?-1:1):0;
-      const lift=kind==='dodge'?3:kind==='idle'?poseBreath[i]:attack&&i===4?-1:0;
+      const stride=kind==='stride',swing=stride?strideArms[i]:0;
+      const lean=kind==='dodge'?3:kind==='hurt'?-3:attack?attackShoulders[i]:drawing?(i<4?-1:1):stride?2:0;
+      const lift=kind==='dodge'?3:kind==='idle'?poseBreath[i]:attack&&i===4?-1:stride&&i%4===2?-2:0;
       const center=32+lean*dir, chest=36+lift;
-      const arms=attack?attackHands[i]:drawing?bowHands[i]:support?[6,-10]:kind==='block'?[6,-2]:kind==='hurt'?[-5,5]:[1,i<4?8:7];
+      const arms=attack?attackHands[i]:drawing?bowHands[i]:support?[6,-10]:kind==='block'?[6,-2]:kind==='hurt'?[-5,5]:[1+swing,i<4?8:7];
       const handX=center+arms[0]*dir,handY=chest+arms[1];
-      const otherX=drawing?center+(i<4?-7:-2)*dir:support?center-8*dir:center-7*dir;
+      const otherX=drawing?center+(i<4?-7:-2)*dir:support?center-8*dir:center-(7+swing)*dir;
       const otherY=drawing?chest+(i<4?0:4):support?chest-5:chest+10;
       const centerOffset=side?2:5;
       const imageX=row*64;
@@ -59,14 +66,20 @@
       }
 
       // Coat, knees and boots are drawn separately so the stance can settle on the ground.
-      const clothTail=lean+((kind==='idle'&&i>3)?1:0);
+      const clothTail=lean+((kind==='idle'&&i>3)?1:0)-Math.round(swing*.68);
       pixelPolygon(ctx,outline,[[center-8,chest-3],[center+8,chest-3],[41-clothTail*dir,53],[37-clothTail*dir,56],[31,52],[22-clothTail*dir,56],[21-clothTail*dir,50]]);
       pixelPolygon(ctx,shadow,[[center-7,chest-2],[center+6,chest-2],[39-clothTail*dir,52],[36-clothTail*dir,54],[30,49],[23-clothTail*dir,54]]);
       pixelLine(ctx,trim,23-clothTail*dir,53,30,49,1);
       const step=kind==='dodge'?3:attack&&i===4?2:0;
-      cut(24,49,8,12,24-step*dir,49);
-      cut(32,49,8,12,32+step*dir,49-Math.max(0,lift));
-      if (side) cut(23,49,16,12,23+step*dir,49);
+      if (stride) {
+        const [left,right,liftLeft,liftRight]=strideBoots[i];
+        cut(24,49,8,12,24+left*dir,49-liftLeft);
+        cut(32,49,8,12,32+right*dir,49-liftRight);
+      } else {
+        cut(24,49,8,12,24-step*dir,49);
+        cut(32,49,8,12,32+step*dir,49-Math.max(0,lift));
+        if (side) cut(23,49,16,12,23+step*dir,49);
+      }
 
       const drawArm=(sx,sy,hx,hy,far=false)=>{
         const ex=Math.round((sx+hx)/2+(far?-2:2)*dir);
@@ -83,7 +96,7 @@
       if (back) cut(24,34,16,17,center-8,34+lift);
       cut(16,6,32,26,16+lean*dir,6+lift);
       if (outfit==='agnes') {
-        const hair=i%4===2?1:0;
+        const hair=stride?Math.round(swing/3):i%4===2?1:0;
         cut(row===1?35:18,28,6,9,(row===1?35:18)+lean*dir-hair*dir,28+lift);
       }
       if (!back && kind==='idle' && i===6 && !side)

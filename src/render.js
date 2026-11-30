@@ -117,7 +117,7 @@
             baseKind = groundAt(world, tx + (dx + 0.5) / 4, tz + (dz + 0.5) / 4, season);
             const subX=tx+(dx+0.5)/4,subZ=tz+(dz+0.5)/4;
             const depth=getBankKind(world,subX,subZ);
-            const palette=depth>=0?waterColors(subX,subZ,depth):groundPalettes[baseKind];
+            const palette=depth>=0?waterColors(subX,subZ,depth):(fidelityGround[baseKind]||groundPalettes[baseKind]);
             pixelRect(ctx,palette[random%3],x+dx*4,y+dz*4,4,4);
             if(depth===2 && seededPixel(tx*4+dx,tz*4+dz,12)%4===0) {
               pixelRect(ctx,'#96cbbb',x+dx*4,y+dz*4+2,3,1);
@@ -128,7 +128,7 @@
       }
 
       const depth=getBankKind(world,tx+0.5,tz+0.5);
-      const colors=depth>=0?waterColors(tx+.5,tz+.5,depth):groundPalettes[kind];
+      const colors=depth>=0?waterColors(tx+.5,tz+.5,depth):(fidelityGround[kind]||groundPalettes[kind]);
       const patch=seededPixel(Math.floor(tx/3),Math.floor(tz/3),11);
       pixelRect(ctx,colors[depth>=0 || kind==='plaza'?random%3:(random%5 ? patch%3 : random%3)],x,y,16,16);
       if (kind === 'plaza') {
@@ -154,6 +154,7 @@
       }
       pixelRect(ctx, colors[3], x + 2 + (random >>> 9) % 10, y + 3 + random % 9, 2, 1);
       paintTerrainDetails(ctx,kind,tx,tz,x,y,random);
+      paintFidelityGround(ctx,kind,tx,tz,x,y,random);
       paintSeasonGround(ctx,kind,tx,tz,x,y,season,random);
     }
 
@@ -205,7 +206,6 @@
 
     function drawHouse(ctx, left, top, width, depth, house, door, interior, night) {
       const R = (...args) => pixelRect(ctx, ...args);
-      const [roof, shine, roofDark, edge] = roofPalettes[house.id] || ['#8b714e','#ac925f','#69563f','#56483a'];
       const floorZ = top + depth;
       const doorW = 19;
       const half = left + width / 2;
@@ -269,35 +269,13 @@
         R('#694c3a', half + 3, wallTop + 5, 1, 16);
         R('#edc573', half + 4, wallTop + 13, 2, 2);
       }
-      const roofTop = top - 8, roofHeight = wallTop - roofTop + 5;
-      R(edge, left - 4, roofTop + 1, width + 8, roofHeight);
-      R(roof, left - 2, roofTop + 3, width + 4, roofHeight - 6);
-      for (let row = 0; row < roofHeight - 8; row += 6) {
-        const y = roofTop + 4 + row;
-        R(roofDark, left - 2, y + 3, width + 4, 2);
-        for (let x = (row / 6 % 2) * 4; x < width - 2; x += 8) {
-          R(shine, left + x, y, Math.min(6, width - x), 1);
-          R(roofDark, left + x - 1, y + 1, 1, 3);
-        }
-      }
-      R(shine, left + 2, roofTop + 1, width - 4, 2);
-      R(edge, left - 6, wallTop + 1, width + 12, 5);
-      R(roofDark, left - 4, wallTop + 1, width + 8, 2);
+      paintFidelityRoof(ctx,left,top,width,depth,house,currentSeasonIdx);
+      paintFidelityFacade(ctx,left,top,width,depth,house,night);
       if(house.prop==='warehouse'){
-        R('#586756',left+3,wallTop+1,width-6,3);
-        R('#6a4d3d',left+3,wallTop+3,4,18);
-        R('#6a4d3d',left+width-7,wallTop+3,4,18);
         R('#715543',half-13,wallTop+1,26,6);
         R('#e3bf81',half-12,wallTop+2,24,3);
         R('#496f64',half-5,wallTop+3,10,1);
-        R('#6baf9a',left+13,roofTop+2,13,5);
-        R('#e1ce95',left+14,roofTop+3,10,1);
       }
-      const chimneyX = left + width * 0.72;
-      R('#5f4b45', chimneyX, roofTop + 7, 11, 14);
-      R('#a17a64', chimneyX + 1, roofTop + 8, 7, 10);
-      R('#6c4f41', chimneyX - 1, roofTop + 5, 13, 4);
-      R('#c2916e', chimneyX, roofTop + 5, 10, 1);
       if (house.prop === 'anvil' || house.prop === 'cauldron' || house.prop === 'bakery') {
         R('#46382f', half - 9, wallTop + 2, 18, 6);
         R('#f2c374', half - 6, wallTop + 4, 12, 2);
@@ -514,6 +492,7 @@
         this.harborArt = new Map();
         this.facadeArt = new Map();
         this.lightArt = new Map();
+        this.plantSites = new Map();
         this.rainRipples = [];
         this.groundSeason = 0;
         this.frame = 0;
@@ -589,8 +568,8 @@
           }
         }
         paintLandscapeGround(this,time);
-        paintWaterPatterns(this,time);
-        paintRiverCurrents(this,time);
+        paintWaterPatterns(this,time,landscapeReady());
+        paintFidelityWater(this,world,time,this.visualPreview);
         paintLivingWater(this,world,time);
         drawHarborGround(this,time);
         paintMarketInlay(this);
@@ -600,6 +579,11 @@
           if (!this.visible(bx, z, 100)) continue;
           const x = Math.round((bx - 3.33) * tilePixels) - this.left;
           const y = Math.round((z - 4.5) * tilePixels) - this.top;
+          if (bx===0) {
+            const masonry=harborCanvas(this,'stoneBridge',makeFidelityBridge);
+            ctx.drawImage(masonry,x-4,y-3);
+            continue;
+          }
           const w = 106, h = 144;
           pixelRect(ctx, '#465b5370', x + 3, y + 3, w + 4, h);
           pixelRect(ctx, '#775842', x, y, w, h);
@@ -677,10 +661,14 @@
           ctx.translate(-this.width/2,-this.height/2);
         }
         const hour = worldClockMinutes / 60;
-        const night = !preview && (hour >= 20 || hour < 5);
+        const night = !preview && (hour >= 19 || hour < 5.65);
+        this.visualPreview=preview;
+        sampleFidelitySun(hour,preview);
+        let indoor=false;
         const queue = [];
         this.drawGround(world, season, time);
         this.drawAmbientWater(uiSettings.environment?time:0);
+        paintFidelityGroundShadows(this,world,preview);
         drawRuinsArena(this);
         if (!preview) drawBattleTelegraphs(this);
         const add = (x, z, draw, pad = 70) => {
@@ -688,11 +676,13 @@
         };
 
         queueHarborDetails(this,add,time);
+        addFidelityWaterwheel(this,add,time);
         drawExpeditionStones(this,add,time);
         if(!preview) {drawEchoPlaces(this,add,time);drawInfinityRestPlaces(this,add,time);}
         queueRuinsBraziers(this,add,time);
         queueLandscape(this,add,time,preview);
         paintPlazaBunting(this,time,add);
+        paintFidelityPlants(this,add,time,preview);
         for (const house of world.houses) {
           const inside = !preview && player.pos.x > house.minX && player.pos.x < house.maxX
             && player.pos.z > house.minZ && player.pos.z < house.maxZ;
@@ -702,10 +692,10 @@
             const left = house.minX * tilePixels - this.left;
             const top = house.minZ * tilePixels - this.top;
             const width = Math.round(house.w * tilePixels);
-            if(!inside) drawBuildingShadow(ctx,left,top,width,Math.round(house.d*tilePixels),preview);
+            if(inside) indoor=true;
             houseFacade(this,house,door,inside,night,left,top,width,Math.round(house.d*tilePixels));
             paintSeasonHouse(ctx,house,left,top,width,Math.round(house.d*tilePixels),season,inside,night,time);
-            if (!inside && house.id !== 'h_abandoned' && uiSettings.environment) drawChimneySmoke(ctx,left+width*0.72+5,top-3,time,(house.x%7+7)/14);
+            if (!inside && house.id !== 'h_abandoned' && uiSettings.environment) drawChimneySmoke(ctx,left+width*0.72+5,top-14,time,(house.x%7+7)/14);
           };
           if (inside) paint();
           else add(house.x, house.maxZ, paint, 135);
@@ -713,25 +703,15 @@
 
         for (const tree of world.trees) {
           add(tree.x, tree.z, (x, y) => {
-            const s=tree.size;
-            drawTreeShadow(this,x,y,s,preview);
             ctx.save();
             if (!preview) {
-              const behind=pos=>pos.z<tree.z&&tree.z-pos.z<2.75&&Math.abs(pos.x-tree.x)<1.55;
-              if (behind(player.pos)||(duoEnabled&&behind(partyCompanion.pos))) ctx.globalAlpha=.48;
+              const behind=pos=>pos.z<tree.z&&tree.z-pos.z<4&&Math.abs(pos.x-tree.x)<1.75;
+              if (behind(player.pos)||(duoEnabled&&behind(partyCompanion.pos))) ctx.globalAlpha=.54;
             }
-            if(renderVibrantTree(this,tree,x,y,season,time)){
-              ctx.restore();
-              return;
+            pixelEllipse(ctx,'#273e4360',x,y,Math.round(15*tree.size),4);
+            if (!(tree.style==='pine'&&season===3&&renderVibrantTree(this,tree,x,y,season,time))) {
+              drawFidelityTree(this,tree,x,y,season,time);
             }
-            const variant=(seededPixel(Math.floor(tree.x),Math.floor(tree.z))&1)===0;
-            const key = `${season}/${tree.style}/${variant}`;
-            if (!this.treeArt.has(key)) this.treeArt.set(key, makeTreeArt(tree.style, season, variant));
-            const art = this.treeArt.get(key);
-            const left = Math.round(x - 35 * s), top = Math.round(y - 60 * s), width = Math.round(70 * s);
-            const sway = uiSettings.environment ? Math.round(Math.sin(time*1.9 + tree.x*0.4) * (weatherState === 'Brisa do Vale' ? 2 : 1)) : 0;
-            ctx.drawImage(art,0,48,70,24,left,top+Math.round(48*s),width,Math.round(24*s));
-            ctx.drawImage(art,0,0,70,48,left+sway,top,width,Math.round(48*s));
             ctx.restore();
           });
         }
@@ -855,7 +835,8 @@
               pixelEllipse(ctx, '#7bbdb18a', x, y + 1, 9, 3);
               pixelEllipse(ctx, '#397c88', x, y, 6, 1);
             } else {
-              pixelEllipse(ctx, '#2b483b69', x, y, entry.boss ? 12 : 8, 3);
+              if (actorShadowVisible(entry)) fidelityShadow(ctx,x,y,entry.boss?19:12,entry.sprite.size*14,'actor');
+              pixelEllipse(ctx, '#23364579', x, y, entry.boss ? 12 : 8, 3);
             }
             const hero=main||entry===partyCompanion;
             const living=(hero || Boolean(entry.social)) && !entry.sprite.spectral;
@@ -914,8 +895,8 @@
 
         if (!preview) { this.drawCombat(); drawBattleArt(this,time); }
         paintHarborBirds(this,time);
-        drawForestShafts(this,time,preview);
-        drawSkyAndLights(this,time,preview);
+        paintFidelityAtmosphere(this,time,preview,indoor);
+        drawSkyAndLights(this,time,preview,true);
         paintIceSky(this,time,preview);
         paintFlyingLife(this,time,preview);
         if (night && world.festivalDecorated) this.drawFireworks(time);

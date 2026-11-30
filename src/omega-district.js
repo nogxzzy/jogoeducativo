@@ -3,7 +3,7 @@
       canvas.width=canvas.height=216;
       const ctx=canvas.getContext('2d');
       const M=108;
-      const palette=['#8e9279','#a0a081','#cfc6a1','#b4ab8d','#a08570'];
+      const palette=['#827e70','#a79e84','#dfcda4','#bcb29e','#837369'];
       for(let y=-106;y<=106;y+=2){
         for(let x=-106;x<=106;x+=2){
           const radius=x*x+y*y;
@@ -12,6 +12,10 @@
           const innerRing=radius>=47*47 && radius<51*51;
           if(innerRing) pixelRect(ctx,palette[1],M+x,M+y,2,2);
           if(radius>52*52 || radius<11*11) continue;
+          const r=Math.sqrt(radius), angle=Math.atan2(y,x);
+          if(r>41&&r<48) pixelRect(ctx,Math.sin(angle*14)>.26?'#617d77':'#85968a',M+x,M+y,2,2);
+          if(r>17&&r<34&&Math.cos(angle*4+(r-25)*.07)>.43)
+            pixelRect(ctx,Math.sin(angle*12)>.65?palette[2]:'#657d75',M+x,M+y,2,2);
           if(Math.abs(x)<8-Math.abs(y)*0.145 || Math.abs(y)<8-Math.abs(x)*0.145) {
             pixelRect(ctx,palette[x+y<0?2:4],M+x,M+y,2,2);
           }
@@ -33,15 +37,16 @@
         drawHouse(ctx,left,top,width,depth,house,door,inside,night);
         return;
       }
-      const key=house.id+'|'+Number(Boolean(door?.isOpen))+'|'+Number(night);
+      const key=painter.groundSeason+'|'+house.id+'|'+Number(Boolean(door?.isOpen))+'|'+Number(night);
       let facade=painter.facadeArt.get(key);
       if(!facade){
         facade=document.createElement('canvas');
-        facade.width=width+32;facade.height=depth+32;
-        drawHouse(facade.getContext('2d'),16,16,width,depth,house,door,false,night);
+        facade.width=width+48;facade.height=depth+48;
+        drawHouse(facade.getContext('2d'),24,24,width,depth,house,door,false,night);
         painter.facadeArt.set(key,facade);
+        if(painter.facadeArt.size>68) painter.facadeArt.delete(painter.facadeArt.keys().next().value);
       }
-      ctx.drawImage(facade,Math.round(left)-16,Math.round(top)-16);
+      ctx.drawImage(facade,Math.round(left)-24,Math.round(top)-24);
     }
 
     function paintHarborBirds(painter,time){

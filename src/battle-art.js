@@ -203,6 +203,11 @@
       if(!ruinsFloor) ruinsFloor=makeRuinsFloor();
       const cx=ruinsArena.x*tilePixels-painter.left,cy=ruinsArena.z*tilePixels-painter.top;
       ctx.drawImage(ruinsFloor,cx-176,cy-136);
+      const rune=harborCanvas(painter,'ruinsInlay',()=>makeSquareInlay());
+      ctx.save();
+      ctx.globalAlpha=.52;
+      ctx.drawImage(rune,Math.round(cx-107),Math.round(cy-78),214,156);
+      ctx.restore();
       const active=Boolean(currentBossHud?.id==='grakthar'&&currentBossHud.phase2);
       const colors=active?battleColors.rune:battleColors.earth;
       ctx.save();

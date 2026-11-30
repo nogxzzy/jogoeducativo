@@ -1,20 +1,5 @@
-    const riverPalette=[
-      ['#316886','#306d89','#33748c','#407d93'],
-      ['#3a858f','#3b8d94','#44959a','#508f96'],
-      ['#579e9b','#5fa5a0','#67aaa3','#79b8a8']
-    ];
-    const harborWater=[
-      ['#196486','#1c6d8e','#237595','#32849c'],
-      ['#238f9e','#2c9ba5','#2fa4a8','#51b8b2'],
-      ['#59bcb0','#60c4b4','#69cabb','#8bd9c6']
-    ];
-    const lakeWater=[
-      ['#2b628a','#2d6b92','#32759b','#4185a3'],
-      ['#288fa7','#3398ad','#40a5b3','#61bbbc'],
-      ['#61bdb4','#73c9bc','#7ed0bd','#a0dcc5']
-    ];
     function waterColors(x,z,depth){
-      return (x>13 && x<42 && z<31 ? harborWater : x>23 && x<47 && z>39 ? lakeWater : riverPalette)[depth];
+      return (x>13 && x<42 && z<31 ? harborFidelityWater : fidelityWater)[depth];
     }
     const floraPalettes={
       glen:['#205147','#70aa66','#edc77e','#d884a1'],
@@ -76,30 +61,31 @@
       }
     }
 
-    function paintWaterPatterns(painter,time){
+    function paintWaterPatterns(painter,time,rainOnly=false){
       if(!uiSettings.environment || uiSettings.reflections===0) return;
       const frame=Math.floor(time*11);
       const {ctx,left,top}=painter;
-      const spanX=Math.floor((left+painter.width)/chunkPixels);
-      const spanZ=Math.floor((top+painter.height)/chunkPixels);
-      const margin=uiSettings.reflections===2;
-      ctx.fillStyle=daylight>0.55?seasonLooks[painter.groundSeason].water:'#8cc1c84b';
-      ctx.beginPath();
-      for(let cz=Math.floor(top/chunkPixels);cz<=spanZ;cz++){
-        for(let cx=Math.floor(left/chunkPixels);cx<=spanX;cx++){
-          const chunk=painter.chunks.get(`${painter.groundSeason}/${cx}/${cz}`);
-          const dx=cx*chunkPixels-left,dz=cz*chunkPixels-top;
-          for(const mark of chunk.waterMarks){
-            const phase=(frame+mark.phase)%48;
-            if(phase>20 || (!margin && mark.extra)) continue;
-            const x=mark.x+dx+Math.floor(phase/3);
-            const y=mark.y+dz+(phase>10?1:0);
-            ctx.rect(x,y,mark.w-Math.floor(Math.abs(phase-10)/4),1);
+      if (!rainOnly) {
+        const spanX=Math.floor((left+painter.width)/chunkPixels);
+        const spanZ=Math.floor((top+painter.height)/chunkPixels);
+        ctx.fillStyle=daylight>0.55?seasonLooks[painter.groundSeason].water:'#8cc1c84b';
+        ctx.beginPath();
+        for(let cz=Math.floor(top/chunkPixels);cz<=spanZ;cz++){
+          for(let cx=Math.floor(left/chunkPixels);cx<=spanX;cx++){
+            const chunk=painter.chunks.get(`${painter.groundSeason}/${cx}/${cz}`);
+            const dx=cx*chunkPixels-left,dz=cz*chunkPixels-top;
+            for(const mark of chunk.waterMarks){
+              const phase=(frame+mark.phase)%48;
+              if(phase>20 || (uiSettings.reflections!==2 && mark.extra)) continue;
+              const x=mark.x+dx+Math.floor(phase/3);
+              const y=mark.y+dz+(phase>10?1:0);
+              ctx.rect(x,y,mark.w-Math.floor(Math.abs(phase-10)/4),1);
+            }
           }
         }
+        ctx.fill();
       }
-      ctx.fill();
-      if(!margin || !weatherState.startsWith('Chuva')) return;
+      if(uiSettings.reflections!==2 || !weatherState.startsWith('Chuva')) return;
       ctx.fillStyle='#b4d9d676';
       ctx.beginPath();
       for(const ripple of painter.rainRipples){
@@ -130,6 +116,8 @@
           canvas.rainRipples.push({x:cx*chunkPixels+px,y:cz*chunkPixels+pz,phase:random%13});
         }
       }
+      paintFidelityShore(ctx,world,cx,cz);
+      paintFidelityLakeBank(ctx,cx,cz);
       paintFrontierChunk(ctx,cx,cz,season);
       return canvas;
     }

@@ -86,6 +86,15 @@
       paintHarborStone(ctx,282,49);
       ctx.restore();
 
+      for (let i=0;i<9;i++){
+        const px=X(17.75)+i*31,py=Z(29.2);
+        pixelRect(ctx,'#4b514f',px,py+4,29,12);
+        pixelRect(ctx,'#7c7d6a',px,py+2,28,4);
+        pixelRect(ctx,'#a6a18a',px,py+2,6,2);
+        pixelRect(ctx,'#303d3d',px+6,py+8,16,8);
+        pixelRect(ctx,'#586357',px+7,py+5,13,3);
+        pixelRect(ctx,'#8d8770',px+2,py+11,3,5);
+      }
       paintHarborDeck(ctx,X(17.75),Z(27.85),282,22,11);
       paintHarborDeck(ctx,X(21.1),Z(25.5),21,38,23);
       paintHarborDeck(ctx,X(30.45),Z(25.6),22,36,39);
@@ -117,7 +126,7 @@
       const canvas=document.createElement('canvas');
       canvas.width=104; canvas.height=76;
       const ctx=canvas.getContext('2d');
-      const sail={vermilion:['#82475a','#cd6b73','#ec9b7c','#ffcc98'],jade:['#2c616d','#469792','#83c3aa','#c7e1a7'],
+      const sail={vermilion:['#824651','#bb625c','#e9a27c','#ffcc98'],jade:['#2e595e','#4b8f87','#83c4ae','#d6e2ad'],
         indigo:['#5c4d7c','#7a6ba6','#a49cc5','#d3c7d6']}[scheme];
       const shape=(color,points)=>paintPixelShape(ctx,color,points);
       if(reflection){
@@ -152,7 +161,13 @@
       shape(sail[2],[[38,15],[69,13],[67,27],[59,31],[35,29],[37,25]]);
       pixelLine(ctx,sail[3],34,15,71,12);
       for(let i=0;i<4;i++) pixelLine(ctx,sail[0]+'82',38+i*8,16,35+i*8,32);
+      pixelLine(ctx,'#473439',75,18,94,35);
+      shape(sail[0],[[76,18],[90,33],[79,35]]);
+      shape(sail[2],[[77,20],[88,32],[79,33]]);
+      pixelLine(ctx,sail[3],78,22,84,30);
       pixelLine(ctx,'#d8b681',32,12,77,10,2);
+      pixelLine(ctx,'#cbb07f',51,11,48,37);
+      for(let i=0;i<3;i++) pixelRect(ctx,sail[3],46+i*5,22+i%2,3,1);
       shape('#e4c484',[[52,4],[67,4],[63,7],[57,8],[52,7]]);
       return canvas;
     }

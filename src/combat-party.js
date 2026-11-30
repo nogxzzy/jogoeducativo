@@ -137,7 +137,7 @@
       const a=partyCompanion;
       let chosen=null,score=Infinity;
       for (const enemy of enemies) {
-        if (!eligibleBattleTarget(enemy)) continue;
+        if (!eligibleBattleTarget(enemy) || (enemy!==combatTimeline.partyInitiator && enemy.state==='IDLE')) continue;
         const p=(enemy.pos.x-player.pos.x)**2+(enemy.pos.z-player.pos.z)**2;
         const d=(enemy.pos.x-a.pos.x)**2+(enemy.pos.z-a.pos.z)**2;
         if (p>11**2 || d>9.9**2 || world.isWaterAt(a.pos.x,a.pos.z)) continue;
@@ -162,6 +162,10 @@
 
     function commandCompanion(id,explicit=true) {
       if (isWorldInputBlocked() || !companionCanAct(id)) return false;
+      if (id!=='ward'&&!isPartyEncounterStarted()) {
+        if (explicit) showToast('Agnes aguarda Björn acertar o primeiro golpe.');
+        return false;
+      }
       const a=partyCompanion,skill=companionActions[id];
       const target=id==='ward'?null:companionTarget();
       if (id!=='ward'&&!target) {
@@ -284,7 +288,7 @@
       a.sprite.facing=a.facing;
       a.sprite.update(dt);
       companionDecision-=dt;
-      if (companionDecision>0||companionMode==='manual'||!combatTimeline.active) return;
+      if (companionDecision>0||companionMode==='manual'||!isPartyEncounterStarted()) return;
       companionDecision=.23;
       const safe=player.hp/player.getMaxHP();
       if (safe<(companionMode==='support'?.78:.48) && commandCompanion('ward',false)) return;

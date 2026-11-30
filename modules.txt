@@ -61,3 +61,5 @@ infinity-echo-data
 infinity-echo
 infinity-exploration
 infinity-controls
+fidelity-art
+fidelity-light

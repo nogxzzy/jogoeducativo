@@ -181,7 +181,10 @@
             const sway=uiSettings.environment && isTree ? Math.round(Math.sin(time*1.45+x*z*.36)*1.55) : 0;
             const cover=isTree && !preview && z-player.pos.z>0 && z-player.pos.z<5.9 && Math.abs(x-player.pos.x)<3.5;
             if(cover) ctx.globalAlpha=.5;
-            landSprite(ctx,id,px+sway,py+2,scale);
+            if (isTree&&id!=='apple'&&id!=='bluePine'&&!(id==='pine'&&painter.groundSeason===3)) {
+              const preset={x,z,size:scale*1.34,style:id.toLowerCase().includes('pine')?'pine':'oak'};
+              drawFidelityTree(painter,preset,px,py+2,id==='goldOak'?2:painter.groundSeason,time);
+            } else landSprite(ctx,id,px+sway,py+2,scale);
             if(cover) ctx.globalAlpha=1;
           },150);
         }

@@ -43,6 +43,7 @@
           target.lastHitId=action.id;
           const {dmg,mult}=computeWeaponDamageAgainstEnemy(target,cat,baseAtk,isCrit);
           damageEnemy(target,dmg,isCrit?'#ffd166':mult>1.2?'#64dfdf':'#ffffff',isCrit?`${dmg}!`:mult>1.2?`${dmg}✦`:`${dmg}`);
+          if (eligibleBattleTarget(target)) markPartyInitiator(target);
           recordTeamHit('bjorn',target);
           hit=true;
         }
@@ -74,6 +75,7 @@
           }
           const {dmg}=computeWeaponDamageAgainstEnemy(target,cat,power,false);
           damageEnemy(target,dmg,'#70a1ff',`${dmg}★`);
+          if (eligibleBattleTarget(target)) markPartyInitiator(target);
           recordTeamHit('bjorn',target);
         }
       });

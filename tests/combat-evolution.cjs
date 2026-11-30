@@ -112,6 +112,14 @@ async function combat(page) {
     a.pos.set(-14,-7.8);
     touchCombat();
     stepParty(.05,false);
+    verify(!a.action&&!commandCompanion('arrow'),'O alerta inimigo autorizou um disparo antes de Björn');
+    player.attackCooldown=0;
+    player.dodgeTimer=0;
+    verify(performPlayerAttack(),'Björn não iniciou a batalha');
+    stepCombatAction(player,.15);
+    verify(isPartyEncounterStarted(),'Primeiro golpe de Björn não abriu o combate da dupla');
+    companionDecision=0;
+    stepParty(.05,false);
     verify(a.action?.kind==='bow','Modo automático não escolheu flecha');
     a.action=null;
     a.wardCooldown=0;a.sp=30;

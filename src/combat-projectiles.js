@@ -43,6 +43,10 @@
             const {dmg,mult}=computeWeaponDamageAgainstEnemy(target,cat,shot.damage,shot.isCrit);
             damageEnemy(target,dmg,shot.kind==='staff'?'#c084fc':shot.kind==='link'?'#a2f5d4':'#ffd166',shot.isCrit?`${dmg}!`:mult>1.2?`${dmg}✦`:`${dmg}`);
             if (shot.kind==='companion'||shot.kind==='link') recordTeamHit('agnes',target);
+            else {
+              if (eligibleBattleTarget(target)) markPartyInitiator(target);
+              recordTeamHit('bjorn',target);
+            }
             audio?.playHit();
             ended=true;
             break;
