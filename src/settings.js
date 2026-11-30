@@ -40,7 +40,7 @@
       }
       if(Object.hasOwn(difficultyModes,raw.difficulty)) uiSettings.difficulty=raw.difficulty;
       if(seasonModes.includes(raw.season)) uiSettings.season=raw.season;
-      if(['auto','classic'].includes(raw.renderer)) uiSettings.renderer=raw.renderer;
+      if(['auto','webgl','classic'].includes(raw.renderer)) uiSettings.renderer=raw.renderer;
       for (const key of ['environment','camera','flashes','muted','contrast','hitStop','adaptiveEffects','immersiveHud','enableGamepad']) if (typeof raw[key] === 'boolean') uiSettings[key] = raw[key];
       if (raw.keys && typeof raw.keys === 'object') {
         const desired = Object.fromEntries(Object.keys(bindingOptions).map(key => [key,
@@ -117,14 +117,18 @@
         <option value="custom">Personalizada</option><option value="low">Baixo · Desempenho</option><option value="medium">Médio · Equilibrado</option>
         <option value="high">Alto</option><option value="ultra">Ultra cinematográfico</option><option value="auto">Automático adaptativo</option>
       </select></label>
-      <label>Cenário <select id="pref-renderer"><option value="auto">Remaster 2.5D</option>
+      <label>Cenário <select id="pref-renderer"><option value="auto">Automático</option>
+        <option value="webgl">Remaster 2.5D</option>
         <option value="classic">Pixel art clássica</option></select></label>
       <p id="renderer-status" role="status"></p>`;
       const renderer=document.getElementById('pref-renderer');
       const rendererStatus=document.getElementById('renderer-status');
       const showRenderer=()=>{
+        const scene=painter?.remaster;
         rendererStatus.textContent=uiSettings.renderer==='classic'?'Canvas 2D ativo.':
-          painter?.remaster&&!painter.remaster.lost?'WebGL 2 ativo.':'Canvas 2D ativo por compatibilidade.';
+          scene&&!scene.canvas.hidden?'WebGL 2 ativo.':
+          scene?.software&&uiSettings.renderer==='auto'?'Canvas 2D ativo. O navegador usa renderização por software.':
+          'Canvas 2D ativo por compatibilidade.';
       };
       renderer.value=uiSettings.renderer;
       renderer.onchange=()=>{

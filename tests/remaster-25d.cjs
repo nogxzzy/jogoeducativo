@@ -20,7 +20,7 @@ const scenes = [
 
 function installSettings() {
   localStorage.setItem('chronos.settings', JSON.stringify({
-    muted: true, camera: false, shadows: 2, reflections: 2, lighting: 2, fps: 60, adaptiveEffects: false,
+    muted: true, camera: false, shadows: 2, reflections: 2, lighting: 2, fps: 60, adaptiveEffects: false, renderer: 'webgl',
   }));
 }
 
@@ -104,6 +104,8 @@ async function verifyGame(page) {
   await renderer.selectOption('classic');
   await page.waitForFunction(() => painter.remaster.canvas.hidden);
   await renderer.selectOption('auto');
+  await page.waitForFunction(() => painter.remaster.canvas.hidden===painter.remaster.software);
+  await renderer.selectOption('webgl');
   await page.waitForFunction(() => !painter.remaster.canvas.hidden);
   for (const level of ['low', 'medium', 'high', 'ultra', 'auto']) {
     await quality.selectOption(level);

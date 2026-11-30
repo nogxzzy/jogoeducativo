@@ -5897,7 +5897,19 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
             SafeGuard.log('WARN','Renderizador 2.5D indisponível. Usando modo clássico.',error);
           }
         }
-        const active=this.remaster&&!this.remaster.lost&&uiSettings.renderer!=='classic';
+        const selection=uiSettings.renderer;
+        const active=this.remaster&&!this.remaster.lost
+          &&(selection==='webgl'||selection==='auto'&&!this.remaster.software);
+        if(active&&!this.remaster.ready) {
+          try {
+            this.remaster.initialize();
+          } catch(error) {
+            this.remaster.lost=true;
+            this.remaster.canvas.hidden=true;
+            SafeGuard.log('WARN','Não foi possível iniciar os materiais 2.5D',error);
+            return null;
+          }
+        }
         if(this.remaster) this.remaster.canvas.hidden=!active;
         return active?this.remaster:null;
       }
@@ -10863,7 +10875,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       }
       if(Object.hasOwn(difficultyModes,raw.difficulty)) uiSettings.difficulty=raw.difficulty;
       if(seasonModes.includes(raw.season)) uiSettings.season=raw.season;
-      if(['auto','classic'].includes(raw.renderer)) uiSettings.renderer=raw.renderer;
+      if(['auto','webgl','classic'].includes(raw.renderer)) uiSettings.renderer=raw.renderer;
       for (const key of ['environment','camera','flashes','muted','contrast','hitStop','adaptiveEffects','immersiveHud','enableGamepad']) if (typeof raw[key] === 'boolean') uiSettings[key] = raw[key];
       if (raw.keys && typeof raw.keys === 'object') {
         const desired = Object.fromEntries(Object.keys(bindingOptions).map(key => [key,
@@ -10940,14 +10952,18 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         <option value="custom">Personalizada</option><option value="low">Baixo · Desempenho</option><option value="medium">Médio · Equilibrado</option>
         <option value="high">Alto</option><option value="ultra">Ultra cinematográfico</option><option value="auto">Automático adaptativo</option>
       </select></label>
-      <label>Cenário <select id="pref-renderer"><option value="auto">Remaster 2.5D</option>
+      <label>Cenário <select id="pref-renderer"><option value="auto">Automático</option>
+        <option value="webgl">Remaster 2.5D</option>
         <option value="classic">Pixel art clássica</option></select></label>
       <p id="renderer-status" role="status"></p>`;
       const renderer=document.getElementById('pref-renderer');
       const rendererStatus=document.getElementById('renderer-status');
       const showRenderer=()=>{
+        const scene=painter?.remaster;
         rendererStatus.textContent=uiSettings.renderer==='classic'?'Canvas 2D ativo.':
-          painter?.remaster&&!painter.remaster.lost?'WebGL 2 ativo.':'Canvas 2D ativo por compatibilidade.';
+          scene&&!scene.canvas.hidden?'WebGL 2 ativo.':
+          scene?.software&&uiSettings.renderer==='auto'?'Canvas 2D ativo. O navegador usa renderização por software.':
+          'Canvas 2D ativo por compatibilidade.';
       };
       renderer.value=uiSettings.renderer;
       renderer.onchange=()=>{
@@ -17776,7 +17792,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       out vec3 vColor;
       flat out float vMaterial;
       ${remasterWind}
-      uniform vec2 uHero;
+      uniform vec3 uHero;
       uniform vec4 uRotor;
       uniform bool uReflection;
       vec3 rotateWheel(vec3 p) {
@@ -17788,7 +17804,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       void main() {
         vec3 p = rotateWheel(uWind ? deform(aPosition,aMaterial) : aPosition);
         if(uWind && aMaterial==9.0){
-          vec2 away=p.xz-uHero;
+          vec2 away=p.xz-uHero.xz;
           p.xz+=away*max(0.0,.67-dot(away,away))*.37;
         }
         vPosition=p;
@@ -17841,7 +17857,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       uniform vec3 uAmbient;
       uniform vec4 uShadowArea;
       uniform vec2 uSunTangent;
-      uniform vec2 uHero;
+      uniform vec3 uHero;
       uniform vec4 uLamps[8];
       uniform sampler2DShadow uShadow;
       uniform sampler2DArray uMaterials;
@@ -17879,9 +17895,15 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
           return;
         }
         vec3 normal=normalize(cross(dFdx(p),dFdy(p)));
-        if(uFade && p.y>1.45 && distance(p.xz,uHero)<5.5 && p.z>uHero.y+.43
-          && abs(p.x-uHero.x)<1.72 && p.z-uHero.y < p.y*.86+.25
-          && mod(floor(gl_FragCoord.x)+2.0*floor(gl_FragCoord.y),5.0)>1.0) discard;
+        if(uFade && p.y>uHero.y+.32 && distance(p.xz,uHero.xz)<5.9) {
+          vec3 d=p-uHero;
+          vec2 view=mat2(.98768834,.15643447,-.15643447,.98768834)*d.xz;
+          if(view.y+d.y/.86>.31) {
+            vec2 opening=vec2(view.x/.75,(view.y-.86*d.y+1.24)/.86);
+            float shape=dot(opening,opening);
+            if(shape<.88 || shape<1.16 && mod(floor(gl_FragCoord.x)+2.0*floor(gl_FragCoord.y),4.0)>1.0) discard;
+          }
+        }
 
         vec2 world=p.xz;
         vec2 wall=abs(normal.x)>.53?p.zy:p.xy;
@@ -18106,15 +18128,15 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
           this.canvas.hidden=true;
         });
         this.canvas.addEventListener('webglcontextrestored',()=>{
-          try {this.initialize();this.lost=false;}
-          catch (error) {SafeGuard.log('WARN','Renderizador 2.5D indisponível após restauração',error);}
+          this.ready=false;
+          this.lost=false;
         });
         this.atlas=document.createElement('canvas');
         this.atlas.width=remasterAtlasWidth;
         this.atlas.height=remasterAtlasHeight;
         this.atlasContext=this.atlas.getContext('2d');
         this.spriteVertices=new Float32Array(480*6*6);
-        this.initialize();
+        this.ready=false;
       }
 
       initialize(){
@@ -18143,6 +18165,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         this.lamps = new Float32Array(8*4);
         this.stats={drawCalls:0,triangles:0,billboards:0,shadows:0,reflections:0,resolution:100};
         this.frameModels=[];
+        this.ready=true;
       }
 
       buffer(cache,key,budget,builder) {
@@ -18291,7 +18314,8 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         if(!reliefFixtureKinds.has(id)) return false;
         const seed=seededPixel(Math.round(x*10),Math.round(z*10))%255;
         const casts=['garden','pergola','arch','mossCliff','iceCliff','cargo'].includes(id);
-        this.object('fixture/'+id+'/'+x+'/'+z,mesh=>meshFixture(mesh,id,x,reliefFoot(this.world,x,z),z,scale,seed),false,casts);
+        this.object('fixture/'+id+'/'+x+'/'+z,mesh=>meshFixture(mesh,id,x,reliefFoot(this.world,x,z),z,scale,seed),
+          id==='arch'||id==='pergola',casts);
         return true;
       }
 
@@ -18312,7 +18336,8 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         const seed=seededPixel(Math.round(x*7),Math.round(z*7),47)%713;
         const key='prop/'+kind+'/'+x+'/'+z+'/'+(options.color||'')+'/'+(kind==='lantern'&&this.night);
         const canReflect=kind==='lantern'&&riverDepth(this.world,x,z)<1.9;
-        this.object(key,mesh=>meshProp(mesh,kind,x,y,z,options.color,this.night,seed),false,true,'solid',canReflect);
+        this.object(key,mesh=>meshProp(mesh,kind,x,y,z,options.color,this.night,seed),
+          kind==='well'||kind==='stall',true,'solid',canReflect);
         return true;
       }
 
@@ -18464,7 +18489,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         gl.uniform1i(u.MaterialQuality,this.detail);
         gl.uniform1i(u.Reflection,false);
         gl.uniform4fv(u['Lamps[0]'],this.lamps);
-        gl.uniform2f(u.Hero,player.pos.x,player.pos.z);
+        gl.uniform3f(u.Hero,player.pos.x,reliefFoot(this.world,player.pos.x,player.pos.z),player.pos.z);
         gl.uniform4fv(u.ShadowArea,this.shadowArea||[0,0,1,1]);
         gl.uniform2fv(u.SunTangent,this.sunTangent||[0,0]);
         gl.uniform1i(u.ShadowQuality,shadow);

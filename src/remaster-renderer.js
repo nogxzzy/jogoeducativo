@@ -147,15 +147,15 @@
           this.canvas.hidden=true;
         });
         this.canvas.addEventListener('webglcontextrestored',()=>{
-          try {this.initialize();this.lost=false;}
-          catch (error) {SafeGuard.log('WARN','Renderizador 2.5D indisponível após restauração',error);}
+          this.ready=false;
+          this.lost=false;
         });
         this.atlas=document.createElement('canvas');
         this.atlas.width=remasterAtlasWidth;
         this.atlas.height=remasterAtlasHeight;
         this.atlasContext=this.atlas.getContext('2d');
         this.spriteVertices=new Float32Array(480*6*6);
-        this.initialize();
+        this.ready=false;
       }
 
       initialize(){
@@ -184,6 +184,7 @@
         this.lamps = new Float32Array(8*4);
         this.stats={drawCalls:0,triangles:0,billboards:0,shadows:0,reflections:0,resolution:100};
         this.frameModels=[];
+        this.ready=true;
       }
 
       buffer(cache,key,budget,builder) {
@@ -332,7 +333,8 @@
         if(!reliefFixtureKinds.has(id)) return false;
         const seed=seededPixel(Math.round(x*10),Math.round(z*10))%255;
         const casts=['garden','pergola','arch','mossCliff','iceCliff','cargo'].includes(id);
-        this.object('fixture/'+id+'/'+x+'/'+z,mesh=>meshFixture(mesh,id,x,reliefFoot(this.world,x,z),z,scale,seed),false,casts);
+        this.object('fixture/'+id+'/'+x+'/'+z,mesh=>meshFixture(mesh,id,x,reliefFoot(this.world,x,z),z,scale,seed),
+          id==='arch'||id==='pergola',casts);
         return true;
       }
 
@@ -353,7 +355,8 @@
         const seed=seededPixel(Math.round(x*7),Math.round(z*7),47)%713;
         const key='prop/'+kind+'/'+x+'/'+z+'/'+(options.color||'')+'/'+(kind==='lantern'&&this.night);
         const canReflect=kind==='lantern'&&riverDepth(this.world,x,z)<1.9;
-        this.object(key,mesh=>meshProp(mesh,kind,x,y,z,options.color,this.night,seed),false,true,'solid',canReflect);
+        this.object(key,mesh=>meshProp(mesh,kind,x,y,z,options.color,this.night,seed),
+          kind==='well'||kind==='stall',true,'solid',canReflect);
         return true;
       }
 
@@ -505,7 +508,7 @@
         gl.uniform1i(u.MaterialQuality,this.detail);
         gl.uniform1i(u.Reflection,false);
         gl.uniform4fv(u['Lamps[0]'],this.lamps);
-        gl.uniform2f(u.Hero,player.pos.x,player.pos.z);
+        gl.uniform3f(u.Hero,player.pos.x,reliefFoot(this.world,player.pos.x,player.pos.z),player.pos.z);
         gl.uniform4fv(u.ShadowArea,this.shadowArea||[0,0,1,1]);
         gl.uniform2fv(u.SunTangent,this.sunTangent||[0,0]);
         gl.uniform1i(u.ShadowQuality,shadow);

@@ -532,7 +532,19 @@
             SafeGuard.log('WARN','Renderizador 2.5D indisponível. Usando modo clássico.',error);
           }
         }
-        const active=this.remaster&&!this.remaster.lost&&uiSettings.renderer!=='classic';
+        const selection=uiSettings.renderer;
+        const active=this.remaster&&!this.remaster.lost
+          &&(selection==='webgl'||selection==='auto'&&!this.remaster.software);
+        if(active&&!this.remaster.ready) {
+          try {
+            this.remaster.initialize();
+          } catch(error) {
+            this.remaster.lost=true;
+            this.remaster.canvas.hidden=true;
+            SafeGuard.log('WARN','Não foi possível iniciar os materiais 2.5D',error);
+            return null;
+          }
+        }
         if(this.remaster) this.remaster.canvas.hidden=!active;
         return active?this.remaster:null;
       }

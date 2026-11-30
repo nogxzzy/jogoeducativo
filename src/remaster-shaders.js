@@ -20,7 +20,7 @@
       out vec3 vColor;
       flat out float vMaterial;
       ${remasterWind}
-      uniform vec2 uHero;
+      uniform vec3 uHero;
       uniform vec4 uRotor;
       uniform bool uReflection;
       vec3 rotateWheel(vec3 p) {
@@ -32,7 +32,7 @@
       void main() {
         vec3 p = rotateWheel(uWind ? deform(aPosition,aMaterial) : aPosition);
         if(uWind && aMaterial==9.0){
-          vec2 away=p.xz-uHero;
+          vec2 away=p.xz-uHero.xz;
           p.xz+=away*max(0.0,.67-dot(away,away))*.37;
         }
         vPosition=p;
@@ -85,7 +85,7 @@
       uniform vec3 uAmbient;
       uniform vec4 uShadowArea;
       uniform vec2 uSunTangent;
-      uniform vec2 uHero;
+      uniform vec3 uHero;
       uniform vec4 uLamps[8];
       uniform sampler2DShadow uShadow;
       uniform sampler2DArray uMaterials;
@@ -123,9 +123,15 @@
           return;
         }
         vec3 normal=normalize(cross(dFdx(p),dFdy(p)));
-        if(uFade && p.y>1.45 && distance(p.xz,uHero)<5.5 && p.z>uHero.y+.43
-          && abs(p.x-uHero.x)<1.72 && p.z-uHero.y < p.y*.86+.25
-          && mod(floor(gl_FragCoord.x)+2.0*floor(gl_FragCoord.y),5.0)>1.0) discard;
+        if(uFade && p.y>uHero.y+.32 && distance(p.xz,uHero.xz)<5.9) {
+          vec3 d=p-uHero;
+          vec2 view=mat2(.98768834,.15643447,-.15643447,.98768834)*d.xz;
+          if(view.y+d.y/.86>.31) {
+            vec2 opening=vec2(view.x/.75,(view.y-.86*d.y+1.24)/.86);
+            float shape=dot(opening,opening);
+            if(shape<.88 || shape<1.16 && mod(floor(gl_FragCoord.x)+2.0*floor(gl_FragCoord.y),4.0)>1.0) discard;
+          }
+        }
 
         vec2 world=p.xz;
         vec2 wall=abs(normal.x)>.53?p.zy:p.xy;
