@@ -1,0 +1,889 @@
+{
+  "checks": {
+    "houses": [
+      {
+        "id": "h_elder",
+        "gap": 0,
+        "buried": 0,
+        "finite": true,
+        "minY": -0.18524275303069648,
+        "maxY": 6.287288428718246,
+        "doorAligned": true
+      },
+      {
+        "id": "h_merchant",
+        "gap": 0,
+        "buried": 0,
+        "finite": true,
+        "minY": -0.11960110450943194,
+        "maxY": 6.351729009860133,
+        "doorAligned": true
+      },
+      {
+        "id": "h_blacksmith",
+        "gap": 0,
+        "buried": 0,
+        "finite": true,
+        "minY": -0.2513339990201411,
+        "maxY": 5.432105486156165,
+        "doorAligned": true
+      },
+      {
+        "id": "h_alchemist",
+        "gap": 0,
+        "buried": 0,
+        "finite": true,
+        "minY": -0.283056913889347,
+        "maxY": 10.856658291168877,
+        "doorAligned": true
+      },
+      {
+        "id": "h_bakery",
+        "gap": 0,
+        "buried": 0,
+        "finite": true,
+        "minY": -0.12614089343106774,
+        "maxY": 6.353952625812524,
+        "doorAligned": true
+      },
+      {
+        "id": "h_tomaz",
+        "gap": 0,
+        "buried": 0,
+        "finite": true,
+        "minY": -0.11505243496842352,
+        "maxY": 6.3541961420880835,
+        "doorAligned": true
+      },
+      {
+        "id": "h_bento",
+        "gap": 0,
+        "buried": 0,
+        "finite": true,
+        "minY": -0.2847659022791473,
+        "maxY": 6.173032383975401,
+        "doorAligned": true
+      },
+      {
+        "id": "h_knights",
+        "gap": 0,
+        "buried": 0,
+        "finite": true,
+        "minY": -0.284166055065458,
+        "maxY": 6.752130747233708,
+        "doorAligned": true
+      },
+      {
+        "id": "h_abandoned",
+        "gap": 0,
+        "buried": 0,
+        "finite": true,
+        "minY": -0.18561359580907175,
+        "maxY": 6.290138850570377,
+        "doorAligned": true
+      },
+      {
+        "id": "h_archive",
+        "gap": 0,
+        "buried": 0,
+        "finite": true,
+        "minY": -0.09622655672635354,
+        "maxY": 6.924634317392589,
+        "doorAligned": true
+      },
+      {
+        "id": "h_priory",
+        "gap": 0,
+        "buried": 0,
+        "finite": true,
+        "minY": -0.17635039054053525,
+        "maxY": 6.912379781560525,
+        "doorAligned": true
+      },
+      {
+        "id": "h_quay",
+        "gap": 0,
+        "buried": 0,
+        "finite": true,
+        "minY": -0.14866843599700835,
+        "maxY": 6.312643231219288,
+        "doorAligned": true
+      },
+      {
+        "id": "h_keep",
+        "gap": 0,
+        "buried": 0,
+        "finite": true,
+        "minY": -0.2360235188923116,
+        "maxY": 6.812489949765089,
+        "doorAligned": true
+      },
+      {
+        "id": "h_hamlet",
+        "gap": 0,
+        "buried": 0,
+        "finite": true,
+        "minY": -0.14071692947500394,
+        "maxY": 6.306386583963049,
+        "doorAligned": true
+      },
+      {
+        "id": "h_player",
+        "gap": 0,
+        "buried": 0,
+        "finite": true,
+        "minY": -0.17362126904352548,
+        "maxY": 6.320490121651931,
+        "doorAligned": true
+      },
+      {
+        "id": "h_studio_glazier",
+        "gap": 0,
+        "buried": 0,
+        "finite": true,
+        "minY": -0.18217417155111854,
+        "maxY": 5.968149499514768,
+        "doorAligned": true
+      },
+      {
+        "id": "h_studio_gardener",
+        "gap": 0,
+        "buried": 0,
+        "finite": true,
+        "minY": -0.18912912414301308,
+        "maxY": 5.560220422546584,
+        "doorAligned": true
+      },
+      {
+        "id": "h_studio_carver",
+        "gap": 0,
+        "buried": 0,
+        "finite": true,
+        "minY": -0.28356576887305596,
+        "maxY": 5.113442576814328,
+        "doorAligned": true
+      },
+      {
+        "id": "h_studio_guard",
+        "gap": 0,
+        "buried": 0,
+        "finite": true,
+        "minY": -0.12565913419197206,
+        "maxY": 6.188873844684598,
+        "doorAligned": true
+      },
+      {
+        "id": "h_studio_trail",
+        "gap": 0,
+        "buried": 0,
+        "finite": true,
+        "minY": 0.11501230419090203,
+        "maxY": 5.03211099982574,
+        "doorAligned": true
+      }
+    ],
+    "homes": [
+      {
+        "id": "h_studio_glazier",
+        "pad": true,
+        "closed": true,
+        "open": true,
+        "wall": true,
+        "route": 3
+      },
+      {
+        "id": "h_studio_gardener",
+        "pad": true,
+        "closed": true,
+        "open": true,
+        "wall": true,
+        "route": 7
+      },
+      {
+        "id": "h_studio_carver",
+        "pad": true,
+        "closed": true,
+        "open": true,
+        "wall": true,
+        "route": 4
+      },
+      {
+        "id": "h_studio_guard",
+        "pad": true,
+        "closed": true,
+        "open": true,
+        "wall": true,
+        "route": 5
+      },
+      {
+        "id": "h_studio_trail",
+        "pad": true,
+        "closed": true,
+        "open": true,
+        "wall": true,
+        "route": 8
+      }
+    ],
+    "projection": {
+      "scale": 1,
+      "verticalShift": 0
+    },
+    "pool": {
+      "water": true,
+      "edge": false
+    },
+    "legacyNpcAccessible": true
+  },
+  "saveMigration": [
+    {
+      "id": "h_studio_glazier",
+      "distance": 1.3500000000000014,
+      "free": true
+    },
+    {
+      "id": "h_studio_gardener",
+      "distance": 1.3500000000000014,
+      "free": true
+    },
+    {
+      "id": "h_studio_carver",
+      "distance": 1.3499999999999943,
+      "free": true
+    },
+    {
+      "id": "h_studio_guard",
+      "distance": 1.3500000000000014,
+      "free": true
+    },
+    {
+      "id": "h_studio_trail",
+      "distance": 1.3500000000000014,
+      "free": true
+    }
+  ],
+  "after": {
+    "praca": {
+      "at": [
+        0,
+        48
+      ],
+      "player": [
+        0.3535533905932738,
+        49.95355339059328
+      ],
+      "weather": "Limpo",
+      "hour": 10,
+      "season": 0,
+      "stats": {
+        "drawCalls": 152,
+        "triangles": 78674,
+        "billboards": 59,
+        "spriteOverflow": 0,
+        "shadows": 62,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "size": [
+        820,
+        513
+      ],
+      "error": 0
+    },
+    "residencial": {
+      "at": [
+        -25,
+        47
+      ],
+      "player": [
+        -25,
+        48.6
+      ],
+      "weather": "Limpo",
+      "hour": 10,
+      "season": 0,
+      "stats": {
+        "drawCalls": 89,
+        "triangles": 63142,
+        "billboards": 55,
+        "spriteOverflow": 0,
+        "shadows": 33,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "size": [
+        820,
+        513
+      ],
+      "error": 0
+    },
+    "comercio": {
+      "at": [
+        -10,
+        49
+      ],
+      "player": [
+        -10,
+        50.6
+      ],
+      "weather": "Limpo",
+      "hour": 10,
+      "season": 0,
+      "stats": {
+        "drawCalls": 97,
+        "triangles": 69169,
+        "billboards": 50,
+        "spriteOverflow": 0,
+        "shadows": 39,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "size": [
+        820,
+        513
+      ],
+      "error": 0
+    },
+    "floresta": {
+      "at": [
+        -25,
+        -35
+      ],
+      "player": [
+        -25,
+        -33.4
+      ],
+      "weather": "Névoa Mística",
+      "hour": 7.6,
+      "season": 0,
+      "stats": {
+        "drawCalls": 106,
+        "triangles": 84862,
+        "billboards": 18,
+        "spriteOverflow": 0,
+        "shadows": 39,
+        "reflections": 2,
+        "resolution": 64
+      },
+      "size": [
+        820,
+        513
+      ],
+      "error": 0
+    },
+    "trilha": {
+      "at": [
+        -27,
+        -43
+      ],
+      "player": [
+        -27.461939766255643,
+        -41.59134171618254
+      ],
+      "weather": "Limpo",
+      "hour": 8.5,
+      "season": 0,
+      "stats": {
+        "drawCalls": 94,
+        "triangles": 71860,
+        "billboards": 20,
+        "spriteOverflow": 0,
+        "shadows": 33,
+        "reflections": 2,
+        "resolution": 64
+      },
+      "size": [
+        820,
+        513
+      ],
+      "error": 0
+    },
+    "interior": {
+      "at": [
+        -23,
+        42.7
+      ],
+      "player": [
+        -23,
+        42.65
+      ],
+      "weather": "Limpo",
+      "hour": 11,
+      "season": 0,
+      "stats": {
+        "drawCalls": 94,
+        "triangles": 60439,
+        "billboards": 52,
+        "spriteOverflow": 0,
+        "shadows": 33,
+        "reflections": 1,
+        "resolution": 64
+      },
+      "size": [
+        820,
+        513
+      ],
+      "error": 0
+    },
+    "village": {
+      "at": [
+        0,
+        52
+      ],
+      "player": [
+        0,
+        53.6
+      ],
+      "weather": "Limpo",
+      "hour": 10,
+      "season": 0,
+      "stats": {
+        "drawCalls": 152,
+        "triangles": 78694,
+        "billboards": 57,
+        "spriteOverflow": 0,
+        "shadows": 62,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "size": [
+        820,
+        513
+      ],
+      "error": 0
+    },
+    "farmers": {
+      "at": [
+        -52,
+        52
+      ],
+      "player": [
+        -52,
+        53.6
+      ],
+      "weather": "Limpo",
+      "hour": 10,
+      "season": 0,
+      "stats": {
+        "drawCalls": 65,
+        "triangles": 31063,
+        "billboards": 79,
+        "spriteOverflow": 0,
+        "shadows": 12,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "size": [
+        820,
+        513
+      ],
+      "error": 0
+    },
+    "knights_kingdom": {
+      "at": [
+        64,
+        50
+      ],
+      "player": [
+        64,
+        51.6
+      ],
+      "weather": "Limpo",
+      "hour": 10,
+      "season": 0,
+      "stats": {
+        "drawCalls": 35,
+        "triangles": 21068,
+        "billboards": 54,
+        "spriteOverflow": 0,
+        "shadows": 5,
+        "reflections": 1,
+        "resolution": 64
+      },
+      "size": [
+        820,
+        513
+      ],
+      "error": 0
+    },
+    "goblin_forest": {
+      "at": [
+        0,
+        -14
+      ],
+      "player": [
+        0,
+        -12.4
+      ],
+      "weather": "Névoa Mística",
+      "hour": 10,
+      "season": 0,
+      "stats": {
+        "drawCalls": 96,
+        "triangles": 75579,
+        "billboards": 10,
+        "spriteOverflow": 0,
+        "shadows": 34,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "size": [
+        820,
+        513
+      ],
+      "error": 0
+    },
+    "haunted_forest": {
+      "at": [
+        -78,
+        -18
+      ],
+      "player": [
+        -78,
+        -16.4
+      ],
+      "weather": "Névoa Mística",
+      "hour": 20.2,
+      "season": 0,
+      "stats": {
+        "drawCalls": 62,
+        "triangles": 56098,
+        "billboards": 11,
+        "spriteOverflow": 0,
+        "shadows": 24,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "size": [
+        820,
+        513
+      ],
+      "error": 0
+    },
+    "cemetery": {
+      "at": [
+        -135,
+        -18
+      ],
+      "player": [
+        -135,
+        -16.4
+      ],
+      "weather": "Limpo",
+      "hour": 10,
+      "season": 0,
+      "stats": {
+        "drawCalls": 23,
+        "triangles": 20770,
+        "billboards": 21,
+        "spriteOverflow": 0,
+        "shadows": 6,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "size": [
+        820,
+        513
+      ],
+      "error": 0
+    },
+    "swamp": {
+      "at": [
+        78,
+        -18
+      ],
+      "player": [
+        78,
+        -16.4
+      ],
+      "weather": "Limpo",
+      "hour": 10,
+      "season": 0,
+      "stats": {
+        "drawCalls": 62,
+        "triangles": 52469,
+        "billboards": 6,
+        "spriteOverflow": 0,
+        "shadows": 21,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "size": [
+        820,
+        513
+      ],
+      "error": 0
+    },
+    "caverns": {
+      "at": [
+        138,
+        -18
+      ],
+      "player": [
+        138,
+        -16.4
+      ],
+      "weather": "Limpo",
+      "hour": 10,
+      "season": 0,
+      "stats": {
+        "drawCalls": 22,
+        "triangles": 11096,
+        "billboards": 17,
+        "spriteOverflow": 0,
+        "shadows": 3,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "size": [
+        820,
+        513
+      ],
+      "error": 0
+    },
+    "ruins": {
+      "at": [
+        0,
+        -84
+      ],
+      "player": [
+        0,
+        -82.4
+      ],
+      "weather": "Limpo",
+      "hour": 10,
+      "season": 0,
+      "stats": {
+        "drawCalls": 38,
+        "triangles": 9318,
+        "billboards": 18,
+        "spriteOverflow": 0,
+        "shadows": 12,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "size": [
+        820,
+        513
+      ],
+      "error": 0
+    },
+    "frozen_mountains": {
+      "at": [
+        -95,
+        -125
+      ],
+      "player": [
+        -95,
+        -123.4
+      ],
+      "weather": "Limpo",
+      "hour": 10,
+      "season": 3,
+      "stats": {
+        "drawCalls": 82,
+        "triangles": 53436,
+        "billboards": 8,
+        "spriteOverflow": 0,
+        "shadows": 30,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "size": [
+        820,
+        513
+      ],
+      "error": 0
+    },
+    "dragons_territory": {
+      "at": [
+        95,
+        -125
+      ],
+      "player": [
+        95,
+        -123.4
+      ],
+      "weather": "Limpo",
+      "hour": 10,
+      "season": 0,
+      "stats": {
+        "drawCalls": 14,
+        "triangles": 9060,
+        "billboards": 14,
+        "spriteOverflow": 0,
+        "shadows": 0,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "size": [
+        820,
+        513
+      ],
+      "error": 0
+    }
+  },
+  "viewports": [
+    {
+      "dpr": 1,
+      "viewport": [
+        1280,
+        720
+      ],
+      "gl": [
+        820,
+        461
+      ],
+      "reproject": 0,
+      "clipped": false,
+      "aspectError": 0.0005420054200542257,
+      "css": "none",
+      "error": 0
+    },
+    {
+      "dpr": 1,
+      "viewport": [
+        1366,
+        768
+      ],
+      "gl": [
+        820,
+        461
+      ],
+      "reproject": 0,
+      "clipped": false,
+      "aspectError": 0.00005398882113816228,
+      "css": "none",
+      "error": 0
+    },
+    {
+      "dpr": 1,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "gl": [
+        820,
+        461
+      ],
+      "reproject": 0,
+      "clipped": false,
+      "aspectError": 0.0005420054200542257,
+      "css": "none",
+      "error": 0
+    },
+    {
+      "dpr": 1,
+      "viewport": [
+        2560,
+        1440
+      ],
+      "gl": [
+        820,
+        461
+      ],
+      "reproject": 0,
+      "clipped": false,
+      "aspectError": 0.0005420054200542257,
+      "css": "none",
+      "error": 0
+    },
+    {
+      "dpr": 1,
+      "viewport": [
+        1600,
+        1000
+      ],
+      "gl": [
+        820,
+        513
+      ],
+      "reproject": 0,
+      "clipped": false,
+      "aspectError": 0.0009756097560975618,
+      "css": "none",
+      "error": 0
+    },
+    {
+      "dpr": 2,
+      "viewport": [
+        1280,
+        720
+      ],
+      "gl": [
+        820,
+        461
+      ],
+      "reproject": 0,
+      "clipped": false,
+      "aspectError": 0.0005420054200542257,
+      "css": "none",
+      "error": 0
+    },
+    {
+      "dpr": 2,
+      "viewport": [
+        1366,
+        768
+      ],
+      "gl": [
+        820,
+        461
+      ],
+      "reproject": 0,
+      "clipped": false,
+      "aspectError": 0.00005398882113816228,
+      "css": "none",
+      "error": 0
+    },
+    {
+      "dpr": 2,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "gl": [
+        820,
+        461
+      ],
+      "reproject": 0,
+      "clipped": false,
+      "aspectError": 0.0005420054200542257,
+      "css": "none",
+      "error": 0
+    },
+    {
+      "dpr": 2,
+      "viewport": [
+        2560,
+        1440
+      ],
+      "gl": [
+        820,
+        461
+      ],
+      "reproject": 0,
+      "clipped": false,
+      "aspectError": 0.0005420054200542257,
+      "css": "none",
+      "error": 0
+    },
+    {
+      "dpr": 2,
+      "viewport": [
+        1600,
+        1000
+      ],
+      "gl": [
+        820,
+        513
+      ],
+      "reproject": 0,
+      "clipped": false,
+      "aspectError": 0.0009756097560975618,
+      "css": "none",
+      "error": 0
+    }
+  ],
+  "fullscreen": true,
+  "errors": []
+}

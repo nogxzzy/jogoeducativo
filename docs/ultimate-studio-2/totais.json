@@ -1,0 +1,16 @@
+{
+  "total": 371,
+  "aplicaveis": 361,
+  "nao_aplicaveis": 10,
+  "estados": {
+    "PENDENTE": 8,
+    "EM IMPLEMENTAÇÃO": 62,
+    "IMPLEMENTADO": 22,
+    "EM TESTE": 4,
+    "VALIDADO": 242,
+    "REPROVADO": 0,
+    "BLOQUEADO": 23
+  },
+  "implementados_incluindo_validados": 264,
+  "conformidade_pct": 67.04
+}

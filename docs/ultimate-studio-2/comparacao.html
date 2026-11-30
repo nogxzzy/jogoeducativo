@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparações de Chronos</title>
+<style>
+:root{color-scheme:dark;background:#111c1a;color:#eee7d4;font:16px system-ui}
+body{margin:0 auto;max-width:1450px;padding:32px 24px}
+h1,h2{font-family:Georgia,serif;color:#f1d699}
+h1{margin:0 0 .5em;font-size:clamp(1.8rem,4vw,3rem)}
+p{line-height:1.55;max-width:74ch} a{color:#f3d6a4}
+label,select,input{font:inherit} label{display:inline-block;margin:0 .7em .7em 0}
+select,input::file-selector-button{color:#eee7d4;background:#253632;border:1px solid #736343;border-radius:5px;padding:9px}
+input{max-width:100%}.control{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+#status{min-height:1.6em;color:#dbc79f}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+figure{margin:0;background:#1b2925;border:1px solid #5b563d;border-radius:7px;overflow:hidden}
+figure img{width:100%;aspect-ratio:1.62;object-fit:contain;background:#0a1211;display:block}
+figure img[hidden]{display:none}figcaption,.empty{padding:12px}
+.empty{display:grid;place-items:center;min-height:11rem;color:#d1cab7;text-align:center}
+.empty[hidden]{display:none}
+@media(max-width:830px){.grid{grid-template-columns:1fr}.empty{min-height:5rem}}
+</style>
+</head>
+<body>
+<h1>Chronos — comparação visual</h1>
+<p>Use o documento original para carregar as referências neste navegador. As imagens do DOCX permanecem no seu computador. As outras duas colunas mostram capturas do jogo com o mesmo centro de câmera, horário e clima nas duas versões.</p>
+<div class="control">
+  <label for="source">Documento mestre (.docx)</label>
+  <input id="source" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+  <label for="view">Referência</label>
+  <select id="view"></select>
+</div>
+<p id="status" role="status" aria-live="polite">Selecione o DOCX para exibir a primeira coluna.</p>
+<div class="grid">
+  <figure><img id="reference" hidden alt=""><div id="empty" class="empty">Referência do documento</div><figcaption id="ref-caption">Referência</figcaption></figure>
+  <figure><img id="before" alt=""><figcaption>Remaster anterior</figcaption></figure>
+  <figure><img id="after" alt=""><figcaption>Ultimate Studio Edition 2.0</figcaption></figure>
+</div>
+<h2>Mais vistas do jogo</h2>
+<p><a href="capturas/depois/interior.jpg">Interior</a> · <a href="capturas/depois/trilha.jpg">Abrigo do Bosque</a> · <a href="capturas/depois/comercio.jpg">Mercado do Vale</a> · <a href="capturas/geometria/praca.jpg">Praça em modo geometria</a> · <a href="README.md">Relatório</a></p>
+<script>
+const views=[
+  ['01 · Floresta, cena inteira','image1.png','floresta'],
+  ['02 · Floresta, luz e profundidade','image2.jpg','floresta'],
+  ['03 · Floresta, margem e relevo','image3.jpg','floresta'],
+  ['04 · Vilarejo, cena inteira','image4.png','residencial'],
+  ['05 · Vilarejo, telhados e entradas','image5.jpg','residencial'],
+  ['06 · Vilarejo, caminhos e cercas','image6.jpg','comercio'],
+  ['07 · Praça, cena inteira','image7.png','praca'],
+  ['08 · Praça, água e jardins','image8.jpg','praca'],
+  ['09 · Praça, NPCs e circulação','image9.jpg','praca']
+];
+const byId=id=>document.getElementById(id);
+const select=byId('view'),input=byId('source'),status=byId('status');
+const format=file=>file.endsWith('.png')?'image/png':'image/jpeg';
+let references=new Map();
+for(const [index,[legend]] of views.entries())select.add(new Option(legend,index));
+
+function show(){
+  const [legend,file,scene]=views[Number(select.value)],url=references.get(file);
+  byId('ref-caption').textContent=legend;
+  byId('reference').hidden=!url;
+  byId('empty').hidden=!!url;
+  byId('reference').alt=legend;
+  if(url)byId('reference').src=url;
+  for(const [id,folder,edition] of [['before','antes','remaster anterior'],['after','depois','edição atual']]){
+    const shot=byId(id);
+    shot.alt=scene+' no '+edition;
+    shot.src='capturas/'+folder+'/'+scene+'.jpg';
+  }
+}
+
+async function readImages(file){
+  if(file.size>32*1024*1024)throw new Error('Selecione o documento mestre original, de até 32 MiB.');
+  const bytes=await file.arrayBuffer(),view=new DataView(bytes);
+  const u32=i=>view.getUint32(i,true),u16=i=>view.getUint16(i,true);
+  let eocd=view.byteLength-22;
+  while(eocd>=Math.max(0,view.byteLength-65557)&&
+    (u32(eocd)!==0x06054b50||eocd+22+u16(eocd+20)!==view.byteLength))eocd--;
+  if(eocd<Math.max(0,view.byteLength-65557))throw new Error('Não foi possível ler esse DOCX.');
+  const count=u16(eocd+10),decoder=new TextDecoder();
+  let cursor=u32(eocd+16);
+  const files=new Map(),wanted=new Set(views.map(([,name])=>'word/media/'+name));
+  for(let index=0;index<count;index++){
+    if(u32(cursor)!==0x02014b50)throw new Error('O índice do DOCX está incompleto.');
+    const length=u16(cursor+28);
+    const key=decoder.decode(bytes.slice(cursor+46,cursor+46+length));
+    if(wanted.has(key)){
+      const method=u16(cursor+10),size=u32(cursor+20),total=u32(cursor+24),offset=u32(cursor+42);
+      if(total>14*1024*1024||u32(offset)!==0x04034b50)throw new Error('Uma imagem está fora do tamanho esperado.');
+      const start=offset+30+u16(offset+26)+u16(offset+28);
+      const compressed=bytes.slice(start,start+size);
+      if(method!==0&&method!==8)throw new Error('O método de compactação desse DOCX não é compatível.');
+      const name=key.split('/').pop();
+      let payload=compressed;
+      if(method===8){
+        const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+        payload=await new Response(stream).arrayBuffer();
+      }
+      if(payload.byteLength!==total)throw new Error('Uma imagem do DOCX está incompleta.');
+      files.set(name,new Blob([payload],{type:format(name)}));
+    }
+    cursor+=46+length+u16(cursor+30)+u16(cursor+32);
+  }
+  if(files.size!==views.length)throw new Error('Use Ultimate Studio Edition 2.0 com as nove imagens incorporadas.');
+  return files;
+}
+
+input.addEventListener('change',async()=>{
+  const file=input.files[0];
+  if(!file)return;
+  input.disabled=true;
+  try{
+    const blobs=await readImages(file);
+    for(const url of references.values())URL.revokeObjectURL(url);
+    references=new Map([...blobs].map(([key,blob])=>[key,URL.createObjectURL(blob)]));
+    status.textContent=references.size+' referências carregadas localmente.';
+  }catch(error){
+    status.textContent=error instanceof RangeError?'O arquivo selecionado está incompleto.':error.message;
+  }finally{
+    input.disabled=false;
+    show();
+  }
+});
+select.addEventListener('change',show);
+show();
+</script>
+</body>
+</html>

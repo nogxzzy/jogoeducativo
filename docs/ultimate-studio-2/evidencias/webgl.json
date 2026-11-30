@@ -1,0 +1,247 @@
+{
+  "bootMs": 6627,
+  "live": {
+    "fps": 1.09,
+    "frames": 3,
+    "elapsedMs": 2762,
+    "p95Ms": 483.4,
+    "jsHeapMiB": 12.78,
+    "low": {
+      "fps": 3.63,
+      "frames": 10,
+      "elapsedMs": 2753,
+      "p95Ms": 666.6,
+      "jsHeapMiB": 12.78
+    },
+    "auto": {
+      "fps": 2.15,
+      "frames": 6,
+      "elapsedMs": 2785,
+      "p95Ms": 666.7,
+      "jsHeapMiB": 12.78
+    }
+  },
+  "verification": {
+    "projection": [
+      0,
+      1.3322676295501878e-15,
+      0,
+      5.0242958677880805e-15
+    ],
+    "photo": {
+      "size": 820,
+      "opaque": true,
+      "colors": 5
+    },
+    "contextRestored": true
+  },
+  "captures": {
+    "vila": {
+      "width": 820,
+      "height": 513,
+      "center": [
+        0,
+        46
+      ],
+      "hour": 10,
+      "weather": "Limpo",
+      "enqueueMedianMs": 7.1,
+      "enqueueP95Ms": 46.6,
+      "resolution": 64,
+      "stats": {
+        "drawCalls": 92,
+        "triangles": 44489,
+        "billboards": 59,
+        "spriteOverflow": 0,
+        "shadows": 0,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "error": 0
+    },
+    "cais": {
+      "width": 820,
+      "height": 513,
+      "center": [
+        26,
+        25.5
+      ],
+      "hour": 16.7,
+      "weather": "Limpo",
+      "enqueueMedianMs": 1.3,
+      "enqueueP95Ms": 22.8,
+      "resolution": 64,
+      "stats": {
+        "drawCalls": 84,
+        "triangles": 30521,
+        "billboards": 40,
+        "spriteOverflow": 0,
+        "shadows": 0,
+        "reflections": 11,
+        "resolution": 64
+      },
+      "error": 0
+    },
+    "bosque": {
+      "width": 820,
+      "height": 513,
+      "center": [
+        -18,
+        -29
+      ],
+      "hour": 8.5,
+      "weather": "Névoa Mística",
+      "enqueueMedianMs": 4,
+      "enqueueP95Ms": 7.7,
+      "resolution": 64,
+      "stats": {
+        "drawCalls": 68,
+        "triangles": 52445,
+        "billboards": 19,
+        "spriteOverflow": 0,
+        "shadows": 0,
+        "reflections": 2,
+        "resolution": 64
+      },
+      "error": 0
+    },
+    "ponte": {
+      "width": 820,
+      "height": 513,
+      "center": [
+        0,
+        20
+      ],
+      "hour": 7.5,
+      "weather": "Limpo",
+      "enqueueMedianMs": 1.2,
+      "enqueueP95Ms": 10.4,
+      "resolution": 64,
+      "stats": {
+        "drawCalls": 72,
+        "triangles": 32047,
+        "billboards": 30,
+        "spriteOverflow": 0,
+        "shadows": 0,
+        "reflections": 8,
+        "resolution": 64
+      },
+      "error": 0
+    },
+    "lago": {
+      "width": 820,
+      "height": 513,
+      "center": [
+        36,
+        49
+      ],
+      "hour": 21.5,
+      "weather": "Limpo",
+      "enqueueMedianMs": 4.9,
+      "enqueueP95Ms": 37,
+      "resolution": 64,
+      "stats": {
+        "drawCalls": 90,
+        "triangles": 35014,
+        "billboards": 54,
+        "spriteOverflow": 0,
+        "shadows": 0,
+        "reflections": 8,
+        "resolution": 64
+      },
+      "error": 0
+    },
+    "chuva": {
+      "width": 820,
+      "height": 513,
+      "center": [
+        24,
+        28
+      ],
+      "hour": 12,
+      "weather": "Chuva Suave",
+      "enqueueMedianMs": 5.1,
+      "enqueueP95Ms": 10.8,
+      "resolution": 64,
+      "stats": {
+        "drawCalls": 95,
+        "triangles": 34830,
+        "billboards": 41,
+        "spriteOverflow": 0,
+        "shadows": 0,
+        "reflections": 12,
+        "resolution": 64
+      },
+      "error": 0
+    },
+    "arquivo": {
+      "width": 820,
+      "height": 513,
+      "center": [
+        -10,
+        31
+      ],
+      "hour": 20,
+      "weather": "Limpo",
+      "enqueueMedianMs": 1.8,
+      "enqueueP95Ms": 3.8,
+      "resolution": 64,
+      "stats": {
+        "drawCalls": 52,
+        "triangles": 30871,
+        "billboards": 35,
+        "spriteOverflow": 0,
+        "shadows": 0,
+        "reflections": 1,
+        "resolution": 64
+      },
+      "error": 0
+    },
+    "montanhas": {
+      "width": 820,
+      "height": 513,
+      "center": [
+        -98,
+        -126
+      ],
+      "hour": 16.5,
+      "weather": "Limpo",
+      "enqueueMedianMs": 0.9,
+      "enqueueP95Ms": 41.8,
+      "resolution": 64,
+      "stats": {
+        "drawCalls": 48,
+        "triangles": 27392,
+        "billboards": 9,
+        "spriteOverflow": 0,
+        "shadows": 0,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "error": 0
+    },
+    "caverna": {
+      "width": 820,
+      "height": 513,
+      "center": [
+        134,
+        -24
+      ],
+      "hour": 17,
+      "weather": "Névoa Mística",
+      "enqueueMedianMs": 1,
+      "enqueueP95Ms": 4.4,
+      "resolution": 64,
+      "stats": {
+        "drawCalls": 19,
+        "triangles": 7840,
+        "billboards": 17,
+        "spriteOverflow": 0,
+        "shadows": 0,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "error": 0
+    }
+  }
+}

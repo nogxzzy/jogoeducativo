@@ -1,0 +1,132 @@
+{
+  "praca": {
+    "at": [
+      0,
+      48
+    ],
+    "player": [
+      0.3535533905932738,
+      49.95355339059328
+    ],
+    "weather": "Limpo",
+    "hour": 10,
+    "season": 0,
+    "stats": {
+      "drawCalls": 149,
+      "triangles": 72658,
+      "billboards": 52,
+      "shadows": 57,
+      "reflections": 0,
+      "resolution": 64
+    },
+    "size": [
+      820,
+      513
+    ],
+    "error": 0
+  },
+  "residencial": {
+    "at": [
+      -25,
+      47
+    ],
+    "player": [
+      -25,
+      48.6
+    ],
+    "weather": "Limpo",
+    "hour": 10,
+    "season": 0,
+    "stats": {
+      "drawCalls": 85,
+      "triangles": 52856,
+      "billboards": 49,
+      "shadows": 27,
+      "reflections": 0,
+      "resolution": 64
+    },
+    "size": [
+      820,
+      513
+    ],
+    "error": 0
+  },
+  "comercio": {
+    "at": [
+      -10,
+      49
+    ],
+    "player": [
+      -10,
+      50.6
+    ],
+    "weather": "Limpo",
+    "hour": 10,
+    "season": 0,
+    "stats": {
+      "drawCalls": 95,
+      "triangles": 60685,
+      "billboards": 42,
+      "shadows": 34,
+      "reflections": 0,
+      "resolution": 64
+    },
+    "size": [
+      820,
+      513
+    ],
+    "error": 0
+  },
+  "floresta": {
+    "at": [
+      -25,
+      -35
+    ],
+    "player": [
+      -25,
+      -33.4
+    ],
+    "weather": "Névoa Mística",
+    "hour": 7.6,
+    "season": 0,
+    "stats": {
+      "drawCalls": 94,
+      "triangles": 69756,
+      "billboards": 16,
+      "shadows": 32,
+      "reflections": 0,
+      "resolution": 64
+    },
+    "size": [
+      820,
+      513
+    ],
+    "error": 0
+  },
+  "trilha": {
+    "at": [
+      -27,
+      -43
+    ],
+    "player": [
+      -27,
+      -41.4
+    ],
+    "weather": "Limpo",
+    "hour": 8.5,
+    "season": 0,
+    "stats": {
+      "drawCalls": 81,
+      "triangles": 56149,
+      "billboards": 16,
+      "shadows": 24,
+      "reflections": 0,
+      "resolution": 64
+    },
+    "size": [
+      820,
+      513
+    ],
+    "error": 0
+  }
+}

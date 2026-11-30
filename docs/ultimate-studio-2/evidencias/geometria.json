@@ -1,0 +1,461 @@
+{
+  "praca": {
+    "at": [
+      0,
+      48
+    ],
+    "player": [
+      0.3535533905932738,
+      49.95355339059328
+    ],
+    "weather": "Limpo",
+    "hour": 10,
+    "season": 0,
+    "stats": {
+      "drawCalls": 90,
+      "triangles": 45324,
+      "billboards": 59,
+      "spriteOverflow": 0,
+      "shadows": 0,
+      "reflections": 0,
+      "resolution": 64
+    },
+    "size": [
+      820,
+      513
+    ],
+    "error": 0
+  },
+  "residencial": {
+    "at": [
+      -25,
+      47
+    ],
+    "player": [
+      -25,
+      48.6
+    ],
+    "weather": "Limpo",
+    "hour": 10,
+    "season": 0,
+    "stats": {
+      "drawCalls": 56,
+      "triangles": 36274,
+      "billboards": 55,
+      "spriteOverflow": 0,
+      "shadows": 0,
+      "reflections": 0,
+      "resolution": 64
+    },
+    "size": [
+      820,
+      513
+    ],
+    "error": 0
+  },
+  "comercio": {
+    "at": [
+      -10,
+      49
+    ],
+    "player": [
+      -10,
+      50.6
+    ],
+    "weather": "Limpo",
+    "hour": 10,
+    "season": 0,
+    "stats": {
+      "drawCalls": 58,
+      "triangles": 39402,
+      "billboards": 50,
+      "spriteOverflow": 0,
+      "shadows": 0,
+      "reflections": 0,
+      "resolution": 64
+    },
+    "size": [
+      820,
+      513
+    ],
+    "error": 0
+  },
+  "floresta": {
+    "at": [
+      -25,
+      -35
+    ],
+    "player": [
+      -25,
+      -33.4
+    ],
+    "weather": "Névoa Mística",
+    "hour": 7.6,
+    "season": 0,
+    "stats": {
+      "drawCalls": 65,
+      "triangles": 49313,
+      "billboards": 18,
+      "spriteOverflow": 0,
+      "shadows": 0,
+      "reflections": 0,
+      "resolution": 64
+    },
+    "size": [
+      820,
+      513
+    ],
+    "error": 0
+  },
+  "trilha": {
+    "at": [
+      -27,
+      -43
+    ],
+    "player": [
+      -27.461939766255643,
+      -41.59134171618254
+    ],
+    "weather": "Limpo",
+    "hour": 8.5,
+    "season": 0,
+    "stats": {
+      "drawCalls": 59,
+      "triangles": 42403,
+      "billboards": 20,
+      "spriteOverflow": 0,
+      "shadows": 0,
+      "reflections": 0,
+      "resolution": 64
+    },
+    "size": [
+      820,
+      513
+    ],
+    "error": 0
+  },
+  "interior": {
+    "at": [
+      -23,
+      42.7
+    ],
+    "player": [
+      -23,
+      42.65
+    ],
+    "weather": "Limpo",
+    "hour": 11,
+    "season": 0,
+    "stats": {
+      "drawCalls": 60,
+      "triangles": 36101,
+      "billboards": 52,
+      "spriteOverflow": 0,
+      "shadows": 0,
+      "reflections": 0,
+      "resolution": 64
+    },
+    "size": [
+      820,
+      513
+    ],
+    "error": 0
+  },
+  "village": {
+    "at": [
+      0,
+      52
+    ],
+    "player": [
+      0,
+      53.6
+    ],
+    "weather": "Limpo",
+    "hour": 10,
+    "season": 0,
+    "stats": {
+      "drawCalls": 90,
+      "triangles": 45344,
+      "billboards": 57,
+      "spriteOverflow": 0,
+      "shadows": 0,
+      "reflections": 0,
+      "resolution": 64
+    },
+    "size": [
+      820,
+      513
+    ],
+    "error": 0
+  },
+  "farmers": {
+    "at": [
+      -52,
+      52
+    ],
+    "player": [
+      -52,
+      53.6
+    ],
+    "weather": "Limpo",
+    "hour": 10,
+    "season": 0,
+    "stats": {
+      "drawCalls": 53,
+      "triangles": 21468,
+      "billboards": 79,
+      "spriteOverflow": 0,
+      "shadows": 0,
+      "reflections": 0,
+      "resolution": 64
+    },
+    "size": [
+      820,
+      513
+    ],
+    "error": 0
+  },
+  "knights_kingdom": {
+    "at": [
+      64,
+      50
+    ],
+    "player": [
+      64,
+      51.6
+    ],
+    "weather": "Limpo",
+    "hour": 10,
+    "season": 0,
+    "stats": {
+      "drawCalls": 29,
+      "triangles": 15601,
+      "billboards": 54,
+      "spriteOverflow": 0,
+      "shadows": 0,
+      "reflections": 0,
+      "resolution": 64
+    },
+    "size": [
+      820,
+      513
+    ],
+    "error": 0
+  },
+  "goblin_forest": {
+    "at": [
+      0,
+      -14
+    ],
+    "player": [
+      0,
+      -12.4
+    ],
+    "weather": "Névoa Mística",
+    "hour": 10,
+    "season": 0,
+    "stats": {
+      "drawCalls": 62,
+      "triangles": 44538,
+      "billboards": 10,
+      "spriteOverflow": 0,
+      "shadows": 0,
+      "reflections": 0,
+      "resolution": 64
+    },
+    "size": [
+      820,
+      513
+    ],
+    "error": 0
+  },
+  "haunted_forest": {
+    "at": [
+      -78,
+      -18
+    ],
+    "player": [
+      -78,
+      -16.4
+    ],
+    "weather": "Névoa Mística",
+    "hour": 20.2,
+    "season": 0,
+    "stats": {
+      "drawCalls": 38,
+      "triangles": 32266,
+      "billboards": 11,
+      "spriteOverflow": 0,
+      "shadows": 0,
+      "reflections": 0,
+      "resolution": 64
+    },
+    "size": [
+      820,
+      513
+    ],
+    "error": 0
+  },
+  "cemetery": {
+    "at": [
+      -135,
+      -18
+    ],
+    "player": [
+      -135,
+      -16.4
+    ],
+    "weather": "Limpo",
+    "hour": 10,
+    "season": 0,
+    "stats": {
+      "drawCalls": 17,
+      "triangles": 14812,
+      "billboards": 21,
+      "spriteOverflow": 0,
+      "shadows": 0,
+      "reflections": 0,
+      "resolution": 64
+    },
+    "size": [
+      820,
+      513
+    ],
+    "error": 0
+  },
+  "swamp": {
+    "at": [
+      78,
+      -18
+    ],
+    "player": [
+      78,
+      -16.4
+    ],
+    "weather": "Limpo",
+    "hour": 10,
+    "season": 0,
+    "stats": {
+      "drawCalls": 41,
+      "triangles": 31616,
+      "billboards": 6,
+      "spriteOverflow": 0,
+      "shadows": 0,
+      "reflections": 0,
+      "resolution": 64
+    },
+    "size": [
+      820,
+      513
+    ],
+    "error": 0
+  },
+  "caverns": {
+    "at": [
+      138,
+      -18
+    ],
+    "player": [
+      138,
+      -16.4
+    ],
+    "weather": "Limpo",
+    "hour": 10,
+    "season": 0,
+    "stats": {
+      "drawCalls": 19,
+      "triangles": 10322,
+      "billboards": 17,
+      "spriteOverflow": 0,
+      "shadows": 0,
+      "reflections": 0,
+      "resolution": 64
+    },
+    "size": [
+      820,
+      513
+    ],
+    "error": 0
+  },
+  "ruins": {
+    "at": [
+      0,
+      -84
+    ],
+    "player": [
+      0,
+      -82.4
+    ],
+    "weather": "Limpo",
+    "hour": 10,
+    "season": 0,
+    "stats": {
+      "drawCalls": 26,
+      "triangles": 8874,
+      "billboards": 18,
+      "spriteOverflow": 0,
+      "shadows": 0,
+      "reflections": 0,
+      "resolution": 64
+    },
+    "size": [
+      820,
+      513
+    ],
+    "error": 0
+  },
+  "frozen_mountains": {
+    "at": [
+      -95,
+      -125
+    ],
+    "player": [
+      -95,
+      -123.4
+    ],
+    "weather": "Limpo",
+    "hour": 10,
+    "season": 3,
+    "stats": {
+      "drawCalls": 52,
+      "triangles": 30978,
+      "billboards": 8,
+      "spriteOverflow": 0,
+      "shadows": 0,
+      "reflections": 0,
+      "resolution": 64
+    },
+    "size": [
+      820,
+      513
+    ],
+    "error": 0
+  },
+  "dragons_territory": {
+    "at": [
+      95,
+      -125
+    ],
+    "player": [
+      95,
+      -123.4
+    ],
+    "weather": "Limpo",
+    "hour": 10,
+    "season": 0,
+    "stats": {
+      "drawCalls": 14,
+      "triangles": 9060,
+      "billboards": 14,
+      "spriteOverflow": 0,
+      "shadows": 0,
+      "reflections": 0,
+      "resolution": 64
+    },
+    "size": [
+      820,
+      513
+    ],
+    "error": 0
+  }
+}

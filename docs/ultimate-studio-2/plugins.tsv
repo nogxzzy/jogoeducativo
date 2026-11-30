@@ -1,0 +1,18 @@
+Integração	Estado	Ação e entrada	Saída ou evidência	Teste ou efeito	Pendência
+GitHub	Executado	Consultar metadados do repositório original, inspecionar base 5183d08, histórico e fonte	Versionamento local remaster/ultimate-studio-2 e testes	Diff, auditoria de código e controle de regressão	Destino original público. Alterações disponíveis no workspace.
+Context7	Executado	Resolver MDN e consultar projeção, depth e regras de tamanho/DPR	WebGL 2 Model View Projection e WebGL best practices	Compartilhar a base ortonormal e a escala de entrada e saída	Hardware físico ainda necessário
+Superpowers	Executado	Verificação de evidências e revisão independente	Restauração de posição, faixa de piso, plantas e projeção de avisos	Reproduções e revalidações documentadas	As notas de aceitação permanecem abertas
+fal	Bloqueado	Catálogo de modelos e custos verificado no lote anterior	Nenhum job; modelos produzidos localmente	Importação Blender e render do motor	Nenhum fluxo gratuito de geração confirmado
+Higgsfield	Bloqueado	Consultar estimativa para um estudo visual sem enviar referências	Estimativa de 0,75 crédito e nenhum job de geração	Estudo das imagens fornecidas já feito no workspace	Nenhum fluxo gratuito confirmado para o lote
+Adobe	Parcial	Ensaios de cor com duas capturas do primeiro remaster	Duas capturas processadas na etapa anterior	Revisão visual anterior	Novos acabamentos integrados pelo código e autoria local
+Figma	Parcial	Protótipo existente de 11 telas e estados	https://www.figma.com/design/hsGyiRhARmbmxnZS6re8es?node-id=1-10	HUD e menus atuais conferidos nas suítes reais	Nenhuma tela foi redesenhada neste lote
+Canva	Bloqueado	Tentativa anterior de mover o material da build para a ferramenta	Revisão automática rejeitou a transferência	Placas originais integradas pelo motor	A transferência rejeitada não foi refeita
+Replit	Bloqueado	Busca autenticada por Chronos, sem enviar a build	Nenhum Repl correspondente encontrado	Build e controles executados em Chromium local	Nenhum Repl do projeto verificado para execução isolada
+Vercel	Bloqueado	Consulta de projetos filtrada pelo repositório	Resposta HTTP 403, acesso ao escopo negado	Teste offline local verificou os assets do ZIP	Preview hospedado requer acesso e autorização
+PostHog	Não aplicável	Diagnóstico e medidas executados localmente	Evidências no workspace	Console, gl.getError e frame time	Telemetria externa depende de autorização
+Google Drive	Bloqueado	Tentativa anterior de transferir biblioteca e material exclusivo do projeto	Revisão automática rejeitou a transferência	Documento e evidências acessíveis no workspace	A transferência rejeitada não foi refeita
+Documents	Alternativa local	Escrever relatório técnico editável	README.md	Percurso de teste e evidências referenciadas	Relatório permanece no workspace
+Spreadsheets	Alternativa local	Matriz, estados, manifesto e resultados registrados em planilha	requisitos.xlsx e TSV	O workbook abre e os IDs e totais conferem	A planilha permanece no workspace
+Gmail	Não aplicável	Comunicação externa depende de solicitação	Nenhuma mensagem enviada	Entrega no workspace	Nenhuma comunicação externa solicitada
+Google Calendar	Não aplicável	Agendamento depende de solicitação	Nenhum evento criado	Entrega no workspace	Nenhum teste foi agendado
+Google Contacts	Não aplicável	Consulta a destinatários depende de tarefa autorizada	Nenhum contato consultado	Entrega no workspace	Nenhuma consulta necessária
