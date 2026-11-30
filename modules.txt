@@ -63,3 +63,8 @@ infinity-exploration
 infinity-controls
 fidelity-art
 fidelity-light
+remaster-models
+remaster-materials
+remaster-shaders
+remaster-renderer
+remaster-effects

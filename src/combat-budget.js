@@ -1,17 +1,27 @@
     let combatEffectTier=0;
     const frameSamples=new Float32Array(120);
     const cpuSamples=new Float32Array(120);
-    let sampleIndex=0,previousRender=0,fastWindows=0,slowWindows=0;
+    let sampleIndex=0,previousRender=0,fastWindows=0,slowWindows=0,reliefSlowFrames=0;
     let combatFrameStats=null,combatCameraZoom=1;
 
     function measureCombatFrame(now,cpuMs,paused) {
       if (!chronosDiagnostics && !uiSettings.adaptiveEffects) return;
-      if (paused || now-previousRender>180 || now<=previousRender) {
+      const interval=now-previousRender;
+      const reliefActive=painter?.remaster&&!painter.remaster.canvas.hidden;
+      if (paused || !previousRender || interval>(reliefActive?1000:180) || now<=previousRender) {
         previousRender=paused?0:now;
         sampleIndex=0;
+        reliefSlowFrames=0;
         return;
       }
-      frameSamples[sampleIndex]=now-previousRender;
+      if(reliefActive&&uiSettings.adaptiveEffects&&combatEffectTier<2){
+        reliefSlowFrames=interval>41?reliefSlowFrames+1:0;
+        if(reliefSlowFrames>=16){
+          combatEffectTier++;
+          reliefSlowFrames=0;
+        }
+      }
+      frameSamples[sampleIndex]=interval;
       cpuSamples[sampleIndex]=cpuMs;
       previousRender=now;
       if (++sampleIndex<frameSamples.length) return;

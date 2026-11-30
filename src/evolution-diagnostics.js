@@ -1,12 +1,15 @@
-    const chronosDiagnostics=new URLSearchParams(location.search).has('diagnostico')?{since:0,count:0,panel:null}:null;
+    const chronosDiagnostics=new URLSearchParams(location.search).has('diagnostico')?{since:0,frame:0,panel:null}:null;
 
     function updateChronosDiagnostics(now) {
       const sample=chronosDiagnostics;
       if(!sample) return;
-      sample.count++;
-      if(now-sample.since<650) return;
-      const delta=(now-sample.since)/sample.count;
-      sample.since=now;sample.count=0;
+      const elapsed=now-sample.since;
+      if(elapsed<650) return;
+      const frames=painter.frame-sample.frame;
+      const fps=frames*1000/elapsed;
+      sample.since=now;
+      sample.frame=painter.frame;
+      const scene=painter.remaster&&!painter.remaster.canvas.hidden?painter.remaster:null;
       if(!sample.panel){
         sample.panel=document.createElement('pre');
         sample.panel.id='chronos-diagnostics';
@@ -14,7 +17,10 @@
         document.body.appendChild(sample.panel);
       }
       sample.panel.textContent=[
-        (1000/delta).toFixed(1)+' FPS do navegador  ·  '+delta.toFixed(1)+' ms',
+        fps.toFixed(1)+' FPS do jogo'+(frames?' · '+(elapsed/frames).toFixed(1)+' ms':''),
+        scene?'WebGL 2 · '+scene.canvas.width+' × '+scene.canvas.height
+          +' · '+scene.stats.drawCalls+' chamadas · '+scene.stats.triangles+' triângulos enviados'
+          :'Canvas 2D · '+painter.canvas.width+' × '+painter.canvas.height,
         'Estado: '+(isWorldInputBlocked()?'menu':'exploração'),
         player.name+': '+player.pos.x.toFixed(1)+', '+player.pos.z.toFixed(1),
         'Combate: '+(combatTimeline.engaged?'ativo':'livre')+' · '+(player.action?.kind||player.sprite.state)

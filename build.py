@@ -1,5 +1,6 @@
 from base64 import b64encode
 from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 root = Path(__file__).resolve().parent
 src = root / 'src'
@@ -20,6 +21,9 @@ resident_atlas = root/'art'/'genesis-atlas.webp'
 script = script.replace('/* RESIDENTS_DATA */ {}',resident_data.read_text().strip(),1)
 script = script.replace("/* RESIDENTS_WEBP */ ''",
                         "'data:image/webp;base64,"+b64encode(resident_atlas.read_bytes()).decode('ascii')+"'",1)
+knight_art = root/'art'/'bjorn-remaster.png'
+script = script.replace("/* REMASTER_KNIGHT_PNG */ ''",
+                        "'data:image/png;base64,"+b64encode(knight_art.read_bytes()).decode('ascii')+"'",1)
 if '</script' in script.lower():
     raise ValueError('A marca de fechamento de script deve ser escapada no código.')
 styles = '\n'.join(file.read_text() for file in sorted(src.glob('*.css')))
@@ -31,3 +35,21 @@ dist.mkdir(exist_ok=True)
 file = dist/'chronos.html'
 file.write_text(html)
 print(f'{file.name} · {file.stat().st_size} bytes')
+
+guide = """CHRONOS · CRÔNICAS DO VALE
+Remaster 2.5D
+
+1. Extraia o ZIP e abra Chronos Remaster 2.5D.html no Chrome ou Edge.
+2. Selecione Björn, Agnes ou a dupla e inicie uma aventura.
+3. Use WASD para andar, E para interagir, M para abrir o mapa e Esc para pausar.
+4. Marque a Pedra da Cheia para começar a investigação do rio.
+
+Em Configurações, escolha a qualidade ou alterne para a pixel art clássica.
+O jogo funciona offline e aceita partidas exportadas das versões anteriores.
+"""
+archive = dist/'Chronos-Remaster-25D.zip'
+with ZipFile(archive, 'w', ZIP_DEFLATED, compresslevel=9) as package:
+    for name, content in [('Chronos Remaster 2.5D.html', html), ('LEIA-ME.txt', guide)]:
+        item = ZipInfo(name)
+        package.writestr(item, content.encode('utf-8'), ZIP_DEFLATED, compresslevel=9)
+print(f'{archive.name} · {archive.stat().st_size} bytes')

@@ -169,14 +169,20 @@
       ctx.fill();
     }
 
-    function queueLandscape(painter,add,time,preview){
+    function queueLandscape(painter,add,time,preview,scene=null){
       if(!landscapeReady()) return;
       const ctx=painter.ctx;
       for(const group of landscapeGroups){
         if(!painter.visible(group.x,group.z,group.r*tilePixels)) continue;
         for(const [id,x,z,scale] of group.fixtures){
-          if(sceneGround.has(id)||!painter.visible(x,z,150)) continue;
+          if(!painter.visible(x,z,150)) continue;
+          if(scene?.fixture(id,x,z,scale)) continue;
+          if(sceneGround.has(id)) continue;
           const isTree=id==='oak'||id==='pine'||id==='goldOak'||id==='bluePine'||id==='apple';
+          if(scene&&isTree) {
+            scene.tree({x,z,size:scale*1.34,style:id.toLowerCase().includes('pine')?'pine':'oak'});
+            continue;
+          }
           add(x,z,(px,py)=>{
             const sway=uiSettings.environment && isTree ? Math.round(Math.sin(time*1.45+x*z*.36)*1.55) : 0;
             const cover=isTree && !preview && z-player.pos.z>0 && z-player.pos.z<5.9 && Math.abs(x-player.pos.x)<3.5;

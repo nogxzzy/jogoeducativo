@@ -1,0 +1,592 @@
+    const reliefChunkSize=16;
+    const remasterAtlasWidth=1024;
+    const remasterAtlasHeight=1536;
+    const remasterWorldModelBudget=384;
+    const remasterTerrainBudget=42;
+
+    function meshReliefTerrain(world,cx,cz,season,detail) {
+      const mesh=new RemasterMesh();
+      const startX=cx*reliefChunkSize,startZ=cz*reliefChunkSize;
+      const count=detail?16:12;
+      const step=reliefChunkSize/count;
+      const lattice=[];
+      for(let row=0;row<=count;row++) for(let col=0;col<=count;col++) {
+        const x=startX+col*step,z=startZ+row*step;
+        const kind=groundAt(world,x,z,season);
+        const palette=groundPalettes[kind==='shallow'||kind==='water'?'bank':kind];
+        const shade=seededPixel(Math.floor(x*3),Math.floor(z*3),37)%3;
+        lattice.push({pos:[x,reliefHeight(world,x,z),z],color:meshColor(palette[shade])});
+      }
+      for(let row=0;row<count;row++) for(let col=0;col<count;col++) {
+        const x=startX+(col+.5)*step, z=startZ+(row+.5)*step;
+        const kind=groundAt(world,x,z,season);
+        const i=row*(count+1)+col;
+        const a=lattice[i],b=lattice[i+1],c=lattice[i+count+2],d=lattice[i+count+1];
+        const mat=kind==='plaza'?R.paving:kind==='path'||kind==='bank'?R.soil:R.ground;
+        for(const node of [a,b,c,a,c,d]) mesh.vertices.push(...node.pos,...node.color,mat);
+      }
+      return mesh;
+    }
+
+    function meshReliefWater(world,cx) {
+      const mesh=new RemasterMesh();
+      const start=Math.max(-150,cx*reliefChunkSize),end=Math.min(150,(cx+1)*reliefChunkSize);
+      const steps=Math.max(0,Math.round((end-start)*4));
+      const bands=[-1,-.88,-.70,0,.70,.88,1];
+      const colors=['#679b86','#4a8e88','#397e83','#397e83','#4a8e88','#679b86'];
+      const edge=(x,band)=>[x,-.124,world.getRiverZ(x)+riverCrossSection(x)*band];
+      for(let i=0;i<steps;i++) {
+        const x=start+i*.25,nx=x+.25;
+        for(let k=0;k<bands.length-1;k++) {
+          mesh.quad(edge(x,bands[k]),edge(nx,bands[k]),edge(nx,bands[k+1]),edge(x,bands[k+1]),colors[k],R.water);
+        }
+      }
+      return mesh;
+    }
+
+    function meshReliefLake() {
+      const mesh=new RemasterMesh(), center=[35,-.128,48];
+      let edge=[];
+      for(let i=0;i<112;i++){
+        const angle=i*Math.PI*2/112,dx=Math.cos(angle),dz=Math.sin(angle);
+        let lo=0,hi=14;
+        for(let j=0;j<12;j++){
+          const mid=(lo+hi)*.5;
+          if(lakeRelief(35+dx*mid,48+dz*mid)<1) lo=mid; else hi=mid;
+        }
+        edge.push([35+dx*lo,-.128,48+dz*lo]);
+      }
+      for(let band=0;band<3;band++) {
+        const scale=[0,.74,.90,1];
+        const point=(v,n)=>[center[0]+(v[0]-center[0])*scale[n],center[1],center[2]+(v[2]-center[2])*scale[n]];
+        for(let i=0;i<edge.length;i++){
+          const a=edge[i],b=edge[(i+1)%edge.length],color=['#397c81','#498b87','#76a48a'][band];
+          mesh.quad(point(a,band),point(b,band),point(b,band+1),point(a,band+1),color,R.water);
+        }
+      }
+      return mesh;
+    }
+
+    function meshReliefPlants(world,cx,cz,season,detail) {
+      const mesh=new RemasterMesh();
+      const startX=cx*reliefChunkSize,startZ=cz*reliefChunkSize;
+      const green=['#71864c','#839851','#a69252','#859d89'][season];
+      for(let i=0;i<(detail?132:76);i++){
+        const seed=seededPixel(cx*151+i,cz*17,51);
+        const x=startX+(seed%997)/997*reliefChunkSize;
+        const z=startZ+((seed>>>10)%991)/991*reliefChunkSize;
+        const kind=groundAt(world,x,z,season);
+        if(!floraPalettes[kind]||world.isPointBlocked(x,z,.32)||world.isWaterAt(x,z)) continue;
+        const grove=z<-7&&z>-55&&Math.abs(x)<44;
+        if(!grove&&Math.sin(x*.81+z*.69)+Math.cos(z*.94-x*.24)<-.24)continue;
+        const y=reliefHeight(world,x,z), width=grove?.26:.17;
+        for(let j=0;j<(grove?5:4);j++) {
+          const angle=j*2.39+seed,k=.11+((seed>>>j)%13)*.027;
+          const dx=Math.cos(angle),dz=Math.sin(angle);
+          const tip=[x+dx*width,y+k,z+dz*width];
+          mesh.triangle([x-dz*.057,y,z+dx*.057],tip,[x+dz*.057,y,z-dx*.057],j%2?green:floraPalettes[kind][1],R.grass);
+        }
+        if (seed%13===0&&season!==3) {
+          const c=seed%2?'#d1aa7e':'#c795a5',h=y+.32;
+          mesh.between([x,y,z],[x+.07,h,z],.022,.016,3,green,R.grass);
+          mesh.pile(x+.07,h,z,.095,.09,.092,c,R.cloth,seed%99,5);
+        }
+      }
+      return mesh;
+    }
+
+    const remasterHarborCrates=[[18.4,29.2],[18.8,30],[27.9,29.4],[28.5,29.5],[31,32.9],[30.6,33.1],[25.05,34],[29.1,34.65]];
+
+    function makeRemasterPipeline(gl,vertex,fragment,names) {
+      const compile=(type,source)=>{
+        const shader=gl.createShader(type);
+        gl.shaderSource(shader,source);
+        gl.compileShader(shader);
+        if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+        return shader;
+      };
+      const vs=compile(gl.VERTEX_SHADER,vertex),fs=compile(gl.FRAGMENT_SHADER,fragment);
+      const program=gl.createProgram();
+      gl.attachShader(program,vs);
+      gl.attachShader(program,fs);
+      gl.linkProgram(program);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+      if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+      return {program,u:Object.fromEntries(names.map(name=>[name,gl.getUniformLocation(program,'u'+name)]))};
+    }
+
+    function remasterLayout(gl,buffer,stride,sizes) {
+      const vao=gl.createVertexArray();
+      gl.bindVertexArray(vao);
+      gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+      let offset=0;
+      sizes.forEach((count,index)=>{
+        gl.enableVertexAttribArray(index);
+        gl.vertexAttribPointer(index,count,gl.FLOAT,false,stride*4,offset*4);
+        offset+=count;
+      });
+      gl.bindVertexArray(null);
+      return vao;
+    }
+
+    class RemasterScene {
+      constructor() {
+        this.canvas=document.createElement('canvas');
+        this.canvas.className='remaster-world';
+        this.canvas.setAttribute('aria-hidden','true');
+        const gl=this.canvas.getContext('webgl2',{alpha:false,antialias:false,stencil:true,powerPreference:'high-performance'});
+        if(!gl) throw new Error('WebGL 2 indisponível');
+        this.gl=gl;
+        const debug=gl.getExtension('WEBGL_debug_renderer_info');
+        const renderer=debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):'';
+        this.software=/swiftshader|llvmpipe|mesa offscreen|software/i.test(renderer);
+        this.canvas.addEventListener('webglcontextlost',event=>{
+          event.preventDefault();
+          this.lost=true;
+          this.canvas.hidden=true;
+        });
+        this.canvas.addEventListener('webglcontextrestored',()=>{
+          try {this.initialize();this.lost=false;}
+          catch (error) {SafeGuard.log('WARN','Renderizador 2.5D indisponível após restauração',error);}
+        });
+        this.atlas=document.createElement('canvas');
+        this.atlas.width=remasterAtlasWidth;
+        this.atlas.height=remasterAtlasHeight;
+        this.atlasContext=this.atlas.getContext('2d');
+        this.spriteVertices=new Float32Array(480*6*6);
+        this.initialize();
+      }
+
+      initialize(){
+        const gl=this.gl;
+        this.mesh=makeRemasterPipeline(gl,remasterMeshVertex,remasterMeshFragment,
+          ['Center','HalfView','Time','Wind','Sun','SunColor','Ambient','ShadowArea','SunTangent','Shadow','ShadowStep','Materials',
+           'ShadowQuality','WaterQuality','MaterialQuality','Hero','Fade','Reflection','Rotor','Daylight','Mist','FogColor','Lamps[0]']);
+        this.light=makeRemasterPipeline(gl,remasterShadowVertex,remasterShadowFragment,['ShadowArea','SunTangent','Time','Wind','Rotor']);
+        this.sprite=makeRemasterPipeline(gl,remasterSpriteVertex,remasterSpriteFragment,['HalfView','Atlas','Tint','Fog']);
+        this.materialTexture=makeRemasterMaterials(gl);
+        this.spritesBuffer=gl.createBuffer();
+        this.spriteLayout=remasterLayout(gl,this.spritesBuffer,6,[3,2,1]);
+        this.spriteTexture=gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D,this.spriteTexture);
+        gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA8,this.atlas.width,this.atlas.height);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+        this.terrain=new Map();
+        this.models=new Map();
+        this.shadowSize=0;
+        this.shadowTarget=null;
+        this.shadowDepth=null;
+        this.shadowKey='';
+        this.lamps = new Float32Array(8*4);
+        this.stats={drawCalls:0,triangles:0,billboards:0,shadows:0,reflections:0,resolution:100};
+        this.frameModels=[];
+      }
+
+      buffer(cache,key,budget,builder) {
+        if(cache.has(key)){
+          const model=cache.get(key);
+          cache.delete(key);
+          cache.set(key,model);
+          return model;
+        }
+        const gl=this.gl, mesh=builder();
+        const buffer=gl.createBuffer();
+        const vao=remasterLayout(gl,buffer,7,[3,3,1]);
+        gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+        gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(mesh.vertices),gl.STATIC_DRAW);
+        const model={buffer,vao,count:mesh.vertices.length/7};
+        cache.set(key,model);
+        if(cache.size>budget) {
+          const first=cache.keys().next().value,expired=cache.get(first);
+          gl.deleteVertexArray(expired.vao);
+          gl.deleteBuffer(expired.buffer);
+          cache.delete(first);
+        }
+        return model;
+      }
+
+      object(key,draw,fade=false,cast=true,layer='solid',reflect=false){
+        const model=this.buffer(this.models,key,remasterWorldModelBudget,()=>{
+          const mesh=new RemasterMesh();
+          draw(mesh);
+          return mesh;
+        });
+        this.frameModels.push({model,fade,cast,layer,reflect});
+      }
+
+      begin(painter,world,season,time,night,preview) {
+        this.world=world;
+        this.season=season;
+        this.time=time;
+        this.night=night;
+        this.painter=painter;
+        this.preview=preview;
+        this.x=(painter.left+painter.width/2)/tilePixels;
+        this.z=(painter.top+painter.height/2)/tilePixels;
+        this.halfX=painter.width/(2*tilePixels*painter.zoom);
+        this.halfZ=painter.height/(2*tilePixels*painter.zoom);
+        this.wind=uiSettings.environment&&!reducedMotion;
+        const requested=uiSettings.shadows>1?3:uiSettings.lighting>1?2:uiSettings.environment?1:0;
+        this.adaptiveLevel=uiSettings.adaptiveEffects?(this.software?2:combatEffectTier):0;
+        this.detail=Math.max(0,requested-this.adaptiveLevel);
+        this.sunlight=preview?1:daylight;
+        this.inForest=this.z<7&&this.z>-66&&Math.abs(this.x)<46;
+        this.mist=uiSettings.lighting?(this.inForest?.25:.12)+(weatherState==='Névoa Mística'?.27:weatherState==='Chuva Suave'?.10:0):.035;
+        this.fog=meshColor(this.sunlight<.41?'#697993':this.inForest?'#b7c7a0':'#c9ccaa');
+        this.frameModels.length=0;
+        Object.assign(this.stats,{drawCalls:0,triangles:0,billboards:0,shadows:0,reflections:0});
+        const adaptive=[1,.84,.70][this.adaptiveLevel];
+        const factor=[.82,.86,.92,1][this.detail]*uiSettings.resolution*.01*adaptive;
+        const limit=this.software?820:1600;
+        const maxHeight=this.software?540:1100;
+        const sizing=Math.min(1,limit/painter.screenWidth,maxHeight/painter.screenHeight)*factor;
+        const width=Math.max(1,Math.round(painter.screenWidth*sizing));
+        const height=Math.max(1,Math.round(painter.screenHeight*sizing));
+        if(this.canvas.width!==width||this.canvas.height!==height) {
+          this.canvas.width=width;
+          this.canvas.height=height;
+        }
+        this.stats.resolution=Math.round(sizing*100);
+        this.visibleLandscape();
+      }
+
+      visibleLandscape(){
+        const {world,season,painter}=this;
+        const span=reliefChunkSize;
+        const halfX=this.halfX+this.halfZ*reliefSin+2,halfZ=this.halfZ+this.halfX*reliefSin+2;
+        const x0=Math.floor((this.x-halfX)/span),x1=Math.floor((this.x+halfX)/span);
+        const z0=Math.floor((this.z-halfZ)/span),z1=Math.floor((this.z+halfZ+1)/span);
+        for(let cz=z0;cz<=z1;cz++) for(let cx=x0;cx<=x1;cx++){
+          // Keep a single tessellation across a frame so neighbouring tiles share their edges.
+          const terrain=this.buffer(this.terrain,season+'/'+cx+'/'+cz,remasterTerrainBudget,()=>meshReliefTerrain(world,cx,cz,season,true));
+          this.frameModels.push({model:terrain,fade:false,cast:false,layer:'ground'});
+          if(this.detail>0){
+            const near=Math.abs((cx+.5)*span-this.x)<this.halfX+2&&Math.abs((cz+.5)*span-this.z)<this.halfZ+2;
+            if(near) this.object('plants/'+season+'/'+cx+'/'+cz+'/'+this.detail,
+              mesh=>{mesh.vertices=meshReliefPlants(world,cx,cz,season,this.detail>=2).vertices;},false,false,'ground');
+          }
+        }
+        if(this.z-this.halfZ<=29.5&&this.z+this.halfZ>=10) {
+          for(let cx=x0;cx<=x1;cx++) if(Math.abs((cx+.5)*span)<151) {
+            this.object('water/'+cx,mesh=>{mesh.vertices=meshReliefWater(world,cx).vertices;},false,false,'water');
+          }
+        }
+        if(painter.visible(35,48,205)) this.object('lake',mesh=>{mesh.vertices=meshReliefLake().vertices;},false,false,'water');
+        if(painter.visible(0,46,66)) this.object('plaza',mesh=>meshPlaza(mesh,world),false,false);
+        for(const x of bridgeCenters) {
+          const z=world.getRiverZ(x);
+          if(painter.visible(x,z,100)) this.object('bridge/'+x,mesh=>meshBridge(mesh,x,z),false,true,'solid',true);
+        }
+        if(painter.visible(26,29,190)) {
+          this.object('harbor/deck',mesh=>{
+            const {left,right,top,bottom}=harborDeck;
+            mesh.slab((left+right)/2,-.38,(top+bottom)/2,right-left,.56,bottom-top,'#a27d5c',R.timber);
+            for(let x=left+.22;x<right;x+=1.95){
+              mesh.slab(x,-.72,top+.14,.19,1.34,.19,'#765a45',R.timber);
+              if(x<right-.6) mesh.slab(x+.73,.63,top+.12,1.51,.125,.13,'#967455',R.timber);
+            }
+          },false,true,'solid',true);
+          this.object('harbor/wheel',meshMillWheel,false,true,'rotor',true);
+          this.object('harbor/wheel-support',mesh=>{
+            const [x,y,z]=millPivot;
+            for (const side of [-1,1]) {
+              mesh.slab(x+side*.39,-.27,z-.36,.14,y+.45,.14,'#796149',R.timber);
+              mesh.between([x+side*.65,-.18,z-.35],[x+side*.24,y+.15,z-.35],.092,.084,6,'#9f7950',R.timber);
+            }
+            mesh.between([x-.50,y,z-.35],[x+.50,y,z-.35],.11,.11,7,'#6e5643',R.timber);
+          });
+          for(const boat of harborMoorings) {
+            if(painter.visible(boat.x,boat.z,95)) this.object('boat/'+boat.scheme,
+              mesh=>meshBoat(mesh,boat.x,boat.z,boat.scale,boat.scheme),false,true,'solid',true);
+          }
+          for(const [x,z] of harborLamps) this.prop('lantern',x,z,{});
+          for(const [x,z] of remasterHarborCrates) this.prop('crate',x,z,{});
+        }
+        if(world.invisibleIslandUnlocked && painter.visible(52,16,180)){
+          this.object('crystal/crossing',mesh=>{
+            mesh.slab(52,-.172,20.6,1.86,.28,12.7,'#90bfc2',R.metal);
+            mesh.pile(52,-.14,13.6,1.82,.35,.93,'#82a98b',R.stone,17,11);
+          });
+        }
+      }
+
+      house(house,door,inside) {
+        const y=reliefHeight(this.world,house.x,house.z);
+        const key='house/'+house.id+'/'+Boolean(door?.isOpen)+'/'+inside+'/'+this.night;
+        this.object(key,mesh=>meshHouse(mesh,house,y,Boolean(door?.isOpen),inside,this.night),!inside);
+      }
+
+      tree(tree) {
+        const {x,z}=tree;
+        const coarse=this.detail===0||this.detail<3&&Math.hypot(x-this.x,z-this.z)>(this.detail===1?10:14);
+        const key='tree/'+x+'/'+z+'/'+this.season+'/'+coarse;
+        const reflect=riverDepth(this.world,x,z)<2.2||lakeRelief(x,z)<1.8;
+        this.object(key,mesh=>meshTree(mesh,tree,reliefHeight(this.world,x,z),this.season,coarse),true,true,'solid',reflect);
+      }
+
+      fixture(id,x,z,scale){
+        if(!reliefFixtureKinds.has(id)) return false;
+        const seed=seededPixel(Math.round(x*10),Math.round(z*10))%255;
+        const casts=['garden','pergola','arch','mossCliff','iceCliff','cargo'].includes(id);
+        this.object('fixture/'+id+'/'+x+'/'+z,mesh=>meshFixture(mesh,id,x,reliefFoot(this.world,x,z),z,scale,seed),false,casts);
+        return true;
+      }
+
+      watchingTree(tree) {
+        const {x,z}=tree,y=reliefHeight(this.world,x,z);
+        this.object('watch-tree/'+this.season,mesh=>{
+          meshTree(mesh,{x,z,size:1.41,style:'dark'},y,this.season,false);
+          for(const i of [-1,1]){
+            mesh.slab(x+i*.17,y+2.4,z+.28,.163,.113,.051,'#322c2b',R.timber);
+            mesh.slab(x+i*.17,y+2.43,z+.313,.085,.055,.011,'#e7c279',R.light);
+          }
+        },true);
+      }
+
+      prop(kind,x,z,options={}){
+        if(!meshPropKinds.has(kind)) return false;
+        const y=reliefFoot(this.world,x,z);
+        const seed=seededPixel(Math.round(x*7),Math.round(z*7),47)%713;
+        const key='prop/'+kind+'/'+x+'/'+z+'/'+(options.color||'')+'/'+(kind==='lantern'&&this.night);
+        const canReflect=kind==='lantern'&&riverDepth(this.world,x,z)<1.9;
+        this.object(key,mesh=>meshProp(mesh,kind,x,y,z,options.color,this.night,seed),false,true,'solid',canReflect);
+        return true;
+      }
+
+      makeShadow(size) {
+        if(this.shadowSize===size) return;
+        const gl=this.gl;
+        gl.deleteTexture(this.shadowDepth);
+        gl.deleteFramebuffer(this.shadowTarget);
+        this.shadowDepth=gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D,this.shadowDepth);
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,size,size,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL);
+        this.shadowTarget=gl.createFramebuffer();
+        gl.bindFramebuffer(gl.FRAMEBUFFER,this.shadowTarget);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,this.shadowDepth,0);
+        gl.drawBuffers([gl.NONE]);
+        gl.readBuffer(gl.NONE);
+        if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE) throw new Error('Framebuffer de sombras incompleto');
+        gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+        this.shadowSize=size;
+        this.shadowKey='';
+      }
+
+      updateLight(){
+        const hour=this.preview?8.3:worldClockMinutes/60,day=this.sunlight;
+        const azimuth=Math.max(-1,Math.min(1,(hour-12)/6));
+        const solar=day>.27 ? [-azimuth*.83,.57+(1-Math.abs(azimuth))*.39,.39] : [-.27,.78,.55];
+        const length=Math.hypot(...solar);
+        this.sun=solar.map(v=>v/length);
+        const late=day>.25?Math.abs(azimuth):0;
+        this.sunColor=[.83+late*.15,.77-late*.17,.65-late*.24].map((value,i)=>value*day+.17*(1-day)*(i+.95));
+        this.ambient=uiSettings.lighting?[.57+.20*day,.66+.14*day,.80-.11*day]:[.90,.90,.90];
+        this.lamps.fill(0);
+        if(uiSettings.lighting&&day<.74){
+          const sites=[...townTorches,...harborLamps,...fidelityLocalLights]
+            .map(([x,z])=>({x,z,d:Math.hypot(x-this.x,z-this.z)})).filter(site=>site.d<27).sort((a,b)=>a.d-b.d).slice(0,8);
+          for(let i=0;i<sites.length;i++){
+            const {x,z}=sites[i],flicker=this.wind?.94+Math.sin(this.time*4.4+x)*.06:1;
+            this.lamps.set([x,reliefFoot(this.world,x,z)+1.5,z,(.84-day)*flicker],i*4);
+          }
+        }
+      }
+
+      shadowPass(quality) {
+        const gl=this.gl;
+        this.makeShadow(quality===2?1024:quality===1?512:1);
+        if(!quality) return;
+        const x=Math.round(this.x*2)/2,z=Math.round(this.z*2)/2;
+        const key=x+'/'+z+'/'+this.season+'/'+this.frameModels.length+'/'+Math.floor(this.time*6);
+        if(key===this.shadowKey)return;
+        this.shadowKey=key;
+        this.shadowArea=[x,z,this.halfX+9,this.halfZ+10];
+        this.sunTangent=[this.sun[0]/this.sun[1],this.sun[2]/this.sun[1]];
+        gl.bindFramebuffer(gl.FRAMEBUFFER,this.shadowTarget);
+        gl.viewport(0,0,this.shadowSize,this.shadowSize);
+        gl.clear(gl.DEPTH_BUFFER_BIT);
+        gl.useProgram(this.light.program);
+        const {u}=this.light;
+        gl.uniform1f(u.Time,this.time);
+        gl.uniform1i(u.Wind,this.wind);
+        gl.uniform4fv(u.ShadowArea,this.shadowArea);
+        gl.uniform2fv(u.SunTangent,this.sunTangent);
+        this.drawWorldModels(this.frameModels.filter(item=>item.cast),u);
+        this.stats.shadows=this.frameModels.filter(item=>item.cast).length;
+        gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+      }
+
+      drawMesh(model){
+        if(!model.count) return;
+        const gl=this.gl;
+        gl.bindVertexArray(model.vao);
+        gl.drawArrays(gl.TRIANGLES,0,model.count);
+        this.stats.drawCalls++;
+        this.stats.triangles+=model.count/3;
+      }
+
+      drawWorldModels(items,u) {
+        const gl=this.gl;
+        let fade=null, rotor=null;
+        for(const item of items) {
+          const nextFade=Boolean(!this.preview&&item.fade);
+          const nextRotor=item.layer==='rotor'&&this.wind;
+          if(u.Fade&&fade!==nextFade){gl.uniform1i(u.Fade,nextFade);fade=nextFade;}
+          if(rotor!==nextRotor){
+            gl.uniform4fv(u.Rotor,nextRotor?[...millPivot,this.time*1.18]:[0,0,0,0]);
+            rotor=nextRotor;
+          }
+          this.drawMesh(item.model);
+        }
+      }
+
+      drawWaterAndReflections(water,u){
+        if(!water.length) return;
+        const gl=this.gl;
+        const reflected=uiSettings.reflections===2&&combatEffectTier===0&&this.adaptiveLevel===0
+          ? this.frameModels.filter(item=>item.reflect) : [];
+        if(!reflected.length){this.drawWorldModels(water,u);return;}
+        gl.enable(gl.STENCIL_TEST);
+        gl.stencilMask(0xFF);
+        gl.stencilFunc(gl.ALWAYS,1,0xFF);
+        gl.stencilOp(gl.KEEP,gl.KEEP,gl.REPLACE);
+        this.drawWorldModels(water,u);
+        gl.stencilMask(0x00);
+        gl.stencilFunc(gl.EQUAL,1,0xFF);
+        gl.stencilOp(gl.KEEP,gl.KEEP,gl.KEEP);
+        gl.disable(gl.DEPTH_TEST);
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+        gl.uniform1i(u.Reflection,true);
+        this.drawWorldModels(reflected,u);
+        this.stats.reflections=reflected.length;
+        gl.uniform1i(u.Reflection,false);
+        gl.disable(gl.BLEND);
+        gl.stencilMask(0xFF);
+        gl.disable(gl.STENCIL_TEST);
+        gl.enable(gl.DEPTH_TEST);
+      }
+
+      render(queue){
+        const gl=this.gl;
+        this.updateLight();
+        gl.enable(gl.DEPTH_TEST);
+        gl.disable(gl.BLEND);
+        gl.depthMask(true);
+        gl.depthFunc(gl.LEQUAL);
+        const shadow=uiSettings.lighting?Math.max(0,uiSettings.shadows-this.adaptiveLevel):0;
+        this.shadowPass(shadow);
+        gl.viewport(0,0,this.canvas.width,this.canvas.height);
+        gl.clearColor(.22,.32,.29,1);
+        gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT|gl.STENCIL_BUFFER_BIT);
+        gl.useProgram(this.mesh.program);
+        const {u}=this.mesh;
+        gl.uniform2f(u.Center,this.x,this.z);
+        gl.uniform2f(u.HalfView,this.halfX,this.halfZ);
+        gl.uniform1f(u.Time,this.wind?this.time:0);
+        gl.uniform1i(u.Wind,this.wind);
+        gl.uniform3fv(u.Sun,this.sun);
+        gl.uniform3fv(u.SunColor,uiSettings.lighting?this.sunColor:[.22,.22,.22]);
+        gl.uniform3fv(u.Ambient,this.ambient);
+        gl.uniform3fv(u.FogColor,this.fog);
+        gl.uniform1f(u.Daylight,this.sunlight);
+        gl.uniform1f(u.Mist,this.mist);
+        gl.uniform1i(u.WaterQuality,Math.max(0,uiSettings.reflections-Math.max(combatEffectTier,this.adaptiveLevel)));
+        gl.uniform1i(u.MaterialQuality,this.detail);
+        gl.uniform1i(u.Reflection,false);
+        gl.uniform4fv(u['Lamps[0]'],this.lamps);
+        gl.uniform2f(u.Hero,player.pos.x,player.pos.z);
+        gl.uniform4fv(u.ShadowArea,this.shadowArea||[0,0,1,1]);
+        gl.uniform2fv(u.SunTangent,this.sunTangent||[0,0]);
+        gl.uniform1i(u.ShadowQuality,shadow);
+        gl.uniform1f(u.ShadowStep,(shadow===2?1.45:.88)/this.shadowSize);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D,this.shadowDepth);
+        gl.uniform1i(u.Shadow,0);
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D_ARRAY,this.materialTexture);
+        gl.uniform1i(u.Materials,1);
+        this.drawWorldModels(this.frameModels.filter(item=>item.layer==='ground'),u);
+        this.drawWaterAndReflections(this.frameModels.filter(item=>item.layer==='water'),u);
+        this.drawWorldModels(this.frameModels.filter(item=>item.layer==='solid'||item.layer==='rotor'),u);
+        this.billboardPass(queue);
+      }
+
+      billboardPass(queue){
+        if(!queue.length)return;
+        const gl=this.gl,ctx=this.atlasContext;
+        const {painter}=this;
+        const slots=queue.map(item=>{
+          const size=item.billboard|| (item.pad<=25?[48,64,45]:item.pad>=100?[240,198,151]:[85,112,83]);
+          return {item,w:size[0],h:size[1],pivot:size[2]};
+        });
+        const packing=[...slots].sort((a,b)=>b.h-a.h);
+        let x=1,y=1,band=0;
+        for(const slot of packing){
+          if(x+slot.w+1>this.atlas.width){x=1;y+=band+2;band=0;}
+          if(y+slot.h+1>this.atlas.height) break;
+          slot.x=x;
+          slot.y=y;
+          x+=slot.w+2;
+          band=Math.max(band,slot.h);
+        }
+        const metrics=this.spriteVertices;
+        const atlasW=this.atlas.width,atlasH=this.atlas.height;
+        let offset=0;
+        ctx.setTransform(1,0,0,1,0,0);
+        ctx.clearRect(0,0,atlasW,Math.min(atlasH,y+band+2));
+        ctx.imageSmoothingEnabled=false;
+        for(const slot of slots){
+          if(!slot.x||offset+36>metrics.length) continue;
+          const {item,w,h,pivot}=slot;
+          const sx=Math.round(item.x*tilePixels-painter.left),sy=Math.round(item.z*tilePixels-painter.top);
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(slot.x,slot.y,w,h);
+          ctx.clip();
+          ctx.translate(slot.x+Math.floor(w/2)-sx,slot.y+pivot-sy);
+          item.draw(sx,sy);
+          ctx.restore();
+          const lift=reliefFoot(this.world,item.x,item.z) * reliefSlope;
+          const point=projectRelief(item.x,item.z,this.x,this.z);
+          const left=point.x-Math.floor(w/2)/tilePixels,right=left+w/tilePixels;
+          const top=point.z-lift-pivot/tilePixels,bottom=top+h/tilePixels;
+          const depth=-(point.z+lift/(reliefSlope*reliefSlope)+.028)/125;
+          const mist=Math.min(.66,Math.max(0,(this.z-item.z-4)/(this.halfZ*1.4+2))*this.mist);
+          const u0=slot.x/atlasW,u1=(slot.x+w)/atlasW,v0=slot.y/atlasH,v1=(slot.y+h)/atlasH;
+          metrics.set([left,top,depth,u0,v0,mist,right,top,depth,u1,v0,mist,right,bottom,depth,u1,v1,mist,
+                       left,top,depth,u0,v0,mist,right,bottom,depth,u1,v1,mist,left,bottom,depth,u0,v1,mist],offset);
+          offset+=36;
+        }
+        if(!offset)return;
+        gl.useProgram(this.sprite.program);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D,this.spriteTexture);
+        gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,atlasW,Math.min(atlasH,y+band+2),gl.RGBA,gl.UNSIGNED_BYTE,this.atlas);
+        gl.bindVertexArray(this.spriteLayout);
+        gl.bindBuffer(gl.ARRAY_BUFFER,this.spritesBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER,metrics.subarray(0,offset),gl.DYNAMIC_DRAW);
+        const {u}=this.sprite;
+        gl.uniform1i(u.Atlas,0);
+        gl.uniform2f(u.HalfView,this.halfX,this.halfZ);
+        gl.uniform3f(u.Tint,.70+this.sunlight*.35,.79+this.sunlight*.24,.93+this.sunlight*.07);
+        gl.uniform3fv(u.Fog,this.fog.map(i=>i**(1/2.2)));
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+        gl.drawArrays(gl.TRIANGLES,0,offset/6);
+        gl.disable(gl.BLEND);
+        this.stats.drawCalls++;
+        this.stats.triangles+=offset/18;
+        this.stats.billboards=offset/36;
+      }
+    }

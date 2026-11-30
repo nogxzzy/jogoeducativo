@@ -193,7 +193,7 @@
 
     function captureInfinityPhoto() {
       if (!photoView) return;
-      const data=painter.canvas.toDataURL('image/png');
+      const data=painter.snapshot();
       const name='chronos-'+worldDay+'-'+Date.now()+'-'+(++photoSequence)+'.png';
       photoAlbum.push({data,name});
       if (photoAlbum.length>12) photoAlbum.shift();
