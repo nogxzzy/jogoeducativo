@@ -1,0 +1,148 @@
+{
+  "bootMs": 3639,
+  "live": {
+    "fps": 0,
+    "frames": 0,
+    "elapsedMs": 2750,
+    "p95Ms": null,
+    "jsHeapMiB": 9.54
+  },
+  "verification": null,
+  "captures": {
+    "vila": {
+      "width": 584,
+      "height": 365,
+      "center": [
+        0,
+        46
+      ],
+      "hour": 10,
+      "weather": "Limpo",
+      "enqueueMedianMs": 1,
+      "enqueueP95Ms": 3.1,
+      "resolution": 100,
+      "stats": null,
+      "error": 0
+    },
+    "cais": {
+      "width": 584,
+      "height": 365,
+      "center": [
+        26,
+        25.5
+      ],
+      "hour": 16.7,
+      "weather": "Limpo",
+      "enqueueMedianMs": 2,
+      "enqueueP95Ms": 13.8,
+      "resolution": 100,
+      "stats": null,
+      "error": 0
+    },
+    "bosque": {
+      "width": 584,
+      "height": 365,
+      "center": [
+        -18,
+        -29
+      ],
+      "hour": 8.5,
+      "weather": "Névoa Mística",
+      "enqueueMedianMs": 1.3,
+      "enqueueP95Ms": 1.5,
+      "resolution": 100,
+      "stats": null,
+      "error": 0
+    },
+    "ponte": {
+      "width": 584,
+      "height": 365,
+      "center": [
+        0,
+        20
+      ],
+      "hour": 7.5,
+      "weather": "Limpo",
+      "enqueueMedianMs": 1.5,
+      "enqueueP95Ms": 6.6,
+      "resolution": 100,
+      "stats": null,
+      "error": 0
+    },
+    "lago": {
+      "width": 584,
+      "height": 365,
+      "center": [
+        36,
+        49
+      ],
+      "hour": 21.5,
+      "weather": "Limpo",
+      "enqueueMedianMs": 1.9,
+      "enqueueP95Ms": 5.8,
+      "resolution": 100,
+      "stats": null,
+      "error": 0
+    },
+    "chuva": {
+      "width": 584,
+      "height": 365,
+      "center": [
+        24,
+        28
+      ],
+      "hour": 12,
+      "weather": "Chuva Suave",
+      "enqueueMedianMs": 1.4,
+      "enqueueP95Ms": 4.8,
+      "resolution": 100,
+      "stats": null,
+      "error": 0
+    },
+    "arquivo": {
+      "width": 584,
+      "height": 365,
+      "center": [
+        -10,
+        31
+      ],
+      "hour": 20,
+      "weather": "Limpo",
+      "enqueueMedianMs": 2.2,
+      "enqueueP95Ms": 3.8,
+      "resolution": 100,
+      "stats": null,
+      "error": 0
+    },
+    "montanhas": {
+      "width": 584,
+      "height": 365,
+      "center": [
+        -98,
+        -126
+      ],
+      "hour": 16.5,
+      "weather": "Limpo",
+      "enqueueMedianMs": 0.5,
+      "enqueueP95Ms": 6.4,
+      "resolution": 100,
+      "stats": null,
+      "error": 0
+    },
+    "caverna": {
+      "width": 584,
+      "height": 365,
+      "center": [
+        134,
+        -24
+      ],
+      "hour": 17,
+      "weather": "Névoa Mística",
+      "enqueueMedianMs": 0.3,
+      "enqueueP95Ms": 0.4,
+      "resolution": 100,
+      "stats": null,
+      "error": 0
+    }
+  }
+}
