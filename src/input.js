@@ -69,7 +69,7 @@
       updateCamera(0, true);
       updateHUD();
       drawMinimap();
-      if (!continueSaved) showToast(`Bem-vindo a Chronos, ${player.name}! Fale com Aldric na praça.`);
+      if (!continueSaved) showToast(`Bem-vindo a Chronos, ${player.name}!`);
       return true;
     }
 

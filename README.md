@@ -8,7 +8,9 @@ RPG educacional em pixel art 2D. Esta edição contém a prévia **Visual Fideli
 
 Abra [dist/chronos.html](dist/chronos.html) no Chrome ou Edge. O jogo funciona offline. Use **WASD** para andar, **E** para interagir, **M** para abrir o mapa e **Esc** para pausar.
 
-A Pedra da Cheia, junto ao rio, abre a primeira investigação dos Ecos de Chronos. O mapa inclui rotas, pontos de descanso e uma travessia de barca. O códice reúne cartas, fotografias e o acervo. Para transferir o progresso entre o site e o arquivo local, use **Exportar partida** e **Importar partida**.
+Use **Marcar Pedra da Cheia** no guia inicial para seguir a rota até a primeira investigação dos Ecos de Chronos. Lá, examine as memórias do **Passado** e do **Presente** e compare as evidências antes de registrar a interpretação.
+
+O mapa inclui rotas, pontos de descanso e uma travessia de barca. O códice reúne cartas, fotografias e o acervo. Para transferir o progresso entre o site e o arquivo local, use **Exportar partida** e **Importar partida**.
 
 [História original](HISTORIA) · [Código do protótipo original](CODIGO%20HTML%20DO%20GAME)
 
