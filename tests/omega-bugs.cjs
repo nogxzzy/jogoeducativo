@@ -1,0 +1,34 @@
+const {withBrowser,start,root}=require('./browser.cjs');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const baseline=process.argv.includes('--before');
+const artifact=baseline?path.resolve(process.env.CHRONOS_BASELINE || path.join(root,'backup','cronicas-before-omega.html')):path.join(root,'dist','chronos.html');
+withBrowser(artifact,async(open,errors)=>{
+  const {page,context}=await open();
+  await start(page);
+  const result=await page.evaluate(()=>{
+    player.zeny=800;
+    saveGameProgress();
+    player.zeny=710;
+    saveGameProgress();
+    saveGameProgress();
+    const backupPreserved=decodeSave(localStorage.getItem(storageKey(1,true)))?.zeny===800;
+    const old=buildSavePayload();
+    old.version=8;
+    old.inventory=Array.from({length:26},(_,refine)=>({id:'bronze_sword',qty:1,refine}));
+    const oldBag=loadGameProgress(old) && player.inventory.length===25 && rewardInbox.length===1 && rewardInbox[0].refine===25;
+    uiSettings.camera=false;
+    showSpecialDiscoveryBanner('✧','Teste','Descoberta');
+    const staticBanner=getComputedStyle(document.getElementById('discovery-banner')).animationName==='none';
+    let stepCount=0;
+    audio.playStep=()=>stepCount++;
+    const ready=buildSavePayload();
+    loadGameProgress(ready);
+    for(let i=0;i<120;i++) updateFeedback(1/240,0.008);
+    return {backupPreserved,oldBag,staticBanner,highRefreshSteps:stepCount>0};
+  });
+  for(const [name,ok] of Object.entries(result)) assert.equal(ok,!baseline,name);
+  assert.deepEqual(errors,[]);
+  await context.close();
+  console.log(JSON.stringify(result,null,2));
+}).catch(error=>{console.error(error);process.exitCode=1;});

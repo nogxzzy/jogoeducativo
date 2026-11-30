@@ -1,0 +1,42 @@
+#dialogue-box {
+  max-height: min(82dvh, 670px);
+  overflow: auto;
+  text-align: left;
+  color: #f9eddf;
+}
+#dialogue-box .dialogue-identity { line-height: 1.35; overflow-wrap: anywhere; }
+#dlg-traits { color: #b9dfd1; font-size: calc(11px * var(--chronos-font-scale)); }
+#dialogue-box #dlg-text {
+  font-size: calc(14px * var(--chronos-font-scale)) !important;
+  overflow-wrap: anywhere;
+}
+#dlg-social:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(121px,100%), 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+#dlg-social .ro-btn {
+  font-family: inherit;
+  font-size: calc(12px * var(--chronos-font-scale));
+  min-height: 35px;
+  color: #ffe8cb;
+  background: #242b3f;
+  border-color: #967962;
+}
+#dlg-social .ro-btn:is(:hover,:focus-visible) {
+  color: #fff4d3;
+  background: #425967;
+  outline: 2px solid #f3c98e;
+  outline-offset: 1px;
+}
+#dlg-social [data-social-action="insult"] { color: #ffd4c7; }
+#dlg-reaction:not([hidden]) {
+  margin: 0 0 8px;
+  color: #e6eec1;
+  font-size: calc(11px * var(--chronos-font-scale));
+}
+@media (max-width: 640px), (pointer: coarse) {
+  #dlg-social .ro-btn { min-height: 44px; padding: 3px 5px; }
+  #dlg-social:not([hidden]) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

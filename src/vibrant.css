@@ -1,0 +1,24 @@
+    #status-hud,#minimap-box,#quest-tracker,#bottom-hud{
+      border-color:#bd9867;
+      background:linear-gradient(145deg,#2a2945,#212939 55%,#1c3135);
+      box-shadow:inset 0 0 0 2px #252a3b,inset 0 0 0 3px #cf9f6d45,0 4px 13px #14212c7a;
+    }
+    #hud-portrait,#dialogue-portrait{
+      border-color:#e0ad74;
+      background:radial-gradient(ellipse at 52% 46%,#60777e,#35455d 70%);
+    }
+    #hud-name,#region-title{color:#f8d69f!important}
+    #hud-exp-bar{background:linear-gradient(90deg,#568879,#b6c789)!important}
+    #landmark-hud{color:#ffd68a}
+    #tracker-topic{color:#edc6a8}
+    #tracker-prog{color:#a7ead0!important}
+    .modal-window{background:#242a42f8;border-color:#c6a277}
+    .modal-window .ro-panel-header{background:linear-gradient(100deg,#53394f,#333e58);border-bottom-color:#ad8063}
+    .ro-btn-primary{box-shadow:inset 0 1px #ffe2a080}
+    #discovery-banner{background:linear-gradient(135deg,#47374a,#233246 55%,#274846);box-shadow:inset 0 0 0 2px #d3b67742,0 6px 14px #13212f93}
+    #chapter-modal .chronos-card{background:#272d46}
+    #status-hud .bar-fill{transition:width .16s linear}
+    .chronos-no-motion #status-hud .bar-fill{transition:none}
+    @media(prefers-reduced-motion:reduce){
+      #status-hud .bar-fill{transition:none}
+    }

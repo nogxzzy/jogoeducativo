@@ -1,0 +1,43 @@
+#minimap-box .wayfinder-compass {
+  width:min(122px,100%);padding:2px;margin:4px auto 2px;border:1px solid #b09862;border-radius:50%;
+  background:#203136;box-shadow:0 0 0 2px #283c40,0 2px 11px #122023a5;cursor:pointer;display:block;
+}
+#minimap-box .wayfinder-compass[hidden] {display:none;}
+#minimap-box .wayfinder-compass[data-size="small"] {width:min(88px,100%);}
+#minimap-box .wayfinder-compass[data-size="large"] {width:min(152px,100%);}
+#minimap-box .wayfinder-compass:active {transform:scale(.97);}
+#minimap-box #minimap-canvas {display:block;width:100%;height:auto;border:0;border-radius:50%;aspect-ratio:1;}
+#wayfinder-distance {
+  margin:4px 0 0;padding:3px 4px;color:#dafff0;font-size:.71rem;line-height:1.2;
+  border-top:1px solid #92ad9b66;overflow-wrap:anywhere;
+}
+#wayfinder-distance:not([hidden])::before {content:'◇ ';color:#a6f6d6;}
+#map-modal {max-width:min(960px,96vw);}
+#map-modal .modal-body {grid-template-columns:minmax(0,1.1fr) minmax(245px,.85fr)!important;}
+#world-map-canvas {
+  width:100%;max-width:448px;aspect-ratio:1;background:#17282d;border:1px solid #ac956c;outline-offset:2px;
+  image-rendering:pixelated;touch-action:none;cursor:crosshair;
+}
+.wayfinder-toolbar {display:flex;gap:5px;flex-wrap:wrap;align-items:center;justify-content:center;margin:5px 0;width:100%;}
+.wayfinder-toolbar .ro-btn {min-height:34px;font-size:.8rem;}
+.wayfinder-pick {width:100%;min-width:0;padding:.5rem .7rem;border-left:2px solid #a69362;background:#243638;margin-top:.5rem;}
+#wayfinder-selection {display:block;color:#ffe1a5;font-weight:700;text-align:center;}
+#wayfinder-hint {margin:3px 0 0;text-align:center;font-size:.88rem;color:#cbfbe6;min-height:1em;}
+.wayfinder-filters {margin-top:.45rem;width:100%;}
+#wayfinder-filters {display:flex;gap:6px 12px;flex-wrap:wrap;padding-block:.4rem;}
+#wayfinder-filters label {font-size:.78rem;}
+#wayfinder-title {font-size:1.15rem;color:#ffe0a4;}
+@media(max-width:720px){
+ #map-modal .modal-body {grid-template-columns:minmax(0,1fr)!important;}
+ #map-modal #regions-list-body {max-height:205px!important;}
+ #world-map-canvas {max-width:min(448px,65dvh);}
+ .wayfinder-toolbar .ro-btn {min-height:40px;}
+ #minimap-box .wayfinder-compass {max-width:98px;}
+}
+
+body:has(#map-modal[style*='flex']) #discovery-banner {visibility:hidden;}
+#chronos-diagnostics {
+  position:fixed;left:.5rem;bottom:6rem;max-width:calc(100vw - 1rem);padding:.5rem;color:#eff6e7;
+  z-index:2500;background:#13232de8;border:1px solid #b4c7b7;font:12px/1.4 monospace;pointer-events:none;
+  white-space:pre-wrap;
+}

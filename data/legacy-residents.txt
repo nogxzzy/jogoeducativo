@@ -1,0 +1,30 @@
+elder|diplomatico|Se a praça fica silenciosa depois de um debate, pergunto quem ainda não falou.|o acordo que mantém os caminhos públicos|o banco central da praça|ouvir os moradores mais novos
+merchant|preciso|Aprendi a negociar no dia em que vendi caro demais e perdi minha freguesa mais fiel.|as mercadorias que chegam por barca|as bancas a leste da praça|conferir cada prato da balança
+blacksmith|reservado|Meu primeiro martelo era tão pequeno que eu o escondia no avental do meu mestre.|a têmpera das ferramentas da lavoura|a passagem por trás da forja|olhar a brasa antes de golpear
+alchemist|sonhador|Anoto também as experiências fracassadas. Algumas ficaram muito bonitas para serem esquecidas.|misturas que mudam de cor antes de esfriar|o laboratório perto da praça|rotular frascos com a data
+guard|preciso|Reconheço a mudança de turno pelo cheiro do pão que atravessa a ponte.|as regras de travessia durante tempestades|a ponte central de Chronos|contar quem atravessa em cada sentido
+adventurer|brincalhao|Meu primeiro mapa tinha uma legenda tão comprida que não sobrou lugar para a estrada.|as rotas levantadas nas terras perigosas|a saída que leva ao bosque|testar atalhos na volta
+baker|afetuoso|Faço os pães mais pequenos para quem precisa comer no caminho.|as marcas desenhadas no pão das festas|a cozinha da padaria|ouvir a crosta estalar
+campones_tomaz|preciso|Ensino a plantar abrindo um sulco curto, que dá para terminar mesmo com mãos cansadas.|a distribuição da água entre os talhões|as lavouras a oeste|esfarelar terra entre os dedos
+esposa_helena|afetuoso|Toda cria assustada procura um canto. Deixo um vazio antes de montar o curral.|o cuidado das crias no primeiro inverno|as porteiras da Fazenda do Tomaz|observar qual animal chega por último
+filho_lucas|brincalhao|Já decorei o caminho inteiro da fazenda contando pulos.|as brincadeiras ensinadas pelos vizinhos|a estrada da família Tomaz|inventar desafios de equilíbrio
+fazendeiro_bento|reservado|Conheço o peso de uma maçã só pelo quanto seu ramo se inclina.|o pomar com árvores enxertadas|a fazenda de Bento|examinar pequenas marcas nas folhas
+esposa_beatriz|preciso|Os desenhos no tecido mudam quando quem fia e quem tece começam a trabalhar juntos.|o acabamento dos tecidos grossos de inverno|o caminho do tear ao pomar|alongar os fios antes de medir
+filha_clara|sonhador|Outro dia sonhei que as flores da praça contavam histórias umas às outras.|as mudas de flores cultivadas no pomar|a beirada ensolarada do jardim|escolher flores pela sombra
+knight_roland|diplomatico|Uma ordem que ninguém consegue explicar costuma ter pouca serventia fora do pátio.|os deveres da guarda nas estradas|o pátio dos cavaleiros|pedir que repitam a ordem em suas palavras
+knight_gareth|preciso|Corrijo os pés primeiro. Uma postura firme evita que a pessoa se machuque durante o treino.|os exercícios dos aprendizes da Ordem|o pátio de treino real|inspecionar as empunhaduras
+stable_master|afetuoso|Nunca troco a sela de um cavalo nervoso na frente de um desconhecido.|o descanso dos cavalos que voltam da ronda|os estábulos do reino|examinar o desgaste do couro
+dona_marta|reservado|Já vi um jardim prosperar num balde depois de morrer duas vezes no melhor terreno.|a conservação das ervas do vale|a saída usada para ir aos campos|testar a terra antes de regar
+pescador_jonas|brincalhao|O maior peixe que pesquei só cresceu depois que o contei três vezes.|a pesca em dias de água parada|a margem do Lago de Chronos|enrolar a linha sempre do mesmo lado
+mestre_elias|preciso|Ainda tenho o primeiro fragmento que identifiquei errado. É parte do meu aprendizado.|a leitura das camadas do terreno antigo|a trilha das ruínas|anotar a profundidade de cada achado
+festival_bard|brincalhao|A primeira dança que ensinei à praça era mais fácil que entrar na fila do pão.|as danças tocadas em roda|o palco da Grande Celebração|mudar o ritmo da última volta
+dev_npc|sonhador|Gosto de lembrar que alguém ainda vai encontrar este canto por curiosidade.|a tinta usada para desenhar a cachoeira|o trecho escondido atrás da água|contar os reflexos da queda-d’água
+friendly_ghost|afetuoso|De noite reconheço o vale pelas janelas que continuam acesas.|a história dos antigos hóspedes da cabana|a cabana a oeste|esperar a primeira estrela
+secret_merchant|reservado|Viajantes esquecem o valor que uma peça tinha até encontrarem alguém do outro lado da estrada.|as relíquias que só chegam com neblina|as encruzilhadas encobertas|pesar peças que parecem vazias
+miller|preciso|Ouço a mó antes de pôr farinha. O som diz se uma correia precisa de atenção.|a água que move o moinho|a passagem entre o canal e o moinho|testar a farinha entre os dedos
+porter|afetuoso|Guardo espaço na barca para a pessoa que só descobriu tarde que precisava atravessar.|a carga e a altura da água no cais|as docas do Porto das Memórias|checar o nó do último barco
+keeper|diplomatico|A mesa menor do hospício é também a melhor para ouvir uma preocupação em particular.|a água usada no hospício|o jardim junto ao mosteiro|varrer a entrada de manhã
+scribe|reservado|Uso duas tintas quando as testemunhas discordam, para lembrar de voltar ao assunto.|o registro de depoimentos dos moradores|a entrada da Biblioteca dos Cronistas|cortar a ponta das penas
+guild|preciso|Guardo uma ponta de cada tecido que passa pela guilda para lembrar o nome de quem o fez.|os acordos de preço entre quem vende o trabalho|as bancas do Mercado do Vale|examinar o avesso das costuras
+steward|diplomatico|Antes de selar uma decisão, releio a última linha para conferir quem terá de executá-la.|a revisão dos deveres no Castelo do Marco|o portão sul do castelo|organizar cartas por remetente
+woodsman|reservado|Só quebro um galho se tiver certeza de que quem vem atrás precisa do mesmo sinal.|as veredas que permitem fugir do alvoroço|as clareiras do Bosque Ancestral|observar folhas do lado úmido

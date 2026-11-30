@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chronos — Crônicas do Vale | Project Infinity</title>
+  <link rel="icon" href="data:,">
+  <!-- CHRONOS_STYLE -->
+</head>
+<body>
+  <div id="game-canvas-container"></div>
+  <div id="speech-bubble-layer"></div>
+  <div id="floating-layer"></div>
+  <div id="discovery-banner"></div>
+  <div id="toast-container" role="status" aria-live="polite"></div>
+
+  <!-- TELA INICIAL / MENU PRINCIPAL -->
+  <div id="title-screen">
+    <div id="title-season-veil" aria-hidden="true"></div>
+    <div class="ro-panel title-card">
+      <h1 class="font-medieval">Chronos</h1>
+      <h2 class="font-medieval">Crônicas do Vale</h2>
+      <p class="title-intro">Conheça os moradores do vale, explore 11 regiões e participe das oito provas do Festival da Vila.</p>
+
+      <label for="hero-name-input" class="hero-name">Nome do herói</label>
+      <input id="hero-name-input" type="text" maxlength="18" value="Agnes" autocomplete="off">
+
+      <div class="outfit-grid" role="group" aria-label="Escolha quem vai explorar o Vale">
+        <button type="button" class="outfit-card" data-outfit="bjorn" aria-pressed="false" onclick="selectOutfit('bjorn')">
+          <canvas id="preview-bjorn" class="outfit-preview" width="64" height="64" aria-hidden="true"></canvas>
+          <span class="font-medieval">Björn</span>
+        </button>
+        <button type="button" class="outfit-card selected" data-outfit="agnes" aria-pressed="true" onclick="selectOutfit('agnes')">
+          <canvas id="preview-agnes" class="outfit-preview" width="64" height="64" aria-hidden="true"></canvas>
+          <span class="font-medieval">Agnes</span>
+        </button>
+        <button type="button" class="outfit-card outfit-duo" data-outfit="duo" aria-pressed="false" onclick="selectOutfit('duo')">
+          <span class="duo-title-sigil" aria-hidden="true">✦</span>
+          <span><b class="font-medieval">Björn e Agnes</b><small>Guerreiro e arqueira em dupla</small></span>
+        </button>
+      </div>
+
+      <fieldset class="title-season-field">
+        <legend>Estação do Mundo</legend>
+        <div class="season-choices">
+          <button type="button" data-season="spring" aria-pressed="false"><i aria-hidden="true"></i>Primavera</button>
+          <button type="button" data-season="summer" aria-pressed="false"><i aria-hidden="true"></i>Verão</button>
+          <button type="button" data-season="autumn" aria-pressed="false"><i aria-hidden="true"></i>Outono</button>
+          <button type="button" data-season="winter" aria-pressed="false"><i aria-hidden="true"></i>Inverno</button>
+          <button type="button" data-season="auto" aria-pressed="true">Ciclo automático</button>
+        </div>
+        <p id="title-season-note" aria-live="polite"></p>
+      </fieldset>
+      <div class="chronos-controls"><label>Espaço de salvamento
+        <select id="save-slot-select"><option value="1">Partida 1</option><option value="2">Partida 2</option><option value="3">Partida 3</option></select>
+      </label><small id="save-slot-state"></small></div>
+      <div class="title-actions">
+        <button id="btn-new-game" class="ro-btn ro-btn-primary" onclick="startNewGame()">Iniciar aventura</button>
+        <button id="btn-continue-save" class="ro-btn" style="display:none" onclick="loadSavedGameFromTitle()">Continuar</button>
+      </div>
+      <p class="title-controls"><b>WASD</b> Mover · <b>E</b> Interagir · <b>F</b> Festival<br>
+        <b>J / Clique</b> Atacar · <b>Esc</b> Pausar · <b>Roda do mouse</b> Zoom</p>
+      <p id="startup-error" role="alert" hidden></p>
+    </div>
+    <p class="title-world-caption">Vila de Chronos <span id="title-live-season">Primavera</span></p>
+  </div>
+
+  <!-- CAMADA DE HUD -->
+  <div id="hud-layer" style="display: none;">
+    <div id="status-hud" class="ro-panel">
+      <canvas id="hud-portrait" width="64" height="64"></canvas>
+      <div style="flex: 1; min-width: 0;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px;">
+          <span id="hud-name" class="font-medieval" style="font-size: 14px; font-weight: 700; color: #ffe6a3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Bjorn</span>
+          <span id="hud-level" style="font-size: 11px; font-weight: 700; color: var(--accent-gold);">Nv. 1</span>
+        </div>
+        <div id="hud-title-badge" style="font-size: 10px; color: #64dfdf; font-weight: 600; margin-bottom: 2px;">Título: Aprendiz de Chronos</div>
+        <div id="hud-weapon-badge" style="font-size: 9.5px; color: #ffd166; margin-bottom: 3px;">🗡️ Espada de Bronze (Espada • ATQ +6)</div>
+        <div class="bar-track" style="margin-bottom: 3px;">
+          <div id="hud-hp-bar" class="bar-fill" style="width: 100%; background: linear-gradient(90deg, #a82022, #e64547);"></div>
+          <div id="hud-hp-text" class="bar-label">HP 120 / 120</div>
+        </div>
+        <div class="bar-track" style="margin-bottom: 3px;">
+          <div id="hud-sp-bar" class="bar-fill" style="width: 100%; background: linear-gradient(90deg, #1d5bb8, #4294ff);"></div>
+          <div id="hud-sp-text" class="bar-label">SP 40 / 40</div>
+        </div>
+        <div class="bar-track" style="height: 8px;">
+          <div id="hud-exp-bar" class="bar-fill" style="width: 0%; background: linear-gradient(90deg, #1e8449, #2ecc71);"></div>
+          <div id="hud-exp-text" class="bar-label" style="font-size: 8px;">EXP 0%</div>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-top: 4px; font-size: 10.5px; color: var(--accent-gold);">
+          <span id="hud-zeny">💰 250 Zeny</span>
+          <span id="hud-rep" style="color: #9ef0a8;">🤝 Rep: 50</span>
+          <span id="hud-stat-pts" style="color: #7bed9f; font-weight: 700; display: none;">+5 Pts [C]</span>
+        </div>
+      </div>
+    </div>
+
+    <aside id="duo-hud" class="ro-panel" aria-label="Companheira Agnes" hidden>
+      <div class="duo-identity">
+        <canvas id="duo-portrait" width="48" height="48" aria-hidden="true"></canvas>
+        <div><strong class="font-medieval">Agnes</strong> <span id="duo-level"></span>
+          <small id="duo-status"></small>
+        </div>
+        <button class="ro-btn" type="button" onclick="toggleModal('team-modal')" aria-label="Ficha e equipamentos de Agnes">Equipe</button>
+      </div>
+      <div class="duo-vitals">
+        <div><span>Vida</span><div id="duo-health" role="meter" aria-label="Vida de Agnes" aria-valuemin="0"></div></div>
+        <div><span>Energia</span><div id="duo-energy" role="meter" aria-label="Energia de Agnes" aria-valuemin="0"></div></div>
+        <div><span>EXP</span><div id="duo-experience" role="meter" aria-label="Experiência de Agnes" aria-valuemin="0"></div></div>
+        <div><span>Sincronia</span><div id="duo-synchrony" role="meter" aria-label="Sincronia" aria-valuemin="0"></div></div>
+      </div>
+      <div class="duo-commands" aria-label="Comandos de Agnes">
+        <button id="duo-arrow" class="ro-btn" type="button" title="Flecha de Apoio [5]" onclick="commandCompanion('arrow')">Flecha</button>
+        <button id="duo-ward" class="ro-btn" type="button" title="Proteção do Guardião [6]" onclick="commandCompanion('ward')">Proteção</button>
+        <button id="duo-link" class="ro-btn" type="button" title="Sincronia de Chronos [7]" onclick="commandCompanion('link')">Sincronia</button>
+      </div>
+    </aside>
+    <div id="combat-outcome" class="ro-panel" role="status" hidden><strong class="font-medieval"></strong><span></span></div>
+    <div id="combat-target" class="ro-panel" hidden><strong id="combat-target-name"></strong><small id="combat-target-status"></small></div>
+
+    <!-- HUD DO ALIADO FANTASMA -->
+    <div id="ally-hud" class="ro-panel">
+      <canvas id="ally-portrait" width="64" height="64"></canvas>
+      <div style="flex: 1; min-width: 0;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px;">
+          <span id="ally-name" class="font-medieval" style="font-size: 11.5px; font-weight: 700; color: #64dfdf;">Sir Aldebaran (Rank 1)</span>
+          <div style="display: flex; gap: 4px;">
+            <button class="ro-btn ro-btn-spectral" style="padding: 1px 6px; font-size: 10px;" onclick="talkToSpectralAlly()" title="Conversar [T]">💬</button>
+            <button class="ro-btn ro-btn-spectral" style="padding: 1px 6px; font-size: 10px;" onclick="openCompanionPanel()" title="Ficha do Companheiro">📜</button>
+            <button class="ro-btn ro-btn-spectral" style="padding: 1px 6px; font-size: 10px;" onclick="upgradeSpectralAlly()" title="Melhorar Cavaleiro Fantasma">⬆️</button>
+          </div>
+        </div>
+        <div class="bar-track" style="height: 10px; border-color: #64dfdf;">
+          <div id="ally-hp-bar" class="bar-fill" style="width: 100%; background: linear-gradient(90deg, #0077b6, #48cae4);"></div>
+          <div id="ally-hp-text" class="bar-label">180 / 180</div>
+        </div>
+        <div id="ally-status-text" style="font-size: 9.5px; color: #ade8f4; margin-top: 2px;">Guardião Espectral • Bônus 2x na Floresta Assombrada</div>
+      </div>
+    </div>
+
+    <div id="event-banner" class="ro-panel" onclick="toggleModal('festival-modal')">⚠️ Evento Ativo!</div>
+
+    <div id="boss-hud" class="ro-panel">
+      <div id="boss-name" class="font-medieval" style="font-size: 13.5px; color: #ff7675; font-weight: 700; margin-bottom: 4px;">
+        👑 Chefe da Região
+      </div>
+      <div id="boss-phase"></div>
+      <div class="bar-track" style="height: 13px; border-color: #ff7675;">
+        <div id="boss-hp-bar" class="bar-fill" style="width: 100%; background: linear-gradient(90deg, #781113, #e74c3c);"></div>
+        <div id="boss-hp-text" class="bar-label">420 / 420</div>
+      </div>
+    </div>
+
+    <div id="minimap-box" class="ro-panel">
+      <div id="region-title" class="font-medieval" style="font-size: 11.5px; color: var(--accent-gold); font-weight: 700;">
+        Vilarejo de Chronos
+      </div>
+      <div id="world-clock-hud" style="font-size: 10px; color: #e8dcc5;">☀️ 08:00 • Céu Limpo</div>
+      <div id="world-season-hud" style="font-size: 9.5px; color: #f9a8d4; font-weight: 600;">🌸 Primavera • Dia 1</div>
+      <p id="landmark-hud"></p>
+      <button id="wayfinder-minimap" type="button" class="wayfinder-compass" onclick="toggleModal('map-modal')" aria-label="Abrir mapa de Chronos">
+        <canvas id="minimap-canvas" width="160" height="160" aria-hidden="true"></canvas>
+      </button>
+      <p id="wayfinder-distance" hidden></p>
+      <div id="minimap-help" style="font-size: 9.5px; color: var(--text-muted);">[M] Mapa • [F] Festival</div>
+    </div>
+
+    <div id="quest-tracker" class="ro-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid rgba(200,157,84,0.3); padding-bottom: 4px; margin-bottom: 5px;">
+        <span class="font-medieval" style="font-size: 11.5px; color: var(--accent-gold);">📜 Missão Rastreada</span>
+        <span id="tracker-count" style="font-size: 10px; color: #7bed9f;">0/39</span>
+      </div>
+      <div id="tracker-topic" class="history-badge">Tema: Sociedade Feudal</div>
+      <div id="tracker-title" style="font-weight: 700; color: #fff; margin-bottom: 3px;">1. As Raízes do Feudalismo</div>
+      <div id="tracker-desc" style="color: var(--text-muted); font-size: 11px; line-height: 1.35;">Converse com o Ancião Aldric na praça central.</div>
+      <div id="tracker-prog" style="margin-top: 5px; font-weight: 700; color: #7bed9f; font-size: 11px;">Progresso: 0 / 1</div>
+    </div>
+
+    <div id="character-labels" aria-hidden="true" hidden></div>
+
+    <button type="button" id="interact-prompt" class="ro-panel" onclick="interactNearest()">
+      <kbd id="interaction-key" aria-hidden="true">E</kbd>
+      <span class="interaction-copy">
+        <span id="interact-label">Interagir</span>
+        <span id="interact-role" hidden></span>
+      </span>
+    </button>
+
+
+    <div id="dialogue-box" class="ro-panel" role="dialog" aria-labelledby="dlg-npc-name" aria-describedby="dlg-text">
+      <canvas id="dialogue-portrait" width="72" height="72" aria-hidden="true"></canvas>
+      <div class="dialogue-copy">
+        <div class="dialogue-heading">
+          <div class="dialogue-identity">
+            <span id="dlg-npc-name" class="font-medieval"></span>
+            <span id="dlg-npc-role"></span>
+            <span id="dlg-traits"></span>
+          </div>
+          <span id="dlg-npc-routine"></span>
+          <button id="dialogue-close" type="button" class="ro-btn" aria-label="Fechar conversa" onclick="closeDialogue()">✕</button>
+        </div>
+        <p id="dlg-text" aria-live="polite" style="font-size: 13px; line-height: 1.48; margin: 0 0 10px; color: #f7efe0; min-height: 40px;"></p>
+        <p id="dlg-reaction" role="status" aria-live="polite" hidden></p>
+        <div id="dlg-actions" style="display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap;"></div>
+        <div id="dlg-social" role="group" aria-label="Conversa" hidden></div>
+      </div>
+    </div>
+
+    <div id="bottom-hud" class="ro-panel">
+      <div class="quickbar">
+      <button type="button" class="hot-slot" onclick="useAssignedShortcut(0)" data-hot-assignment="0" title="Poção Vermelha [1]">
+        <span class="hot-key">1</span><canvas class="pixel-icon" data-pixel-icon="potion" width="16" height="16" aria-hidden="true"></canvas>
+        <span id="hot-hp-count" class="hot-count">5</span>
+      </button>
+      <button type="button" class="hot-slot" onclick="useAssignedShortcut(1)" data-hot-assignment="1" title="Poção Azul [2]">
+        <span class="hot-key">2</span><canvas class="pixel-icon" data-pixel-icon="mana" width="16" height="16" aria-hidden="true"></canvas>
+        <span id="hot-sp-count" class="hot-count">3</span>
+      </button>
+      <button type="button" class="hot-slot" onclick="useAssignedShortcut(2)" data-hot-assignment="2" title="Poção da Ressurreição Espectral: invoca Sir Aldebaran [3]">
+        <span class="hot-key">3</span><canvas class="pixel-icon" data-pixel-icon="ghost" width="16" height="16" aria-hidden="true"></canvas>
+        <span id="hot-rev-count" class="hot-count">2</span>
+      </button>
+      <button type="button" class="hot-slot" onclick="useAssignedShortcut(3)" data-hot-assignment="3" title="Consumir Alimento / Prato Festivo [4]">
+        <span class="hot-key">4</span><canvas class="pixel-icon" data-pixel-icon="food" width="16" height="16" aria-hidden="true"></canvas>
+        <span id="hot-food-count" class="hot-count">2</span>
+      </button>
+      <button type="button" id="hot-battle-skill" class="hot-slot" onclick="performSpinSkill()" title="Técnica Especial da Arma [R] (15 SP)">
+        <span class="hot-key">R</span><canvas class="pixel-icon" data-pixel-icon="skill" width="16" height="16" aria-hidden="true"></canvas>
+        <span id="battle-skill-status" class="hot-count">15 SP</span>
+      </button>
+      <button type="button" id="hud-block" class="hot-slot" title="Bloqueio com Escudo [Shift]" aria-label="Segurar para defender">
+        <span class="hot-key">SHF</span><canvas class="pixel-icon" data-pixel-icon="guard" width="16" height="16" aria-hidden="true"></canvas>
+        <span id="hot-block-label" class="hot-count" style="font-size: 8px; color: #aaa;">Defesa</span>
+      </button>
+      <button type="button" class="hot-slot" onclick="triggerDodge()" title="Esquiva Rápida [Espaço]">
+        <span class="hot-key">SPC</span><canvas class="pixel-icon" data-pixel-icon="dodge" width="16" height="16" aria-hidden="true"></canvas>
+        <span class="hot-count" style="font-size: 8px; color: #aaa;">Esquiva</span>
+      </button>
+      </div>
+      <button id="nav-toggle" class="ro-btn" aria-label="Menu" aria-controls="hud-nav" aria-expanded="false" onclick="setHUDNavOpen(!this.matches('[aria-expanded=true]'))">Menu</button>
+      <nav id="hud-nav" class="hud-nav" aria-label="Menus do jogo">
+      <button class="ro-btn ro-btn-festival" onclick="toggleModal('festival-modal')">🏮 Festival [F]</button>
+      <button class="ro-btn" onclick="toggleModal('map-modal')">🗺️ Mapa [M]</button>
+      <button class="ro-btn" onclick="toggleModal('inventory-modal')">🎒 Bolsa [I]</button>
+      <button class="ro-btn" onclick="toggleModal('stats-modal')">Herói [C]</button>
+      <button class="ro-btn" onclick="toggleModal('career-modal')">Talentos</button>
+      <button class="ro-btn" onclick="toggleModal('quests-modal')">📜 Missões [Q]</button>
+      <button class="ro-btn" onclick="openShop('market')">🏪 Lojas [B]</button>
+      <button class="ro-btn ro-btn-spectral" onclick="toggleModal('codex-modal')">✨ Códice [K]</button>
+      <button id="btn-audio-toggle" class="ro-btn" onclick="toggleAudio()">🔊</button>
+      <button class="ro-btn" aria-label="Configurações" onclick="toggleModal('pause-modal')">⚙️</button>
+      </nav>
+    </div>
+
+    <div id="intro-guide" class="ro-panel" hidden><span id="intro-guide-text"></span>
+      <button class="ro-btn" aria-label="Ocultar dica" onclick="introHidden=true;this.parentElement.hidden=true">✕</button></div>
+    <div id="mobile-controls" aria-label="Controles de toque">
+      <div class="mobile-dpad" role="group" aria-label="Movimento">
+        <button class="ro-btn up" data-move="0,-1" aria-label="Mover para cima">▲</button>
+        <button class="ro-btn left" data-move="-1,0" aria-label="Mover para a esquerda">◀︎</button>
+        <button class="ro-btn" data-move="0,1" aria-label="Mover para baixo">▼</button>
+        <button class="ro-btn" data-move="1,0" aria-label="Mover para a direita">▶︎</button>
+      </div>
+      <div class="mobile-actions">
+        <button class="ro-btn" aria-label="Alternar zoom" onclick="setViewHeight(viewHeight > 365 ? 305 : 425)">+ / −</button>
+        <button class="ro-btn" aria-label="Interagir" onclick="interactNearest()"><canvas class="pixel-icon" data-pixel-icon="interact" width="16" height="16" aria-hidden="true"></canvas></button>
+        <button class="ro-btn ro-btn-primary" aria-label="Atacar" onclick="performPlayerAttack()"><canvas class="pixel-icon" data-pixel-icon="attack" width="16" height="16" aria-hidden="true"></canvas></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: FESTIVAL DA VILA (CENTRAL COMPLETA COM 8 ATIVIDADES) -->
+  <div id="festival-modal" class="ro-panel modal-window">
+    <div class="ro-panel-header">
+      <span class="font-medieval" style="font-weight: 700; color: #ffb3c1;">🏮 Festival da Grande Celebração do Reino — Chronos</span>
+      <button class="ro-btn" style="padding: 3px 9px;" onclick="closeAllModals()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="tab-bar" id="festival-tabs"></div>
+      <div id="festival-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: MAPA MUNDIAL (11 REGIÕES) -->
+  <div id="map-modal" class="ro-panel modal-window" role="dialog" aria-modal="true" aria-labelledby="wayfinder-title">
+    <div class="ro-panel-header">
+      <span id="wayfinder-title" class="font-medieval">Mapa do Mundo de Chronos</span>
+      <button class="ro-btn" style="padding: 3px 9px;" onclick="closeAllModals()">✕</button>
+    </div>
+    <div class="modal-body" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;">
+      <div style="display:flex; flex-direction:column; align-items:center;">
+        <div class="wayfinder-toolbar">
+          <button id="wayfinder-minus" class="ro-btn" aria-label="Afastar mapa">−</button>
+          <button id="wayfinder-plus" class="ro-btn" aria-label="Aproximar mapa">+</button>
+          <button id="wayfinder-center" class="ro-btn">Centralizar em Agnes</button>
+        </div>
+        <canvas id="world-map-canvas" width="448" height="448" tabindex="0" aria-label="Mapa interativo. Use as setas para selecionar um ponto, Enter para marcar e mais ou menos para zoom."></canvas>
+        <div class="wayfinder-pick">
+          <span id="wayfinder-selection"></span>
+          <div class="wayfinder-toolbar">
+            <button id="wayfinder-mark" class="ro-btn ro-btn-primary">Marcar destino</button>
+            <button id="wayfinder-clear" class="ro-btn">Remover destino</button>
+            <button id="wayfinder-nearby" class="ro-btn" hidden>Usar ponto próximo</button>
+          </div>
+          <p id="wayfinder-hint" role="status"></p>
+        </div>
+        <details class="chronos-options wayfinder-filters"><summary>Minimapa e ícones</summary>
+          <label>Tamanho <select id="wayfinder-size">
+            <option value="small">Pequeno</option><option value="normal">Médio</option>
+            <option value="large">Amplo</option><option value="hidden">Oculto</option>
+          </select></label>
+          <div id="wayfinder-filters"></div>
+        </details>
+        <details class="chronos-options wayfinder-filters"><summary>Legenda do mapa</summary>
+          <ul id="wayfinder-legend" class="wayfinder-legend"></ul>
+        </details>
+      </div>
+      <div id="regions-list-body" style="max-height: 360px; overflow-y: auto;"></div>
+      <details class="chronos-options"><summary>Marcos e pontos de ofício</summary><div id="landmark-list"></div></details>
+    </div>
+  </div>
+
+  <!-- MODAL: INVENTÁRIO PREMIUM E COMPARAÇÃO DE ARMAS -->
+  <div id="chapter-modal" class="ro-panel modal-window" role="dialog" aria-labelledby="chapter-title" aria-modal="true">
+    <div class="ro-panel-header"><span id="chapter-title" class="font-medieval"></span><button class="ro-btn" aria-label="Fechar deliberação" onclick="closeAllModals()">✕</button></div>
+    <div class="modal-body" id="chapter-body"></div>
+  </div>
+  <div id="history-modal" class="ro-panel modal-window" role="dialog" aria-labelledby="history-title" aria-modal="true">
+    <div class="ro-panel-header"><span id="history-title" class="font-medieval">Enciclopédia de Chronos</span><button class="ro-btn" aria-label="Fechar enciclopédia" onclick="closeAllModals()">✕</button></div>
+    <div class="modal-body" id="history-body"></div>
+  </div>
+  <div id="activity-modal" class="ro-panel modal-window" role="dialog" aria-labelledby="activity-title" aria-modal="true">
+    <div class="ro-panel-header"><span id="activity-title" class="font-medieval"></span><button class="ro-btn" aria-label="Fechar atividade" onclick="closeAllModals()">✕</button></div>
+    <div class="modal-body" id="activity-body"></div>
+  </div>
+  <div id="career-modal" class="ro-panel modal-window" role="dialog" aria-labelledby="career-title" aria-modal="true">
+    <div class="ro-panel-header"><span id="career-title" class="font-medieval">Talentos e ofícios</span><button class="ro-btn" aria-label="Fechar talentos" onclick="closeAllModals()">✕</button></div>
+    <div class="modal-body" id="career-body"></div>
+  </div>
+  <div id="inventory-modal" class="ro-panel modal-window">
+    <div class="ro-panel-header">
+      <span class="font-medieval" style="font-weight: 700; color: var(--accent-gold);">🎒 Inventário, Armas &amp; Equipamentos</span>
+      <button class="ro-btn" style="padding: 3px 9px;" onclick="closeAllModals()">✕</button>
+    </div>
+    <div class="modal-body" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 16px;">
+      <div>
+        <div class="font-medieval" style="font-size: 13px; color: var(--accent-gold); margin-bottom: 8px;">Equipado no Herói</div>
+        <div id="equipped-list"></div>
+        <div id="item-inspector" style="margin-top: 10px; padding: 11px; background: rgba(12,9,6,0.85); border: 1px solid #4a371d; border-radius: 8px; min-height: 115px; font-size: 12px;">
+          <div style="color: var(--text-muted);">Selecione um item na mochila para comparar atributos, equipar ou usar.</div>
+        </div>
+      </div>
+      <div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 13px;">
+          <span class="font-medieval" style="color: var(--accent-gold);">Mochila (25 Slots)</span>
+          <span id="inv-zeny-label" style="color: var(--accent-gold); font-weight: 700;">250 Zeny</span>
+        </div>
+        <div class="chronos-controls"><label>Buscar item <input id="inventory-search" type="search" placeholder="Nome ou raridade"></label>
+        <span id="inventory-capacity"></span></div>
+        <details class="chronos-options" id="reward-chest"><summary id="reward-chest-label">Baú de entregas</summary><div id="reward-chest-items"></div></details>
+        <div class="tab-bar" id="inv-category-tabs" style="margin-bottom:8px;"></div>
+        <div id="inventory-grid" class="inv-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ATRIBUTOS -->
+  <div id="stats-modal" class="ro-panel modal-window">
+    <div class="ro-panel-header">
+      <span class="font-medieval" style="font-weight: 700; color: var(--accent-gold);">⚔️ Atributos, Perícias e Status</span>
+      <button class="ro-btn" style="padding: 3px 9px;" onclick="closeAllModals()">✕</button>
+    </div>
+    <div class="modal-body" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+      <div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px;">
+          <span class="font-medieval" style="color: var(--accent-gold);">Atributos Base</span>
+          <span id="modal-stat-points" style="color: #7bed9f; font-weight: 700;">Pontos: 0</span>
+        </div>
+        <div id="attributes-list"></div>
+      </div>
+      <div>
+        <div class="font-medieval" style="font-size: 13px; color: var(--accent-gold); margin-bottom: 8px;">Status Calculados</div>
+        <div id="supplemental-stats"></div>
+        <button class="ro-btn" onclick="toggleModal('career-modal')">Abrir talentos</button>
+        <div id="derived-stats-list" style="font-size: 13px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DIÁRIO DE 39 MISSÕES -->
+  <div id="quests-modal" class="ro-panel modal-window">
+    <div class="ro-panel-header">
+      <span class="font-medieval" style="font-weight: 700; color: var(--accent-gold);">📜 Diário de Missões (39 Aventuras, Festival &amp; Ciências)</span>
+      <button class="ro-btn" style="padding: 3px 9px;" onclick="closeAllModals()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="chronos-controls"><button class="ro-btn" onclick="openHistory()">Enciclopédia histórica</button></div>
+      <div class="tab-bar" id="quest-filter-tabs"></div>
+      <div id="quests-list-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: CÓDICE DE SEGREDOS, COMPANHEIRO, CONQUISTAS & EVOLUÇÃO DA VILA -->
+  <div id="codex-modal" class="ro-panel modal-window">
+    <div class="ro-panel-header">
+      <span class="font-medieval" style="font-weight: 700; color: #64dfdf;">✨ Códice de Segredos, Companheiro, Conquistas &amp; Vila</span>
+      <button class="ro-btn" style="padding: 3px 9px;" onclick="closeAllModals()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="tab-bar" id="codex-tabs"></div>
+      <div id="codex-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: 7 LOJAS + REFINO + VENDA -->
+  <div id="shop-modal" class="ro-panel modal-window">
+    <div class="ro-panel-header">
+      <span id="shop-modal-title" class="font-medieval" style="font-weight: 700; color: var(--accent-gold);">🏪 Comércio de Chronos</span>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span id="shop-zeny-display" style="font-size: 13px; color: var(--accent-gold); font-weight: 700;">250 Zeny</span>
+        <button class="ro-btn" style="padding: 3px 9px;" onclick="closeAllModals()">✕</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="tab-bar" id="shop-tabs"></div>
+      <div id="shop-items-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: MENU DE CONFIGURAÇÕES, ESTAÇÕES, QUALIDADE & PAUSA -->
+  <div id="pause-modal" class="ro-panel modal-window" style="max-width: 500px;">
+    <div class="ro-panel-header">
+      <span class="font-medieval" style="font-weight: 700; color: var(--accent-gold);">⚙️ Configurações, Mundo &amp; Diagnóstico</span>
+      <button class="ro-btn" style="padding: 3px 9px;" onclick="closeAllModals()">✕</button>
+    </div>
+    <div class="modal-body" style="display: flex; flex-direction: column; gap: 9px;">
+      <div class="stat-row" style="margin-bottom:0;">
+        <span><b>Zoom do mapa</b></span>
+        <div style="display:flex; gap:5px;">
+          <button class="ro-btn" data-view="290" aria-pressed="false" onclick="setViewHeight(290)">Perto</button>
+          <button class="ro-btn ro-btn-primary" data-view="365" aria-pressed="true" onclick="setViewHeight(365)">Padrão</button>
+          <button class="ro-btn" data-view="495" aria-pressed="false" onclick="setViewHeight(495)">Amplo</button>
+        </div>
+      </div>
+      <label class="stat-row" style="margin-bottom:0;">
+        <b>Estação do Mundo</b>
+        <select id="pref-season">
+          <option value="auto">Ciclo automático</option><option value="spring">Primavera</option>
+          <option value="summer">Verão</option><option value="autumn">Outono</option><option value="winter">Inverno</option>
+        </select>
+      </label>
+      <details class="chronos-options">
+        <summary>Gráficos</summary>
+        <div id="graphic-options" class="chronos-controls"></div>
+      </details>
+      <details class="chronos-options">
+        <summary>Áudio</summary>
+        <div class="chronos-controls" id="volume-options"></div>
+      </details>
+      <details class="chronos-options">
+        <summary>Acessibilidade e controles</summary>
+        <div id="accessibility-options" class="chronos-controls"></div>
+        <div id="infinity-preferences" class="chronos-controls"></div>
+        <div class="chronos-controls" id="binding-options"></div>
+        <button type="button" class="ro-btn" id="reset-bindings">Restaurar atalhos</button>
+      </details>
+      <button class="ro-btn ro-btn-primary" onclick="saveGameProgress()">💾 Salvar partida</button>
+      <button class="ro-btn" onclick="loadGameProgress()">📂 Carregar partida salva</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="ro-btn" onclick="exportGameProgress()">Exportar partida</button>
+        <button class="ro-btn" onclick="document.getElementById('save-import').click()">Importar partida</button>
+        <input id="save-import" type="file" accept=".json,application/json" hidden>
+      </div>
+      <button class="ro-btn ro-btn-festival" onclick="closeAllModals(); toggleModal('festival-modal');">🏮 Gerenciar Festival da Vila [F]</button>
+      <button class="ro-btn" onclick="teleportToRegion('village')">🏘️ Retornar ao Vilarejo de Chronos</button>
+      <button class="ro-btn" onclick="triggerWorldEventNow()">⚡ Ativar Evento Dinâmico Agora</button>
+      <button class="ro-btn ro-btn-spectral" onclick="runRegressionTestSuite()">🧪 Verificar funcionamento do jogo</button>
+      <button class="ro-btn" onclick="closeAllModals()">▶️ Continuar Jogando</button>
+    </div>
+  </div>
+
+  <!-- MODAL: RELATÓRIO DE TESTES AUTOMATIZADOS -->
+  <div id="test-modal" class="ro-panel modal-window">
+    <div class="ro-panel-header">
+      <span class="font-medieval" style="font-weight: 700; color: #64dfdf;">🧪 Diagnóstico &amp; Testes de Regressão do Projeto (QA Suite)</span>
+      <button class="ro-btn" style="padding: 3px 9px;" onclick="closeAllModals()">✕</button>
+    </div>
+    <div class="modal-body" id="test-results-body"></div>
+  </div>
+
+  <section id="team-modal" class="ro-panel modal-window" role="dialog" aria-modal="true" aria-labelledby="team-title">
+    <div class="ro-panel-header"><strong id="team-title" class="font-medieval">Equipe · Agnes</strong>
+      <button class="ro-btn" type="button" onclick="closeAllModals()" aria-label="Fechar equipe">✕</button></div>
+    <div class="modal-body" id="team-body"></div>
+  </section>
+
+  <section id="echo-modal" class="ro-panel modal-window infinity-panel" role="dialog" aria-modal="true" aria-labelledby="echo-title">
+    <div class="ro-panel-header"><strong id="echo-title" class="font-medieval">Relógio de Chronos</strong>
+      <button class="ro-btn" type="button" onclick="closeAllModals()" aria-label="Fechar">✕</button></div>
+    <div class="modal-body" id="echo-body"></div>
+  </section>
+  <section id="museum-modal" class="ro-panel modal-window infinity-panel" role="dialog" aria-modal="true" aria-labelledby="museum-title">
+    <div class="ro-panel-header"><strong id="museum-title" class="font-medieval">Acervo do Vale</strong>
+      <button class="ro-btn" type="button" onclick="closeAllModals()" aria-label="Fechar">✕</button></div>
+    <div class="modal-body" id="museum-body"></div>
+  </section>
+  <section id="letters-modal" class="ro-panel modal-window infinity-panel" role="dialog" aria-modal="true" aria-labelledby="letters-title">
+    <div class="ro-panel-header"><strong id="letters-title" class="font-medieval">Correspondência</strong>
+      <button class="ro-btn" type="button" onclick="closeAllModals()" aria-label="Fechar">✕</button></div>
+    <div class="modal-body" id="letters-body"></div>
+  </section>
+  <section id="photo-modal" class="ro-panel modal-window infinity-panel" role="dialog" aria-modal="true" aria-labelledby="photo-title">
+    <div class="ro-panel-header"><strong id="photo-title" class="font-medieval">Galeria de fotografias</strong>
+      <button class="ro-btn" type="button" onclick="closeAllModals()" aria-label="Fechar">✕</button></div>
+    <div class="modal-body" id="photo-body"></div>
+  </section>
+  <section id="rest-modal" class="ro-panel modal-window infinity-panel" role="dialog" aria-modal="true" aria-labelledby="rest-title">
+    <div class="ro-panel-header"><strong id="rest-title" class="font-medieval">Descanso</strong>
+      <button class="ro-btn" type="button" onclick="closeAllModals()" aria-label="Fechar">✕</button></div>
+    <div class="modal-body" id="rest-body"><p>Recupere a vida e a energia ou guarde a paisagem na galeria.</p>
+      <div class="infinity-buttons">
+        <button type="button" class="ro-btn" onclick="restAtInfinitySite()">Descansar</button>
+        <button type="button" class="ro-btn" onclick="enterPhotoMode()">Contemplar a paisagem</button>
+      </div>
+      <p id="rest-result" role="status"></p></div>
+  </section>
+  <aside id="photo-toolbar" class="ro-panel" aria-label="Modo fotografia" hidden>
+    <button type="button" class="ro-btn" onclick="adjustPhoto(-1,0)" aria-label="Mover para a esquerda">←</button>
+    <button type="button" class="ro-btn" onclick="adjustPhoto(0,-1)" aria-label="Mover para cima">↑</button>
+    <button type="button" class="ro-btn" onclick="adjustPhoto(0,1)" aria-label="Mover para baixo">↓</button>
+    <button type="button" class="ro-btn" onclick="adjustPhoto(1,0)" aria-label="Mover para a direita">→</button>
+    <button type="button" class="ro-btn" onclick="adjustPhoto(0,0,-20)" aria-label="Aproximar">+</button>
+    <button type="button" class="ro-btn" onclick="adjustPhoto(0,0,20)" aria-label="Afastar">−</button>
+    <button type="button" class="ro-btn ro-btn-primary" id="photo-shot" onclick="captureInfinityPhoto()">Fotografar</button>
+    <button type="button" class="ro-btn" onclick="leavePhotoMode();toggleModal('photo-modal')">Galeria</button>
+    <button type="button" class="ro-btn" onclick="leavePhotoMode()">Sair</button>
+    <small id="photo-feedback" role="status"></small>
+  </aside>
+
+  <!-- CHRONOS_SCRIPT -->
+</body>
+</html>

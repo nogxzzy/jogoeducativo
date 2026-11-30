@@ -1,0 +1,87 @@
+#title-screen {
+  --season-ink:#ffbed2;
+  padding:clamp(14px,4vw,68px);
+  background:linear-gradient(93deg,#101e23eb 0%,#101e2357 47%,#101e2309 83%),linear-gradient(0deg,#101e238b,transparent 34%);
+}
+#title-season-veil { position:absolute; inset:0; z-index:0; opacity:0; background:#213443; pointer-events:none; }
+#title-screen .title-card {
+  z-index:1; width:min(456px,100%); padding:clamp(17px,2.5vw,32px);
+  max-height:calc(100dvh - 28px); overflow:auto; border-color:#a98d63;
+  background:linear-gradient(154deg,#203239fa,#131e27f5 65%);
+  box-shadow:0 17px 72px #142a38a8,inset 0 0 0 4px #293b46,inset 0 0 0 5px #9d8c675c;
+  scrollbar-width:thin; scrollbar-color:#9d8c67 #202e36;
+}
+.title-card::before { display:none; }
+#title-screen .title-card h1 {font-size:clamp(48px,7vw,86px); margin:0; color:#ffdf8c; text-shadow:3px 3px #7e5950,5px 5px #142224;}
+.title-card h2 {margin:.2rem 0 .45rem;}
+.title-card .title-intro {margin:0 0 .85rem; max-width:32ch; color:#d2dfdd;}
+.title-card .outfit-grid {margin-bottom:10px;}
+.title-card .outfit-card {padding:4px 8px; min-height:36px;}
+.title-card .outfit-preview {width:34px;height:34px;}
+.title-card .chronos-controls {margin:9px 0; align-items:center;}
+.title-card .title-actions {margin-top:.75rem;}
+.title-card .title-controls {margin-top:.65rem;line-height:1.5;}
+.title-season-field {border:0;border-top:1px solid #7084886d;margin:0;padding:6px 0 0;min-width:0;}
+.title-season-field legend {color:#f9d995;padding-right:8px;font-weight:700;font-size:.83rem;}
+.season-choices {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;}
+.season-choices button {
+  --tile:#ffbed2; position:relative; cursor:pointer; min-height:44px;padding:4px 2px;
+  background:#16252d;color:#fff4df;border:1px solid #617777; border-radius:2px;
+  font-family:inherit;font-size:12px;font-weight:600;line-height:1.2;
+}
+.season-choices button[data-season=summer] {--tile:#ffdc80;}
+.season-choices button[data-season=autumn] {--tile:#ffb177;}
+.season-choices button[data-season=winter] {--tile:#bdeaff;}
+.season-choices button[data-season=auto] {--tile:#b3e3cc;grid-column:1/-1;min-height:32px;text-align:left;padding-inline:9px;}
+.season-choices button:hover {background:#304851;}
+.season-choices button[aria-pressed=true] {border-color:var(--tile);color:var(--tile);box-shadow:inset 0 -2px var(--tile);background:#2b414a;}
+.season-choices button i {
+  display:block;width:9px;height:9px;margin:1px auto 4px;
+  background:var(--tile);clip-path:polygon(34% 0,67% 0,67% 34%,100% 34%,100% 67%,67% 67%,67% 100%,34% 100%,34% 67%,0 67%,0 34%,34% 34%);
+}
+#title-season-note {margin:.38rem 0;color:#dbe7dd;font-size:.75rem;min-height:1.9em;}
+.title-world-caption {
+  position:absolute; right:clamp(18px,4vw,64px); bottom:clamp(16px,4vw,42px);
+  z-index:1; margin:0; padding:9px 12px; border-left:3px solid var(--season-ink);
+  background:#172632e8; color:#fff2d8; font:600 1.05rem/1.3 var(--pixel-font),monospace;
+}
+.title-world-caption span {display:block;color:var(--season-ink);font:600 .73rem/1.3 Inter,system-ui,sans-serif;}
+
+.ro-panel:not(.title-card) {--panel-rim:#be9b67;}
+.modal-window .ro-panel-header {
+  background:linear-gradient(110deg,#314740,#203139);
+  border-bottom:1px solid #947e58; padding-block:9px;
+}
+.modal-window :is(select,input[type="search"]) {border-color:#7b8f89;color:#faf0d7;background:#17262c;}
+:where(button,select,input):focus-visible {outline:2px solid #ffe4a6;outline-offset:2px;}
+#inventory-modal .modal-body>div {min-width:0;}
+#inventory-modal #item-inspector {background:#192832!important;border-color:#667f7c!important;}
+#inventory-grid .inv-slot { background-color:#1b2d33;box-shadow:inset 0 2px #ffffff15; }
+#inventory-grid .inv-slot:hover, #inventory-grid .inv-slot:focus-visible {background-color:#2e494e;}
+.ro-panel:is(#status-hud,#minimap-box,#quest-tracker) {background:linear-gradient(135deg,#23383beb,#1a262fee);border-color:#9c8866;}
+#world-season-hud {color:#c4e5db!important;}
+#status-hud .bar-track {box-shadow:inset 0 1px #ffffff24;}
+#dialogue-box {border-color:#b6a47b;background:linear-gradient(113deg,#273841f9,#1b2a31fb 56%);}
+#dialogue-box #dialogue-portrait {border-color:#e1bb7e;box-shadow:0 0 0 3px #405258;}
+#dialogue-box[data-emotion] #dialogue-portrait {animation:resident-expression 260ms steps(4,end);}
+#dlg-reaction:not([hidden]) {color:var(--emotion-ink,#f3d4a1);border-left:2px solid currentColor;padding-left:7px;}
+#dlg-social .ro-btn {min-height:34px;}
+.chronos-high-contrast {--text-main:#fff9ea;--text-muted:#f1e4ca;--border-gold:#ffde9c;}
+.chronos-high-contrast :is(.ro-panel,#dialogue-box,#minimap-box,#status-hud,#quest-tracker) {background:#0f171b!important;color:#fff6df;border-color:#f6d594!important;}
+.chronos-high-contrast .ro-btn {border-color:#e1bf80;}
+.chronos-high-contrast #title-screen .title-intro {color:#fff7dc;}
+@keyframes resident-expression {0%{transform:translateY(0);}35%{transform:translateY(-2px);}100%{transform:translateY(0);}}
+.chronos-no-motion #dialogue-box[data-emotion] #dialogue-portrait {animation:none;}
+@media(prefers-reduced-motion:reduce) {#dialogue-box[data-emotion] #dialogue-portrait {animation:none;}}
+@media(max-width:620px) {
+  #title-screen {padding:12px; background:linear-gradient(140deg,#101e2391,#101e2348);}
+  .title-world-caption {display:none;}
+  #title-screen .title-card h1 {font-size:clamp(44px,11vw,65px);}
+  .season-choices button {font-size:clamp(10px,3vw,12px);}
+  #inventory-modal .modal-body {grid-template-columns:1fr!important;}
+}
+@media(max-height:690px) {
+  #title-screen .title-card h1 {font-size:clamp(43px,7vw,65px);}
+  .title-card .title-intro {margin-bottom:.55rem;}
+  .title-card .title-controls {margin-top:.4rem;}
+}

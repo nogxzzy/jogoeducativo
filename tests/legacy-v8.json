@@ -1,0 +1,343 @@
+{
+  "version": 8,
+  "timestamp": 1795704363112,
+  "name": "Luna",
+  "outfit": "agnes",
+  "level": 1,
+  "exp": 0,
+  "nextExp": 100,
+  "statPoints": 0,
+  "zeny": 621,
+  "reputation": 50,
+  "stats": {
+    "str": 6,
+    "agi": 5,
+    "vit": 6,
+    "int": 4,
+    "dex": 5,
+    "luk": 4
+  },
+  "hp": 121.0733799999999,
+  "sp": 41.53340000000002,
+  "pos": {
+    "x": -2.5,
+    "z": 46
+  },
+  "equipped": {
+    "weapon": "bronze_sword",
+    "armor": "cotton_tunic",
+    "shield": null,
+    "headgear": null,
+    "accessory": null
+  },
+  "inventory": [
+    {
+      "id": "hp_pot",
+      "qty": 5
+    },
+    {
+      "id": "sp_pot",
+      "qty": 3
+    },
+    {
+      "id": "revive_pot",
+      "qty": 1
+    },
+    {
+      "id": "crop_apple",
+      "qty": 2
+    },
+    {
+      "id": "shadow_dagger",
+      "qty": 1
+    },
+    {
+      "id": "ranger_bow",
+      "qty": 1
+    },
+    {
+      "id": "arcane_staff",
+      "qty": 1
+    }
+  ],
+  "discoveredRegions": [
+    "village"
+  ],
+  "discoveredSecrets": [],
+  "unlockedAchievements": [],
+  "collectedRelics": [],
+  "claimedRewards": [],
+  "activeHeroTitle": "Aprendiz de Chronos",
+  "currentSeasonIdx": 0,
+  "worldDay": 1,
+  "villageUpgrades": {
+    "festival": false,
+    "fountain": false,
+    "watchtower": false
+  },
+  "worldProgress": {
+    "flags": {
+      "chests": [
+        1
+      ],
+      "bells": [
+        3
+      ],
+      "moonRunes": [],
+      "rareFlowers": [],
+      "farmerClues": [],
+      "riverInscriptions": [],
+      "festivalEggs": [
+        3
+      ],
+      "doors": []
+    },
+    "statueSequence": [],
+    "impossibleChestOpened": 0,
+    "crops": [
+      0.7675000000000007,
+      0.8675000000000007,
+      0.9675000000000007,
+      0.7675000000000007,
+      0.8675000000000007,
+      0.9675000000000007,
+      0.7675000000000007,
+      0.8675000000000007,
+      0.9675000000000007,
+      0.7675000000000007,
+      0.8675000000000007,
+      0.9675000000000007,
+      0.7675000000000007,
+      0.8675000000000007,
+      0.9675000000000007,
+      0.7675000000000007,
+      0.8675000000000007,
+      0.9675000000000007,
+      0.7675000000000007,
+      0.8675000000000007,
+      0.9675000000000007
+    ]
+  },
+  "festivalState": {
+    "phase": "active",
+    "editionsCompleted": 0,
+    "points": 0,
+    "winsCount": 0,
+    "danceUnlocked": false,
+    "mysterySolved": false,
+    "eggsFound": 1,
+    "completedGames": {
+      "archery": false,
+      "race": false,
+      "eggs": false,
+      "fishing": false,
+      "cooking": false,
+      "riddle": false,
+      "flowers": false,
+      "rhythm": false
+    }
+  },
+  "spectralAlly": {
+    "active": true,
+    "rank": 1,
+    "hp": 195
+  },
+  "quests": [
+    {
+      "id": "q1",
+      "status": "ready",
+      "progress": 1
+    },
+    {
+      "id": "q2",
+      "status": "locked",
+      "progress": 0
+    },
+    {
+      "id": "q3",
+      "status": "locked",
+      "progress": 0
+    },
+    {
+      "id": "q4",
+      "status": "locked",
+      "progress": 0
+    },
+    {
+      "id": "q5",
+      "status": "locked",
+      "progress": 0
+    },
+    {
+      "id": "q6",
+      "status": "active",
+      "progress": 0
+    },
+    {
+      "id": "q7",
+      "status": "locked",
+      "progress": 0
+    },
+    {
+      "id": "q8",
+      "status": "locked",
+      "progress": 0
+    },
+    {
+      "id": "q9",
+      "status": "active",
+      "progress": 0
+    },
+    {
+      "id": "q10",
+      "status": "locked",
+      "progress": 0
+    },
+    {
+      "id": "q11",
+      "status": "locked",
+      "progress": 0
+    },
+    {
+      "id": "q12",
+      "status": "locked",
+      "progress": 0
+    },
+    {
+      "id": "q13",
+      "status": "locked",
+      "progress": 0
+    },
+    {
+      "id": "q14",
+      "status": "active",
+      "progress": 0
+    },
+    {
+      "id": "q15",
+      "status": "locked",
+      "progress": 0
+    },
+    {
+      "id": "q16",
+      "status": "locked",
+      "progress": 0
+    },
+    {
+      "id": "q17",
+      "status": "active",
+      "progress": 0
+    },
+    {
+      "id": "q18",
+      "status": "locked",
+      "progress": 0
+    },
+    {
+      "id": "q19",
+      "status": "locked",
+      "progress": 0
+    },
+    {
+      "id": "q20",
+      "status": "locked",
+      "progress": 0
+    },
+    {
+      "id": "q21",
+      "status": "active",
+      "progress": 1
+    },
+    {
+      "id": "q22",
+      "status": "locked",
+      "progress": 1
+    },
+    {
+      "id": "q23",
+      "status": "active",
+      "progress": 0
+    },
+    {
+      "id": "q24",
+      "status": "locked",
+      "progress": 0
+    },
+    {
+      "id": "q25",
+      "status": "active",
+      "progress": 0
+    },
+    {
+      "id": "q26",
+      "status": "locked",
+      "progress": 0
+    },
+    {
+      "id": "q27",
+      "status": "active",
+      "progress": 0
+    },
+    {
+      "id": "q28",
+      "status": "locked",
+      "progress": 0
+    },
+    {
+      "id": "q29",
+      "status": "active",
+      "progress": 0
+    },
+    {
+      "id": "q30",
+      "status": "active",
+      "progress": 0
+    },
+    {
+      "id": "q31",
+      "status": "active",
+      "progress": 1
+    },
+    {
+      "id": "q32",
+      "status": "locked",
+      "progress": 0
+    },
+    {
+      "id": "q33",
+      "status": "active",
+      "progress": 0
+    },
+    {
+      "id": "q34",
+      "status": "active",
+      "progress": 0
+    },
+    {
+      "id": "q35",
+      "status": "active",
+      "progress": 0
+    },
+    {
+      "id": "q36",
+      "status": "active",
+      "progress": 0
+    },
+    {
+      "id": "q37",
+      "status": "active",
+      "progress": 0
+    },
+    {
+      "id": "q38",
+      "status": "active",
+      "progress": 0
+    },
+    {
+      "id": "q39",
+      "status": "active",
+      "progress": 0
+    }
+  ],
+  "worldClockMinutes": 484.60020000000014
+}

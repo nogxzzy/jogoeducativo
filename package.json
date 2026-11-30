@@ -1,0 +1,24 @@
+{
+  "name": "chronos-cronicas-do-vale",
+  "version": "13.0.0",
+  "private": true,
+  "scripts": {
+    "build": "python3 build.py",
+    "test": "node tests/stability.cjs dist/chronos.html && node tests/systems.cjs && node tests/story.cjs && node tests/quality.cjs && node tests/edges.cjs && node tests/render-check.cjs && node tests/omega-bugs.cjs && node tests/omega-play.cjs && node tests/vibrant.cjs && node tests/personagens.cjs && node tests/genesis.cjs && node tests/genesis-routines.cjs && node tests/infinity.cjs && node tests/infinity-stress.cjs && node tests/living.cjs && node tests/evolution.cjs && node tests/combat-evolution.cjs && node tests/project-infinity.cjs",
+    "test:baseline": "node tests/baseline.cjs",
+    "test:omega-before": "node tests/omega-bugs.cjs --before",
+    "bench:omega": "node tests/omega-compare.cjs",
+    "bench:genesis": "node tests/genesis-bench.cjs",
+    "bench:infinity": "node tests/infinity-bench.cjs",
+    "bench:living": "node tests/living-bench.cjs",
+    "gallery:living": "node tests/living-gallery.cjs",
+    "test:evolution": "node tests/evolution.cjs",
+    "test:combat": "node tests/combat-evolution.cjs",
+    "bench:combat": "node tests/combat-bench.cjs",
+    "gallery:combat": "node tests/combat-gallery.cjs",
+    "test:project-infinity": "node tests/project-infinity.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

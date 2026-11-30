@@ -1,0 +1,8 @@
+#boss-phase {
+  color: #fae2ac;
+  margin: 0 0 5px;
+  font-size: calc(11px * var(--chronos-font-scale));
+  line-height: 1.3;
+}
+#battle-skill-status { color: #a9d5ff; font-size: 9px; }
+#hot-battle-skill:focus-visible { outline: 2px solid #ffe9b8; outline-offset: 2px; }

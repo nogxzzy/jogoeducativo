@@ -1,0 +1,37 @@
+:root {--infinity-gold:#efd59b;--infinity-cyan:#a9dcd9;--infinity-ink:#15242c;--infinity-line:#8c977463}
+.infinity-panel {max-width:min(880px,94vw);border:1px solid #ac976a;}
+.infinity-panel .modal-body {padding:clamp(.8rem,2.8vw,1.55rem);}
+.infinity-lead {color:#ebdfbf;line-height:1.6;margin:0 0 1rem;font-size:1rem;}
+.infinity-record {color:var(--infinity-cyan);font-size:.86rem}
+.infinity-record meter {width:min(11rem,50%);vertical-align:middle;accent-color:#d8b979;}
+.echo-layout {display:grid;grid-template-columns:minmax(170px,.74fr) minmax(270px,1.26fr);gap:clamp(.65rem,2vw,1.4rem);}
+.echo-list {display:grid;align-content:start;gap:5px;max-height:min(49vh,430px);overflow:auto;padding-right:6px;}
+.echo-list button {text-align:left;min-height:34px;}
+.echo-list button[aria-pressed="true"] {border-color:#e4c780;color:#f8deb0;background:#435656;}
+.echo-detail,.museum-card {border:1px solid var(--infinity-line);padding:clamp(.7rem,2vw,1.15rem);background:var(--infinity-ink);}
+.echo-detail h3,.museum-card h3 {color:var(--infinity-gold);margin:0 0 .55rem;font-family:Georgia,serif;font-size:1.28rem;}
+.echo-detail p,.museum-card p {line-height:1.55;}
+.echo-detail label {display:grid;gap:.32rem;margin:.8rem 0;font-size:.92rem;}
+.echo-detail select {min-width:0;width:100%;background:#1d3238;color:#f0e6cc;border:1px solid #927e56;padding:.4rem;}
+.infinity-buttons {display:flex;flex-wrap:wrap;gap:5px;margin:.55rem 0;}
+.museum-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.65rem;}
+.museum-fragment {color:#a6e7da;display:block;font-size:1.25rem;}
+#photo-toolbar {position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:1000;
+  width:max-content;max-width:calc(100% - 16px);padding:.45rem;display:flex;gap:.25rem;flex-wrap:wrap;background:#1a2b31ed;}
+#photo-toolbar[hidden] {display:none;}
+#photo-feedback {width:100%;color:var(--infinity-cyan);}
+.infinity-photo :is(#hud-layer,#toast-container,#floating-layer,#character-labels,#speech-bubble-layer,#discovery-banner) {visibility:hidden;}
+.hud-immersive :is(#quest-tracker,#intro-guide) {display:none!important;}
+#photo-body figure {margin:.8rem 0;}
+#photo-body img {display:block;width:min(100%,480px);margin-bottom:.35rem;}
+#infinity-preferences label {display:flex;align-items:center;gap:6px;}
+@media(max-width:600px) {
+  .echo-layout {grid-template-columns:1fr;}
+  .echo-list {grid-template-columns:1fr 1fr;max-height:110px;}
+  .echo-list button {min-height:40px;font-size:.72rem;}
+  .infinity-buttons button,#photo-toolbar button {min-height:40px;}
+}
+#echo-modal [hidden] {display:none;}
+body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
+.wayfinder-legend {list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:3px 8px;margin:6px 0;padding:0;font-size:.8em;}
+.wayfinder-legend li {display:flex;align-items:center;gap:5px;}
