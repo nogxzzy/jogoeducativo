@@ -72,6 +72,7 @@ Para repetir o ensaio de submissão após o build, execute `node tools/medir-rem
 - **Adobe** recebeu as duas capturas reais da praça para comparação.
 - **fal** consultou o catálogo com orçamento zero, sem confirmar uma geração GLB dentro desse orçamento. Os modelos foram produzidos no código do projeto e exportados localmente.
 - **Canva** teve a importação do material bloqueada pela revisão automática por incluir uma captura privada do jogo. A capa está disponível com a galeria do GitHub. Uma transferência da captura para o Canva exige autorização explícita.
+- **Google Drive** recebeu a pasta da biblioteca. A revisão automática bloqueou a transferência do manifesto devido à procedência dos recursos privados do repositório. O manifesto e os modelos estão disponíveis na branch. Uma cópia para o Drive exige autorização explícita para os arquivos e o destino.
 
 ## Técnicas e limites
 
