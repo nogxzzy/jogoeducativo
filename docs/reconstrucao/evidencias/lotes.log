@@ -1,0 +1,28 @@
+[
+  {
+    x: -4.5,
+    z: 36.5,
+    issues: [ 'colisão', 'rua', 'Ariosto Vira-Página' ]
+  },
+  {
+    x: 4.5,
+    z: 36.5,
+    issues: [ 'rua', 'colisão', 'Elian, o Bardo Lírico' ]
+  },
+  { x: -15, z: 36, issues: [ 'colisão' ] },
+  { x: 15, z: 36, issues: [ 'colisão', 'Mila do Moinho' ] },
+  {
+    x: -20,
+    z: 60,
+    issues: [ 'colisão', 'Irmã Inês', 'Pátio de Santa Brisa' ]
+  },
+  { x: 20, z: 60, issues: [ 'colisão' ] },
+  {
+    x: -19,
+    z: 65,
+    issues: [ 'colisão', 'Irmã Inês', 'Jeronias Sino Manso' ]
+  },
+  { x: 20, z: 65, issues: [ 'Nélia Musgo-Claro' ] },
+  { x: -15, z: 68, issues: [ 'Jeronias Sino Manso' ] },
+  { x: 24, z: 57, issues: [ 'Néria Vira-Barro', 'Avelmar do Sal' ] }
+]

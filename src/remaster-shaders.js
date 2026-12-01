@@ -44,8 +44,10 @@
           if(uWind) p.x+=sin(p.z*5.1+uTime*2.8+p.y*9.7)*.17;
         }
         vec3 q = p - vec3(uCenter.x,0.0,uCenter.y);
-        gl_Position=vec4(q.x/uHalfView.x,(uProjection.y*q.y-uProjection.x*q.z)/uHalfView.y,
-          -(q.z*uProjection.y+q.y*uProjection.x)/125.0,1.0);
+        float side=q.x*${reliefYawCos}-q.z*${reliefYawSin};
+        float along=q.x*${reliefYawSin}+q.z*${reliefYawCos};
+        gl_Position=vec4(side/uHalfView.x,(uProjection.y*q.y-uProjection.x*along)/uHalfView.y,
+          -(along*uProjection.y+q.y*uProjection.x)/125.0,1.0);
       }
     `;
     const remasterShadowVertex = `#version 300 es
@@ -134,9 +136,11 @@
         if(uFade) for(int i=0;i<3;i++){
           if(uSight[i].w==0.0) continue;
           vec3 d=p-uSight[i].xyz;
-          if(abs(d.x)>.94 || d.y<.17 || abs(d.z)>8.0 || dot(d.yz,uProjection)<.24) continue;
-          float relativeY=d.z*uProjection.x-d.y*uProjection.y;
-          vec2 opening=vec2(d.x/.94,(relativeY+uSight[i].w*.46)/(uSight[i].w*.51));
+          float side=d.x*${reliefYawCos}-d.z*${reliefYawSin};
+          float along=d.x*${reliefYawSin}+d.z*${reliefYawCos};
+          if(abs(side)>.94 || d.y<.17 || abs(along)>8.0 || along*uProjection.y+d.y*uProjection.x<.24) continue;
+          float relativeY=along*uProjection.x-d.y*uProjection.y;
+          vec2 opening=vec2(side/.94,(relativeY+uSight[i].w*.46)/(uSight[i].w*.51));
           float shape=dot(opening,opening);
           if(shape<.87 || shape<1.0 && mod(floor(gl_FragCoord.x)+2.0*floor(gl_FragCoord.y),4.0)>1.0) discard;
         }
@@ -171,7 +175,7 @@
         }
         if(uMaterialQuality==0){
           vec3 lit=vMaterial==6.0?vColor*1.30:base*(uAmbient+uSunColor*main*.56);
-          float air=smoothstep(2.0,uHalfView.y*1.5+2.0,uCenter.y-p.z)*uMist;
+          float air=smoothstep(2.0,uHalfView.y*1.5+2.0,dot(uCenter-p.xz,vec2(${reliefYawSin},${reliefYawCos})))*uMist;
           color=vec4(sqrt(clamp(mix(lit,uFogColor,air),0.0,1.0)),1.0);
           return;
         }
@@ -180,7 +184,7 @@
         float shine=highlight*highlight;
         shine*=shine;
         shine*=shine;
-        vec3 radiance=base*(uAmbient*(.80+.20*normal.y)+uSunColor*(main*.76+shine*(1.0-pigment.a)*.27)*(shadow*.78+.22));
+        vec3 radiance=base*(uAmbient*(.65+.35*max(0.0,normal.y))+uSunColor*(main*.76+shine*(1.0-pigment.a)*.27)*(shadow*.78+.22));
         if(uGlen&&vMaterial<6.0) radiance+=glenLight*base*vec3(.33,.23,.06);
         if(uDaylight<.74) {
           int count=uMaterialQuality>1 ? 8 : 3;
@@ -193,9 +197,9 @@
           }
         }
         if(vMaterial==6.0) radiance=max(radiance,vColor*1.34);
-        float haze=smoothstep(1.3,uHalfView.y*1.42+2.0,uCenter.y-p.z)*uMist;
+        float haze=smoothstep(1.3,uHalfView.y*1.42+2.0,dot(uCenter-p.xz,vec2(${reliefYawSin},${reliefYawCos})))*uMist;
         vec3 film=mix(radiance,uFogColor,haze);
-        film=1.14*film/(1.0+.14*film);
+        film=1.20*film/(1.0+.32*film);
         color=vec4(sqrt(clamp(film,0.0,1.0)),1.0);
       }
     `;

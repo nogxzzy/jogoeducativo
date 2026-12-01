@@ -5,26 +5,58 @@
     const remasterTerrainBudget=42;
 
     function meshReliefTerrain(world,cx,cz,season,detail) {
-      const mesh=new RemasterMesh();
-      const startX=cx*reliefChunkSize,startZ=cz*reliefChunkSize;
-      const count=detail?16:12;
-      const step=reliefChunkSize/count;
-      const lattice=[];
-      for(let row=0;row<=count;row++) for(let col=0;col<=count;col++) {
-        const x=startX+col*step,z=startZ+row*step;
-        const kind=groundAt(world,x,z,season);
-        const palette=groundPalettes[kind==='shallow'||kind==='water'?'bank':kind];
-        const shade=seededPixel(Math.floor(x*3),Math.floor(z*3),37)%3;
-        lattice.push({pos:[x,reliefHeight(world,x,z),z],color:meshColor(palette[shade])});
+      const mesh=new RemasterMesh(),startX=cx*reliefChunkSize,startZ=cz*reliefChunkSize;
+      const count=detail?16:12,step=reliefChunkSize/count,lattice=[];
+      const clamp=n=>Math.max(0,Math.min(1,n));
+      const blend=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+      const wet=kind=>kind==='water'||kind==='shallow';
+      const grit=meshColor(season===3?'#adb2a3':'#ad925f');
+      const moss=meshColor(season===3?'#b1c6c0':season===2?'#96834d':'#7e9056');
+      const paver=meshColor('#b5a793');
+      function trail(x,z){
+        const reach=clamp((z+53)*.32)*clamp((-14-z)*.24);
+        return reach*clamp((1.67-Math.abs(x+22.8-1.5*Math.sin((z+34)*.32)))*1.25);
       }
-      for(let row=0;row<count;row++) for(let col=0;col<count;col++) {
-        const x=startX+(col+.5)*step, z=startZ+(row+.5)*step;
-        const kind=groundAt(world,x,z,season);
-        const i=row*(count+1)+col;
-        const a=lattice[i],b=lattice[i+1],c=lattice[i+count+2],d=lattice[i+count+1];
-        const townLane=kind==='path'&&z>41&&z<55&&Math.abs(x)<33;
-        const mat=kind==='plaza'||townLane?R.paving:kind==='path'||kind==='bank'?R.soil:R.ground;
-        for(const node of [a,b,c,a,c,d]) mesh.vertices.push(...node.pos,...node.color,mat);
+      for(let row=0;row<=count;row++)for(let col=0;col<=count;col++){
+        const x=startX+col*step,z=startZ+row*step,kind=groundAt(world,x,z,season);
+        const shade=seededPixel(Math.floor(x*3),Math.floor(z*3),37)%3;
+        const palette=groundPalettes[wet(kind)?'bank':kind];
+        const field=(Math.sin(x*.77+Math.cos(z*.61))+Math.sin(z*.67+x*.28)+Math.cos(x*1.88-z*.89))/3;
+        let color=meshColor(palette[shade]);
+        if(kind==='plaza')color=blend(color,paver,.69);
+        else if(kind==='path')color=blend(color,grit,.67);
+        else if(kind==='glen'||kind==='forest'){
+          const growth=clamp(field*.90+.22);
+          color=blend(color,moss,growth*.47);
+          color=blend(color,grit,trail(x,z)*(.63+.12*field));
+        }
+        const exposure=1+field*(kind==='plaza'?.085:.15);
+        lattice.push({pos:[x,reliefHeight(world,x,z),z],color:color.map(c=>c*exposure)});
+      }
+      for(let row=0;row<count;row++)for(let col=0;col<count;col++){
+        const x=startX+(col+.5)*step,z=startZ+(row+.5)*step,kind=groundAt(world,x,z,season);
+        const i=row*(count+1)+col,a=lattice[i],b=lattice[i+1],c=lattice[i+count+2],d=lattice[i+count+1];
+        const seed=seededPixel(Math.floor(x),Math.floor(z),39);
+        // The cobbles thin out near the grass, exposing the earth beneath the lane.
+        const plaza=Math.hypot(x,z-48)<8.13+(seed%11)*.045;
+        const townRoad=kind==='path'&&z>38&&z<58&&Math.abs(x)<33;
+        const center=Math.min(Math.abs(z-48-.4*Math.sin(x*.12)),Math.abs(x-.46*Math.sin(z*.09)));
+        const paved=plaza||townRoad&&center<.86+(seed%13)*.033;
+        const dry=kind==='path'||kind==='plaza'||kind==='bank'||trail(x,z)>.40;
+        const mat=paved?R.paving:dry?R.soil:R.ground;
+        for(const node of [a,b,c,a,c,d])mesh.vertices.push(...node.pos,...node.color,mat);
+        // Exposed pieces of the former lane break up the paving-to-soil edge.
+        if(!detail||!dry||paved||kind==='bank'||seed%4===0)continue;
+        const sx=x+((seed>>>9)%19)*.028-.26,sz=z+((seed>>>18)%19)*.028-.26;
+        const width=(townRoad||kind==='plaza'?.24:.11)+(seed%9)*.013;
+        const stone=meshColor(['#b5a58c','#baaf9b','#ae9c83','#a39a7f'][seed%4]);
+        const top=[sx,reliefSurfaceAt(world,sx,sz)+.035,sz],edge=[];
+        for(let j=0;j<6;j++){
+          const angle=j*Math.PI/3+(seed%11)*.22,rad=width*(.76+(seededPixel(j,seed,12)%35)*.01);
+          const px=sx+rad*Math.cos(angle),pz=sz+rad*Math.sin(angle)*.78;
+          edge.push([px,reliefSurfaceAt(world,px,pz)+.012,pz]);
+        }
+        for(let j=0;j<6;j++)mesh.triangle(top,edge[j],edge[(j+1)%6],stone,R.soil);
       }
       return mesh;
     }
@@ -69,30 +101,38 @@
     }
 
     function meshReliefPlants(world,cx,cz,season,detail) {
-      const mesh=new RemasterMesh();
-      const startX=cx*reliefChunkSize,startZ=cz*reliefChunkSize;
-      const green=['#71864c','#839851','#a69252','#859d89'][season];
-      for(let i=0;i<(detail?132:76);i++){
-        const seed=seededPixel(cx*151+i,cz*17,51);
-        const x=startX+(seed%997)/997*reliefChunkSize;
-        const z=startZ+((seed>>>10)%991)/991*reliefChunkSize;
-        const kind=groundAt(world,x,z,season);
-        if(!floraPalettes[kind]||world.isPointBlocked(x,z,.32)||world.isWaterAt(x,z)) continue;
-        const grove=z<-7&&z>-55&&Math.abs(x)<44;
-        if(!grove&&Math.sin(x*.81+z*.69)+Math.cos(z*.94-x*.24)<-.24)continue;
-        const y=reliefSurfaceAt(world,x,z), width=grove?.26:.17;
-        for(let j=0;j<(grove?5:4);j++) {
-          const angle=j*2.39+seed,k=.11+((seed>>>j)%13)*.027;
-          const dx=Math.cos(angle),dz=Math.sin(angle);
-          const tip=[x+dx*width,y+k,z+dz*width];
-          const ax=x-dz*.057,az=z+dx*.057,bx=x+dz*.057,bz=z-dx*.057;
-          mesh.triangle([ax,reliefSurfaceAt(world,ax,az)-.012,az],tip,
-            [bx,reliefSurfaceAt(world,bx,bz)-.012,bz],j%2?green:floraPalettes[kind][1],R.grass);
-        }
-        if (seed%13===0&&season!==3) {
-          const c=seed%2?'#d1aa7e':'#c795a5',h=y+.32;
-          mesh.between([x,y,z],[x+.07,h,z],.022,.016,3,green,R.grass);
-          mesh.pile(x+.07,h,z,.095,.09,.092,c,R.cloth,seed%99,5);
+      const mesh=new RemasterMesh(),startX=cx*reliefChunkSize,startZ=cz*reliefChunkSize;
+      for(let i=0;i<(detail?126:72);i++){
+        const seed=seededPixel(cx*151+i,cz*17,51),rng=n=>seededPixel(i,n,seed%8297)/4294967296;
+        const x=startX+rng(1)*reliefChunkSize,z=startZ+rng(2)*reliefChunkSize;
+        const kind=groundAt(world,x,z,season),colors=floraPalettes[kind];
+        if(!colors||world.isWaterAt(x,z)||world.isPointBlocked(x,z,.22))continue;
+        const grove=kind==='forest'||kind==='glen',growth=Math.sin(x*.81+z*.69)+Math.cos(z*.94-x*.24);
+        if(!grove&&growth<-.56)continue;
+        const y=reliefSurfaceAt(world,x,z),shadow=meshColor(colors[0]),light=meshColor(colors[1]);
+        const middle=shadow.map((n,j)=>n*.44+light[j]*.56);
+        if(grove&&seed%8===0){meshFern(mesh,x,y,z,.68+.47*rng(4),seed%863,false);continue;}
+        // Blades share roots but bend in different directions. Keep the tallest
+        // accents in irregular stands rather than spreading them on a grid.
+        const count=(grove?7:5)+(detail?2:0),size=(grove?.74:.60)+.61*rng(5);
+        const head=season<3&&growth>.16&&seed%7===0;
+        for(let j=0;j<count;j++){
+          const a=j*2.4+rng(3)*6.28,dx=Math.cos(a),dz=Math.sin(a);
+          const reach=(.12+.37*rng(20+j))*size,h=(.14+.36*rng(30+j))*size;
+          const bx=x+dx*.12*size,bz=z+dz*.12*size,w=(.042+.059*rng(40+j))*size;
+          const base=[bx,y-.012,bz],knee=[bx+dx*reach*.38,y+h*.73,bz+dz*reach*.38];
+          const left=[knee[0]-dz*w,knee[1]-.037,knee[2]+dx*w];
+          const tip=[bx+dx*reach,y+h,bz+dz*reach];
+          mesh.triangle(base,left,knee,j%3===0?shadow:middle,R.grass);
+          mesh.triangle(left,tip,knee,j%3===0?middle:light,R.grass);
+          if(head&&j<3){
+            const r=(.070+.040*rng(69+j))*size,petals=colors[(seed>>>4)%2+2];
+            for(let petal=0;petal<5;petal++){
+              const b=petal*Math.PI*.4+a;
+              mesh.triangle(tip,[tip[0]+Math.cos(b)*r,tip[1]+r*.48,tip[2]+Math.sin(b)*r],
+                [tip[0]+Math.cos(b+.86)*r,tip[1]+r*.55,tip[2]+Math.sin(b+.86)*r],petals,R.cloth);
+            }
+          }
         }
       }
       return mesh;
@@ -267,7 +307,8 @@
       visibleLandscape(){
         const {world,season,painter}=this;
         const span=reliefChunkSize;
-        const halfX=this.halfX+2,halfZ=this.halfZ/reliefGroundScale+2;
+        const bounds=reliefWorldHalfExtents(this.halfX+2,this.halfZ+3);
+        const halfX=bounds.x,halfZ=bounds.z;
         const x0=Math.floor((this.x-halfX)/span),x1=Math.floor((this.x+halfX)/span);
         const z0=Math.floor((this.z-halfZ)/span),z1=Math.floor((this.z+halfZ+1)/span);
         for(let cz=z0;cz<=z1;cz++) for(let cx=x0;cx<=x1;cx++){
@@ -276,7 +317,7 @@
           const cover=near?this.detail:0;
           const terrain=this.buffer(this.terrain,season+'/'+cx+'/'+cz+'/'+cover,remasterTerrainBudget,()=>{
             const mesh=meshReliefTerrain(world,cx,cz,season,true);
-            if(cover>0)mesh.vertices.push(...meshReliefPlants(world,cx,cz,season,cover>=2).vertices);
+            if(cover>0)mesh.vertices=mesh.vertices.concat(meshReliefPlants(world,cx,cz,season,cover>=2).vertices);
             return mesh;
           });
           this.frameModels.push({model:terrain,fade:false,cast:false,layer:'ground'});
@@ -370,9 +411,10 @@
         for(const [key,sector] of this.treeSectors){
           const crown=4+sector.size*3.4;
           const lift=(1+sector.size*5.9)*reliefHeightScale;
-          const offset=(sector.z-this.z)*reliefGroundScale;
+          const point=projectRelief(sector.x,sector.z,this.x,this.z);
+          const offset=point.z;
           const shadowMargin=uiSettings.shadows?3:0;
-          if(Math.abs(sector.x-this.x)>this.halfX+crown+shadowMargin||
+          if(Math.abs(point.x)>this.halfX+crown+shadowMargin||
             offset+crown*reliefGroundScale+shadowMargin < -this.halfZ||
             offset-crown*reliefGroundScale-lift-shadowMargin > this.halfZ) continue;
           const coarse=this.detail===0||this.detail<3&&Math.hypot(sector.x-this.x,sector.z-this.z)>21;
@@ -445,8 +487,8 @@
         const length=Math.hypot(...solar);
         this.sun=solar.map(v=>v/length);
         const late=day>.25?Math.abs(azimuth):0;
-        this.sunColor=[.83+late*.15,.77-late*.17,.65-late*.24].map((value,i)=>value*day+.17*(1-day)*(i+.95));
-        this.ambient=uiSettings.lighting?[.57+.20*day,.66+.14*day,.80-.11*day]:[.90,.90,.90];
+        this.sunColor=[1.34+late*.15,1.16-late*.17,.87-late*.24].map((value,i)=>value*day+.17*(1-day)*(i+.95));
+        this.ambient=uiSettings.lighting?[.14+.19*day,.20+.20*day,.32+.16*day]:[.90,.90,.90];
         this.lamps.fill(0);
         if(uiSettings.lighting&&day<.74){
           const sites=[...townTorches,...harborLamps,...fidelityLocalLights]
@@ -466,7 +508,8 @@
         const key=x+'/'+z+'/'+this.season+'/'+this.frameModels.length+'/'+Math.floor(this.time*6);
         if(key===this.shadowKey)return;
         this.shadowKey=key;
-        this.shadowArea=[x,z,this.halfX+9,this.halfZ+10];
+        const bounds=reliefWorldHalfExtents(this.halfX,this.halfZ);
+        this.shadowArea=[x,z,bounds.x+9,bounds.z+10];
         this.sunTangent=[this.sun[0]/this.sun[1],this.sun[2]/this.sun[1]];
         gl.bindFramebuffer(gl.FRAMEBUFFER,this.shadowTarget);
         gl.viewport(0,0,this.shadowSize,this.shadowSize);
@@ -619,11 +662,16 @@
         if(!queue.length)return;
         const gl=this.gl,ctx=this.atlasContext;
         const {painter}=this;
-        const slots=queue.map(item=>{
-          const size=item.billboard|| (item.pad<=25?[48,64,45]:item.pad>=100?[240,198,151]:[85,112,83]);
-          return {item,w:size[0],h:size[1],pivot:size[2],
-            point:projectRelief(item.x,item.z,this.x,this.z,reliefFoot(this.world,item.x,item.z))};
-        });
+        const slots=[];
+        for (const item of queue) {
+          const [w,h,pivot]=item.billboard||(item.pad<=25?[48,64,45]:item.pad>=100?[240,198,151]:[85,112,83]);
+          const point=projectRelief(item.x,item.z,this.x,this.z,reliefFoot(this.world,item.x,item.z));
+          const left=point.x-Math.floor(w/2)/tilePixels,right=left+w/tilePixels;
+          const top=point.z-pivot/tilePixels,bottom=top+h/tilePixels;
+          if (right < -this.halfX || left > this.halfX || bottom < -this.halfZ || top > this.halfZ) continue;
+          slots.push({item,w,h,pivot,left,right,top,bottom,depth:point.depth});
+        }
+        if(!slots.length)return;
         const packing=[...slots].sort((a,b)=>Number(Boolean(b.item.actorInfo?.essential))
           -Number(Boolean(a.item.actorInfo?.essential))||b.h-a.h);
         let x=1,y=1,band=0;
@@ -641,10 +689,10 @@
         ctx.setTransform(1,0,0,1,0,0);
         ctx.clearRect(0,0,atlasW,Math.min(atlasH,y+band+2));
         ctx.imageSmoothingEnabled=false;
-        slots.sort((a,b)=>b.point.depth-a.point.depth);
+        slots.sort((a,b)=>b.depth-a.depth);
         for(const slot of slots){
           if(!slot.x||offset+36>metrics.length){this.stats.spriteOverflow++;continue;}
-          const {item,w,h,pivot}=slot;
+          const {item,w,h,pivot,left,right,top,bottom}=slot;
           const sx=Math.round(item.x*tilePixels-painter.left),sy=Math.round(item.z*tilePixels-painter.top);
           ctx.save();
           ctx.beginPath();
@@ -653,10 +701,7 @@
           ctx.translate(slot.x+Math.floor(w/2)-sx,slot.y+pivot-sy);
           item.draw(sx,sy);
           ctx.restore();
-          const point=slot.point;
-          const left=point.x-Math.floor(w/2)/tilePixels,right=left+w/tilePixels;
-          const top=point.z-pivot/tilePixels,bottom=top+h/tilePixels;
-          const depth=point.depth-.028/reliefDepthRange;
+          const depth=slot.depth-.028/reliefDepthRange;
           const mist=Math.min(.66,Math.max(0,(this.z-item.z-4)/(this.halfZ*1.4+2))*this.mist);
           const u0=slot.x/atlasW,u1=(slot.x+w)/atlasW,v0=slot.y/atlasH,v1=(slot.y+h)/atlasH;
           metrics.set([left,top,depth,u0,v0,mist,right,top,depth,u1,v0,mist,right,bottom,depth,u1,v1,mist,

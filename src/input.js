@@ -81,6 +81,11 @@
       return Boolean(currentDialogueNPC||photoView) || isAnyModalOpen();
     }
 
+    function setHUDQuickbarOpen(open) {
+      document.getElementById('field-quickbar').classList.toggle('is-open',open);
+      document.getElementById('quickbar-toggle').setAttribute('aria-expanded',String(open));
+    }
+
     function setHUDNavOpen(open) {
       document.getElementById('bottom-hud').classList.toggle('nav-open', open);
       document.getElementById('nav-toggle').setAttribute('aria-expanded', String(open));

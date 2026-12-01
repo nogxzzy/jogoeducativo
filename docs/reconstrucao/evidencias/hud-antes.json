@@ -1,0 +1,277 @@
+[
+  {
+    "width": 1280,
+    "height": 800,
+    "area": 307171,
+    "percent": 30,
+    "rects": [
+      {
+        "s": "#status-hud",
+        "x": 16,
+        "y": 16,
+        "width": 318,
+        "height": 129,
+        "right": 334,
+        "bottom": 145
+      },
+      {
+        "s": "#duo-hud",
+        "x": 16,
+        "y": 153,
+        "width": 252,
+        "height": 148,
+        "right": 268,
+        "bottom": 301
+      },
+      {
+        "s": "#minimap-box",
+        "x": 1078,
+        "y": 16,
+        "width": 186,
+        "height": 218.6,
+        "right": 1264,
+        "bottom": 234.6
+      },
+      {
+        "s": "#quest-tracker",
+        "x": 1017,
+        "y": 254,
+        "width": 247,
+        "height": 170.5,
+        "right": 1264,
+        "bottom": 424.5
+      },
+      {
+        "s": "#bottom-hud",
+        "x": 12,
+        "y": 687,
+        "width": 1256,
+        "height": 101,
+        "right": 1268,
+        "bottom": 788
+      },
+      {
+        "s": "#intro-guide",
+        "x": 426.4,
+        "y": 625,
+        "width": 427.2,
+        "height": 45,
+        "right": 853.6,
+        "bottom": 670
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "area": 149932,
+    "percent": 45.55,
+    "rects": [
+      {
+        "s": "#status-hud",
+        "x": 8,
+        "y": 8,
+        "width": 206.7,
+        "height": 134,
+        "right": 214.7,
+        "bottom": 142
+      },
+      {
+        "s": "#duo-hud",
+        "x": 8,
+        "y": 150,
+        "width": 218.4,
+        "height": 139,
+        "right": 226.4,
+        "bottom": 289
+      },
+      {
+        "s": "#minimap-box",
+        "x": 243.8,
+        "y": 8,
+        "width": 138.3,
+        "height": 177.6,
+        "right": 382,
+        "bottom": 185.6
+      },
+      {
+        "s": "#bottom-hud",
+        "x": 12.5,
+        "y": 782,
+        "width": 365.1,
+        "height": 54,
+        "right": 377.5,
+        "bottom": 836
+      },
+      {
+        "s": "#intro-guide",
+        "x": 12,
+        "y": 577,
+        "width": 366,
+        "height": 62,
+        "right": 378,
+        "bottom": 639
+      },
+      {
+        "s": ".mobile-dpad",
+        "x": 12,
+        "y": 688,
+        "width": 137,
+        "height": 90,
+        "right": 149,
+        "bottom": 778
+      },
+      {
+        "s": ".mobile-actions",
+        "x": 238,
+        "y": 688,
+        "width": 140,
+        "height": 90,
+        "right": 378,
+        "bottom": 778
+      }
+    ]
+  },
+  {
+    "width": 320,
+    "height": 620,
+    "area": 143000,
+    "percent": 72.08,
+    "rects": [
+      {
+        "s": "#status-hud",
+        "x": 8,
+        "y": 8,
+        "width": 169.6,
+        "height": 162,
+        "right": 177.6,
+        "bottom": 170
+      },
+      {
+        "s": "#duo-hud",
+        "x": 8,
+        "y": 178,
+        "width": 179.2,
+        "height": 161,
+        "right": 187.2,
+        "bottom": 339
+      },
+      {
+        "s": "#minimap-box",
+        "x": 174.4,
+        "y": 8,
+        "width": 137.6,
+        "height": 191.6,
+        "right": 312,
+        "bottom": 199.6
+      },
+      {
+        "s": "#bottom-hud",
+        "x": 12,
+        "y": 517,
+        "width": 296,
+        "height": 95,
+        "right": 308,
+        "bottom": 612
+      },
+      {
+        "s": "#intro-guide",
+        "x": 12,
+        "y": 310,
+        "width": 296,
+        "height": 79,
+        "right": 308,
+        "bottom": 389
+      },
+      {
+        "s": ".mobile-dpad",
+        "x": 12,
+        "y": 464,
+        "width": 137,
+        "height": 90,
+        "right": 149,
+        "bottom": 554
+      },
+      {
+        "s": ".mobile-actions",
+        "x": 168,
+        "y": 464,
+        "width": 140,
+        "height": 90,
+        "right": 308,
+        "bottom": 554
+      }
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "area": 168528,
+    "percent": 51.2,
+    "rects": [
+      {
+        "s": "#status-hud",
+        "x": 8,
+        "y": 8,
+        "width": 218,
+        "height": 148,
+        "right": 226,
+        "bottom": 156
+      },
+      {
+        "s": "#duo-hud",
+        "x": 8,
+        "y": 164,
+        "width": 252,
+        "height": 148,
+        "right": 260,
+        "bottom": 312
+      },
+      {
+        "s": "#minimap-box",
+        "x": 650,
+        "y": 8,
+        "width": 186,
+        "height": 201.6,
+        "right": 836,
+        "bottom": 209.6
+      },
+      {
+        "s": "#bottom-hud",
+        "x": 223.5,
+        "y": 328,
+        "width": 397,
+        "height": 54,
+        "right": 620.5,
+        "bottom": 382
+      },
+      {
+        "s": "#intro-guide",
+        "x": 194.6,
+        "y": 123,
+        "width": 454.8,
+        "height": 62,
+        "right": 649.4,
+        "bottom": 185
+      },
+      {
+        "s": ".mobile-dpad",
+        "x": 12,
+        "y": 234,
+        "width": 137,
+        "height": 90,
+        "right": 149,
+        "bottom": 324
+      },
+      {
+        "s": ".mobile-actions",
+        "x": 692,
+        "y": 234,
+        "width": 140,
+        "height": 90,
+        "right": 832,
+        "bottom": 324
+      }
+    ]
+  }
+]

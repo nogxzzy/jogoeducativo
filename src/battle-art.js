@@ -53,7 +53,8 @@
       for(const enemy of enemies) {
         const cast=enemy.cast, move=cast?.move;
         if(enemy.state!=='WINDUP'||!move||!enemy.sprite.visible||!painter.visible(cast.center.x,cast.center.z,190)) continue;
-        const x=Math.round(cast.center.x*tilePixels-painter.left),y=Math.round(painter.groundPlaneY(cast.center.x,cast.center.z));
+        const anchor=painter.groundPlanePoint(cast.center.x,cast.center.z);
+        const x=Math.round(anchor.x),y=Math.round(anchor.y);
         const r=move.radius*tilePixels;
         const colors=battleColors[move.art];
         const fill=1-Math.max(0,cast.remaining)/(cast.duration||move.wind);
@@ -119,7 +120,7 @@
       const motion=uiSettings.camera && uiSettings.environment;
       for(const fx of battleParticles) {
         if(!painter.visible(fx.x,fx.z,175)) continue;
-        const x=fx.x*tilePixels-painter.left,y=painter.groundPlaneY(fx.x,fx.z);
+        const {x,y}=painter.groundPlanePoint(fx.x,fx.z);
         const t=fx.age/fx.life,r=fx.radius*tilePixels;
         const colors=battleColors[fx.kind];
         ctx.save();

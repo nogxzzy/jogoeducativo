@@ -68,48 +68,43 @@
 
   <!-- CAMADA DE HUD -->
   <div id="hud-layer" style="display: none;">
-    <div id="status-hud" class="ro-panel">
-      <canvas id="hud-portrait" width="64" height="64"></canvas>
-      <div style="flex: 1; min-width: 0;">
-        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px;">
-          <span id="hud-name" class="font-medieval" style="font-size: 14px; font-weight: 700; color: #ffe6a3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Bjorn</span>
-          <span id="hud-level" style="font-size: 11px; font-weight: 700; color: var(--accent-gold);">Nv. 1</span>
-        </div>
-        <div id="hud-title-badge" style="font-size: 10px; color: #64dfdf; font-weight: 600; margin-bottom: 2px;">Título: Aprendiz de Chronos</div>
-        <div id="hud-weapon-badge" style="font-size: 9.5px; color: #ffd166; margin-bottom: 3px;">🗡️ Espada de Bronze (Espada • ATQ +6)</div>
-        <div class="bar-track" style="margin-bottom: 3px;">
-          <div id="hud-hp-bar" class="bar-fill" style="width: 100%; background: linear-gradient(90deg, #a82022, #e64547);"></div>
-          <div id="hud-hp-text" class="bar-label">HP 120 / 120</div>
-        </div>
-        <div class="bar-track" style="margin-bottom: 3px;">
-          <div id="hud-sp-bar" class="bar-fill" style="width: 100%; background: linear-gradient(90deg, #1d5bb8, #4294ff);"></div>
-          <div id="hud-sp-text" class="bar-label">SP 40 / 40</div>
-        </div>
-        <div class="bar-track" style="height: 8px;">
-          <div id="hud-exp-bar" class="bar-fill" style="width: 0%; background: linear-gradient(90deg, #1e8449, #2ecc71);"></div>
-          <div id="hud-exp-text" class="bar-label" style="font-size: 8px;">EXP 0%</div>
-        </div>
-        <div style="display: flex; justify-content: space-between; margin-top: 4px; font-size: 10.5px; color: var(--accent-gold);">
-          <span id="hud-zeny">💰 250 Zeny</span>
-          <span id="hud-rep" style="color: #9ef0a8;">🤝 Rep: 50</span>
-          <span id="hud-stat-pts" style="color: #7bed9f; font-weight: 700; display: none;">+5 Pts [C]</span>
-        </div>
-      </div>
-    </div>
+    <div id="combat-outcome" class="ro-panel" role="status" hidden><strong class="font-medieval"></strong><span></span></div>
+    <div id="combat-target" class="ro-panel" hidden><strong id="combat-target-name"></strong><small id="combat-target-status"></small></div>
 
-    <aside id="duo-hud" class="ro-panel" aria-label="Companheira Agnes" hidden>
-      <div class="duo-identity">
-        <canvas id="duo-portrait" width="48" height="48" aria-hidden="true"></canvas>
-        <div><strong class="font-medieval">Agnes</strong> <span id="duo-level"></span>
-          <small id="duo-status"></small>
-        </div>
-        <button class="ro-btn" type="button" onclick="toggleModal('team-modal')" aria-label="Ficha e equipamentos de Agnes">Equipe</button>
+    <div class="field-party">
+    <details id="status-hud" class="ro-panel field-panel">
+      <summary class="hero-summary" title="Detalhes do herói">
+        <canvas id="hud-portrait" width="64" height="64" aria-hidden="true"></canvas>
+        <span class="hero-readout">
+          <span class="field-identity"><strong id="hud-name">Björn</strong><span id="hud-level">Nv. 1</span></span>
+          <span class="hero-vitals">
+            <span class="field-vital"><span id="hud-hp-text">HP 120 / 120</span><span class="bar-track"><span id="hud-hp-bar" class="bar-fill"></span></span></span>
+            <span class="field-vital"><span id="hud-sp-text">SP 40 / 40</span><span class="bar-track"><span id="hud-sp-bar" class="bar-fill"></span></span></span>
+          </span>
+        </span>
+      </summary>
+      <div class="field-details hero-details">
+        <span id="hud-title-badge"></span>
+        <span id="hud-weapon-badge"></span>
+        <span class="field-vital"><span id="hud-exp-text">EXP 0%</span><span class="bar-track"><span id="hud-exp-bar" class="bar-fill"></span></span></span>
+        <div class="hero-purse"><span id="hud-zeny"></span><span id="hud-rep"></span><span id="hud-stat-pts"></span></div>
       </div>
-      <div class="duo-vitals">
-        <div><span>Vida</span><div id="duo-health" role="meter" aria-label="Vida de Agnes" aria-valuemin="0"></div></div>
-        <div><span>Energia</span><div id="duo-energy" role="meter" aria-label="Energia de Agnes" aria-valuemin="0"></div></div>
-        <div><span>EXP</span><div id="duo-experience" role="meter" aria-label="Experiência de Agnes" aria-valuemin="0"></div></div>
-        <div><span>Sincronia</span><div id="duo-synchrony" role="meter" aria-label="Sincronia" aria-valuemin="0"></div></div>
+    </details>
+
+    <aside id="duo-hud" class="ro-panel field-panel" aria-label="Companheira Agnes" hidden>
+      <div class="field-companion">
+        <details class="duo-details">
+          <summary title="Condição da companheira"><canvas id="duo-portrait" width="48" height="48" aria-hidden="true"></canvas>
+            <span><span class="field-identity"><strong>Agnes</strong><span id="duo-level"></span></span><small id="duo-status"></small></span>
+          </summary>
+          <div class="duo-vitals field-details">
+            <div><span>Vida</span><div id="duo-health" role="meter" aria-label="Vida de Agnes" aria-valuemin="0"></div></div>
+            <div><span>Energia</span><div id="duo-energy" role="meter" aria-label="Energia de Agnes" aria-valuemin="0"></div></div>
+            <div><span>EXP</span><div id="duo-experience" role="meter" aria-label="Experiência de Agnes" aria-valuemin="0"></div></div>
+            <div><span>Sincronia</span><div id="duo-synchrony" role="meter" aria-label="Sincronia" aria-valuemin="0"></div></div>
+          </div>
+        </details>
+        <button class="field-sheet" type="button" onclick="toggleModal('team-modal')" aria-label="Ficha e equipamentos de Agnes" title="Ficha e equipamentos de Agnes">Ficha</button>
       </div>
       <div class="duo-commands" aria-label="Comandos de Agnes">
         <button id="duo-arrow" class="ro-btn" type="button" title="Flecha de Apoio [5]" onclick="commandCompanion('arrow')">Flecha</button>
@@ -117,9 +112,6 @@
         <button id="duo-link" class="ro-btn" type="button" title="Sincronia de Chronos [7]" onclick="commandCompanion('link')">Sincronia</button>
       </div>
     </aside>
-    <div id="combat-outcome" class="ro-panel" role="status" hidden><strong class="font-medieval"></strong><span></span></div>
-    <div id="combat-target" class="ro-panel" hidden><strong id="combat-target-name"></strong><small id="combat-target-status"></small></div>
-
     <!-- HUD DO ALIADO FANTASMA -->
     <div id="ally-hud" class="ro-panel">
       <canvas id="ally-portrait" width="64" height="64"></canvas>
@@ -140,6 +132,8 @@
       </div>
     </div>
 
+    </div>
+
     <div id="event-banner" class="ro-panel" onclick="toggleModal('festival-modal')">⚠️ Evento Ativo!</div>
 
     <div id="boss-hud" class="ro-panel">
@@ -153,29 +147,32 @@
       </div>
     </div>
 
-    <div id="minimap-box" class="ro-panel">
-      <div id="region-title" class="font-medieval" style="font-size: 11.5px; color: var(--accent-gold); font-weight: 700;">
-        Vilarejo de Chronos
+    <div class="field-atlas">
+      <div id="minimap-box" class="ro-panel field-panel">
+        <div class="field-location">
+          <strong id="region-title">Vilarejo de Chronos</strong>
+          <span id="world-clock-hud">08:00 • Céu limpo</span>
+          <span id="world-season-hud">Primavera • Dia 1</span>
+          <p id="landmark-hud"></p>
+        </div>
+        <button id="wayfinder-minimap" type="button" class="wayfinder-compass" onclick="toggleModal('map-modal')" aria-label="Abrir mapa de Chronos" title="Mapa [M] · Festival [F]">
+          <canvas id="minimap-canvas" width="160" height="160" aria-hidden="true"></canvas>
+        </button>
+        <p id="wayfinder-distance" hidden></p>
       </div>
-      <div id="world-clock-hud" style="font-size: 10px; color: #e8dcc5;">☀️ 08:00 • Céu Limpo</div>
-      <div id="world-season-hud" style="font-size: 9.5px; color: #f9a8d4; font-weight: 600;">🌸 Primavera • Dia 1</div>
-      <p id="landmark-hud"></p>
-      <button id="wayfinder-minimap" type="button" class="wayfinder-compass" onclick="toggleModal('map-modal')" aria-label="Abrir mapa de Chronos">
-        <canvas id="minimap-canvas" width="160" height="160" aria-hidden="true"></canvas>
-      </button>
-      <p id="wayfinder-distance" hidden></p>
-      <div id="minimap-help" style="font-size: 9.5px; color: var(--text-muted);">[M] Mapa • [F] Festival</div>
-    </div>
 
-    <div id="quest-tracker" class="ro-panel">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid rgba(200,157,84,0.3); padding-bottom: 4px; margin-bottom: 5px;">
-        <span class="font-medieval" style="font-size: 11.5px; color: var(--accent-gold);">📜 Missão Rastreada</span>
-        <span id="tracker-count" style="font-size: 10px; color: #7bed9f;">0/39</span>
-      </div>
-      <div id="tracker-topic" class="history-badge">Tema: Sociedade Feudal</div>
-      <div id="tracker-title" style="font-weight: 700; color: #fff; margin-bottom: 3px;">1. As Raízes do Feudalismo</div>
-      <div id="tracker-desc" style="color: var(--text-muted); font-size: 11px; line-height: 1.35;">Converse com o Ancião Aldric na praça central.</div>
-      <div id="tracker-prog" style="margin-top: 5px; font-weight: 700; color: #7bed9f; font-size: 11px;">Progresso: 0 / 1</div>
+      <details id="quest-tracker" class="ro-panel field-panel">
+        <summary title="Objetivo e progresso da missão">
+          <span class="quest-caption"><span>Missão rastreada</span><span id="tracker-count">0/39</span></span>
+          <strong id="tracker-title">1. As Raízes do Feudalismo</strong>
+        </summary>
+        <div class="field-details quest-details">
+          <span id="tracker-topic"></span>
+          <span id="tracker-desc">Converse com o Ancião Aldric na praça central.</span>
+          <strong id="tracker-prog">Progresso: 0 / 1</strong>
+          <button class="ro-btn" type="button" onclick="toggleModal('quests-modal')">Diário de missões [Q]</button>
+        </div>
+      </details>
     </div>
 
     <div id="character-labels" aria-hidden="true" hidden></div>
@@ -209,7 +206,8 @@
     </div>
 
     <div id="bottom-hud" class="ro-panel">
-      <div class="quickbar">
+      <button type="button" id="quickbar-toggle" class="field-dock-toggle" aria-controls="field-quickbar" aria-expanded="false" onclick="setHUDQuickbarOpen(this.getAttribute('aria-expanded')==='false')">Atalhos</button>
+      <div class="quickbar" id="field-quickbar" role="group" aria-label="Atalhos de itens e combate">
       <button type="button" class="hot-slot" onclick="useAssignedShortcut(0)" data-hot-assignment="0" title="Poção Vermelha [1]">
         <span class="hot-key">1</span><canvas class="pixel-icon" data-pixel-icon="potion" width="16" height="16" aria-hidden="true"></canvas>
         <span id="hot-hp-count" class="hot-count">5</span>
@@ -239,18 +237,18 @@
         <span class="hot-count" style="font-size: 8px; color: #aaa;">Esquiva</span>
       </button>
       </div>
-      <button id="nav-toggle" class="ro-btn" aria-label="Menu" aria-controls="hud-nav" aria-expanded="false" onclick="setHUDNavOpen(!this.matches('[aria-expanded=true]'))">Menu</button>
+      <button id="nav-toggle" class="field-dock-toggle" aria-label="Menu" aria-controls="hud-nav" aria-expanded="false" onclick="setHUDNavOpen(!this.matches('[aria-expanded=true]'))">Menu</button>
       <nav id="hud-nav" class="hud-nav" aria-label="Menus do jogo">
-      <button class="ro-btn ro-btn-festival" onclick="toggleModal('festival-modal')">🏮 Festival [F]</button>
-      <button class="ro-btn" onclick="toggleModal('map-modal')">🗺️ Mapa [M]</button>
-      <button class="ro-btn" onclick="toggleModal('inventory-modal')">🎒 Bolsa [I]</button>
-      <button class="ro-btn" onclick="toggleModal('stats-modal')">Herói [C]</button>
+      <button class="ro-btn ro-btn-festival" onclick="toggleModal('festival-modal')">Festival <kbd>F</kbd></button>
+      <button class="ro-btn" onclick="toggleModal('map-modal')">Mapa <kbd>M</kbd></button>
+      <button class="ro-btn" onclick="toggleModal('inventory-modal')">Bolsa <kbd>I</kbd></button>
+      <button class="ro-btn" onclick="toggleModal('stats-modal')">Herói <kbd>C</kbd></button>
       <button class="ro-btn" onclick="toggleModal('career-modal')">Talentos</button>
-      <button class="ro-btn" onclick="toggleModal('quests-modal')">📜 Missões [Q]</button>
-      <button class="ro-btn" onclick="openShop('market')">🏪 Lojas [B]</button>
-      <button class="ro-btn ro-btn-spectral" onclick="toggleModal('codex-modal')">✨ Códice [K]</button>
+      <button class="ro-btn" onclick="toggleModal('quests-modal')">Missões <kbd>Q</kbd></button>
+      <button class="ro-btn" onclick="openShop('market')">Lojas <kbd>B</kbd></button>
+      <button class="ro-btn ro-btn-spectral" onclick="toggleModal('codex-modal')">Códice <kbd>K</kbd></button>
       <button id="btn-audio-toggle" class="ro-btn" onclick="toggleAudio()">🔊</button>
-      <button class="ro-btn" aria-label="Configurações" onclick="toggleModal('pause-modal')">⚙️</button>
+      <button class="ro-btn" aria-label="Configurações" onclick="toggleModal('pause-modal')">Configurações</button>
       </nav>
     </div>
 

@@ -523,8 +523,8 @@
           this.top=Math.min(limit-this.height,Math.round(Math.max(-limit,center.z*tilePixels-this.height/2)));
           return;
         }
-        const halfX=Math.min(limit,this.width/(2*this.zoom));
-        const halfZ=Math.min(limit,this.height/(2*this.zoom*reliefGroundScale));
+        const bounds=reliefWorldHalfExtents(this.width/(2*this.zoom),this.height/(2*this.zoom));
+        const halfX=Math.min(limit,bounds.x),halfZ=Math.min(limit,bounds.z);
         const x=Math.max(-limit+halfX,Math.min(limit-halfX,center.x*tilePixels));
         const z=Math.max(-limit+halfZ,Math.min(limit-halfZ,center.z*tilePixels));
         this.left=x-this.width/2;
@@ -587,8 +587,7 @@
         const dx=((clientX-rect.left)/rect.width-.5)*this.width/(tilePixels*this.zoom);
         const dz=((clientY-rect.top)/rect.height-.5)*this.height/(tilePixels*this.zoom);
         if(this.remaster&&!this.remaster.canvas.hidden) {
-          const x=cx+dx,plane=cz+dz/reliefGroundScale;
-          return new WorldPoint(x,reliefRayGroundZ(world,x,plane));
+          return reliefPickGround(world,cx,cz,dx,dz);
         }
         return new WorldPoint(cx+dx,cz+dz);
       }
@@ -597,16 +596,16 @@
         const ctx=this.ctx;
         ctx.save();
         ctx.translate(this.width/2,this.height/2);
-        ctx.scale(1,reliefGroundScale);
+        ctx.transform(reliefYawCos,reliefYawSin*reliefGroundScale,-reliefYawSin,reliefYawCos*reliefGroundScale,0,0);
         ctx.translate(-this.width/2,-this.height/2);
         draw();
         ctx.restore();
       }
 
-      groundPlaneY(x,z) {
+      groundPlanePoint(x,z) {
         const projected=this.remaster&&!this.remaster.canvas.hidden;
-        const height=projected?reliefFoot(world,x,z)*reliefHeightScale/reliefGroundScale:0;
-        return (z-height)*tilePixels-this.top;
+        const lift=projected?reliefFoot(world,x,z)*reliefHeightScale/reliefGroundScale:0;
+        return {x:(x-lift*reliefYawSin)*tilePixels-this.left,y:(z-lift*reliefYawCos)*tilePixels-this.top};
       }
 
       chunkAt(world, cx, cz, season) {
@@ -624,10 +623,12 @@
       }
 
       visible(worldX, worldZ, pad = 70) {
-        const x = worldX * tilePixels - this.left;
-        const remastered=this.remaster&&!this.remaster.canvas.hidden;
-        const y=remastered?(worldZ*tilePixels-this.top-this.height/2)*reliefGroundScale+this.height/2
-          : worldZ*tilePixels-this.top;
+        let x=worldX*tilePixels-this.left,y=worldZ*tilePixels-this.top;
+        if(this.remaster&&!this.remaster.canvas.hidden) {
+          const ground=projectRelief(x,y,this.width/2,this.height/2);
+          x=ground.x+this.width/2;
+          y=ground.z+this.height/2;
+        }
         const offsetX=this.width/2*(1-1/this.zoom),offsetY=this.height/2*(1-1/this.zoom);
         return x >= offsetX-pad && x <= this.width-offsetX+pad && y >= offsetY-pad && y <= this.height-offsetY+pad;
       }
@@ -740,7 +741,7 @@
 
       drawFrame(world, center, season, time, preview) {
         const scene=this.remasterScene();
-        this.zoom=preview||!uiSettings.camera||reducedMotion?1:combatCameraZoom;
+        this.zoom=(scene?1.16:1)*(preview||!uiSettings.camera||reducedMotion?1:combatCameraZoom);
         this.centerAt(center,Boolean(scene));
         if (!preview && uiSettings.camera && cameraPulse > 0) {
           this.left += Math.round(Math.sin(time*43) * cameraPulse);
@@ -996,8 +997,9 @@
           },70,[Math.max(76,spritePixels+40),Math.max(85,spritePixels+50),Math.max(67,spritePixels+33)],actorInfo);
         };
         for (const npc of legacyResidents) actor(npc);
-        const residentsOnScreen = collectResidents(center.x,center.z,this.width/tilePixels/2+5,
-          this.height/tilePixels/2/(scene?reliefGroundScale:1)+5,renderResidentCandidates);
+        const halfWidth=this.width/(2*tilePixels*this.zoom),halfHeight=this.height/(2*tilePixels*this.zoom);
+        const radius=scene?reliefWorldHalfExtents(halfWidth,halfHeight):{x:halfWidth,z:halfHeight};
+        const residentsOnScreen=collectResidents(center.x,center.z,radius.x+5,radius.z+5,renderResidentCandidates);
         for (const npc of residentsOnScreen) if (this.visible(npc.pos.x,npc.pos.z,70)) actor(npc);
         if (!preview) {
           for (const enemy of enemies) actor(enemy);
@@ -1048,8 +1050,8 @@
         const ctx = this.ctx;
         for (const projectile of projectiles) {
           if (!this.visible(projectile.pos.x,projectile.pos.z,40)) continue;
-          const x = projectile.pos.x * tilePixels - this.left;
-          const y = this.groundPlaneY(projectile.pos.x,projectile.pos.z)-11;
+          const anchor=this.groundPlanePoint(projectile.pos.x,projectile.pos.z);
+          const x=anchor.x,y=anchor.y-11;
           const enchanted=projectile.kind==='link';
           const color=projectile.kind==='staff'?'#d0a1ed':projectile.kind==='special'?'#94d9d2':enchanted?'#a8f3d9':'#f4d290';
           if (combatEffectTier<2 && uiSettings.particles)
@@ -1064,8 +1066,8 @@
           }
         }
         for (const slash of combatEffects) {
-          const x = slash.pos.x * tilePixels - this.left;
-          const y = this.groundPlaneY(slash.pos.x,slash.pos.z)-8;
+          const anchor=this.groundPlanePoint(slash.pos.x,slash.pos.z);
+          const x=anchor.x,y=anchor.y-8;
           const radius = slash.scale * (20 + (0.22 - slash.life) * 42);
           ctx.save();
           ctx.globalAlpha = Math.min(1, slash.life * 7);

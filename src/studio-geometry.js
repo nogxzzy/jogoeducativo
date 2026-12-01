@@ -40,8 +40,9 @@
       const grid=2;
       ctx.save();
       ctx.lineWidth=.65;
-      const minX=Math.floor((x-scene.halfX-1)/grid)*grid,maxX=x+scene.halfX+1;
-      const radiusZ=scene.halfZ/reliefGroundScale+1;
+      const viewBounds=reliefWorldHalfExtents(scene.halfX,scene.halfZ);
+      const minX=Math.floor((x-viewBounds.x-1)/grid)*grid,maxX=x+viewBounds.x+1;
+      const radiusZ=viewBounds.z+1;
       const minZ=Math.floor((z-radiusZ)/grid)*grid,maxZ=z+radiusZ;
       for(let ix=minX;ix<maxX;ix+=grid)for(let iz=minZ;iz<maxZ;iz+=grid){
         const q=[ix,reliefSurfaceAt(world,ix,iz)+.025,iz];
@@ -97,7 +98,7 @@
       ctx.fillStyle='#12291deb';
       ctx.fillRect(12,14,196,31);
       ctx.fillStyle='#f7ebbc';
-      ctx.fillText('GEOMETRIA · câmera fixa a 55°',19,27);
+      ctx.fillText('GEOMETRIA · elevação 36° · azimute 16°',19,27);
       ctx.fillText('Âmbar: limites e pivôs · rosa: colisão',19,38);
       ctx.restore();
     }

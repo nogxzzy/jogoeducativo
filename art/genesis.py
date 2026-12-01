@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 import re
 import sys
-from PIL import Image, ImageDraw
-from cast import draw_actor, tone, INK
+from PIL import Image
+from cast import draw_actor
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -106,103 +106,12 @@ def records():
     return residents, legacy
 
 
-def prop_art(d, key, x, y, trim, shine, frame):
-    wood = '#a47761'
-    if key == 'jar':
-        d.polygon([(x-4,y-9),(x+3,y-9),(x+2,y-6),(x+6,y-3),(x+5,y+4),(x+2,y+6),
-                   (x-4,y+5),(x-7,y+2),(x-6,y-3),(x-3,y-6)],fill=trim,outline=INK)
-        d.line((x-4,y-1,x+4,y-1),fill=wood)
-        d.line((x-4,y+1,x-4,y+3),fill=shine)
-    elif key == 'ladle':
-        d.line((x-4,y+6,x+5,y-7),fill=INK,width=4)
-        d.line((x-4,y+5,x+5,y-7),fill=wood,width=2)
-        d.ellipse((x+1,y-14,x+9,y-7),fill=wood,outline=INK)
-        d.arc((x+3,y-13,x+8,y-8),30,190,fill=shine)
-    elif key == 'plane':
-        d.polygon([(x-7,y+2),(x-6,y-3),(x+8,y-4),(x+8,y+4),(x-6,y+6)],fill=wood,outline=INK)
-        d.polygon([(x-1,y-4),(x+1,y-9),(x+5,y-8),(x+2,y-4)],fill=shine,outline=INK)
-        d.line((x-5,y+1,x+6,y-1),fill=trim)
-    elif key == 'satchel':
-        d.line((x-4,y-3,x-3,y-10,x+3,y-10,x+5,y-2),fill=wood,width=2)
-        d.rounded_rectangle((x-6,y-6,x+6,y+5),radius=2,fill=wood,outline=INK)
-        d.polygon([(x-5,y-5),(x+5,y-5),(x+3,y),(x-2,y+1)],fill=trim,outline=INK)
-        d.point((x,y-1),fill=shine)
-    else:
-        reach = {'staff':21,'chisel':11,'pick':19}[key]
-        d.line((x-5,y+7,x+2,y-reach),fill=INK,width=4)
-        d.line((x-4,y+5,x+2,y-reach),fill=wood,width=2)
-        if key == 'pick':
-            d.polygon([(x-6,y-reach+2),(x-2,y-reach-4),(x+6,y-reach-4),(x+10,y-reach+1),
-                       (x+4,y-reach-1),(x-2,y-reach-1)],fill=shine,outline=INK)
-        elif key == 'chisel':
-            d.line((x,y-5,x+3,y-reach-3),fill=shine,width=2)
-        else:
-            d.rounded_rectangle((x-1,y-reach-4,x+5,y-reach+2),radius=2,fill=trim,outline=INK)
-
-
-def outfit_art(d, style, shape, tailoring, coat, accent, head, waist, side, back):
-    shade=tone(coat,'292741',.52)
-    highlight=tone(coat,'ffe1ae',.48)
-    trim='#'+accent
-    k=shape%3-1
-    if style == 'cape':
-        outline=[(15,head+20),(29,head+19),(33,head+24),(36+k,waist+6+tailoring),
-                 (29,waist+9),(22,waist+6),(12-k,waist+8),(10,waist+6),(14,waist-6)]
-        if side:
-            outline=[(17,head+19),(28,head+19),(29,waist+4),(21,waist+9),(10-k,waist+7),(12,waist-1)]
-        d.polygon(outline,fill=shade,outline=INK)
-        d.line(outline[2:7],fill=trim)
-        d.line((16,waist-3,14-k,waist+5),fill=highlight)
-    elif style == 'skirt' or style == 'coat':
-        last=waist+5+tailoring+k
-        d.polygon([(17,waist-5),(30,waist-5),(33+k,last-1),(28,last+1),
-                   (21,last),(14-k,last-1)],fill=shade,outline=INK)
-        d.line((17-k,last-2,24,last,30+k,last-1),fill=trim)
-        for x in (19,25,29):
-            d.line((x,waist-2,x+k,last-2),fill=highlight if x==19 else '#'+coat)
-    elif style == 'apron' and not back:
-        d.polygon([(20,head+21),(27+side,head+21),(27,waist-6),(31+k,waist+4+tailoring),
-                   (22,waist+6),(15-k,waist+4),(19,waist-5)],fill=highlight,outline=INK)
-        d.line((17,waist-5,28,waist-5),fill=trim,width=2)
-        d.rectangle((22,waist-1,27,waist+2),fill=shade)
-        d.line((22,waist-1,27,waist-1),fill=trim)
-    elif style == 'sash':
-        d.line((15,head+21,30,waist+1),fill=INK,width=4)
-        d.line((15,head+21,30,waist+1),fill=trim,width=2)
-        d.polygon([(28,waist-3),(32,waist-2),(33+k,waist+4+tailoring),(30,waist+3)],
-                  fill=highlight,outline=INK)
-    else:
-        d.polygon([(16,waist-6),(17,waist+2),(26,waist+2),(31+k,waist-1),(29,waist-6)],
-                  fill=shade,outline=INK)
-        d.line((19,waist-4,26,waist-4),fill=trim)
-        for x in (20,23,26):
-            d.point((x,waist-1),fill=trim)
-    # Cloak clasps, hems, lapels and shoulder embroidery share a palette, not a shape.
-    if tailoring == 0:
-        d.line((18,head+20,23,head+24,28,head+20),fill=trim,width=2)
-    elif tailoring == 1:
-        d.polygon([(22,head+19),(25,head+21),(22,head+24),(19,head+21)],fill=trim,outline=INK)
-    else:
-        d.line((16,head+21,20,head+23,30,head+23),fill=trim)
-        d.point((28,head+21),fill=highlight)
-
-
 def resident_frame(person, direction, frame):
     form, prop, outfit, shape, tailoring, coat, accent, skin, hair = person['skin']
-    custom = prop in ('jar','ladle','plane','satchel','staff','chisel','pick')
     height = [0,1,-1,-2,0,1,2][shape]
     body = [0,1,2,1,0,2,1][shape]
-    # Work and conversation use separately drawn frames and arm poses.
-    resident = (height, outfit == 'cape' or outfit == 'coat', frame == 7)
-    block = (person['id'],form, None if custom else prop,skin,hair,coat,accent,body)
-    sprite = draw_actor(block,direction,frame,resident,
-                       lambda **args: outfit_art(**args, style=outfit,shape=shape,tailoring=tailoring,
-                                                coat=coat,accent=accent))
-    if custom and direction != 3:
-        x = 10 if direction == 2 else 37
-        y = 37 + (2 if frame == 7 else -5 if frame == 6 else 0)
-        prop_art(ImageDraw.Draw(sprite),prop,x,y,'#'+accent,'#afdad6',frame)
-    return sprite
+    actor = (person['id'],form,prop,skin,hair,coat,accent,body)
+    return draw_actor(actor,direction,frame,(height,), (outfit,shape,tailoring))
 
 
 def render(residents):

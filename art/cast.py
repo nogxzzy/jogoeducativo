@@ -5,7 +5,7 @@ The runtime uses each sheet in the world and crops its front for dialogue portra
 """
 from pathlib import Path
 import json
-from PIL import Image, ImageDraw
+from PIL import Image
 
 # id, silhouette, prop, skin, hair, fabric, accent, complexion
 CAST = [
@@ -68,53 +68,10 @@ CAST = [
     ('vald','captain','axe','86a479','545666','5c4458','e7cc88',0),
 ]
 
-INK='#252538'
-LIGHT='#fff0c2'
+from figure import actor_card, mix
 
-
-def rgb(color):
-    return tuple(bytes.fromhex(color))
-
-
-def tone(color, mix, amount):
-    a,b=rgb(color),rgb(mix)
-    return tuple(round(x+(y-x)*amount) for x,y in zip(a,b))
-
-
-def face_details(d,skin,hair,side,back,y,blink,form,eye):
-    shadow=tone(skin,'8b455f',.46)
-    gleam=tone(skin,'ffedbc',.33)
-    if back:
-        d.polygon([(14,y+3),(16,y),(29,y),(33,y+5),(33,y+14),(29,y+18),(16,y+17),(13,y+10)],fill=INK)
-        d.polygon([(15,y+4),(17,y+2),(28,y+2),(31,y+5),(31,y+14),(28,y+16),(16,y+15)],fill='#'+hair)
-        d.line((16,y+6,28,y+6),fill=tone(hair,'ffcea4',.35),width=2)
-        d.line((24,y+11,31,y+13),fill=tone(hair,'2b2741',.38))
-        return
-    shape=[(15,y+3),(18,y),(29,y),(33,y+4),(33,y+12),(29,y+17),(18,y+17),(13,y+12),(13,y+7)]
-    if side:
-        shape=[(16,y+2),(20,y),(29,y+2),(32,y+6),(32,y+14),(29,y+17),(18,y+17),(15,y+14),(12,y+12),(12,y+10),(14,y+9)]
-    d.polygon(shape,fill=INK)
-    d.polygon([(16,y+5),(19,y+2),(28,y+2),(31,y+5),(31,y+12),(28,y+15),(18,y+15),(15,y+11)],fill='#'+skin)
-    d.polygon([(26,y+4),(30,y+5),(31,y+11),(27,y+15),(19,y+15),(23,y+13),(27,y+10)],fill=shadow)
-    d.line((18,y+6,25,y+6),fill=gleam)
-    d.point((17,y+12),fill=gleam)
-    if form in MONSTERS:
-        eye_positions=[16,25] if not side else [16]
-        eye_color=eye
-    else:
-        eye_positions=[18,26] if not side else [17]
-        eye_color=INK
-    for x in eye_positions:
-        if blink:
-            d.line((x,y+10,x+2,y+10),fill=eye_color)
-        else:
-            d.rectangle((x,y+9,x+1,y+11),fill=eye_color)
-            if eye_color==INK: d.point((x+1,y+9),fill=LIGHT)
-    if not side: d.line((21,y+13,23,y+13),fill=shadow)
-    if form in ('elder','broad','straw','flatcap','widehat','wrapped','furhat','hooded_cap'):
-        d.polygon([(15,y+12),(19,y+13),(22,y+12),(26,y+14),(30,y+12),(29,y+17),(25,y+20),(18,y+19)],fill='#'+hair)
-        d.line((19,y+17,26,y+17),fill=tone(hair,'ffe5bb',.36))
-
+def tone(color, other, amount):
+    return mix(color,other,amount)
 
 MONSTERS=set('scout mohawk mask stripes archer sharpshooter iron crown visor mantle splithelm regal skull skullcrown reed lilypad geode shards furry tusk dragon obsidian flame headless raider captain'.split())
 LONG=set('witch hood braids bonnet pigtail shawl feather veil kerchief habit highbun curls circlet wisp mantle regal'.split())
@@ -181,171 +138,8 @@ HATS={
 }
 
 
-def headpiece(d,form,base,skin,hair,coat,accent,side,back,blink):
-    if form!='headless':
-        face_details(d,skin,hair,side,back,base,blink,form,'#'+accent)
-    outline,fabric=HATS[form]
-    c={'hair':'#'+hair,'coat':'#'+coat,'metal':tone(coat,'bee3e9',.48),'gold':'#'+accent,'cream':'#e1d3b5'}[fabric]
-    if side:
-        outline=[(x-2 if x<21 else x-1,y) for x,y in outline]
-    points=[(x,base+y) for x,y in outline]
-    d.polygon(points,fill=c,outline=INK,width=2)
-    if len(points)>3:
-        bright=tone(hair if fabric=='hair' else coat,'fff1bb',.48 if fabric!='hair' else .28)
-        a,b,c=points[1:4]
-        d.line([(max(0,a[0]+1),a[1]+1),(b[0],b[1]+2),(c[0]-1,c[1]+2)],fill=bright,width=1)
-    if form in ('turban','straw','bandana','kerchief','widehat','hooded_cap','shortcap','wrapped','flatcap','raider'):
-        d.line((14,base+5,32,base+5),fill='#'+accent,width=2)
-    if form in ('circlet','goggles','visor','regal','crown','shards','flame','crested','splithelm','plume'):
-        d.line((16,base+5,31,base+5),fill='#'+accent,width=2)
-        d.rectangle((22,base+3,24,base+6),fill=LIGHT)
-    if form in ('wisp','veil','habit','hood','furhat','mantle'):
-        d.line([(13,base+8),(15,base+3),(20,base+1)],fill='#'+accent,width=1)
-    if form=='goggles' and not back:
-        for x in (17,25):
-            d.rectangle((x,base+3,x+4,base+7),fill=INK)
-            d.rectangle((x+1,base+4,x+3,base+6),fill='#82d6ca')
-    if form in ('tusk','skull','skullcrown') and not back:
-        d.line((17,base+12,19,base+14),fill='#fff4cf',width=2)
-        d.line((27,base+12,27,base+15),fill='#fff4cf',width=2)
-
-
-def gear(d,key,x,y,ink,a,b,walking,back):
-    if back and key not in ('shield','fork','rod','bow','axe','blade','sword','map','sack','maul'):
-        return
-    y+=walking
-    if key in ('fork','rod','cane'):
-        reach={'fork':18,'rod':24,'cane':12}[key]
-        d.line([(x-3,y+6),(x+2,y-5),(x+6,y-reach)],fill=ink,width=3)
-        d.line([(x-2,y+4),(x+3,y-6),(x+6,y-reach)],fill='#bd916e',width=1)
-        if key=='fork':
-            d.line((x+2,y-15,x+10,y-15),fill=b)
-            for t in (2,6,10): d.line((x+t,y-15,x+t,y-21),fill=b)
-        if key=='rod': d.line([(x+6,y-reach),(x+10,y-16),(x+10,y-7)],fill='#dce3c2')
-    elif key in ('sword','blade','dagger','hammer','club','axe','maul','slingshot'):
-        h=13 if key in ('dagger','slingshot') else 18
-        d.line((x-3,y+6,x+4,y-h),fill=ink,width=4)
-        d.line((x-2,y+4,x+4,y-h),fill='#a5755b',width=2)
-        if key in ('sword','blade','dagger'):
-            d.polygon([(x+7,y-h-4),(x+7,y-h+1),(x+1,y-1),(x-2,y-1),(x+4,y-h+1)],fill=b,outline=ink)
-            d.line((x-5,y-2,x+3,y+1),fill=a,width=2)
-        elif key in ('hammer','maul','axe','club'):
-            d.polygon([(x,y-h-3),(x+8,y-h-4),(x+9,y-h+3),(x+6,y-h+5),(x,y-h+3)],fill=b,outline=ink)
-            d.line((x+2,y-h-2,x+7,y-h-2),fill=a)
-        else: d.line([(x-1,y-10),(x+1,y-14),(x+5,y-10)],fill=a,width=2)
-    elif key=='bow':
-        d.line([(x+1,y-19),(x+6,y-11),(x+6,y-6),(x,y+2)],fill=ink,width=3)
-        d.line([(x+1,y-19),(x+6,y-11),(x+6,y-6),(x,y+2)],fill=a,width=1)
-        d.line((x+1,y-18,x,y+1),fill=b)
-    elif key in ('tablet','scroll','map','folio'):
-        d.polygon([(x-5,y-9),(x+4,y-10),(x+6,y+2),(x-3,y+4)],fill=ink)
-        d.polygon([(x-4,y-7),(x+3,y-8),(x+4,y+1),(x-2,y+2)],fill=a)
-        d.line((x-2,y-5,x+2,y-5),fill=b)
-        d.line((x-1,y-2,x+2,y-2),fill=b)
-    elif key in ('shield','lantern','relic','vial'):
-        d.polygon([(x-5,y-7),(x+4,y-7),(x+6,y-2),(x+2,y+5),(x-3,y+3)],fill=b,outline=ink)
-        d.polygon([(x-2,y-5),(x+2,y-5),(x+3,y),(x,y+2),(x-2,y)],fill=a)
-        d.point((x,y-3),fill=LIGHT)
-    elif key in ('rope','horseshoe','keys','tools','loom'):
-        d.ellipse((x-4,y-7,x+4,y+3),outline=ink,width=2)
-        d.arc((x-4,y-7,x+4,y+3),10,345,fill=a,width=2)
-        d.line((x-2,y-8,x+4,y+3),fill=b)
-    elif key in ('flowers','herbs'):
-        d.line([(x-2,y+3),(x,y-3),(x+4,y-10)],fill='#78bc82',width=2)
-        for sx,sy in [(-2,-8),(3,-11),(5,-6)]:
-            d.rectangle((x+sx-1,y+sy,x+sx+1,y+sy+2),fill=a)
-            d.point((x+sx,y+sy),fill=LIGHT)
-    elif key in ('lute','spool'):
-        d.ellipse((x-5,y-6,x+5,y+4),fill=a,outline=ink,width=2)
-        d.line((x,y,x+7,y-11),fill=b,width=2)
-        d.point((x-2,y-2),fill=LIGHT)
-    else:
-        d.polygon([(x-6,y-4),(x-4,y-8),(x+4,y-8),(x+6,y-4),(x+4,y+4),(x-4,y+4)],fill=a,outline=ink)
-        d.line((x-3,y-4,x+3,y-4),fill=b,width=2)
-        d.point((x-1,y-6),fill=LIGHT)
-
-
-def draw_actor(actor,direction,col,resident=None,tailor=None):
-    _,form,prop,skin,hair,coat,accent,person=actor
-    img=Image.new('RGBA',(48,52))
-    d=ImageDraw.Draw(img)
-    back=direction==3
-    side=direction in (1,2)
-    walk=col in (2,3,4,5)
-    stride=[-3,0,3,0][col-2] if walk else 0
-    bob=-1 if col in (2,4,6) else 1 if col in (1,5) else 0
-    head=12+bob+(2 if form in ('pigtail','shortcap','wisp') else 0)
-    waist=39+bob
-    adult_height=waist+(2 if person==2 else 0)
-    low=person==2 or form=='shortcap'
-    armor=person==0 and form not in ('elder','straw','widehat','wrapped','flatcap','furry','tusk')
-    trail=form in LONG or form in ('plume','crested','circlet','shards','wisp')
-    shade=tone(coat,'35213e',.58)
-    stitch=tone(coat,'f9cdae',.4)
-    trim='#'+accent
-    broad=person==0 or form in ('geode','tusk','flame','furry','shards')
-    width=10 if broad else 8 if low else 9
-    if resident:
-        height, trail, working = resident
-        head -= height
-        waist -= height // 2
-        adult_height = waist
-    if trail:
-        d.polygon([(16,head+10),(30,head+11),(33,head+21),(35+stride//2,adult_height+6),(31,adult_height+7),(25,adult_height+3),
-                   (15,adult_height+6),(12+stride//3,adult_height+5)],fill=shade,outline=INK)
-        d.line((15+stride//3,adult_height+4,24,adult_height+3),fill=trim)
-        d.line((27,adult_height+3,33+stride//3,adult_height+5),fill=trim)
-    for i,step in enumerate([stride,-stride]):
-        foot=46+min(0,step)+(1 if form=='headless' else 0)
-        x=18+i*10+(step if side else 0)
-        if resident and walk:
-            foot += (col==3 and i==0) - (col==5 and i==1)
-            x += (step//2 if not side else 0)
-        d.polygon([(x-2,waist-3),(x+4,waist-4),(x+4,foot),(x+5,foot+3),(x-3,foot+3),(x-4,foot+1)],fill=INK)
-        d.rectangle((x-1,waist-2,x+3,foot),fill=tone(coat,'363343',.59))
-        d.line((x-2,foot+1,x+4,foot+1),fill=tone(hair,'b07b64',.35))
-    shoulders=head+18
-    d.polygon([(23-width,shoulders+2),(20,shoulders-1),(28,shoulders-1),(24+width,shoulders+2),(30,waist),(25,waist+4),(19,waist+3),(16,waist)],fill='#'+coat,outline=INK,width=2)
-    d.line([(22-width,shoulders+2),(19,shoulders),(28,shoulders),(24+width-1,shoulders+2)],fill=trim,width=2)
-    if armor:
-        d.polygon([(18,shoulders+3),(28,shoulders+3),(27,waist-4),(23,waist-1),(19,waist-4)],fill=stitch,outline=shade)
-        d.line((20,shoulders+5,26,shoulders+5),fill=trim)
-        d.line((22,shoulders+7,24,shoulders+9),fill=LIGHT)
-    elif person==2:
-        d.polygon([(21,shoulders+3),(25,shoulders+3),(29,waist+1),(17,waist+1)],fill=trim,outline=shade)
-        d.line((21,waist-1,25,waist-1),fill=stitch)
-    else:
-        d.line((18,shoulders+3,28,waist-3),fill=stitch,width=2)
-        d.rectangle((26,waist-4,29,waist-2),fill=trim)
-    d.line((17,waist-2,29,waist-2),fill=INK,width=2)
-    d.point((23,waist-2),fill=trim)
-    if tailor:
-        tailor(d=d,head=head,waist=waist,side=side,back=back)
-    for sign in (-1,1):
-        x=23+sign*(width-1)
-        hand=waist-3+(stride*sign)//2
-        if col==6 and sign==1: hand-=5
-        reach = sign*2
-        if resident and col==6 and sign==1:
-            hand = shoulders+1
-            reach += 3
-        if resident and working and sign==-1:
-            hand = shoulders+4
-            reach -= 4
-        end = x+reach
-        d.line([(x,shoulders+4),(end,hand-2)],fill=INK,width=5)
-        d.line([(x,shoulders+4),(end,hand-2)],fill=shade,width=3)
-        d.rectangle((end-1,hand-1,end+1,hand+2),fill='#'+skin)
-        d.point((end-1,hand-1),fill=trim)
-    if not back and form in MONSTERS and form in ('scout','mohawk','mask','stripes','archer','sharpshooter','iron','crown','raider','captain'):
-        for u in (10,33):
-            d.polygon([(u,head+5),(u+5,head+8),(u+2,head+12)],fill='#'+skin,outline=INK)
-    headpiece(d,form,head,skin,hair,coat,accent,side,back,col==1)
-    if prop:
-        gear(d,prop,37 if not back else 12,waist+1,INK,trim,stitch,stride//2-(3 if col==6 else 0),back)
-    if direction==2:
-        img=img.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
-    return img
+def draw_actor(actor,direction,col,resident=None,wardrobe=None):
+    return actor_card(actor,direction,col,HATS,MONSTERS,resident,wardrobe)
 
 
 def paint_atlas():

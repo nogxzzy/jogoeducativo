@@ -1,0 +1,30 @@
+Extensions: writing cache failed ([Errno 30] Read-only file system: '/home/agent/.config/blender/4.3/extensions').
+19:04:57 | INFO: Data are loaded, start creating Blender stuff
+19:04:57 | INFO: Blender create Mesh node Casa do Ancião Aldric
+19:04:57 | INFO: Blender create Mesh node Mercado da Lira
+19:04:57 | INFO: Blender create Mesh node Forja de Borin
+19:04:58 | INFO: Blender create Mesh node Torre da Alquimista Morgana
+19:04:58 | INFO: Blender create Mesh node Biblioteca dos Cronistas
+19:04:58 | INFO: Blender create Mesh node Armazém do Cais
+19:04:58 | INFO: Blender create Mesh node Ateliê dos Vidreiros
+19:04:58 | INFO: Blender create Mesh node Casa da Jardineira
+19:04:58 | INFO: Blender create Mesh node Oficina do Entalhador
+19:04:58 | INFO: Blender create Mesh node Pouso da Guarda
+19:04:58 | INFO: Blender create Mesh node Abrigo do Bosque
+19:04:58 | INFO: Blender create Mesh node Ponte de Alvenaria
+19:04:58 | INFO: Blender create Mesh node Barca das Memórias
+19:04:58 | INFO: Blender create Mesh node Roda do Moinho
+19:04:58 | INFO: Blender create Mesh node Carvalho
+19:04:58 | INFO: Blender create Mesh node Pinheiro nevado
+19:04:58 | INFO: Blender create Mesh node Arco Ancestral
+19:04:58 | INFO: Blender create Mesh node Fonte do Vilarejo
+19:04:58 | INFO: Blender create Mesh node Lanterna do Cais
+19:04:58 | INFO: Blender create Mesh node Barraca da Feira
+19:04:58 | INFO: Blender create Mesh node Samambaia
+19:04:58 | INFO: Blender create Mesh node Carga do Cais
+19:04:58 | INFO: Blender create Mesh node Rochedo com Musgo
+19:04:58 | INFO: glTF import finished in 0.20s
+{'meshes': 23, 'images': 11, 'materials': 11, 'uv_all': True, 'finite': True}
+Blender 4.3.2
+
+Blender quit

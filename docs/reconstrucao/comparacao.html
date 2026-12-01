@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file: blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Chronos · Reconstrução gráfica</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#111b1b;color:#eeeada}
+*{box-sizing:border-box}body{max-width:1800px;margin:auto;padding:clamp(1rem,3vw,3rem)}
+h1,h2{font:normal clamp(1.8rem,4vw,3.3rem)/1.12 Georgia,serif;margin:0 0 .4em;color:#f5dfac}
+h2{font-size:1.55rem;margin-top:1.5em}p{max-width:76ch;margin:.4em 0 1em}
+nav,.controls{display:flex;gap:.8em 1.3em;flex-wrap:wrap;align-items:end}label{display:grid;gap:.3em}
+select,input{font:inherit;max-width:100%}select,input::file-selector-button{background:#243633;color:inherit;border:1px solid #63706a;border-radius:4px;padding:.45em .65em}
+#status,small{color:#d4c5a8}#status{min-height:1.5em;margin:.6em 0 1em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}figure{margin:0;min-width:0}
+.frame{background:#091011;display:grid;place-items:center;aspect-ratio:1.6;border:1px solid #4d5c55;overflow:hidden;border-radius:4px}
+.frame>a{width:100%;height:100%;min-height:0;display:grid;place-items:center}
+.frame img{width:100%;height:100%;object-fit:contain;display:block;min-height:0}
+[hidden]{display:none!important}figcaption{margin:.4em 0;color:#ddd8ca}a{color:#f2d798}.empty{padding:1rem;text-align:center;color:#bcb9aa}
+#extras{display:flex;gap:.5em 1.1em;flex-wrap:wrap;padding-left:0;list-style:none}#extras li{margin:0}
+@media(max-width:790px){.grid{grid-template-columns:1fr}.controls{align-items:stretch;flex-direction:column}.frame{max-height:70vh}}
+</style>
+</head><body>
+<header><h1>Reconstrução gráfica de Chronos</h1>
+<p>Compare a edição anterior e a nova renderização com as nove imagens do documento mestre. Clique em uma imagem para abrir no tamanho original.</p></header>
+<main><div class="controls">
+<label>Vista<select id="view"></select></label>
+<label>Captura nova<select id="mode"><option value="hud">Com interface</option><option value="clean">Sem interface</option></select></label>
+<label>Documento de referência<input id="source" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
+</div><p id="status" role="status" aria-live="polite">Selecione o DOCX para ver a referência na coluna B. A leitura acontece no seu dispositivo.</p>
+<div class="grid">
+<figure><div class="frame"><a id="link-before" target="_blank" rel="noopener"><img id="before" alt=""></a></div><figcaption><b>A · Edição anterior</b><br><small>Captura oficial da Ultimate Studio Edition 2.0</small></figcaption></figure>
+<figure><div class="frame"><span class="empty" id="empty">Referência do documento mestre</span><a id="link-reference" hidden target="_blank" rel="noopener"><img id="reference" alt=""></a></div><figcaption><b>B · Referência visual</b><br><small id="reference-name"></small></figcaption></figure>
+<figure><div class="frame"><a id="link-after" target="_blank" rel="noopener"><img id="after" alt=""></a></div><figcaption><b>C · Reconstrução</b><br><small id="capture-notes"></small></figcaption></figure>
+</div>
+<h2>Outras vistas da reconstrução</h2><p>Explore o interior do ateliê, a fachada e a dupla em movimento. As vistas regionais mostram os centros das onze regiões com a interface do jogo.</p>
+<ul id="extras"></ul>
+</main><script>
+const views=[
+  {title:'Praça · conjunto',file:'image7.png',scene:'praca'},
+  {title:'Praça · água e jardins',file:'image8.jpg',scene:'praca'},
+  {title:'Praça · circulação',file:'image9.jpg',scene:'praca'},
+  {title:'Vilarejo · conjunto',file:'image4.png',scene:'residencial'},
+  {title:'Vilarejo · telhados e entradas',file:'image5.jpg',scene:'residencial'},
+  {title:'Vilarejo · caminhos e cercas',file:'image6.jpg',scene:'comercio'},
+  {title:'Floresta · conjunto',file:'image1.png',scene:'floresta'},
+  {title:'Floresta · luz e profundidade',file:'image2.jpg',scene:'floresta'},
+  {title:'Floresta · margem e relevo',file:'image3.jpg',scene:'floresta'}
+];
+const extras=[
+  ['Fachada em detalhe','fachada-limpa'],['Björn e Agnes em movimento','movimento-limpa'],
+  ['Interior do ateliê','interior-limpa'],['Trilha do bosque','trilha-limpa'],
+  ['Vila de Chronos','village'],['Fazendas','farmers'],['Reino dos Cavaleiros','knights_kingdom'],
+  ['Floresta dos Goblins','goblin_forest'],['Floresta Assombrada','haunted_forest'],['Cemitério','cemetery'],
+  ['Pântano','swamp'],['Cavernas','caverns'],['Ruínas','ruins'],['Montanhas Congeladas','frozen_mountains'],
+  ['Território dos Dragões','dragons_territory']
+];
+const byId=id=>document.getElementById(id);
+const select=byId('view'),input=byId('source'),status=byId('status'),mode=byId('mode');
+const format=file=>file.endsWith('.png')?'image/png':'image/jpeg';
+let references=new Map(views.map(view=>[view.file,'referencias/'+view.file]));
+views.forEach(({title},i)=>select.add(new Option(title,i)));
+for(const [label,id] of extras){
+  const li=document.createElement('li'),link=document.createElement('a');
+  link.textContent=label;link.href='capturas/'+id+'.jpg';li.append(link);byId('extras').append(li);
+}
+function showImage(id,url,label){
+  const link=byId('link-'+id),img=byId(id);
+  link.hidden=!url;
+  if(url){link.href=url;img.src=url;img.alt=label;}
+  else{link.removeAttribute('href');img.removeAttribute('src');img.alt='';}
+}
+function show(){
+  const {title,file,scene}=views[Number(select.value)],url=references.get(file),clean=mode.value==='clean';
+  const time=scene==='floresta'?'07h36 · Névoa Mística':'10h00 · Limpo';
+  byId('reference-name').textContent=title;byId('empty').hidden=!!url;
+  byId('capture-notes').textContent=time+' · '+(clean?'sem interface':'com interface');
+  showImage('before','../ultimate-studio-2/capturas/depois/'+scene+'.jpg','Edição anterior · '+title);
+  showImage('reference',url,title+' · imagem do documento');
+  showImage('after','capturas/'+scene+(clean?'-limpa':'')+'.jpg','Reconstrução · '+title);
+}
+async function readImages(file){
+  if(file.size>32*1024*1024)throw new Error('Selecione o documento mestre original, de até 32 MiB.');
+  const bytes=await file.arrayBuffer(),view=new DataView(bytes);
+  const u32=i=>view.getUint32(i,true),u16=i=>view.getUint16(i,true);
+  let eocd=view.byteLength-22;
+  while(eocd>=Math.max(0,view.byteLength-65557)&&
+    (u32(eocd)!==0x06054b50||eocd+22+u16(eocd+20)!==view.byteLength))eocd--;
+  if(eocd<Math.max(0,view.byteLength-65557))throw new Error('Não foi possível ler esse DOCX.');
+  const count=u16(eocd+10),decoder=new TextDecoder();
+  let cursor=u32(eocd+16);
+  const files=new Map(),wanted=new Set(views.map(({file})=>'word/media/'+file));
+  for(let index=0;index<count;index++){
+    if(u32(cursor)!==0x02014b50)throw new Error('O índice do DOCX está incompleto.');
+    const length=u16(cursor+28);
+    const key=decoder.decode(bytes.slice(cursor+46,cursor+46+length));
+    if(wanted.has(key)){
+      const method=u16(cursor+10),size=u32(cursor+20),total=u32(cursor+24),offset=u32(cursor+42);
+      if(total>14*1024*1024||u32(offset)!==0x04034b50)throw new Error('Uma imagem está fora do tamanho esperado.');
+      const start=offset+30+u16(offset+26)+u16(offset+28);
+      const compressed=bytes.slice(start,start+size);
+      if(method!==0&&method!==8)throw new Error('O método de compactação desse DOCX não é compatível.');
+      const name=key.split('/').pop();
+      let payload=compressed;
+      if(method===8){
+        const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+        payload=await new Response(stream).arrayBuffer();
+      }
+      if(payload.byteLength!==total)throw new Error('Uma imagem do DOCX está incompleta.');
+      files.set(name,new Blob([payload],{type:format(name)}));
+    }
+    cursor+=46+length+u16(cursor+30)+u16(cursor+32);
+  }
+  if(files.size!==views.length)throw new Error('Use Ultimate Studio Edition 2.0 com as nove imagens incorporadas.');
+  return files;
+}
+
+
+input.addEventListener('change',async()=>{
+  const selected=input.files[0];if(!selected)return;
+  input.disabled=true;
+  try{
+    const blobs=await readImages(selected);
+    for(const url of references.values())URL.revokeObjectURL(url);
+    references=new Map([...blobs].map(([key,blob])=>[key,URL.createObjectURL(blob)]));
+    status.textContent=references.size+' referências carregadas localmente.';
+  }catch(error){
+    status.textContent=error instanceof RangeError?'O documento está incompleto.':error.message;
+  }finally{input.disabled=false;show();}
+});
+select.addEventListener('change',show);mode.addEventListener('change',show);show();
+</script></body></html>
