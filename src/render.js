@@ -932,10 +932,18 @@
           });
         }
 
-        for (const animal of world.animals) add(animal.pos.x, animal.pos.z, (x, y) =>
-          drawAnimal(ctx, animal.species, x, y, animal.facing, animal.moving, time, world.festivalDecorated));
+        for (const animal of world.animals) add(animal.pos.x, animal.pos.z, (x, y) => {
+          if (!drawRemasterAnimal(ctx, animal, animal.species, x, y, time, world.festivalDecorated, night, false,
+            animal.moving, animal.target)) drawAnimal(ctx, animal.species, x, y, animal.facing, animal.moving, time, world.festivalDecorated);
+        },70,null,{shadow:true,spriteSize:(faunaScales[animal.species]||40)/tilePixels});
         const duck = world.duck;
-        add(duck.pos.x, duck.pos.z, (x, y) => drawAnimal(ctx, 'Pato', x, y, duck.facing, !duck.completed, time));
+        const nextDuckStop = duck.waypoints[duck.stepIdx + 1];
+        const duckMoving = !duck.completed && Math.hypot(player.pos.x - duck.pos.x, player.pos.z - duck.pos.z) <= 4.2
+          && nextDuckStop && Math.hypot(nextDuckStop.x - duck.pos.x, nextDuckStop.z - duck.pos.z) > .25;
+        add(duck.pos.x, duck.pos.z, (x, y) => {
+          if (!drawRemasterAnimal(ctx, duck, 'Pato', x, y, time, false, night, world.isWaterAt(duck.pos.x, duck.pos.z),
+            duckMoving, nextDuckStop)) drawAnimal(ctx, 'Pato', x, y, duck.facing, !duck.completed, time);
+        },70,null,{shadow:!world.isWaterAt(duck.pos.x,duck.pos.z),spriteSize:31/tilePixels});
         if (world.festivalDecorated) {
           for (const [x, z, color] of festivalStalls) prop('stall', x, z, { color });
           for (let i = 0; i < 14; i++) {
@@ -969,7 +977,8 @@
             const profile=living?entry.breathProfile:null;
             const pose=actorIdlePose(profile,time,entry.sprite.state,entry.genesis && !currentDialogueNPC);
             const lift=entry.livingReaction?.emphatic && uiSettings.environment && time>=entry.livingReaction.time && time-entry.livingReaction.time<.24 ? 1 : 0;
-            const drawn=hero&&drawCombatPose(this,entry,x,y-lift,time,swimming);
+            const drawn=hero&&drawCombatPose(this,entry,x,y-lift,time,swimming)
+              ||entry.kind&&entry.cast&&drawRemasterEnemy(ctx,entry,x,y-lift,swimming);
             if (!drawn) entry.sprite.draw(ctx,x,y-lift,tilePixels,swimming,pose,living,entry.kind&&entry.cast?combatTimeline.active:0);
             if(living) drawActorClimate(this,entry,profile,x,y,time,season,hour,preview,swimming);
             if(!preview) paintActorReaction(ctx,entry,x,y,Math.round(entry.sprite.size*tilePixels),time);

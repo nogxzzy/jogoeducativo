@@ -899,6 +899,11 @@
           waypoints: [[27, 48], [31, 39], [38, 36], [42, 36]].map(([x, z]) => new WorldPoint(x, z)),
           stepIdx: 0, facing: 1, completed: false
         };
+        // The spring rises out of connected bedrock. Leave its mouth and pool open.
+        const springZ=this.getRiverZ(-150);
+        for(let j=0;j<4;j++)for(let k=-2;k<=2;k++){
+          this.colliders.push({x:-152.2-j*2.12,z:springZ+k*2.18,radius:1.57,active:true});
+        }
         this.spatialCollision = new CollisionGrid(this.colliders);
       }
 
@@ -928,6 +933,18 @@
         return frontierBlocked(x,z,radius)||this.spatialCollision.blocked(x,z,radius);
       }
 
+      isSegmentBlocked(ax,az,bx,bz,radius=.45,avoidWater=false){
+        if(![ax,az,bx,bz,radius].every(Number.isFinite)||radius<0
+          ||Math.max(Math.abs(bx),Math.abs(bz))>worldLimit)return true;
+        if(this.spatialCollision.segmentBlocked(ax,az,bx,bz,radius))return true;
+        const steps=Math.max(1,Math.ceil(Math.hypot(bx-ax,bz-az)/.18));
+        for(let i=1;i<=steps;i++){
+          const t=i/steps,x=ax+(bx-ax)*t,z=az+(bz-az)*t;
+          if(frontierBlocked(x,z,radius)||avoidWater&&this.isWaterAt(x,z))return true;
+        }
+        return false;
+      }
+
       update(dt, minutes, playerPos, weather) {
         const hour = minutes / 60;
         this.nightDoor.visible = hour >= 20 || hour < 5;
@@ -942,8 +959,10 @@
           const distance = Math.hypot(dx, dz);
           animal.moving = distance > 0.25;
           if (animal.moving) {
-            animal.pos.x += dx / distance * 1.45 * dt;
-            animal.pos.z += dz / distance * 1.45 * dt;
+            const stride=Math.min(distance,1.45*dt);
+            const radius=animal.species==='Cavalo'||animal.species==='Vaca'?.44:.25;
+            animal.moving=moveWorldBody(animal.pos,dx/distance*stride,dz/distance*stride,radius,true);
+            if(!animal.moving){animal.target.set(animal.pos.x,animal.pos.z);animal.waitTimer=0;}
             if (Math.abs(dx) > 0.08) animal.facing = Math.sign(dx);
           } else if ((animal.waitTimer -= dt) <= 0) {
             const [left, right, top, bottom] = animal.pen;

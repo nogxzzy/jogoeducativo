@@ -41,3 +41,13 @@ body:has(#map-modal[style*='flex']) #discovery-banner {visibility:hidden;}
   z-index:2500;background:#13232de8;border:1px solid #b4c7b7;font:12px/1.4 monospace;pointer-events:none;
   white-space:pre-wrap;
 }
+
+#wayfinder-objective-mini {
+  grid-column:1/-1;min-width:0;max-width:100%;margin:1px 0 0;padding:3px 0 0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-top:1px solid #a88f5d70;
+  color:#ffe4a1;font:600 calc(10px * var(--chronos-font-scale))/1.25 system-ui,sans-serif;
+}
+#wayfinder-objective-mini::before {content:'◎ ';color:#ffcf66;}
+.wayfinder-track {display:grid;gap:3px;font-size:.8rem;color:#ddc598;}
+.wayfinder-track select {width:100%;min-width:0;padding:.35rem;}
+#wayfinder-objective {margin:.3rem 0 .55rem;color:#ffe2a6;font-weight:650;}

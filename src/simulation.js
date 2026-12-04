@@ -136,6 +136,8 @@
     let hudElapsed=0, interactionElapsed=0, clockLabel='';
     let lastLocationCheck=0;
 
+    const playerMotion={vx:0,vz:0,x:null,z:null};
+
     function updateSimulation(dt) {
       if (!gameRunning || !Number.isFinite(dt) || dt<=0) return;
       dt=Math.min(0.05,dt);
@@ -206,7 +208,8 @@
       let stepX = 0, stepZ = 0;
       const inWater = world.isWaterAt(player.pos.x, player.pos.z);
 
-      if (player.dodgeTimer > 0) {
+      const dodging=player.dodgeTimer>0;
+      if (dodging) {
         const dodgeStep = Math.min(dt, player.dodgeTimer);
         player.dodgeTimer -= dodgeStep;
         if (!uiOpen) {
@@ -222,23 +225,40 @@
         stepX = wx * player.speed * speedMult * dt;
         stepZ = wz * player.speed * speedMult * dt;
         if (player.danceTimer <= 0) player.sprite.setState('walk');
-      } else if (player.danceTimer <= 0) {
+      } else if (player.danceTimer <= 0 && Math.hypot(playerMotion.vx,playerMotion.vz)<=.2) {
         player.sprite.setState('idle');
+      }
+
+      if(uiOpen||dodging||playerMotion.x===null
+        ||Math.hypot(player.pos.x-playerMotion.x,player.pos.z-playerMotion.z)>1){
+        playerMotion.vx=playerMotion.vz=0;
+      }
+      if(!dodging&&!uiOpen&&dt>0){
+        const response=.055;
+        const blend=1-Math.exp(-dt/response);
+        const desiredX=stepX/dt,desiredZ=stepZ/dt;
+        // Integrate the exponential response over the whole frame so the same
+        // input interval travels the same distance at different refresh rates.
+        stepX=desiredX*dt+(playerMotion.vx-desiredX)*response*blend;
+        stepZ=desiredZ*dt+(playerMotion.vz-desiredZ)*response*blend;
+        playerMotion.vx+=(desiredX-playerMotion.vx)*blend;
+        playerMotion.vz+=(desiredZ-playerMotion.vz)*blend;
+        if(Math.hypot(playerMotion.vx,playerMotion.vz)>.2&&player.danceTimer<=0)player.sprite.setState('walk');
       }
 
       const oldX = player.pos.x, oldZ = player.pos.z;
       if (stepX !== 0 || stepZ !== 0) {
-        const nextX = player.pos.x + stepX;
-        const nextZ = player.pos.z + stepZ;
-        if (!world.isPointBlocked(nextX, player.pos.z, 0.42)) player.pos.x = nextX;
-        if (!world.isPointBlocked(player.pos.x, nextZ, 0.42)) player.pos.z = nextZ;
+        moveWorldBody(player.pos,stepX,stepZ,.42);
       }
 
       const travel = Math.hypot(player.pos.x - oldX, player.pos.z - oldZ);
+      if(Math.abs(player.pos.x-oldX)<.00001&&Math.abs(stepX)>.00001)playerMotion.vx=0;
+      if(Math.abs(player.pos.z-oldZ)<.00001&&Math.abs(stepZ)>.00001)playerMotion.vz=0;
+      playerMotion.x=player.pos.x;playerMotion.z=player.pos.z;
       if (travel < 0.002 && player.sprite.state === 'walk') player.sprite.setState('idle');
       updateFeedback(dt,travel);
       player.sprite.facing = player.facing;
-      player.sprite.update(dt);
+      player.sprite.update(player.sprite.state==='walk'?Math.min(dt,travel/player.speed):dt);
       stepParty(dt,uiOpen);
       updateCamera(dt);
 
@@ -357,8 +377,8 @@
           const dz = nearestEnemy.pos.z - spectralAlly.pos.z;
           const d = Math.hypot(dx, dz);
           if (d > 2.2) {
-            spectralAlly.pos.x += (dx / d) * 5.2 * dt;
-            spectralAlly.pos.z += (dz / d) * 5.2 * dt;
+            const stride=Math.min(d,5.2*dt);
+            moveWorldBody(spectralAlly.pos,dx/d*stride,dz/d*stride,.32);
             spectralAlly.facing = Math.atan2(dx, dz);
             spectralAlly.sprite.setState('walk');
           } else if (spectralAlly.attackCooldown <= 0) {
@@ -375,8 +395,8 @@
           const dz = tz - spectralAlly.pos.z;
           const d = Math.hypot(dx, dz);
           if (d > 1.2) {
-            spectralAlly.pos.x += (dx / d) * 5.6 * dt;
-            spectralAlly.pos.z += (dz / d) * 5.6 * dt;
+            const stride=Math.min(d,5.6*dt);
+            moveWorldBody(spectralAlly.pos,dx/d*stride,dz/d*stride,.32);
             spectralAlly.facing = Math.atan2(dx, dz);
             spectralAlly.sprite.setState('walk');
           } else {

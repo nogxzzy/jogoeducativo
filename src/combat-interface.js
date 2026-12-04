@@ -4,7 +4,7 @@
     function updatePartyHud() {
       if (!duoEnabled) return;
       const a=partyCompanion,limits=companionAttributes();
-      const nodes=partyUi.nodes ||= Object.fromEntries(['level','health','energy','experience','synchrony','status','arrow','ward','link'].map(
+      const nodes=partyUi.nodes ||= Object.fromEntries(['level','health','energy','experience','synchrony','status','arrow','ward','link','arrow-cost','ward-cost','link-cost'].map(
         key=>[key,document.getElementById('duo-'+key)]));
       function setText(key,value) {
         if (partyUi.last[key]===value) return;
@@ -26,11 +26,8 @@
       setMeter('synchrony',synchrony,100);
       const status=a.hp<=0?'Recuperando · '+Math.ceil(a.downTime)+' s':a.action?combatPoseNames[a.action.kind]:teamGuard>0?'Proteção ativa · '+Math.ceil(teamGuard)+' s':companionModes[companionMode];
       setText('status',status);
-      const suffix=(id,cd)=>cd>0?' · '+Math.ceil(cd)+' s':' · '+companionActions[id].sp+' SP';
-      setText('arrow','Flecha'+suffix('arrow',a.cooldown));
-      setText('ward','Proteção'+suffix('ward',a.wardCooldown));
-      setText('link','Sincronia'+suffix('link',a.cooldown));
-      for (const id of ['arrow','ward','link']) {
+      for (const [id,remaining] of [['arrow',a.cooldown],['ward',a.wardCooldown],['link',a.cooldown]]) {
+        setText(id+'-cost',remaining>0?Math.ceil(remaining)+' s':companionActions[id].sp+' SP');
         const disabled=!companionCanAct(id);
         if (nodes[id].disabled!==disabled) nodes[id].disabled=disabled;
       }
@@ -94,17 +91,4 @@
       const card=document.getElementById('combat-outcome');
       if (currentBattleOutcome && now>=currentBattleOutcome) currentBattleOutcome=null;
       if (card.hidden!==!currentBattleOutcome) card.hidden=!currentBattleOutcome;
-    }
-
-    function bindPartyLayout() {
-      if (typeof ResizeObserver!=='function') return;
-      const leader=document.getElementById('status-hud');
-      const team=document.getElementById('duo-hud');
-      const hud=document.getElementById('hud-layer');
-      const layout=new ResizeObserver(()=>{
-        hud.style.setProperty('--duo-top',leader.offsetTop+leader.offsetHeight+8+'px');
-        if (!team.hidden) hud.style.setProperty('--spectral-top',team.offsetTop+team.offsetHeight+8+'px');
-      });
-      layout.observe(leader);
-      layout.observe(team);
     }

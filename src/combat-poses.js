@@ -39,6 +39,7 @@
       canvas.width=canvas.height=64;
       const ctx=canvas.getContext('2d');
       ctx.imageSmoothingEnabled=false;
+      if(drawIllustratedHero(ctx,outfit,row,kind,i,weapon)) return canvas;
       const source=heroReferenceImages.get(outfit);
       const profile=sprites.getPreset(outfit);
       const front=row===0,back=row===3,side=!front&&!back,dir=row===1?-1:1;
@@ -142,16 +143,18 @@
       const pose=combatPose(actor,time);
       if (!pose) return false;
       const {kind,index,facing}=pose;
-      const row=[0,2,3,1][((Math.round(facing/(Math.PI/2))%4)+4)%4];
+      const row=spriteDirection(facing,painter.ctx,heroPoseImages.has(actor.outfit));
       const weapon=actor===partyCompanion?'bow':actor.getWeaponCategory();
       const key=actor.outfit+'/'+weapon+'/'+row+'/'+kind+'/'+index;
       let frame=jointAtlas.get(key);
-      if (!frame) {
+      const source=heroPoseImages.get(actor.outfit)||heroReferenceImages.get(actor.outfit);
+      if (!frame || frame.heroSource!==source) {
         frame=makeJointFrame(actor.outfit,weapon,row,kind,index);
+        frame.heroSource=source;
         if (jointAtlas.size>=384) jointAtlas.delete(jointAtlas.keys().next().value);
         jointAtlas.set(key,frame);
       }
       const size=Math.round(actor.sprite.size*tilePixels);
-      painter.ctx.drawImage(frame,Math.round(x-size*.5),Math.round(y-size*.94),size,size);
+      painter.ctx.drawImage(frame,Math.round(x-size*.5),Math.round(y-size*heroFootRatio(heroPoseImages.has(actor.outfit))),size,size);
       return true;
     }

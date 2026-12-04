@@ -1,14 +1,21 @@
     const riverSourceX=150;
+    const riverOutletX=212;
 
     function riverCrossSection(x) {
-      const remaining=riverSourceX-Math.abs(x);
-      if (remaining>=5.5) return 3.35;
-      return remaining>0?3.35*Math.sqrt(remaining/5.5):0;
+      if(x<=-riverSourceX||x>=riverOutletX)return 0;
+      if(x< -144.5)return 3.35*Math.sqrt((x+riverSourceX)/5.5);
+      if(x>115){
+        const estuary=Math.min(1,(x-115)/54);
+        return (3.35+3.2*estuary*estuary*(3-2*estuary))*(1+.046*estuary*Math.sin(x*.48));
+      }
+      // The navigable decks and all quest landmarks retain their existing banks.
+      const shoulder=Math.min(1,Math.max(0,(Math.abs(x)-76)/13),Math.max(0,(x+144.5)/8),Math.max(0,(115-x)/12));
+      return 3.35+shoulder*(.66*Math.sin(x*.137)+.31*Math.cos(x*.386));
     }
 
     function riverDepth(world,x,z) {
       // Beyond the maximum meander and its widest bank, the river cannot cover the point.
-      if (Math.abs(z-20)>9.1) return Infinity;
+      if (Math.abs(z-20)>13) return Infinity;
       const width=riverCrossSection(x);
       return width>0?Math.abs(z-world.getRiverZ(x))/width:Infinity;
     }
@@ -39,8 +46,8 @@
     function paintRiverCurrents(painter,time) {
       if (!uiSettings.environment || !uiSettings.reflections) return;
       const ctx=painter.ctx,first=Math.max(-149,Math.floor(painter.left/tilePixels)-1);
-      const last=Math.min(149,Math.ceil((painter.left+painter.width)/tilePixels));
-      if (painter.top/tilePixels>30 || (painter.top+painter.height)/tilePixels<10) return;
+      const last=Math.min(riverOutletX,Math.ceil((painter.left+painter.width)/tilePixels));
+      if (painter.top/tilePixels>33 || (painter.top+painter.height)/tilePixels<7) return;
       const phase=time*.46;
       ctx.beginPath();
       for (let cell=first;cell<=last;cell++) {

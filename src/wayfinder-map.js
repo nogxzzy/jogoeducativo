@@ -44,7 +44,7 @@
       return mapTerrain;
     }
 
-    function wayfinderPOIs(){
+    function wayfinderPOIs(objective=missionGuidance()){
       const points=[];
       if(wayfinderPrefs.places){
         const kinds={archive:'historic',priory:'rest',port:'port',fairground:'market',keep:'historic',hamlet:'rest',grove:'historic'};
@@ -64,8 +64,24 @@
         if (nearInfinitySite(place,16)) points.push({x:place.x,z:place.z,name:place.label,kind:'historic'});
       }
       if(wayfinderPrefs.quests){
-        const objective=mapObjective(false);
-        if(objective) points.push({x:objective.x,z:objective.z,kind:/^q[1-5]$/.test(chronicle.tracked)?'quest':'minor',name:'Objetivo rastreado'});
+        const npcMarkers=new Map();
+        const offer=(id,kind)=>{
+          if (npcMarkers.has(id) || id===objective?.npcId) return;
+          const actor=residentDirectory.get(id);
+          if (actor) npcMarkers.set(id,{x:actor.pos.x,z:actor.pos.z,kind,name:actor.name});
+        };
+        for (const q of quests) {
+          if (q.status==='ready' && !chronicle.hidden.includes(q.id)) offer(q.npcId,'turnin');
+        }
+        for (const chapter of chapters) {
+          if (canTrackMission(chapter.id) && chronicle[chapter.id].phase!=='open') offer(chapter.npc,'quest');
+        }
+        for (const q of quests) {
+          if (q.status==='active' && !chronicle.hidden.includes(q.id)) offer(q.npcId,/^q[1-5]$/.test(q.id)?'quest':'minor');
+        }
+        points.push(...npcMarkers.values());
+        if (objective?.position) points.push({x:objective.position.x,z:objective.position.z,kind:objective.kind,name:objective.name,
+          tracked:true,questId:objective.questId,npcId:objective.npcId});
       }
       if(wayfinderPrefs.danger) for(const foe of enemies) {
         if(foe.state==='DEAD'||foe.nocturnalOnly&&!foe.sprite?.visible) continue;
@@ -106,6 +122,32 @@
       return mapTransform(wayfinderView,448/mapSpan*wayfinderView.zoom,0,448);
     }
 
+    const missionSigns={
+      quest:{symbol:'!',color:'#f3c66d'}, minor:{symbol:'?',color:'#bddeef'},next:{symbol:'›',color:'#ffe5a0'},
+      turnin:{symbol:'✓',color:'#a3f0bf'},area:{symbol:'◎',color:'#efbe92'},player:{symbol:'▲',color:'#fff7dc'}
+    };
+
+    function projectMissionMarker(position,transform,size,mini) {
+      const point=transform.toScreen(position.x,position.z);
+      const half=size/2,dx=point.x-half,dy=point.y-half,length=Math.hypot(dx,dy);
+      if (!mini || length<=half-15) return {...point,offscreen:false};
+      const scale=(half-15)/length;
+      return {x:half+dx*scale,y:half+dy*scale,offscreen:true,angle:Math.atan2(dy,dx)};
+    }
+
+    function drawActiveMission(ctx,marker,kind) {
+      ctx.save();ctx.translate(marker.x,marker.y);
+      ctx.fillStyle='#302713';ctx.strokeStyle='#ffe99c';ctx.lineWidth=2.6;
+      ctx.beginPath();ctx.arc(0,0,11,0,2*Math.PI);ctx.fill();ctx.stroke();
+      if (marker.offscreen) {
+        ctx.save();ctx.rotate(marker.angle);
+        ctx.beginPath();ctx.moveTo(14,0);ctx.lineTo(6,-5);ctx.lineTo(6,5);ctx.closePath();
+        ctx.fillStyle='#ffe99c';ctx.fill();ctx.restore();
+      }
+      drawMapToken(ctx,0,0,kind);
+      ctx.restore();
+    }
+
     function drawMapToken(ctx,x,y,kind){
       if(kind==='person'){
         ctx.fillStyle='#e9c684';ctx.fillRect(x-1,y-1,2,2);return;
@@ -115,15 +157,15 @@
       }
       ctx.beginPath();
       ctx.fillStyle=kind==='destination'?'#1c4141':'#27363e';
-      ctx.strokeStyle=kind==='destination'?'#8ff5df':'#e3ca92';
+      ctx.strokeStyle=missionSigns[kind]?.color || (kind==='destination'?'#8ff5df':'#e3ca92');
       ctx.arc(x,y,7.25,0,Math.PI*2);
       ctx.fill();ctx.stroke();
       ctx.font='bold 11px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-      ctx.fillStyle='#fff0cb';
-      ctx.fillText(wayfinderIcons[kind]||'•',x,y+.5);
+      ctx.fillStyle=missionSigns[kind]?.color || '#fff0cb';
+      ctx.fillText(missionSigns[kind]?.symbol || wayfinderIcons[kind] || '•',x,y+.5);
     }
 
-    function paintWayfinder(canvas,mini){
+    function paintWayfinder(canvas,mini,objective=missionGuidance()){
       const size=canvas.width,ctx=canvas.getContext('2d'),half=size/2;
       const heading=wayfinderPrefs.heading?player.facing:0;
       const transform=mini?mapTransform(player.pos,1.8,heading,size):worldMapTransform();
@@ -144,7 +186,8 @@
         ctx.lineWidth=5;ctx.strokeStyle='#183536';ctx.stroke();
         ctx.lineWidth=2.6;ctx.strokeStyle='#a5f2cf';ctx.stroke();
       }
-      for(const point of wayfinderPOIs()){
+      for(const point of wayfinderPOIs(objective)){
+        if (point.tracked) continue;
         const p=transform.toScreen(point.x,point.z);
         if(p.x>8&&p.x<size-8&&p.y>8&&p.y<size-8&&(!mini||Math.hypot(p.x-half,p.y-half)<half-11)) drawMapToken(ctx,p.x,p.y,point.kind);
       }
@@ -155,6 +198,9 @@
           if(length>ring){x=half+(x-half)*ring/length;y=half+(y-half)*ring/length;}
         }
         drawMapToken(ctx,x,y,'destination');
+      }
+      if (wayfinderPrefs.quests && objective?.position) {
+        drawActiveMission(ctx,projectMissionMarker(objective.position,transform,size,mini),objective.kind);
       }
       if(!mini&&wayfinderView.selected){
         const p=transform.toScreen(wayfinderView.selected.x,wayfinderView.selected.z);
@@ -178,7 +224,23 @@
       return mapWaypoint.name+' · '+(wayfinder.status==='unreachable'?'Sem rota a pé':'Calculando rota…');
     }
 
+    const missionVerbs={next:'Falar com',turnin:'Entregar a',area:'Ir até'};
+    function missionCaption(objective,compact=false) {
+      if (!objective) return '';
+      if (!objective.position) return compact?'Consultar diário':objective.name;
+      const distance=Math.round(wayfinderDistance(player.pos,objective.position)*wayfinderMetres);
+      return (compact?'':missionVerbs[objective.kind]+' ')+objective.name+' · '+distance+' m';
+    }
+
     function drawMinimap(){
+      const objective=missionGuidance();
+      const miniText=document.getElementById('wayfinder-objective-mini');
+      const caption=missionCaption(objective,true);
+      miniText.hidden=!caption || !wayfinderPrefs.quests || !wayfinderPrefs.hud || wayfinderPrefs.size==='hidden';
+      if (!miniText.hidden && miniText.textContent!==caption) {
+        miniText.textContent=caption;
+        miniText.title=missionCaption(objective);
+      }
       const pin=document.getElementById('wayfinder-distance');
       pin.hidden=!mapWaypoint||!wayfinderPrefs.hud;
       if(!pin.hidden) {
@@ -186,7 +248,7 @@
         if(pin.textContent!==distance) pin.textContent=distance;
       }
       const button=document.getElementById('wayfinder-minimap');
-      if(!button.hidden) paintWayfinder(document.getElementById('minimap-canvas'),true);
+      if(!button.hidden) paintWayfinder(document.getElementById('minimap-canvas'),true,objective);
     }
     function clampWayfinderView(){
       const max=worldLimit-worldLimit/wayfinderView.zoom;
@@ -196,7 +258,23 @@
 
     function renderWayfinderMap(){
       const canvas=document.getElementById('world-map-canvas');
-      paintWayfinder(canvas,false);
+      const objective=missionGuidance();
+      const choices=[...quests,...chapters,{id:'expedition',title:expeditionTitle}].filter(row=>canTrackMission(row.id) && !chronicle.hidden.includes(row.id));
+      const select=document.getElementById('wayfinder-mission');
+      const signature=choices.map(row=>row.id).join(',');
+      if (select.dataset.ids!==signature) {
+        select.replaceChildren(...choices.map(row=>new Option(row.title,row.id)));
+        select.dataset.ids=signature;
+      }
+      select.value=objective?.questId || '';
+      const label=document.getElementById('wayfinder-objective');
+      const caption=missionCaption(objective);
+      if (label.textContent!==caption) label.textContent=caption;
+      if (wayfinderView.selected?.tracked) {
+        wayfinderView.selected=objective?.position ? {x:objective.position.x,z:objective.position.z,
+          name:objective.name,tracked:true,questId:objective.questId} : null;
+      }
+      paintWayfinder(canvas,false,objective);
       const pick=wayfinderView.selected;
       document.getElementById('wayfinder-nearby').hidden=true;
       const title=document.getElementById('wayfinder-selection');
@@ -222,7 +300,7 @@
         return Math.hypot(raw.x-point.x,raw.y-point.y)<9;
       }).sort((a,b)=>{
         const x=snap.toScreen(a.x,a.z),y=snap.toScreen(b.x,b.z);
-        return Math.hypot(x.x-raw.x,x.y-raw.y)-Math.hypot(y.x-raw.x,y.y-raw.y);
+        return Number(Boolean(b.tracked))-Number(Boolean(a.tracked)) || Math.hypot(x.x-raw.x,x.y-raw.y)-Math.hypot(y.x-raw.x,y.y-raw.y);
       })[0];
       wayfinderView.selected=near||snap.toWorld(raw.x,raw.y);
       renderWayfinderMap();
@@ -243,7 +321,9 @@
       const field=id=>document.getElementById('wayfinder-'+id);
       const canvas=document.getElementById('world-map-canvas');
       const legend=field('legend');
-      for (const [kind,label] of Object.entries({destination:'Destino',quest:'Missão principal',minor:'Missão secundária',
+      field('mission').onchange=event=>{trackQuest(event.target.value);drawMinimap();renderWayfinderMap();};
+      for (const [kind,label] of Object.entries({destination:'Destino manual',quest:'Missão principal disponível',minor:'Missão secundária disponível',
+        next:'NPC da próxima etapa',turnin:'Entregar missão',area:'Área de objetivo',player:'Você',
         historic:'História e Ecos',market:'Mercado',rest:'Descanso e regiões',port:'Porto e travessia',farm:'Fazenda',
         ruins:'Ruínas',passage:'Passagem',person:'Morador',ally:'Companheiro',threat:'Criatura',boss:'Chefe'})) {
         const row=document.createElement('li'),icon=document.createElement('canvas');
@@ -275,6 +355,10 @@
       };
       field('mark').onclick=()=>{
         const pick=wayfinderView.selected;
+        if (pick?.tracked && pick.questId===trackedMissionId()) {
+          field('hint').textContent='Esta missão já acompanha o objetivo automaticamente.';
+          return;
+        }
         if(!pick) return;
         if(!setWayfinderDestination(pick,pick.name)){
           const safe=nearestWayfinderLand(pick);

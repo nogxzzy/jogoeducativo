@@ -225,7 +225,8 @@ async function riverScreenshot(page,name){
     assert.ok(pad);
     await page.locator('#wayfinder-minimap').click();
     await page.getByText('Legenda do mapa',{exact:true}).click();
-    assert.equal(await page.locator('#wayfinder-legend li:visible').count(),14);
+    for (const label of ['Destino manual','NPC da próxima etapa','Entregar missão','Área de objetivo','Você'])
+      assert.ok(await page.locator('#wayfinder-legend').getByText(label,{exact:true}).isVisible());
     await screenshot('mapa');
     await page.keyboard.press('Escape');
     await page.evaluate(()=>{saveGameProgress(true);return savePhotoAlbum();});

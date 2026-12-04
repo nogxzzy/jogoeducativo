@@ -218,7 +218,7 @@
 
     function paintFidelityShore(ctx,world,cx,cz) {
       const left=cx*chunkPixels,top=cz*chunkPixels,lo=top/tilePixels,hi=lo+tilesPerChunk;
-      if(lo>29.5||hi<10.5) return;
+      if(lo>33||hi<7) return;
       const stone=['#756b61','#888372','#9b9680','#676964'];
       const moss=['#63805a','#7b9365','#9a9f70','#57765e'];
       for(let lx=0;lx<chunkPixels;lx+=2) {

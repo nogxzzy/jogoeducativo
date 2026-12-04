@@ -74,21 +74,26 @@
     }
 
     function isAnyModalOpen() {
-      return Array.from(document.querySelectorAll('.modal-window')).some(m => m.style.display === 'flex');
+      return Boolean(document.querySelector('dialog[open]')) || Array.from(document.querySelectorAll('.modal-window')).some(m => m.style.display === 'flex');
     }
 
     function isWorldInputBlocked() {
       return Boolean(currentDialogueNPC||photoView) || isAnyModalOpen();
     }
 
-    function setHUDQuickbarOpen(open) {
-      document.getElementById('field-quickbar').classList.toggle('is-open',open);
-      document.getElementById('quickbar-toggle').setAttribute('aria-expanded',String(open));
+    function setFieldToolbar(section) {
+      document.getElementById('field-quickbar').classList.toggle('is-open',section==='quickbar');
+      document.getElementById('bottom-hud').classList.toggle('nav-open',section==='nav');
+      document.getElementById('quickbar-toggle').setAttribute('aria-expanded',String(section==='quickbar'));
+      document.getElementById('nav-toggle').setAttribute('aria-expanded',String(section==='nav'));
     }
 
-    function setHUDNavOpen(open) {
-      document.getElementById('bottom-hud').classList.toggle('nav-open', open);
-      document.getElementById('nav-toggle').setAttribute('aria-expanded', String(open));
+    function closeFieldToolbar(restoreFocus) {
+      const trigger=document.querySelector('#bottom-hud [aria-expanded=true]');
+      if (!trigger) return false;
+      setFieldToolbar(null);
+      if (restoreFocus) trigger.focus({preventScroll:true});
+      return true;
     }
 
     let activeModalForFocus=null;
@@ -125,7 +130,7 @@
       stopFestivalGame = null;
       document.querySelectorAll('.modal-window').forEach(m => { m.style.display = 'none'; });
       clearPlayerInput();
-      setHUDNavOpen(false);
+      closeFieldToolbar(Boolean(document.activeElement?.closest('#bottom-hud')));
       syncHUDOverlay();
     }
 
@@ -245,6 +250,7 @@
       const code = remapCode(event.code);
       if (!code) return;
       if (code === 'Escape' && !event.repeat) {
+        if (closeFieldToolbar(true)) return;
         if (isWorldInputBlocked()) {
           closeAllModals();
           closeDialogue();
@@ -260,6 +266,7 @@
         return;
       }
 
+      if (code==='Space' && event.target?.closest?.('summary')) return;
       if (code.startsWith('Arrow')) event.preventDefault();
       if (code === 'Space' && !event.target?.closest?.('button')) event.preventDefault();
       keys[code] = true;
@@ -414,7 +421,9 @@
       paintHUDIcons();
       bindWayfinder();
       void restorePhotoAlbum();
-      bindPartyLayout();
+      document.addEventListener('pointerdown',event=>{
+        if (!event.target.closest('#bottom-hud')) closeFieldToolbar(false);
+      });
       await Promise.all([loadHeroReferenceImages(),loadCastAtlas(),loadResidentsAtlas()]);
       const previewGen = new SpriteGenerator();
       previewGen.renderPortraitToCanvas(document.getElementById('preview-bjorn'), 'bjorn');

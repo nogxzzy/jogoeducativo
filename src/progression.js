@@ -77,6 +77,7 @@
           syncQuestObjective(nextQ, true);
         }
       }
+      if (chronicle.tracked===q.id) chronicle.tracked=canTrackMission(q.unlocks)?q.unlocks:null;
       audio?.playQuest();
       emitFeedback('task');
       spawnFloatingText(player.pos, `+${q.rewardExp} EXP · +${q.rewardZeny} Zeny`, '#eabf79');

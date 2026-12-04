@@ -54,3 +54,22 @@
       ctx.imageSmoothingEnabled=false;
       ctx.drawImage(portrait,0,0,canvas.width,canvas.height);
     }
+
+    const humanDetailSources=/* HUMAN_DETAIL_IMAGES */ {};
+    const humanDetailIndex=/* HUMAN_DETAIL_FRAMES */ {};
+    const humanDetailCache=new Map();
+    function loadHumanDetail(key){
+      const id=String(key);
+      if(humanDetailCache.has(id))return humanDetailCache.get(id);
+      const src=humanDetailSources[id];
+      if(!src)return Promise.resolve(null);
+      const promise=new Promise(resolve=>{
+        const image=new Image();
+        image.onload=()=>resolve(image);
+        image.onerror=()=>resolve(null);
+        image.src=src;
+      });
+      if(humanDetailCache.size>=3)humanDetailCache.delete(humanDetailCache.keys().next().value);
+      humanDetailCache.set(id,promise);
+      return promise;
+    }

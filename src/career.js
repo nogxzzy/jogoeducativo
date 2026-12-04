@@ -110,7 +110,7 @@
     }
 
     function trackQuest(id) {
-      if (!questIds.has(id) && !['water','fair','charter','expedition'].includes(id)) return false;
+      if (!canTrackMission(id)) return false;
       chronicle.tracked = id;
       chronicle.hidden = chronicle.hidden.filter(key => key !== id);
       updateHUD();

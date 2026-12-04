@@ -24,6 +24,28 @@
       });
     }
 
+    const studioNormalSamples=new WeakMap();
+    function studioHouseNormals(world,house){
+      if(studioNormalSamples.has(house))return studioNormalSamples.get(house);
+      const foundation=reliefFoundation(world,house),mesh=new RemasterMesh();
+      meshHouse(mesh,house,foundation.floor,false,false,false,foundation.bottom);
+      const samples=[],directions=new Set();
+      for(let i=0;i<mesh.vertices.length&&samples.length<6;i+=21){
+        const a=mesh.vertices.slice(i,i+3),b=mesh.vertices.slice(i+7,i+10),c=mesh.vertices.slice(i+14,i+17);
+        const u=b.map((value,axis)=>value-a[axis]),v=c.map((value,axis)=>value-a[axis]);
+        const normal=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+        const area=Math.hypot(...normal);
+        if(area<.65)continue;
+        const unit=normal.map(value=>value/area),key=unit.map(value=>Math.round(value*5)).join('/');
+        if(directions.has(key))continue;
+        directions.add(key);
+        const center=a.map((value,axis)=>(value+b[axis]+c[axis])/3);
+        samples.push([center,center.map((value,axis)=>value+unit[axis]*.65)]);
+      }
+      studioNormalSamples.set(house,samples);
+      return samples;
+    }
+
     function paintStudioGeometry(painter,scene){
       const {ctx,width,height}=painter,{x,z,world}=scene;
       const point=(x1,y1,z1)=>{
@@ -85,6 +107,7 @@
         const y=floor+1;
         line([house.x,y,house.maxZ],[house.x,y,house.maxZ+.95],'#93d8ff');
         mark(house.x,model.maxY,house.maxZ,house.id.replace('h_',''),'#ffdfac');
+        for(const [start,end] of studioHouseNormals(world,house))line(start,end,'#79e5f0');
       }
       ctx.strokeStyle='#f7a896a8';
       ctx.lineWidth=.6;
@@ -96,9 +119,10 @@
         ctx.stroke();
       }
       ctx.fillStyle='#12291deb';
-      ctx.fillRect(12,14,196,31);
+      ctx.fillRect(12,14,228,43);
       ctx.fillStyle='#f7ebbc';
       ctx.fillText('GEOMETRIA · elevação 36° · azimute 16°',19,27);
       ctx.fillText('Âmbar: limites e pivôs · rosa: colisão',19,38);
+      ctx.fillText('Ciano: normais de faces da malha',19,49);
       ctx.restore();
     }

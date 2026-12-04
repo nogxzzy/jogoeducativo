@@ -249,7 +249,7 @@
       const step=Math.min(Math.hypot(dx,dz),Math.min(9,player.speed+gap*.23)*dt);
       for (const turn of companionTurns) {
         const x=a.pos.x+Math.sin(angle+turn)*step,z=a.pos.z+Math.cos(angle+turn)*step;
-        if (world.isPointBlocked(x,z,.34)) continue;
+        if (world.isSegmentBlocked(a.pos.x,a.pos.z,x,z,.34)) continue;
         a.pos.set(x,z);
         a.facing=angle+turn;
         a.sprite.setState('walk');

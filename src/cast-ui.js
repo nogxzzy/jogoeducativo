@@ -5,6 +5,7 @@
     let lastInteractionRole='';
 
     function bindInteractionLayout() {
+      bindHumanWardrobe();
       if(!('ResizeObserver' in window)) return;
       const dock=document.getElementById('bottom-hud');
       const hud=document.getElementById('hud-layer');
@@ -134,4 +135,102 @@
         case 'ally_altar': text='Altar das Memórias de Sir Aldebaran'; break;
       }
       setInteractionPrompt(prompt,text,target.kind==='npc'?item.role:'');
+    }
+
+    function bindHumanWardrobe() {
+      if(document.getElementById('human-wardrobe'))return;
+      const panel=document.createElement('dialog');
+      panel.id='human-wardrobe';
+      panel.setAttribute('aria-labelledby','wardrobe-title');
+      panel.innerHTML=`<header><h2 id="wardrobe-title">Trajes do vale</h2><button type="button" class="ro-btn" aria-label="Fechar inspeção">✕</button></header>
+        <div class="wardrobe-grid"><figure><canvas width="300" height="300" aria-label="Traje em detalhe"></canvas><figcaption></figcaption></figure>
+        <section><label>Personagem<select name="actor"></select></label>
+        <label>Direção<select name="direction"></select></label><label>Distância<select name="zoom"><option value="1">Corpo inteiro</option><option value="1.65">Detalhe do traje</option></select></label>
+        <label>Movimento<select name="motion"><option value="idle">Em repouso</option><option value="stride">Caminhada</option></select></label>
+        <label>Equipamento<select name="weapon"></select></label>
+        <button type="button" class="ro-btn" name="animate" aria-pressed="false">Animar</button>
+        <div class="wardrobe-emblem"><img width="120" height="105" alt="Instituto Federal do Piauí"><small>Emblema da capa</small></div></section></div>`;
+      document.body.append(panel);
+      const find=name=>panel.querySelector('[name="'+name+'"]');
+      const actor=find('actor'),dir=find('direction'),zoom=find('zoom'),motion=find('motion'),weapon=find('weapon'),play=find('animate');
+      const canvas=panel.querySelector('canvas'),cx=canvas.getContext('2d');
+      const caption=panel.querySelector('figcaption'),brand=panel.querySelector('.wardrobe-emblem');
+      const directions=['Sul','Oeste','Leste','Norte','Sudeste','Sudoeste','Nordeste','Noroeste'];
+      for(const [value,label] of Object.entries({sword:'Espada',greatsword:'Espada longa',dagger:'Adagas',bow:'Arco',axe:'Machado',hammer:'Martelo',staff:'Cajado',club:'Clava'}))weapon.add(new Option(label,value));
+      const options=(selector,choices)=>selector.replaceChildren(...choices.map(([label,value])=>new Option(label,value)));
+      let active=null,timer=0,frame=0,epoch=0;
+      const hero=()=>actor.value==='bjorn'||actor.value==='agnes';
+      const name=()=>actor.selectedOptions[0]?.textContent||'';
+      function stop(){
+        clearInterval(timer);timer=0;
+        play.setAttribute('aria-pressed','false');play.textContent='Animar';
+      }
+      function paint(){
+        if(!panel.open || !active)return;
+        const d=Number(dir.value),n=frame,scale=Number(zoom.value);
+        const isHero=hero(),w=isHero?192:144,h=isHero?192:156;
+        const box=isHero?null:humanDetailIndex[actor.value];
+        const sx=isHero?n*192:box[1]+d*144,sy=isHero?(d*2+Number(motion.value==='stride'))*192:box[2];
+        cx.clearRect(0,0,canvas.width,canvas.height);
+        cx.save();
+        const fit=280/h*scale;
+        cx.translate(150-w*fit/2,scale===1?2:-(h*.37*fit-85));
+        cx.scale(fit,fit);
+        cx.imageSmoothingEnabled=true;
+        cx.drawImage(active,sx,sy,w,h,0,0,w,h);
+        if(isHero){
+          const index=heroPoseLayout.modes.indexOf(motion.value);
+          cx.scale(3,3);
+          paintHeroEquipment(cx,weapon.value,motion.value,n,heroPoseLayout.grips[actor.value][index][d*8+n],d);
+        }
+        cx.restore();
+        caption.textContent=name()+' · '+directions[d];
+      }
+      async function select(){
+        const turn=++epoch;
+        stop();frame=0;active=null;cx.clearRect(0,0,300,300);
+        caption.textContent='Carregando traje…';
+        const isHero=hero();
+        options(dir,directions.slice(0,isHero?8:4).map((v,i)=>[v,i]));
+        for(const control of [motion,weapon])control.closest('label').hidden=!isHero;
+        play.hidden=!isHero;brand.hidden=!isHero;
+        if(isHero){
+          weapon.value=actor.value==='agnes'?'bow':'sword';
+          if(gameRunning && actor.value===player.outfit)weapon.value=player.getWeaponCategory();
+        }
+        const image=await loadHumanDetail(isHero?actor.value:humanDetailIndex[actor.value]?.[0]);
+        if(turn!==epoch)return;
+        active=image;
+        if(!active){caption.textContent='Ilustração indisponível.';return;}
+        paint();
+      }
+      function open(id){
+        const list=[['Björn','bjorn'],['Agnes','agnes'],...npcs.filter(n=>humanDetailIndex[n.id]).map(n=>[n.name,n.id]).sort((a,b)=>a[0].localeCompare(b[0],'pt-BR'))];
+        options(actor,list);actor.value=list.some(v=>v[1]===id)?id:'bjorn';
+        brand.querySelector('img').src=humanDetailSources.ifpi;
+        panel.showModal();void select();
+      }
+      const entry=(target,label,id)=>{
+        if(!target)return;
+        const button=document.createElement('button');
+        button.type='button';button.className='ro-btn wardrobe-entry';button.textContent=label;
+        button.onclick=()=>open(id());target.append(button);
+      };
+      entry(document.querySelector('.title-actions'),'Inspecionar trajes',()=>document.querySelector('.outfit-card.selected')?.dataset.outfit);
+      entry(document.querySelector('#inventory-modal .chronos-controls'),'Inspecionar traje',()=>player.outfit);
+      entry(document.querySelector('#dialogue-box #dialogue-close')?.parentElement,'Ver traje',()=>currentDialogueNPC?.id);
+      actor.onchange=select;
+      for(const control of [dir,zoom,motion,weapon])control.onchange=()=>{frame=0;paint();};
+      play.onclick=()=>{
+        if(timer){stop();return;}
+        play.setAttribute('aria-pressed','true');play.textContent='Pausar';
+        timer=setInterval(()=>{frame=(frame+1)%8;paint();},motion.value==='stride'?115:225);
+      };
+      panel.querySelector('header button').onclick=()=>panel.close();
+      panel.onclose=()=>{++epoch;stop();active=null;};
+      panel.addEventListener('keydown',e=>{
+        e.stopPropagation();
+        if(e.key==='Escape'){e.preventDefault();panel.close();}
+      });
+      panel.addEventListener('keyup',e=>e.stopPropagation());
     }

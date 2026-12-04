@@ -64,8 +64,8 @@
       if(prior&&prior.left===left&&prior.top===top&&prior.width===width&&prior.height===height&&prior.crystal===world.invisibleIslandUnlocked)
         return prior.path;
       const path=new Path2D();
-      const minX=Math.max(-150,Math.floor(left/tilePixels)),maxX=Math.min(150,Math.ceil((left+width)/tilePixels));
-      if (top/tilePixels<29.1 && (top+height)/tilePixels>11) {
+      const minX=Math.max(-riverSourceX,Math.floor(left/tilePixels)),maxX=Math.min(riverOutletX,Math.ceil((left+width)/tilePixels));
+      if (top/tilePixels<33 && (top+height)/tilePixels>7) {
         for(let wx=minX;wx<maxX;wx+=.5){
           const mid=wx+.25,center=world.getRiverZ(mid),half=riverCrossSection(mid);
           if(half>0&&!world.isBridgeAt(mid,center)&&!world.isCrystalCrossing(mid,center))

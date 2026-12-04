@@ -161,6 +161,7 @@
       // Yield to the player while leaving the road open to walk through.
       const gap = Math.hypot(x-player.pos.x,z-player.pos.z);
       if (gap<0.7 && gap<Math.hypot(npc.pos.x-player.pos.x,npc.pos.z-player.pos.z)) return false;
+      if(world.isSegmentBlocked(npc.pos.x,npc.pos.z,x,z,.32))return false;
       npc.pos.set(x,z);
       npc.sprite.facing = Math.atan2(dx,dz);
       return true;

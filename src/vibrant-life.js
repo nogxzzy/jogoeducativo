@@ -20,13 +20,15 @@
           const sx=Math.round(x*tilePixels-left), sy=Math.round(z*tilePixels-top);
           const frame=Math.floor(time*7+i)%4;
           ctx.globalAlpha=daylight>.45?.84:.44;
-          if(Math.cos(phase)<0){
+          const facing=Math.sign(Math.cos(phase))*Math.PI/2;
+          const painted=drawFaunaFrame(ctx,'peixe',sx,sy,facing,Math.floor(time*6+i)%6,21);
+          if(!painted&&facing<0){
             ctx.save();
             ctx.translate(sx,0);
             ctx.scale(-1,1);
             landSprite(ctx,'fish',0,sy,1.15,[frame*12,0,12,12]);
             ctx.restore();
-          }else landSprite(ctx,'fish',sx,sy,1.15,[frame*12,0,12,12]);
+          }else if(!painted) landSprite(ctx,'fish',sx,sy,1.15,[frame*12,0,12,12]);
           ctx.globalAlpha=1;
           if(full && i%2===0) pixelRect(ctx,'#c9f5be8f',sx-1,sy-9,4+(frame%3)*2,1);
         }
@@ -48,11 +50,15 @@
           const py=Math.round((z+Math.sin(phase*.8+i)*rz)*tilePixels-top-5-Math.sin(time*1.4+i)*8);
           if(night){
             const lit=Math.sin(time*2.3+i*3.1);
-            if(lit>.12) ctx.rect(px,py,lit>.72?3:2,2);
-            if(lit>.72) ctx.rect(px+1,py-1,1,4);
+            if(lit>.12&&!drawFaunaFrame(ctx,'vagalume',px,py,Math.PI/2,Math.min(3,Math.floor(lit*4)),18)){
+              ctx.rect(px,py,lit>.72?3:2,2);
+              if(lit>.72) ctx.rect(px+1,py-1,1,4);
+            }
           }else if(i%2===0){
-            const f=Math.floor(time*(7+i*.23)+i*3)%4;
-            landSprite(ctx,'butterfly',px,py,1.13,[f*12,0,12,14]);
+            const f=Math.floor(time*(7+i*.23)+i*3);
+            const facing=Math.sign(Math.cos(phase))*Math.PI/2;
+            if(!drawFaunaFrame(ctx,'borboleta',px,py,facing,f%6,19))
+              landSprite(ctx,'butterfly',px,py,1.13,[f%4*12,0,12,14]);
           }else ctx.rect(px,py,3,1+Math.floor(i%3===0));
         }
         ctx.fill();

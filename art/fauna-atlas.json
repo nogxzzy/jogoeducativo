@@ -1,0 +1,115 @@
+{
+  "cell": 80,
+  "columns": 24,
+  "rows": 62,
+  "pivot": [
+    40,
+    69
+  ],
+  "frames": {
+    "Vaca": [
+      0,
+      10
+    ],
+    "Ovelha": [
+      50,
+      10
+    ],
+    "Porco": [
+      100,
+      10
+    ],
+    "Cavalo": [
+      150,
+      10
+    ],
+    "Cachorro": [
+      200,
+      10
+    ],
+    "Gato": [
+      250,
+      10
+    ],
+    "Galinha": [
+      300,
+      10
+    ],
+    "GalinhaClara": [
+      350,
+      10
+    ],
+    "Pato": [
+      400,
+      10
+    ],
+    "goblin": [
+      450,
+      14
+    ],
+    "goblin_archer": [
+      520,
+      14
+    ],
+    "goblin_warrior": [
+      590,
+      14
+    ],
+    "goblin_king": [
+      660,
+      14
+    ],
+    "ghost_knight": [
+      730,
+      14
+    ],
+    "ghost_king": [
+      800,
+      14
+    ],
+    "skeleton_wraith": [
+      870,
+      14
+    ],
+    "dragon_knight": [
+      940,
+      14
+    ],
+    "ignis": [
+      1010,
+      14
+    ],
+    "sem-cabeca": [
+      1080,
+      14
+    ],
+    "swamp_beast": [
+      1150,
+      14
+    ],
+    "frost_yeti": [
+      1220,
+      14
+    ],
+    "crystal_golem": [
+      1290,
+      14
+    ],
+    "peixe": [
+      1360,
+      6
+    ],
+    "borboleta": [
+      1390,
+      6
+    ],
+    "vagalume": [
+      1420,
+      6
+    ],
+    "gaivota": [
+      1450,
+      6
+    ]
+  }
+}

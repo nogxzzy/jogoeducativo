@@ -107,9 +107,9 @@
         <button class="field-sheet" type="button" onclick="toggleModal('team-modal')" aria-label="Ficha e equipamentos de Agnes" title="Ficha e equipamentos de Agnes">Ficha</button>
       </div>
       <div class="duo-commands" aria-label="Comandos de Agnes">
-        <button id="duo-arrow" class="ro-btn" type="button" title="Flecha de Apoio [5]" onclick="commandCompanion('arrow')">Flecha</button>
-        <button id="duo-ward" class="ro-btn" type="button" title="Proteção do Guardião [6]" onclick="commandCompanion('ward')">Proteção</button>
-        <button id="duo-link" class="ro-btn" type="button" title="Sincronia de Chronos [7]" onclick="commandCompanion('link')">Sincronia</button>
+        <button id="duo-arrow" class="ro-btn" type="button" title="Flecha de Apoio [5]" onclick="commandCompanion('arrow')">Flecha<small id="duo-arrow-cost"></small></button>
+        <button id="duo-ward" class="ro-btn" type="button" title="Proteção do Guardião [6]" onclick="commandCompanion('ward')">Proteção<small id="duo-ward-cost"></small></button>
+        <button id="duo-link" class="ro-btn" type="button" title="Sincronia de Chronos [7]" onclick="commandCompanion('link')">Sincronia<small id="duo-link-cost"></small></button>
       </div>
     </aside>
     <!-- HUD DO ALIADO FANTASMA -->
@@ -149,15 +149,18 @@
 
     <div class="field-atlas">
       <div id="minimap-box" class="ro-panel field-panel">
-        <div class="field-location">
-          <strong id="region-title">Vilarejo de Chronos</strong>
+        <details class="field-location">
+          <summary title="Clima e calendário"><strong id="region-title">Vilarejo de Chronos</strong></summary>
+          <div>
           <span id="world-clock-hud">08:00 • Céu limpo</span>
           <span id="world-season-hud">Primavera • Dia 1</span>
           <p id="landmark-hud"></p>
-        </div>
+          </div>
+        </details>
         <button id="wayfinder-minimap" type="button" class="wayfinder-compass" onclick="toggleModal('map-modal')" aria-label="Abrir mapa de Chronos" title="Mapa [M] · Festival [F]">
           <canvas id="minimap-canvas" width="160" height="160" aria-hidden="true"></canvas>
         </button>
+        <p id="wayfinder-objective-mini" hidden></p>
         <p id="wayfinder-distance" hidden></p>
       </div>
 
@@ -206,8 +209,8 @@
     </div>
 
     <div id="bottom-hud" class="ro-panel">
-      <button type="button" id="quickbar-toggle" class="field-dock-toggle" aria-controls="field-quickbar" aria-expanded="false" onclick="setHUDQuickbarOpen(this.getAttribute('aria-expanded')==='false')">Atalhos</button>
-      <div class="quickbar" id="field-quickbar" role="group" aria-label="Atalhos de itens e combate">
+      <button type="button" id="quickbar-toggle" class="field-dock-toggle" aria-controls="field-quickbar" aria-expanded="false" onclick="setFieldToolbar(this.getAttribute('aria-expanded')==='false' ? 'quickbar' : null)">Atalhos</button>
+      <div class="quickbar field-popover" id="field-quickbar" role="group" aria-label="Atalhos de itens e combate">
       <button type="button" class="hot-slot" onclick="useAssignedShortcut(0)" data-hot-assignment="0" title="Poção Vermelha [1]">
         <span class="hot-key">1</span><canvas class="pixel-icon" data-pixel-icon="potion" width="16" height="16" aria-hidden="true"></canvas>
         <span id="hot-hp-count" class="hot-count">5</span>
@@ -237,8 +240,8 @@
         <span class="hot-count" style="font-size: 8px; color: #aaa;">Esquiva</span>
       </button>
       </div>
-      <button id="nav-toggle" class="field-dock-toggle" aria-label="Menu" aria-controls="hud-nav" aria-expanded="false" onclick="setHUDNavOpen(!this.matches('[aria-expanded=true]'))">Menu</button>
-      <nav id="hud-nav" class="hud-nav" aria-label="Menus do jogo">
+      <button id="nav-toggle" class="field-dock-toggle" aria-label="Menu" aria-controls="hud-nav" aria-expanded="false" onclick="setFieldToolbar(this.getAttribute('aria-expanded')==='false' ? 'nav' : null)">Menu</button>
+      <nav id="hud-nav" class="hud-nav field-popover" aria-label="Menus do jogo">
       <button class="ro-btn ro-btn-festival" onclick="toggleModal('festival-modal')">Festival <kbd>F</kbd></button>
       <button class="ro-btn" onclick="toggleModal('map-modal')">Mapa <kbd>M</kbd></button>
       <button class="ro-btn" onclick="toggleModal('inventory-modal')">Bolsa <kbd>I</kbd></button>
@@ -297,6 +300,8 @@
         </div>
         <canvas id="world-map-canvas" width="448" height="448" tabindex="0" aria-label="Mapa interativo. Use as setas para selecionar um ponto, Enter para marcar e mais ou menos para zoom."></canvas>
         <div class="wayfinder-pick">
+          <label class="wayfinder-track">Missão rastreada <select id="wayfinder-mission"></select></label>
+          <p id="wayfinder-objective" role="status"></p>
           <span id="wayfinder-selection"></span>
           <div class="wayfinder-toolbar">
             <button id="wayfinder-mark" class="ro-btn ro-btn-primary">Marcar destino</button>

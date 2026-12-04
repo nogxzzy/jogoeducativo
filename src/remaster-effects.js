@@ -3,27 +3,6 @@
       const {ctx,width,height}=painter;
       const visibility=uiSettings.particles===2?1:.59;
       ctx.save();
-      if (scene.inForest&&uiSettings.lighting>1&&scene.sunlight>.64&&uiSettings.environment) {
-        const glen=projectRelief(-23,-34,scene.x,scene.z,reliefSurfaceAt(scene.world,-23,-34));
-        const destinationX=width*.5+glen.x*tilePixels,destinationY=height*.5+glen.z*tilePixels;
-        const endpoint=Math.max(height*.18,Math.min(height*.83,destinationY));
-        const glow=ctx.createLinearGradient(0,0,0,endpoint);
-        glow.addColorStop(0,'#f7db9045');
-        glow.addColorStop(.45,'#edd79124');
-        glow.addColorStop(1,'#edda9500');
-        ctx.fillStyle=glow;
-        ctx.globalCompositeOperation='screen';
-        for(let i=0;i<3;i++) {
-          const origin=destinationX-height*.46+i*width*.065;
-          ctx.beginPath();
-          ctx.moveTo(origin,-6);
-          ctx.lineTo(origin+5+i*4,-6);
-          ctx.lineTo(origin+endpoint*.73+22,endpoint);
-          ctx.lineTo(origin+endpoint*.73-18,endpoint);
-          ctx.fill();
-        }
-        ctx.globalCompositeOperation='source-over';
-      }
       if(uiSettings.environment) for(const [location,x,z,count] of [['forest',-19,-28,22],['forge',14,57,10]]) {
         if(!painter.visible(x,z,145)) continue;
         const n=Math.round(count*visibility);

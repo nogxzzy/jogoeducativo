@@ -37,7 +37,8 @@ async function measure(page,preset){
     let current=null,warm=true;
     const queries=[];
     const hardware={browser:navigator.userAgent,renderer:checks?gl.getParameter(checks.UNMASKED_RENDERER_WEBGL):null,
-      css:[innerWidth,innerHeight],dpr:devicePixelRatio,cores:navigator.hardwareConcurrency,gpuTimer:!!timer};
+      css:[innerWidth,innerHeight],dpr:devicePixelRatio,cores:navigator.hardwareConcurrency,gpuTimer:!!timer,antialias:gl.getContextAttributes().antialias,
+      framebufferSamples:gl.getParameter(gl.SAMPLES),maxTextureSize:gl.getParameter(gl.MAX_TEXTURE_SIZE)};
     function consumeQueries(){
       gpuDisjoint||=!!gl.getParameter(timer.GPU_DISJOINT_EXT);
       while(queries.length&&gl.getQueryParameter(queries[0].query,gl.QUERY_RESULT_AVAILABLE)){

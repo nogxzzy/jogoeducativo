@@ -13,6 +13,30 @@
         }
       }
 
+      segmentBlocked(ax,az,bx,bz,radius){
+        const dx=bx-ax,dz=bz-az,lengthSquared=dx*dx+dz*dz;
+        const x0=Math.floor((Math.min(ax,bx)-radius)/this.size);
+        const x1=Math.floor((Math.max(ax,bx)+radius)/this.size);
+        const z0=Math.floor((Math.min(az,bz)-radius)/this.size);
+        const z1=Math.floor((Math.max(az,bz)+radius)/this.size);
+        const visited=new Set();
+        for(let z=z0;z<=z1;z++)for(let x=x0;x<=x1;x++){
+          for(const circle of this.cells.get(x*128+z)||[]){
+            if(!circle.active||visited.has(circle))continue;
+            visited.add(circle);
+            const t=lengthSquared?Math.max(0,Math.min(1,((circle.x-ax)*dx+(circle.z-az)*dz)/lengthSquared)):0;
+            const distanceSquared=(ax+dx*t-circle.x)**2+(az+dz*t-circle.z)**2;
+            const margin=radius+circle.radius;
+            if(distanceSquared>=margin*margin-1e-9)continue;
+            // A legacy save may start slightly inside a collider. Permit an
+            // outward step whose nearest point is the existing starting point.
+            if(t===0&&(bx-circle.x)**2+(bz-circle.z)**2>(ax-circle.x)**2+(az-circle.z)**2)continue;
+            return true;
+          }
+        }
+        return false;
+      }
+
       blocked(x,z,radius) {
         const x0=Math.floor((x-radius)/this.size),x1=Math.floor((x+radius)/this.size);
         const z0=Math.floor((z-radius)/this.size),z1=Math.floor((z+radius)/this.size);
@@ -25,6 +49,24 @@
         }
         return false;
       }
+    }
+
+    function moveWorldBody(position,dx,dz,radius,avoidWater=false){
+      if(!Number.isFinite(dx)||!Number.isFinite(dz))return false;
+      const startX=position.x,startZ=position.z;
+      const count=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.18));
+      const sx=dx/count,sz=dz/count;
+      const blocked=(x,z)=>world.isSegmentBlocked(position.x,position.z,x,z,radius,avoidWater);
+      for(let step=0;step<count;step++){
+        const x=position.x+sx,z=position.z+sz;
+        if(!blocked(x,z)){
+          position.set(x,z);
+          continue;
+        }
+        if(sx&&!blocked(x,position.z))position.x=x;
+        if(sz&&!blocked(position.x,z))position.z=z;
+      }
+      return Math.hypot(position.x-startX,position.z-startZ)>.00001;
     }
 
     function nearestPassable(x,z,radius=0.35) {
@@ -117,7 +159,7 @@
       if (distance<0.05) return false;
       const meters=Math.min(distance,2.1*dt);
       const x=npc.pos.x+dx/distance*meters,z=npc.pos.z+dz/distance*meters;
-      if (world.isPointBlocked(x,z,0.32)) {
+      if (world.isSegmentBlocked(npc.pos.x,npc.pos.z,x,z,0.32)) {
         npc.path=[];
         return false;
       }

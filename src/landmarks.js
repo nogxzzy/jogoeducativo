@@ -17,12 +17,25 @@
       {id:'h_player',name:'Residência do aventureiro',x:-8,z:66.5,w:4.9,d:4.2,prop:'home'}
     ];
 
+    const valeHousePlans=[
+      {id:'h_vale_weaver',name:'Casa dos Teares',x:7,z:31,w:4.02,d:3.20,prop:'crates',studio:'weaver'},
+      {id:'h_vale_binder',name:'Oficina de Encadernação',x:-19.5,z:34.5,w:4.12,d:3.27,prop:'books',studio:'workshop'},
+      {id:'h_vale_dyer',name:'Tinturaria da Ribeira',x:21,z:42,w:4.36,d:3.30,prop:'crates',studio:'dyer'},
+      {id:'h_vale_cooper',name:'Oficina dos Toneleiros',x:7,z:60,w:4.16,d:3.24,prop:'warehouse',studio:'cooper'},
+      {id:'h_vale_beekeeper',name:'Casa dos Apiários',x:-14,z:64,w:4.10,d:3.16,prop:'home',studio:'apiarist'},
+      {id:'h_vale_granary',name:'Celeiro da Estrada Oeste',x:-35.5,z:55,w:4.45,d:3.42,prop:'hay',studio:'granary'},
+      {id:'h_vale_hostel',name:'Hospedaria da Ponte Oeste',x:-75,z:46,w:4.42,d:3.38,prop:'home',studio:'hostel'},
+      {id:'h_vale_ferrier',name:'Ferraria das Cavalariças',x:49,z:37,w:4.29,d:3.28,prop:'anvil',studio:'ferrier'}
+    ];
+
     const studioHousePlans=[
       {id:'h_studio_glazier',name:'Ateliê dos Vidreiros',x:-23,z:42,w:4.65,d:3.5,prop:'crates',studio:'market'},
       {id:'h_studio_gardener',name:'Casa da Jardineira',x:-27,z:52,w:4.05,d:3.35,prop:'home',studio:'cottage'},
       {id:'h_studio_carver',name:'Oficina do Entalhador',x:13,z:71,w:4.75,d:3.5,prop:'home',studio:'workshop'},
       {id:'h_studio_guard',name:'Pouso da Guarda',x:73,z:39,w:4.75,d:3.5,prop:'armory',studio:'stone'},
-      {id:'h_studio_trail',name:'Abrigo do Bosque',x:-27,z:-42,w:4.40,d:3.2,prop:'home',studio:'lodge'}
+      {id:'h_studio_trail',name:'Abrigo do Bosque',x:-27,z:-42,w:4.40,d:3.2,prop:'home',studio:'lodge'},
+      // Door flags in existing saves use array indices. Keep new lots after the original doors.
+      ...valeHousePlans
     ];
 
     function buildChapterDistricts(world) {

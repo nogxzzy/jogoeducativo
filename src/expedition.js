@@ -112,6 +112,7 @@
       if(chronicle.expedition.phase!=='done') card.append(journalButton(
         chronicle.tracked==='expedition'?'Expedição rastreada':'Rastrear expedição',
         ()=>{trackQuest('expedition');renderQuestsModal(category);},chronicle.tracked==='expedition'));
+      if (chronicle.expedition.phase!=='done') card.append(journalButton('Ver objetivo no mapa',()=>showTrackedMission('expedition')));
       body.append(card);
     }
 

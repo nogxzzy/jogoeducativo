@@ -281,7 +281,56 @@ def prop(p, key, trim, coat):
         p.line('-1.3,1.4 3.5,-5.3',pale,.6)
 
 
-def actor_card(actor, direction, col, hats, monsters, resident=None, wardrobe=None):
+def trade_details(p, tool, coat, trim, identity, side, back, frame):
+    """Pattern pieces follow the shoulders and bend with the waist and skirt."""
+    binding=mix(trim,'e5d9b0',.38)
+    suede=mix(coat,'9d684d',.61)
+    shadow=mix(coat,'38353b',.56)
+    x=-.8 if side else 0
+    t=p.at(x,0)
+    if back:
+        t.line('-3,-1 -2,1 -2.7,4.3 -3.2,6',shadow,.6)
+        t.line('1.4,-.5 2.3,2.1 2.1,5.5',mix(coat,'d5bd95',.4),.55)
+    elif tool in ('hammer','maul','chisel','plane','pick','tools','ladle','bread','jar'):
+        # Work bib; riveted leather for heat and tools, linen for kitchen trades.
+        fabric=suede if tool not in ('ladle','bread','jar') else mix(trim,'d4c5a3',.65)
+        t.shape('-2.8,-.8 -1.8,-1 .7,.15 2.7,-.65 3.15,4.9 2.5,6.9 4.25,12.1 2.2,13.5 -3.65,12.6 -2.9,7 -3.5,4.4',fabric,shadow)
+        t.line('-2.45,.15 -2.4,3.1 -2,5.4',binding,.6)
+        t.line('-2,8.1 .8,8.5 2.7,8 -2.1,8.1 -1.9,10.4 .3,11.2 2.4,10.4 2.65,8.1',shadow,.62)
+        for x in (-2.2,2):t.oval(x,-.25,.75,.75,'#ead19a')
+    elif tool in ('map','tablet','folio','scroll','satchel','rope','rod','fork','pouch','sack','basket'):
+        t.line('-3.9,-1.3 -1.4,1.5 3.9,6.3',shadow,2.1)
+        t.line('-3.8,-1.5 -1.2,1.3 4,6.1',suede,1.25)
+        t.shape('2.9,6.2 5.5,6.1 6.5,7.4 6.4,10.5 3.65,11.4 2.45,10.4',suede,shadow)
+        t.line('2.8,7.1 4.5,8.25 6,7.5',binding,.73)
+        t.oval(4.4,8.05,.8,.75,binding)
+        if tool in ('map','folio','scroll'):
+            t.line('-3.8,7.9 -3.55,10.6',binding,1)
+            t.line('-3.5,7.8 -3.6,7.1',shadow,.65)
+    elif tool in ('flowers','herbs','spool','loom') or identity=='elder':
+        t.shape('-4.8,-1.2 -2.6,-2.35 .3,-1.45 3.7,-2 5.45,-.25 3.9,2.1 .45,4 -3.9,2.4',mix(coat,'c2a188',.27),shadow)
+        t.line('-4.5,.65 -2.6,1.9 .3,3.05 3.7,1.7 4.7,.45',binding,.7)
+        for x,y in ((-2.7,1),(-1,1.9),(1.35,2),(3,.95)):
+            t.line([(x-.5,y-.5),(x,y+.3),(x+.7,y-.25)],trim,.53)
+        if identity=='elder':
+            t.line('-.45,2.7 -.3,6 .6,7.4',binding,.65)
+            t.oval(-.15,6.45,1.4,1.65,'#c89a67')
+        else:
+            t.oval(-2.9,1.3,1.25,1.25,'#e2ba9a')
+    elif tool in ('shield','sword','blade','dagger','bow'):
+        for x in (-3,1.1):
+            t.shape([(x,7.9),(x+2.25,7.6),(x+2.55,10.4),(x+.9,11.65),(x-.35,10.5)],mix(coat,'adbbb1',.52),shadow)
+            t.line([(x+.3,8.4),(x+1.85,8.1)],binding,.55)
+    else:
+        t.line('-3.75,-1 -.8,.7 2.5,-.7 3.45,-1.2',binding,.65)
+        for y in (2,3.8,5.6):t.oval(.3,y,.75,.75,binding)
+    if identity=='adventurer':
+        t.shape('-5.6,-1.1 -3.6,-1.75 -2.1,.25 -3.2,3.1 -5.55,3.7 -6.25,2.6',mix(coat,'b7a37a',.36),shadow)
+        t.line('-5.4,2.9 -3.6,2.25 -2.8,.8',binding,.65)
+    for k in range(3):
+        t.line([(-4.6+k*.9,10.85+k*.22),(-4.1+k*.9,11.15+k*.22)],binding,.38)
+
+def actor_card(actor, direction, col, hats, monsters, resident=None, wardrobe=None, master=False):
     _,form,tool,skin,hair,coat,trim,person=actor
     ink=INK; skin='#'+skin; hair='#'+hair; coat='#'+coat; trim='#'+trim
     side=direction in (1,2); back=direction==3
@@ -320,6 +369,8 @@ def actor_card(actor, direction, col, hats, monsters, resident=None, wardrobe=No
         torso.oval(-1.9,1.4,1.8,1.8,'#e5c584')
     elif wardrobe and cut==2:
         torso.shape([(-width+.55,-1.3),(-width-1,1.2),(-width-1.45,3.4),(-width+1.75,2.6),(-width+2.35,.1)],mix(coat,'dcc3a0',.27),ink)
+    if form not in monsters:
+        trade_details(torso,tool,coat,trim,actor[0],side,back,col)
     hands={}
     for sign in (-1,1):
         sx=sign*width*(.78 if side else .94)
@@ -330,6 +381,12 @@ def actor_card(actor, direction, col, hats, monsters, resident=None, wardrobe=No
             dy-=5.3 if gesture else 2.4
         if sign==-1 and working:
             dx-=.7;dy-=3.5
+        if working and tool in ('hammer','pick','plane','chisel') and sign==1:
+            dx+=1.9;dy-=4.1
+        elif working and tool in ('map','folio','scroll','tablet','herbs','flowers'):
+            dx-=sign*2.5;dy-=2.4
+        elif gesture and tool=='cane' and sign==-1:
+            dx-=1.25;dy-=3.8
         sleeve(torso,(sx,.6),(dx,dy),coat,skin,trim,style=='armor')
         hands[sign]=(dx,dy)
     if form in ('witch','braids','veil','habit','wisp','curls','highbun','shawl','pigtail'):
@@ -346,4 +403,4 @@ def actor_card(actor, direction, col, hats, monsters, resident=None, wardrobe=No
         if not back or tool in ('shield','fork','rod','bow','axe','blade','sword','map','sack','maul','staff'):
             prop(torso.at(hx+.4,hy+.3),tool,trim,coat)
     if direction==2:image=image.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
-    return finish(image,(48,52))
+    return image if master else finish(image,(48,52))

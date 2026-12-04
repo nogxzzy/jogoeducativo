@@ -14,7 +14,11 @@
       if (Array.isArray(hex)) return hex;
       if (!remasterColors.has(hex)) {
         const n = parseInt(hex.slice(1),16);
-        remasterColors.set(hex, [n>>16&255,n>>8&255,n&255].map(channel => (channel/255)**2.2));
+        const linear=[n>>16&255,n>>8&255,n&255].map(channel=>{
+          const srgb=channel/255;
+          return srgb<=.04045 ? srgb/12.92 : ((srgb+.055)/1.055)**2.4;
+        });
+        remasterColors.set(hex,linear);
       }
       return remasterColors.get(hex);
     }
@@ -26,7 +30,12 @@
       const forest=wooded*(.30+Math.sin(x*.27+z*.39)*.22);
       const alpine=z < -80 ? Math.max(0,1-Math.hypot((x+102)/48,(z+119)/40))*.64 : 0;
       const bank = Math.min(river,Math.sqrt(lake));
-      return bank<1.25 ? Math.max(0,bank-1)*natural-.73*Math.max(0,1-bank/1.25) : natural+forest+alpine;
+      let footHill=0;
+      if(Math.max(Math.abs(x),Math.abs(z))>148){
+        const inland=Math.min(1,Math.max(0,(frontierDistance(x,z)+12)/12));
+        footHill=inland*inland*(1.4+.83*Math.sin(x*.37+z*.16)+.45*Math.cos(x*.52-z*.28));
+      }
+      return bank<1.25 ? Math.max(0,bank-1)*natural-.73*Math.max(0,1-bank/1.25) : natural+forest+alpine+footHill;
     }
 
     function reliefSurfaceAt(world,x,z) {
@@ -52,6 +61,32 @@
       const foundation={bottom:bottom-.13,floor:top+.11};
       reliefFoundations.set(house,foundation);
       return foundation;
+    }
+
+    const reliefContactGeometry=new WeakMap();
+    function reliefHouseContact(world,house){
+      let vertices=reliefContactGeometry.get(house);
+      if(vertices)return vertices;
+      vertices=[];
+      const point=(x,z,opacity)=>[x,reliefSurfaceAt(world,x,z)+.019,z,opacity,0,0,13];
+      const triangle=(a,b,c)=>vertices.push(...a,...b,...c);
+      const {minX,maxX,minZ,maxZ}=house;
+      const corners=[[minX,minZ],[maxX,minZ],[maxX,maxZ],[minX,maxZ]];
+      const width=.39;
+      for(let edge=0;edge<4;edge++){
+        const [ax,az]=corners[edge],[bx,bz]=corners[(edge+1)%4];
+        const dx=bx-ax,dz=bz-az,length=Math.hypot(dx,dz),steps=Math.ceil(length/.65);
+        const nx=dz/length*width,nz=-dx/length*width;
+        for(let i=0;i<steps;i++){
+          const t=i/steps,next=(i+1)/steps;
+          const x=ax+dx*t,z=az+dz*t,xx=ax+dx*next,zz=az+dz*next;
+          const a=point(x,z,.27),b=point(xx,zz,.27);
+          const c=point(xx+nx,zz+nz,0),d=point(x+nx,z+nz,0);
+          triangle(a,b,c);triangle(a,c,d);
+        }
+      }
+      reliefContactGeometry.set(house,vertices);
+      return vertices;
     }
 
     function reliefFoot(world,x,z) {
@@ -163,6 +198,120 @@
       }
     }
 
+    // A shoulder, a foothill and three detached ridges follow each existing
+    // collision contour. Continuous coordinates keep adjacent sectors watertight.
+    function meshFrontierRange(mesh,world,side,slot,season){
+      const horizontal=side==='north'||side==='south',sign=side==='north'||side==='west'?-1:1;
+      const sideId=['north','east','south','west'].indexOf(side),seed=sideId*37+21;
+      const ribbon=[0,1.3,2.8,4.6,6.9,9.2,12,15,18,21,25,29,34,40,47,54];
+      const rise=[0,1.5,2.8,1.8,3.1,5.3,3.4,5.6,9.4,5.5,8.9,13.6,9.0,13.0,19.0,14.4];
+      const grid=[],start=slot*16,step=1;
+      for(let j=0;j<ribbon.length;j++){
+        const row=[];
+        for(let i=0;i<=16;i++){
+          const t=start+i*step,n=horizontal?frontierDistance(t,sign*162):frontierDistance(sign*162,t);
+          const edge=162-n,d=ribbon[j],axis=t+Math.sin(t*.28+seed+j*.64)*Math.min(.64,d*.19);
+          const outward=edge+d+Math.min(1,d*.22)*(.77*Math.sin(t*.42+j*.28)+.55*Math.cos(t*.22-j*.74));
+          const x=horizontal?axis:sign*outward,z=horizontal?sign*outward:axis;
+          const feature=.50+.29*Math.sin(t*.153+seed+j*.23)+.22*Math.cos(t*.276-seed-j*.36);
+          const seam=1-Math.abs(Math.sin(t*.38+j*.55+seed));
+          let h=rise[j]*(.43+.79*feature)+Math.min(d*.15,1.3)*seam;
+          if(side==='south')h*=.47;
+          if(side==='east'){
+            const valley=Math.min(1,Math.abs(z-world.getRiverZ(x))/(5.9+d*.065));
+            h*=valley*valley;
+          }
+          h+=reliefHeight(world,x,z)-.22;
+          const kind=frontierKind(x,z),colors=frontierPalettes[kind];
+          const far=Math.max(0,(j-5)/10),strata=Math.sin(t*.68+j*.83)*.19+.15*Math.cos(t*1.34-j*.29);
+          const exposure=.48+.30*Math.cos(t*.28+seed+j*.52)+.24*Math.sin(t*.63-j*.21);
+          const snow=(season===3||kind==='tundra')?Math.min(1,Math.max(0,exposure*1.18+j*.032-.24+strata)):0;
+          const moss=season===3?.05:Math.min(.68,Math.max(0,(.65+strata-j*.09)*(.64+.36*feature)));
+          const stone=meshColor(colors[kind==='tundra'?1:0]),lichen=meshColor(colors[4]),ice=meshColor('#cadce0');
+          const fog=meshColor(kind==='tundra'?'#a3b8c7':'#9daeb2');
+          const rgb=stone.map((v,k)=>{
+            const rock=(v*(1-moss)+lichen[k]*moss)*(.93+exposure*.49+strata*.15);
+            return ((rock*(1-snow)+ice[k]*snow)*(1-far*.68)+fog[k]*far*.68);
+          });
+          row.push([x,h,z,...rgb,R.ground]);
+        }
+        grid.push(row);
+      }
+      for(let j=0;j<grid.length-1;j++)for(let i=0;i<16;i++){
+        const a=grid[j][i],b=grid[j][i+1],c=grid[j+1][i+1],d=grid[j+1][i];
+        for(const v of [a,d,c,a,c,b])mesh.vertices.push(...v);
+      }
+    }
+
+    // An eroded bedrock lip and a narrow fan of meltwater at the west spring.
+    // Folded granitic fins, lateral ribs and snow-loaded gullies in the alpine
+    // fixtures; their footprint stays on the original rock sites.
+    function meshAlpineCrag(mesh,x,y,z,s,seed){
+      const rear=z< -129;
+      const azimuth=(seed%63)*.10,cs=Math.cos(azimuth),sn=Math.sin(azimuth);
+      const h=(rear?4.3:2.12)*s*(.83+(seed%21)*.018);
+      const fins=[[-.82,.08,.77],[-.13,-.09,1.0],[.72,.22,.70]],outline=11;
+      for(let f=0;f<fins.length;f++){
+        const [cx,cz,top]=fins[f],surface=[];
+        for(let tier=0;tier<6;tier++){
+          const row=[],t=[0,.21,.46,.69,.85,1][tier],wide=[1,.90,.69,.52,.35,.10][tier];
+          for(let k=0;k<outline;k++){
+            const a=k/outline*2*Math.PI+.075*tier;
+            const tooth=1+.18*Math.sin(3*a+f)+.16*Math.cos(5*a-seed);
+            const lx=cx+wide*tooth*Math.cos(a)*1.07+(.33+.13*f)*t;
+            const lz=cz+wide*tooth*Math.sin(a)*.79-.19*t;
+            const lift=t*(.90+.12*Math.sin(a*2+f)+.087*Math.cos(a*5+tier));
+            row.push([x+(lx*cs-lz*sn)*s,y-.16+h*top*lift,z+(lx*sn+lz*cs)*s]);
+          }
+          surface.push(row);
+        }
+        for(let j=0;j<5;j++)for(let k=0;k<outline;k++){
+          const l=(k+1)%outline,a=surface[j][k],b=surface[j][l],c=surface[j+1][l],d=surface[j+1][k];
+          const ravine=.48+.35*Math.cos(k*1.7+f)+.20*Math.sin(k*2.7+j*.29);
+          const snowy=j*.22+ravine>.94;
+          const color=snowy?(ravine>.81?'#d1e1e0':'#a7c3cf'):['#647e8c','#7b8b94','#667b83','#8196a1'][(k+f)%4];
+          mesh.quad(a,d,c,b,color,R.ground);
+        }
+        for(let k=1;k<outline-1;k++)mesh.triangle(surface[5][0],surface[5][k],surface[5][k+1],'#d7e4df',R.ground);
+      }
+    }
+
+    function meshRiverSpring(mesh,world){
+      const sx=-150,sz=world.getRiverZ(sx),rows=[],water=[];
+      const h=(v,u)=>{
+        const shelf=1-Math.exp(-v*5),ridge=2.2+2.2*Math.sin(v*Math.PI)+1.4*Math.sin(v*7+u*11)**2;
+        const terrace=.76+.24*Math.tanh(4.1*Math.sin(v*14+u*3));
+        const channel=Math.exp(-(((u-.5)*7)**2));
+        return shelf*(ridge*terrace*(1-channel)+channel*(2.27+.25*Math.sin(v*12)))-.22;
+      };
+      const pos=(u,v)=>[sx-.18-v*11-1.24*Math.abs(u-.5)+.49*Math.sin(v*11+u*9)*Math.sin(Math.PI*v),
+        h(v,u),sz+(u-.5)*13+1.19*Math.sin(v*6.6)*Math.sin(Math.PI*v)];
+      for(let j=0;j<=22;j++){
+        const row=[],v=j/22;
+        for(let i=0;i<=34;i++){
+          const u=i/34,p=pos(u,v),g=seededPixel(i,j,127)%97/97;
+          const moss=Math.min(.65,Math.max(0,(.57-v)*(.78+.36*Math.sin(u*19+j*.46))));
+          const salt=Math.max(0,Math.min(.93,(v-.57)*2.4+.40*Math.sin(u*17+v*8)));
+          const dirt=meshColor('#5e7070'),lichen=meshColor('#899064'),snow=meshColor('#d1dedd');
+          const rgb=dirt.map((n,k)=>((1-salt)*(n*(1-moss)+lichen[k]*moss)+salt*snow[k])*(.87+.22*g));
+          row.push([...p,...rgb,R.ground]);
+        }
+        rows.push(row);
+        const width=.016+.009*(1+Math.sin(v*10))/2;
+        const a=pos(.5-width,v),b=pos(.5+width,v);
+        const py=Math.max(a[1],b[1],pos(.5,v)[1])+.11;
+        a[1]=py;b[1]=py;water.push([a,b]);
+      }
+      for(let j=0;j<22;j++){
+        for(let i=0;i<34;i++){
+          const a=rows[j][i],b=rows[j][i+1],c=rows[j+1][i+1],d=rows[j+1][i];
+          for(const v of [a,b,c,a,c,d])mesh.vertices.push(...v);
+        }
+        mesh.quad(...water[j],water[j+1][1],water[j+1][0],j%6<2?'#c5dcd0':'#88b9ac',R.water);
+      }
+      mesh.quad(...water[0],[sx+1,-.104,sz+.30],[sx+1,-.104,sz-.29],'#afcebc',R.water);
+    }
+
     function meshWindow(mesh,x,y,z,w,h,lit,shutters=false) {
       const frame='#514237', glass=lit?'#efbb73':'#57766f';
       mesh.slab(x,y-.05,z,w+.18,h+.12,.16,frame,R.timber);
@@ -242,6 +391,69 @@
       for(let i=0;i<caps;i++){
         const v=-end+i*length/caps;
         mesh.between(p(0,rise+.05,v),p(0,rise+.05,v+length/caps),.121,.099,7,slate[(i+seed)%9],R.tile);
+      }
+    }
+
+    // Four sloping planes meet at a short horizontal ridge. Every tile follows
+    // its roof plane, including the diminishing courses at the triangular hips.
+    function meshHipRoof(mesh,x,z,eave,w,d,rise,tile,seed,season){
+      const hx=w/2,hz=d/2,ridge=Math.max(.45,hx-hz*.77);
+      const base=[[x-hx,eave,z-hz],[x+hx,eave,z-hz],[x+hx,eave,z+hz],[x-hx,eave,z+hz]];
+      const left=[x-ridge,eave+rise,z],right=[x+ridge,eave+rise,z];
+      const crest=[left,right,right,left];
+      const mixPoint=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+      const rows=Math.max(5,Math.ceil(Math.hypot(hz,rise)/.47));
+      const palette=Array.from({length:7},(_,i)=>tile.map((v,k)=>
+        v*(.74+i*.083)+(season===3&&i>3?[.26,.30,.31][k]:0)));
+      for(let face=0;face<4;face++){
+        const next=(face+1)%4;
+        const point=(u,t,lift=0)=>{
+          const at=mixPoint(mixPoint(base[face],base[next],u),mixPoint(crest[face],crest[next],u),t);
+          at[1]+=lift;
+          return at;
+        };
+        mesh.triangle(base[face],base[next],crest[next],palette[0],R.tile);
+        if(crest[face]!==crest[next])mesh.triangle(base[face],crest[next],crest[face],palette[0],R.tile);
+        mesh.between(base[face],base[next],.083,.083,5,'#66513e',R.timber);
+        for(let row=0;row<rows;row++){
+          const low=row/rows,high=(row+1)/rows;
+          const start=point(0,low),end=point(1,low);
+          const cols=Math.max(1,Math.ceil(Math.hypot(start[0]-end[0],start[2]-end[2])/.49));
+          for(let j=0;j<cols;j++){
+            const u=(j+.016)/cols,v=(j+.984)/cols,mid=(u+v)*.5;
+            const color=palette[seededPixel(face*31+j,row,seed)%palette.length];
+            const a=point(u,high,.026),b=point(v,high,.026);
+            const c=point(v,low+.034/rows,.048),e=point(u,low+.034/rows,.048);
+            const lip=point(mid,low,.066);
+            if(high<1||crest[face]!==crest[next])mesh.triangle(a,b,c,color,R.tile);
+            mesh.triangle(a,c,e,color,R.tile);
+            mesh.triangle(e,c,lip,color,R.tile);
+          }
+        }
+        mesh.between(base[face],crest[face],.081,.088,6,palette[4],R.tile);
+      }
+      mesh.between(left,right,.11,.11,7,palette[4],R.tile);
+    }
+
+    function meshGardenTrellis(mesh,house,y,season){
+      // Espalier fixed to the east wall, clear of the south-facing entrance.
+      const x=house.x+house.w/2+.14,z=house.z,span=house.d*.76;
+      const at=(t,h,depth=0)=>[x+depth,y+h,z+(t-.5)*span];
+      for(const t of [.08,.5,.92])mesh.between(at(t,.22),at(t,2.27),.044,.041,5,'#795d40',R.timber);
+      for(const h of [.51,1.07,1.63,2.13])mesh.between(at(.02,h),at(.98,h),.036,.036,5,'#92764f',R.timber);
+      const colors=[['#466537','#84904c','#a8a55f'],['#415f3e','#658348','#94a451'],
+        ['#875c3e','#a78140','#bb984c'],['#586a61','#748171','#a6aaa0']][season];
+      for(let k=0;k<5;k++){
+        const t=.12+.18*k,h=1.45+(k%3)*.28;
+        mesh.between(at(t,.23,.04),at(t+.04,h,.10),.036,.018,5,'#665240',R.timber);
+        for(let n=0;n<7;n++){
+          const side=n%2?1:-1,root=at(t+.035*n/6,.54+n*(h-.44)/7,.10);
+          const [px,py,pz]=root,len=.16+(n%3)*.035;
+          const tip=[px+.065,py+.13,pz+side*len];
+          mesh.quad(root,[px+.11,py+.14,pz+side*.08],tip,[px+.07,py-.035,pz+side*.077],colors[(k+n)%3],R.leaf);
+          if(season===0&&(n+k)%4===0)mesh.triangle([px+.12,py+.10,pz],[px+.15,py+.20,pz+.045],
+            [px+.16,py+.13,pz+.09],k%2?'#d7b6a1':'#d5c095',R.leaf);
+        }
       }
     }
 
@@ -391,15 +603,21 @@
         const px=x+side*(w*.5-.18);
         mesh.between([px,frieze,s+.087],[px-side*(w*.12),frieze-.75,s+.087],.067,.064,5,oak,R.timber);
       }
-      meshGableRoof(mesh,x,z,eave,sideways?d+.86:w+.86,sideways?w+.84:d+.86,rise,sideways,tile,wall,seed,season);
-      if(sideways){
+      const hipped=['cottage','apiarist','granary','hostel'].includes(house.studio)||id==='h_quay';
+      if(hipped){
+        meshHipRoof(mesh,x,z,eave,w+.85,d+.85,rise*.91,tile,seed,season);
+      }else{
+        meshGableRoof(mesh,x,z,eave,sideways?d+.86:w+.86,sideways?w+.84:d+.86,rise,sideways,tile,wall,seed,season);
+      }
+      if(hipped&&(house.studio==='cottage'||house.studio==='apiarist'))meshGardenTrellis(mesh,house,y,season);
+      if(sideways||hipped&&house.studio==='hostel'){
         const dormerX=x+(iron?-.18:store?.17:-.12)*w;
         const width=Math.min(w*.49,2.35),height=eave+.37,rz=s-.33,frontZ=rz+.65;
         mesh.slab(dormerX,eave-.14,rz,width-.28,.53,1.04,wall,wallMaterial);
         meshGableRoof(mesh,dormerX,rz,height,width,1.32,width*.54,false,tile,wall,seed+43,season);
         meshWindow(mesh,dormerX,height-.21,frontZ-.20,.55,.58,lit);
         for(const side of [-1,1])mesh.slab(dormerX+side*(width*.5-.19),eave-.13,frontZ-.14,.10,.61,.10,oak,R.timber);
-      }else{
+      }else if(!hipped){
         meshWindow(mesh,x,eave+.18,s+.23,.68,.73,lit);
         for(const side of [-1,1]){
           const px=x+side*w*.26;
@@ -445,16 +663,26 @@
       const {x,z,size,style}=tree;
       const seed=seededPixel(Math.round(x*13),Math.round(z*13),11);
       const noise=(i,j)=>seededPixel(i,j,seed%8191)/4294967296;
-      const pine=style==='pine',dark=style==='dark';
-      const paint=(treeSeasonColors[style]||treeSeasonColors.oak)[season];
-      const bark=dark?'#514b43':pine?'#645345':'#75573e';
+      const grove=x>-43&&x<-6&&z>-60&&z<-11;
+      const path=-22.8+1.5*Math.sin((z+34)*.32),edge=x-path;
+      const pondX=x+27.1,pondZ=z+34.6;
+      const bank=grove&&Math.hypot(pondX/2.32,pondZ/3.78)<1.51;
+      const coppice=bank&&pondZ>0;
+      // Tall firs flank the glade. Trees on its banks grow outward over the moss.
+      const pine=style==='pine'||grove&&!bank&&style==='oak'&&(Math.abs(edge)>4.1?noise(0,5)>.34:noise(0,5)>.73);
+      const dark=style==='dark',birch=grove&&!pine&&!dark&&(bank||noise(0,6)<.35);
+      const colors=treeSeasonColors[pine?'pine':style]||treeSeasonColors.oak;
+      const gold=grove&&pine&&Math.abs(edge)<6.6&&noise(0,7)>.34&&season<3;
+      const paint=gold?['#3b4530','#68643a','#98904b','#bdad64']:colors[season];
+      const bark=birch?'#a89979':dark?'#514b43':pine?'#645345':'#75573e';
       const phase=noise(0,0)*Math.PI*2,lean=(noise(0,2)-.5)*.9;
-      const height=(pine?6.05:4.75)*(.92+.17*noise(0,1));
+      const height=(pine?6.05:4.75)*(.92+.17*noise(0,1))*(coppice?.47:bank?.80:grove?(pine?1.13:1.08):1);
+      const sway=bank?Math.sign(pondX)*.91:grove?Math.sign(edge)*(.3+.63*noise(0,4)):0;
       const pos=(lx,ly,lz)=>[x+lx*size,y+ly*size,z+lz*size];
-      const trunkAt=t=>pos(lean*t+.19*Math.sin(t*Math.PI*1.55)*Math.cos(phase),height*t,.35*t*Math.sin(phase));
+      const trunkAt=t=>pos((lean+sway)*t+.19*Math.sin(t*Math.PI*1.55)*Math.cos(phase),height*t,.35*t*Math.sin(phase));
       const wood=(a,b,ra,rb,n)=>mesh.between(a,b,ra*size,rb*size,n,bark,R.timber,phase);
       const foot=trunkAt(0),fork=trunkAt(.36),neck=trunkAt(.70);
-      wood(foot,fork,pine?.24:.33,pine?.17:.22,coarse?5:7);
+      wood(foot,fork,pine||coppice?.24:.33,pine||coppice?.17:.22,coarse?5:7);
       wood(fork,neck,pine?.17:.22,.105,coarse?5:6);
       wood(neck,trunkAt(1),.105,.026,5);
       // Flared buttresses emerge from the trunk and disappear under the moss.
@@ -466,6 +694,13 @@
         mesh.triangle(pos(dx*.17,.76,dz*.17),ridge,right,'#685039',R.timber);
         mesh.triangle(l,end,ridge,bark,R.timber);
         mesh.triangle(ridge,end,right,'#594a39',R.timber);
+      }
+      if(birch&&!coarse){
+        for(let n=0;n<7;n++){
+          const at=.09+n*.071,mark=trunkAt(at),w=(.31-at*.24)*size;
+          mesh.triangle([mark[0]-.62*w,mark[1],mark[2]+w*.86],
+            [mark[0]+.22*w,mark[1]+w*.17,mark[2]+w*.99],[mark[0]+w*.64,mark[1]+w*.22,mark[2]+w*.78],'#645d4c',R.timber);
+        }
       }
       // A spray follows a curved twig. Its asymmetric lobes break the sky line
       // while the raised spine catches directional light independently of its tips.
@@ -489,6 +724,57 @@
           }
           mesh.triangle(prev,middle,tip,paint[tone],R.leaf);
         }
+      }
+      if(grove){
+        // A horizontal spray is a tapered, sagging branch of clustered foliage.
+        // Alternate the positions of its hanging tips, including in the shadow mesh.
+        function bough(origin,a,len,w,fall,tone,id){
+          const dx=Math.cos(a),dz=Math.sin(a),twist=(noise(id,19)-.5)*.44;
+          const local=(t,side,h)=>[origin[0]+size*(dx*t*len-dz*w*side),
+            origin[1]+size*(h+fall*t),origin[2]+size*(dz*t*len+dx*w*side)];
+          const rib=local(.47,0,.25*w),base=local(-.13,0,-.05*w),tip=local(1.10,twist,-w*.83);
+          const breadth=[.65,1,.86,.65];
+          for(const side of [-1,1]){
+            let last=base;
+            for(let j=0;j<breadth.length;j++){
+              const t=(j+.68)/4.72,ruff=breadth[j]*(.78+.33*noise(id+j,22+side));
+              const lobe=local(t+.11,side*ruff+twist*t,-(.27+.53*noise(id,33+j))*w);
+              const notch=local(t+.136,side*ruff*.64+twist*t,-w*.24);
+              mesh.triangle(last,rib,lobe,paint[tone],R.leaf);
+              mesh.triangle(lobe,rib,notch,paint[tone],R.leaf);
+              last=notch;
+            }
+            mesh.triangle(last,rib,tip,paint[tone],R.leaf);
+          }
+        }
+        const tiers=pine?(coarse?5:7):(coarse?5:8),arms=pine?(coarse?4:5):(coarse?4:6);
+        for(let tier=0;tier<tiers;tier++){
+          const t=tier/(tiers-1),tierAngle=phase+tier*2.38;
+          const at=pine?.32+.68*t:.44+.50*t;
+          const trunk=trunkAt(at),lead=trunkAt(Math.max(.15,at-.17));
+          const reach=pine?2.28*Math.pow(1-t*.96,.68):1.29*(1-.69*t);
+          const sweepAngle=bank?Math.atan2(pondZ,pondX)+Math.sin(tierAngle)*1.2:tierAngle+(pine?0:.22*noise(tier,12));
+          let outer=trunk;
+          if(!pine){
+            outer=[trunk[0]+size*reach*Math.cos(sweepAngle),trunk[1]+.29*size,trunk[2]+size*reach*Math.sin(sweepAngle)];
+            const elbow=[trunk[0]+size*reach*.54*Math.cos(sweepAngle-.2),trunk[1]-.18*size,trunk[2]+size*reach*.54*Math.sin(sweepAngle-.2)];
+            wood(lead,elbow,.107-.05*t,.063-.023*t,4);wood(elbow,outer,.064-.025*t,.025,4);
+          }
+          for(let j=0;j<arms;j++){
+            const id=tier*arms+j,a=sweepAngle+j*(pine?Math.PI*2/arms:1.05)+noise(id,5)*.23;
+            const length=(pine?reach:1.09-.23*t)*(.83+.31*noise(id,6))*(coppice?.75:1);
+            const width=pine?(.13+.63*(1-t)):(.49-.08*t);
+            const h=pine?-.39*(1-t)-.11:.11+.38*noise(id,2);
+            const sun=.43*t+.27*Math.cos(a-2.3)+.33*noise(id,3);
+            const tone=Math.max(0,Math.min(3,Math.floor(sun*3.4+(pine?.12:.60))));
+            bough(outer,a,length,width,h,tone,id);
+            if(!coarse&&j%2===0&&tier<tiers-1){
+              const bud=[outer[0]+size*length*.53*Math.cos(a),outer[1]+size*(h*.52+.03),outer[2]+size*length*.53*Math.sin(a)];
+              bough(bud,a+(j%4?.74:-.74),length*(pine?.61:.70),width*.63,h-.21,Math.min(3,tone+(id%4===0?1:0)),id+89);
+            }
+          }
+        }
+        return;
       }
       if(pine){
         const tiers=coarse?5:6;
@@ -572,19 +858,35 @@
     function meshProp(mesh,kind,x,y,z,color,night,seed) {
       const wood='#8e6749',stone='#a49b87';
       if(kind==='well') {
-        for(let i=0;i<16;i++){
-          const p=i*Math.PI/8,q=(i+1)*Math.PI/8;
-          const ring=(a,r,h)=>[x+Math.cos(a)*r,y+h,z+Math.sin(a)*r];
-          mesh.quad(ring(p,1.15,0),ring(q,1.15,0),ring(q,1.08,.72),ring(p,1.08,.72),stone,R.stone);
-          mesh.quad(ring(p,1.20,.11),ring(q,1.20,.11),ring(q,1.18,.21),ring(p,1.18,.21),'#8a8a7f',R.stone);
-          mesh.quad(ring(p,.77,.24),ring(q,.77,.24),ring(q,.77,.72),ring(p,.77,.72),'#655f59',R.stone);
-          mesh.quad(ring(p,.76,.72),ring(q,.76,.72),ring(q,1.14,.72),ring(p,1.14,.72),'#bcb09a',R.paving);
-          mesh.triangle([x,y+.48,z],ring(p,.80,.48),ring(q,.80,.48),'#528e8a',R.water);
+        // Profile of the carved basin. Open rings keep both the inside wall
+        // and the waterline visible at the fixed camera elevation.
+        const profile=[[.97,-.08],[1.17,.08],[1.17,.18],[1.02,.23],[.94,.45],[1.15,.58],[1.19,.70],[1.14,.75],[.91,.75],[.88,.58]];
+        const palette=['#6d7377','#8f9694','#a9aea1','#7a8786','#849190','#adb6aa','#ccd0b9','#b7c1b4','#6a8280'];
+        const point=(a,r,h)=>[x+r*Math.cos(a),y+h,z+r*Math.sin(a)];
+        for(let i=0;i<24;i++){
+          const a=i*Math.PI/12,b=(i+1)*Math.PI/12;
+          for(let j=1;j<profile.length;j++){
+            const [r,h]=profile[j-1],[rr,hh]=profile[j];
+            mesh.quad(point(a,r,h),point(b,r,h),point(b,rr,hh),point(a,rr,hh),palette[j-1],R.stone);
+          }
+          mesh.triangle([x,y+.63,z],point(a,.91,.63),point(b,.91,.63),'#4faaa5',R.water);
         }
-        mesh.between([x,y+.43,z],[x,y+1.11,z],.24,.18,10,'#827b6e',R.stone);
-        mesh.between([x,y+1.02,z],[x,y+1.15,z],.22,.35,12,'#b2a990',R.stone);
-        mesh.between([x,y+1.13,z],[x,y+1.17,z],.26,.26,12,'#7fb5ad',R.water);
-        mesh.between([x,y+1.17,z],[x,y+1.36,z],.038,.015,6,'#a9d2c0',R.water);
+        const spindle=[[.30,.62],[.38,.68],[.25,.78],[.15,1.12],[.28,1.20],[.45,1.27],[.41,1.35],[.13,1.38],[.09,1.62]];
+        for(let i=1;i<spindle.length;i++){
+          const [r,h]=spindle[i-1],[rr,hh]=spindle[i];
+          mesh.between([x,y+h,z],[x,y+hh,z],r,rr,12,i%3?'#859e92':'#c8b78a',i%3?R.stone:R.metal);
+        }
+        // Two oblique brass hoops form a small armillary above the spillway.
+        for(const tilt of [-.66,.70]){
+          const hoop=a=>[x+.39*Math.cos(a),y+1.92+.39*Math.sin(a)*Math.cos(tilt),z+.39*Math.sin(a)*Math.sin(tilt)];
+          for(let i=0;i<24;i++)mesh.between(hoop(i*Math.PI/12),hoop((i+1)*Math.PI/12),.026,.026,4,'#c9aa69',R.metal);
+        }
+        mesh.between([x,y+1.47,z],[x,y+2.36,z],.043,.028,6,'#aa945d',R.metal);
+        for(let i=0;i<6;i++){
+          const a=i*Math.PI/3;
+          const stream=t=>point(a,.34+.44*t,1.31+.18*t-.86*t*t);
+          for(let k=0;k<5;k++)mesh.between(stream(k/5),stream((k+1)/5),.025,.020,4,'#b1e3d6',R.water);
+        }
       } else if(kind==='rock') {
         mesh.pile(x,y-.09,z,.75+(seed%21)*.018,.65+(seed%7)*.058,.55,stone,R.stone,seed,8);
         mesh.pile(x-.62,y-.11,z+.19,.30,.37,.27,'#798267',R.stone,seed+12,6);
@@ -593,12 +895,41 @@
         mesh.slab(x,y+.43,z,1.66,.12,.51,'#c28b5f',R.timber);
         mesh.slab(x,y+.79,z-.24,1.71,.22,.105,wood,R.timber);
       } else if(kind==='planter') {
-        mesh.slab(x,y,z,1.45,.29,.88,stone,R.stone);
-        mesh.slab(x,y+.29,z,1.3,.025,.77,'#6e6152',R.soil);
-        for(let i=0;i<8;i++) {
-          const dx=(i%4-1.5)*.31,dz=(i<4?-.21:.23),height=.26+(seededPixel(i,seed)%7)*.023;
-          mesh.pile(x+dx,y+.29,z+dz,.17,height,.15,'#748a53',R.grass,seed+i,5);
-          mesh.pile(x+dx,y+.29+height,z+dz,.09,.095,.08,color||'#d9b286',R.cloth,seed+i,5);
+        const outline=[[-.62,-.44],[.62,-.44],[.73,-.33],[.73,.33],[.62,.44],[-.62,.44],[-.73,.33],[-.73,-.33]];
+        const profile=[[.88,0],[1,.085],[1,.16],[.88,.205],[.88,.52],[1,.56],[1,.65],[.79,.65],[.79,.53]];
+        const shades=['#788581','#a2aba0','#b4b7a7','#7d8d88','#8a9e99','#c3c5b1','#c9c9b6','#6b8178'];
+        const corner=(i,scale,height)=>[x+outline[i][0]*scale,y+height,z+outline[i][1]*scale];
+        for(let j=1;j<profile.length;j++){
+          const [scale,h]=profile[j-1],[next,hh]=profile[j];
+          for(let i=0;i<8;i++){
+            const k=(i+1)%8;
+            mesh.quad(corner(i,scale,h),corner(k,scale,h),corner(k,next,hh),corner(i,next,hh),shades[j-1],R.stone);
+          }
+        }
+        mesh.slab(x,y+.515,z,1.15,.012,.63,'#544d3b',R.soil);
+        for(const side of [-1,1]){
+          const face=z+side*.399;
+          for(const dx of [-.40,0,.40]){
+            const cx=x+dx,cy=y+.37;
+            mesh.quad([cx-.065,cy,face],[cx,cy+.075,face],[cx+.065,cy,face],[cx,cy-.075,face],'#bcc1a9',R.paving);
+          }
+        }
+        for(let i=0;i<7;i++){
+          const angle=i*2.4,reach=.29*Math.sqrt(i/7);
+          const px=x+Math.cos(angle)*reach,pz=z+Math.sin(angle)*reach*.61;
+          const h=.79+(seededPixel(i,seed,17)%11)*.014;
+          mesh.between([px,y+.52,pz],[px+.045,y+h,pz],.018,.010,4,'#698353',R.grass);
+          for(const side of [-1,1]){
+            const base=[px,y+.63,pz],tip=[px+side*.21,y+.72,pz+side*.11];
+            mesh.triangle(base,[px+side*.15,y+.76,pz-.025],tip,side<0?'#5a794d':'#91a363',R.leaf);
+            mesh.triangle(base,tip,[px+side*.06,y+.65,pz+side*.14],'#6d8e52',R.leaf);
+          }
+          for(let petal=0;petal<6;petal++){
+            const a=petal*Math.PI/3,b=a+.65;
+            mesh.triangle([px+.045,y+h,pz],[px+.045+Math.cos(a)*.11,y+h+.025,pz+Math.sin(a)*.11],
+              [px+.045+Math.cos(b)*.095,y+h+.038,pz+Math.sin(b)*.095],color||'#d9b286',R.cloth);
+          }
+          mesh.pile(px+.045,y+h+.015,pz,.035,.035,.035,'#d7ba69',R.cloth,seed+i,4);
         }
       } else if(kind==='lantern') {
         mesh.slab(x,y,z,.19,1.88,.18,wood,R.timber);
@@ -628,9 +959,49 @@
     }
 
     function meshPlaza(mesh,world) {
+      // Courses of locally cut slate. Every corner samples the actual terrain
+      // so the paving follows its relief, including the outer verge.
+      const slate=['#8d989b','#9ba29d','#869399','#a5a79f','#969f9e','#a5aaa7','#89969a'];
+      const corner=(angle,r,lift)=>{
+        const x=Math.cos(angle)*r,z=48+Math.sin(angle)*r;
+        return [x,reliefSurfaceAt(world,x,z)+lift,z];
+      };
+      for(let row=0;row<11;row++){
+        const inner=.11+row*.73,outer=inner+.71;
+        const count=Math.max(8,Math.round(outer*5.2));
+        const step=2*Math.PI/count;
+        for(let i=0;i<count;i++){
+          const angle=(i+(row%2)*.48)*step;
+          const jitter=.16*Math.sin(i*2*Math.PI/count*9+row);
+          const nextJitter=.16*Math.sin((i+1)*2*Math.PI/count*9+row);
+          const a=angle+(jitter+.012)*step,b=angle+(1+nextJitter-.012)*step;
+          const seed=seededPixel(row,i,532),shade=slate[seed%slate.length];
+          const lift=.034+(seed%5)*.002;
+          const cap=[corner(a,inner,lift),corner(a,outer,lift),corner(b,outer,lift),corner(b,inner,lift)];
+          mesh.quad(...cap,shade,R.stone);
+          mesh.quad(cap[1],corner(a,outer+.014,.015),corner(b,outer+.014,.015),cap[2],'#697677',R.paving);
+        }
+      }
+      // Flush runnels and cross-grates follow the square's existing walkable
+      // floor. The raised floral furniture remains on its old footprint.
+      for(const side of [-1,1]){
+        const x=side*5.70;
+        const surface=(dx,z,lift)=>[x+dx,reliefSurfaceAt(world,x+dx,z)+lift,z];
+        for(let i=0;i<12;i++){
+          const z=43.4+i*.72,next=z+.72;
+          const band=(left,right,lift,shade,mat)=>mesh.quad(surface(left,z,lift),surface(right,z,lift),surface(right,next,lift),surface(left,next,lift),shade,mat);
+          band(-.40,-.22,.068,'#c3beb0',R.paving);
+          band(.22,.40,.068,'#a7b1ae',R.paving);
+          band(-.22,.22,.060,i%3?'#569b98':'#609f9c',R.water);
+          if(i%4===2)for(let bar=0;bar<5;bar++){
+            const at=z+.09+bar*.12;
+            mesh.quad(surface(-.23,at,.077),surface(.23,at,.077),surface(.23,at+.043,.077),surface(-.23,at+.043,.077),'#465856',R.metal);
+          }
+        }
+      }
       const p=(angle,r)=>{
         const x=Math.cos(angle)*r,z=46+Math.sin(angle)*r;
-        return [x,reliefSurfaceAt(world,x,z)+.022,z];
+        return [x,reliefSurfaceAt(world,x,z)+.057,z];
       };
       for(const [r,w,color] of [[.80,.12,'#925f48'],[1.24,.15,'#a77b51'],[1.92,.20,'#746b58'],[2.14,.07,'#c1a276']]) {
         for(let i=0;i<44;i++){
@@ -770,11 +1141,13 @@
         const cx=x+.38*s,cz=z-.50*s;
         mesh.between([cx,y,cz],[cx,y+.75*s,cz],.28*s,.24*s,10,'#9c6e4a',R.timber);
         for(const ring of [.15,.58]) mesh.between([cx,y+s*ring,cz],[cx,y+s*(ring+.07),cz],.286*s,.28*s,10,'#615d54',R.metal);
-      } else if(id==='mossCliff'||id==='iceCliff') {
-        const ice=id==='iceCliff',color=ice?'#8daabd':'#818878';
+      } else if(id==='iceCliff') {
+        meshAlpineCrag(mesh,x,y,z,s,seed);
+      } else if(id==='mossCliff') {
+        const color='#818878';
         for(let i=0;i<4;i++){
           mesh.pile(x+Math.cos(i*4)*s*.74,y-.19,z+Math.sin(i*4)*s*.59,(1.0+i*.14)*s,(.8+i*.22)*s,.82*s,color,R.stone,seed+i,9);
-          if(!ice) mesh.pile(x+Math.cos(i*4)*s*.74,y+.35+i*.21,z+Math.sin(i*4)*s*.59,.66*s,.33*s,.58*s,'#6d925d',R.leaf,seed+5+i,7);
+          mesh.pile(x+Math.cos(i*4)*s*.74,y+.35+i*.21,z+Math.sin(i*4)*s*.59,.66*s,.33*s,.58*s,'#6d925d',R.leaf,seed+5+i,7);
         }
       } else if(id==='amethyst'||id==='iceGem') {
         for(let i=-2;i<=2;i++){

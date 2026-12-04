@@ -1,0 +1,15 @@
+#human-wardrobe {width:min(615px,92vw);max-height:88dvh;overflow:auto;color:#f1e4c9;background:#252b25;border:1px solid #a98c5b;border-radius:9px;padding:16px;box-sizing:border-box;box-shadow:0 15px 65px #141912b5}
+#human-wardrobe::backdrop {background:#12201dc7}
+#human-wardrobe header {display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+#human-wardrobe h2 {font:600 1.3rem Georgia,serif;margin:0;color:#f3daac}
+.wardrobe-grid {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.wardrobe-grid figure {background:radial-gradient(ellipse at 50% 47%,#a6aa93,#7b8776 68%,#667368);border-radius:4px;align-self:start;margin:0;overflow:hidden}
+.wardrobe-grid canvas {display:block;width:100%;height:auto;image-rendering:auto}
+.wardrobe-grid figcaption {padding:6px 8px;text-align:center;background:#202b24;color:#f2e4cb;font:500 13px system-ui}
+.wardrobe-grid section {display:grid;gap:7px;align-content:start}
+.wardrobe-grid label {display:grid;gap:3px;color:#d6c6a8;font:500 14px system-ui}
+.wardrobe-grid select {width:100%;padding:5px;background:#18221d;color:#f0e9d8;border:1px solid #607267;border-radius:4px;font:14px system-ui;min-height:44px}
+.wardrobe-emblem {display:flex;align-items:center;justify-content:center;gap:7px;background:#fff;color:#3d493f;font:14px system-ui;border-radius:4px}
+.wardrobe-emblem img {object-fit:contain;max-width:64%;height:76px}
+#human-wardrobe [hidden] {display:none!important}
+@media(max-width:500px){#human-wardrobe{padding:11px}.wardrobe-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.wardrobe-emblem{flex-direction:column;padding:5px}.wardrobe-emblem img{height:54px}}

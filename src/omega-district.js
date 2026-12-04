@@ -59,6 +59,8 @@
         const x=Math.round((24+Math.sin(phase)*12)*tilePixels-painter.left+i*14);
         const y=Math.round((21.6+Math.cos(phase)*1.7)*tilePixels-painter.top+i*11);
         const flap=Math.round(Math.sin(time*8.6+i*2.3)*2);
+        const facing=Math.sign(Math.cos(phase))*Math.PI/2;
+        if(drawFaunaFrame(ctx,'gaivota',x,y,facing,Math.floor(time*8.6+i*2.3)%6,26)) continue;
         ctx.rect(x-4,y+flap,3,1);
         ctx.rect(x-1,y,3,1);
         ctx.rect(x+2,y+flap,3,1);

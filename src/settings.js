@@ -78,7 +78,7 @@
       if (audio) { audio.muted = uiSettings.muted; audio.applyVolume(); if (!audio.muted && gameRunning && !audio.ctx) audio.unlock(); }
       document.getElementById('interaction-key').textContent=labelForKey('KeyE');
       const toggle = document.getElementById('btn-audio-toggle');
-      toggle.textContent = uiSettings.muted ? '🔇' : '🔊';
+      toggle.textContent = uiSettings.muted ? 'Ativar som' : 'Silenciar som';
       toggle.setAttribute('aria-label', uiSettings.muted ? 'Ativar som' : 'Silenciar som');
       toggle.setAttribute('aria-pressed', String(uiSettings.muted));
     }

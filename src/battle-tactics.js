@@ -55,7 +55,7 @@
       const turns=[0,enemy.detour||.60,-(enemy.detour||.60),1.16,-1.16];
       for (const turn of turns) {
         const nx=enemy.pos.x+Math.sin(angle+turn)*step,nz=enemy.pos.z+Math.cos(angle+turn)*step;
-        if (world.isWaterAt(nx,nz) || world.isPointBlocked(nx,nz,.45)) continue;
+        if (world.isSegmentBlocked(enemy.pos.x,enemy.pos.z,nx,nz,.45,true)) continue;
         if(turn) enemy.detour=turn;
         enemy.pos.set(nx,nz);
         enemy.sprite.facing=angle+turn;
