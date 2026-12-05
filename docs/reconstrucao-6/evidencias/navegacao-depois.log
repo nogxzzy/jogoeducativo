@@ -1,0 +1,118 @@
+[
+  {
+    "name": "Mestre Elias em serviço",
+    "passableGoal": true,
+    "arrived": true,
+    "dry": true,
+    "enteredWater": false,
+    "hitSolid": false,
+    "maxStep": 0.21000000000000577,
+    "limit": 0.21000000000000002,
+    "crossings": [
+      0
+    ]
+  },
+  {
+    "name": "Mestre Elias volta para casa",
+    "passableGoal": true,
+    "arrived": true,
+    "dry": true,
+    "enteredWater": false,
+    "hitSolid": false,
+    "maxStep": 0.21000000000000563,
+    "limit": 0.21000000000000002,
+    "crossings": [
+      0
+    ]
+  },
+  {
+    "name": "Margem do cais, fora do corredor de busca antigo",
+    "passableGoal": true,
+    "arrived": true,
+    "dry": true,
+    "enteredWater": false,
+    "hitSolid": false,
+    "maxStep": 1.1550000000000011,
+    "limit": 1.1550000000000002,
+    "crossings": [
+      0
+    ]
+  },
+  {
+    "name": "Ponte oeste",
+    "passableGoal": true,
+    "arrived": true,
+    "dry": true,
+    "enteredWater": false,
+    "hitSolid": false,
+    "maxStep": 0.21000000000000085,
+    "limit": 0.21000000000000002,
+    "crossings": [
+      -62
+    ]
+  },
+  {
+    "name": "Ponte leste",
+    "passableGoal": true,
+    "arrived": true,
+    "dry": true,
+    "enteredWater": false,
+    "hitSolid": false,
+    "maxStep": 0.21000000000000085,
+    "limit": 0.21000000000000002,
+    "crossings": [
+      68
+    ]
+  },
+  {
+    "name": "Cristal fechado",
+    "passableGoal": true,
+    "arrived": true,
+    "dry": true,
+    "enteredWater": false,
+    "hitSolid": false,
+    "maxStep": 0.21000000000000563,
+    "limit": 0.21000000000000002,
+    "crossings": [
+      68
+    ]
+  },
+  {
+    "name": "Cristal liberado",
+    "passableGoal": true,
+    "arrived": true,
+    "dry": true,
+    "enteredWater": false,
+    "hitSolid": false,
+    "maxStep": 0.21000000000000085,
+    "limit": 0.21000000000000002,
+    "crossings": [
+      "cristal"
+    ]
+  },
+  {
+    "name": "Recuperação de posição antiga dentro do rio",
+    "passableGoal": true,
+    "arrived": true,
+    "dry": true,
+    "enteredWater": false,
+    "hitSolid": false,
+    "maxStep": 0.2100000000000024,
+    "limit": 0.21000000000000002,
+    "crossings": [
+      0
+    ]
+  },
+  {
+    "name": "Local de pesca histórico de Jonas",
+    "passableGoal": true,
+    "arrived": true,
+    "dry": true,
+    "enteredWater": false,
+    "hitSolid": false,
+    "bank": {
+      "x": 24.61418070123307,
+      "z": 47.42597485145237
+    }
+  }
+]

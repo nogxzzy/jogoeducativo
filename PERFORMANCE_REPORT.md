@@ -1,21 +1,20 @@
 # Desempenho medido
 
-Perfil exploratório da build final. A meta de 60–90 FPS permanece BLOQUEADA para aceitação em hardware de referência.
+Foram executadas 12 amostras, com três medições de 60 segundos por preset e oito segundos de aquecimento por amostra. O percurso reproduzível visita o centro, o cais, o bosque e as residências. A build medida tem SHA256 2bb01734a435dd7867eb42970703983e8df93d15be67af5d2ccd988045fb2b45.
 
-CPU AMD EPYC 9V74, duas threads disponíveis ao executor, 9,73 GiB de RAM do ambiente. Chromium headless 151, Linux, ANGLE/Vulkan SwiftShader, sem GPU física exposta.
-Janela 1280 × 720, DPR 1. Cada preset teve um percurso de 30 segundos após aquecimento. O JSON registra o framebuffer efetivo por amostra e a identificação do renderizador.
-A suíte de regressão também estava em execução durante parte do perfil. Os dados representam esse ambiente de teste compartilhado.
+A janela usa 1280 × 720 CSS pixels, DPR 1. O renderizador observado é ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver). A plataforma registra AMD EPYC 9V74 80-Core Processor, 2 threads disponíveis e 9.73 GiB de RAM. O navegador é Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36.
 
-| Preset | FPS médio | 1% low | P95 ms | P99 ms | CPU P95 ms | GPU software P95 ms | Draw calls médios | Triângulos médios | Frames |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| low | 3.87 | 1.54 | 528.00 | 632.00 | 40.30 | 321.43 | 79.79 | 47415.44 | 116 |
-| medium | 1.83 | 0.52 | 1573.90 | 1913.20 | 85.70 | 532.09 | 118.60 | 101052.33 | 55 |
-| high | 1.80 | 0.56 | 1034.30 | 1783.00 | 20.40 | 609.00 | 123.69 | 112842.67 | 54 |
-| ultra | 1.80 | 0.40 | 1440.30 | 2526.20 | 27.30 | 640.31 | 122.11 | 123037.74 | 54 |
+| Preset | FPS médio entre repetições | 1% low médio | P95 médio em ms | Framebuffer |
+|---|---:|---:|---:|---|
+| low | 3.66 | 1.59 | 518.5 | [504, 284] |
+| medium | 2.02 | 0.87 | 871.8 | [705, 397] |
+| high | 1.66 | 0.67 | 1158.9 | [754, 424] |
+| ultra | 1.43 | 0.63 | 1379.7 | [820, 461] |
 
-O resultado ficou abaixo da meta no executor. O timer WebGL mede a implementação por software. A pequena amostra e a carga compartilhada limitam comparações quantitativas.
-Os arquivos benchmark-antes.json, benchmark-depois.json e benchmark-final.json preservam amostras, memória, transições, percentis e erros. A duração e a concorrência diferem entre os perfis.
-Não se atribui ganho percentual entre versões a esses dados. A taxa de 90 FPS depende também da frequência do monitor.
+A taxa de quadros local ficou abaixo da meta de 60 FPS. A meta de 60–90 FPS em GPU física permanece BLOQUEADA para validação, pois o hardware de referência do jogador é desconhecido e o ambiente disponível usa rasterização por software.
 
-As otimizações implementadas incluem descarte de sprites inteiramente fora do viewport antes da rasterização, setores de árvores, cache de malhas e materiais, mipmaps e limites de resolução.
-Instancing adicional, melhor agrupamento de detalhes arquitetônicos e perfil em GPU física permanecem pendentes.
+O arquivo evidencias/benchmark.json contém as 12 medições, 1% lows, percentis, transições, chamadas de desenho, triângulos, amostras de heap e identificação do renderizador. A extensão de timer foi consultada quando disponível. O tempo de submissão inclui bloqueios do driver. O heap JavaScript exclui memória de imagens e VRAM. A VRAM física permanece sem medição.
+
+Os limites internos de resolução e as configurações de cada preset estão registrados por amostra. O perfil Baixo conserva o limite selecionado de 30 FPS. Alto utiliza limite de 60 FPS e Ultra usa execução sem limite. O diagnóstico por software constitui um limite desta medição.
+
+A otimização de batches e culling foi comparada com o envio original em seis cenas na mesma build. O teste exige zero pixels diferentes e registra a redução de chamadas em evidencias/render.log. Esse resultado comprova equivalência de imagem no ensaio executado.

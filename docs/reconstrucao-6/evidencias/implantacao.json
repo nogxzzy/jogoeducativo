@@ -1,0 +1,17 @@
+{
+  "id": "appgdep_6b13880ef5388191a9b6a2ebf14bb996",
+  "project_id": "appgprj_6b1173b79c1c8191a1e4a3534c631aef",
+  "title": "Chronos — Crônicas do Vale",
+  "version_id": "appgprj_6b1173b79c1c8191a1e4a3534c631aef~appgver_7cd835bb678081918b4fe37b99d56344",
+  "type": "publish",
+  "status": "succeeded",
+  "url": "https://chronos-cronicas-do-vale-jogavel.cloudlesscucumber64.chatgpt.site",
+  "has_mcp": false,
+  "screenshot_asset_pointer": null,
+  "provider_deployment_id": "release---6b11740d5c948191839a8c348f8aa41c",
+  "failure_message": null,
+  "env_set_revision": 0,
+  "updated_at": "2026-12-05T03:42:25.636700+00:00",
+  "sourceCommit": "9e1e3c78516e8077520efee51cf6d1575ecbf1a7",
+  "htmlSha256": "2bb01734a435dd7867eb42970703983e8df93d15be67af5d2ccd988045fb2b45"
+}

@@ -1,0 +1,1096 @@
+# CHRONOS — ABSOLUTE VISUAL FIDELITY PROTOCOL
+
+## ULTIMATE STUDIO EDITION 5.0
+
+### EXTREME HD-2D GRAPHICS • PROFESSIONAL SPRITE RECONSTRUCTION • CINEMATIC RENDERING • ADVANCED TECHNICAL ART • MAXIMUM VISUAL QUALITY
+
+---
+
+# 01. PROTOCOLO COMPLEMENTAR OBRIGATÓRIO
+
+Este documento complementa integralmente todos os documentos, prompts, protocolos técnicos e referências visuais anteriormente fornecidos para o desenvolvimento do Chronos.
+
+Não substitua as instruções anteriores.
+
+Combine todas as exigências em uma única estratégia de implementação.
+
+A prioridade específica deste documento é elevar a qualidade gráfica, artística e visual do jogo a um nível significativamente superior ao resultado atual.
+
+Não quero apenas melhorias perceptíveis em pequenas partes do cenário.
+
+Quero uma transformação visual completa, coerente e tecnicamente sofisticada.
+
+O resultado deve se aproximar, dentro das capacidades reais do projeto, da apresentação de um RPG independente comercial de alto nível.
+
+Utilize o máximo de recursos computacionais, ferramentas, engines compatíveis, plugins, capacidade de raciocínio, criação de assets, programação gráfica, análise visual e otimização disponíveis.
+
+Não entregue apenas um conceito artístico.
+
+Implemente os elementos efetivamente no jogo.
+
+---
+
+# 02. DIREÇÃO ARTÍSTICA DEFINITIVA
+
+A direção artística do Chronos deverá combinar:
+
+- A estrutura de mundo tridimensional com personagens bidimensionais de Ragnarök Online.
+- A riqueza de iluminação e profundidade ambiental de Octopath Traveler II.
+- A densidade de vegetação e composição natural de Tales of the Shire.
+- O acabamento arquitetônico de RPGs medievais independentes de alta qualidade.
+- A identidade histórica e educacional original do Chronos.
+
+Esses jogos são referências de qualidade, não modelos para copiar indiscriminadamente.
+
+Desenvolva uma identidade artística própria.
+
+O Chronos deverá possuir aparência reconhecível, coerência visual e personalidade.
+
+Preserve obrigatoriamente:
+
+- Mundo tridimensional.
+- Personagens representados por sprites 2D.
+- Perspectiva 2,5D.
+- Ambientação histórica.
+- Estética medieval.
+- Identidade dos personagens.
+- História existente.
+- Sistemas educacionais.
+- Mecânicas existentes.
+
+Não transforme o jogo em um RPG genérico.
+
+---
+
+# 03. PADRÃO VISUAL MÍNIMO ACEITÁVEL
+
+O resultado não poderá apresentar aparência de:
+
+- Protótipo escolar inacabado.
+- Demonstração básica de Three.js.
+- Cenário composto exclusivamente por primitivas geométricas.
+- Jogo de cubos.
+- Mundo procedural sem direção artística.
+- Projeto com texturas genéricas.
+- Personagens provisórios.
+- Cenários excessivamente vazios.
+- Casas sem detalhes.
+- Terreno plano e artificial.
+- Interface genérica de aplicação web.
+- Personagens incompatíveis com o cenário.
+
+A qualidade visual deverá permanecer consistente em todas as regiões.
+
+Não concentre todo o acabamento gráfico apenas na praça inicial.
+
+O jogador deverá perceber o mesmo cuidado artístico durante a exploração de todo o mundo.
+
+---
+
+# 04. CRIAÇÃO DE UMA BÍBLIA DE ARTE INTERNA
+
+Antes de reconstruir os elementos visuais, estabeleça um padrão artístico centralizado.
+
+Defina:
+
+- Paleta principal.
+- Paletas secundárias.
+- Estilo de arquitetura.
+- Proporções dos personagens.
+- Escala dos objetos.
+- Resolução dos sprites.
+- Densidade de detalhes.
+- Padrão de texturas.
+- Padrão de materiais.
+- Direção da iluminação.
+- Intensidade das sombras.
+- Estilo da vegetação.
+- Características de cada estação.
+- Comportamento da câmera.
+- Estilo dos ícones.
+- Linguagem visual da interface.
+- Características atmosféricas de cada região.
+
+Todos os assets novos deverão respeitar esse padrão.
+
+Não combine indiscriminadamente modelos realistas, personagens cartunescos, texturas pixeladas e objetos low-poly incompatíveis.
+
+Crie unidade artística.
+
+---
+
+# 05. RECONSTRUÇÃO TOTAL DOS PERSONAGENS
+
+Todos os personagens deverão passar por uma revisão visual profunda.
+
+Preserve Björn, Agnes, Ancião Aldric, Elowen da Fita, Aventureiro Kael e todos os demais personagens existentes.
+
+Não altere seus nomes, funções narrativas ou personalidades.
+
+Aprimore individualmente:
+
+- Silhueta.
+- Vestimentas.
+- Cabelos.
+- Expressões.
+- Acessórios.
+- Proporções artísticas.
+- Paleta cromática.
+- Identidade visual.
+- Sombras internas.
+- Detalhamento.
+- Legibilidade durante a gameplay.
+
+Cada personagem importante deverá ser reconhecível mesmo sem a exibição de seu nome.
+
+Não utilize o mesmo sprite com pequenas alterações de cor para representar todos os personagens principais.
+
+Crie diferenciação visual real.
+
+---
+
+# 06. SISTEMA PROFISSIONAL DE SPRITES HD-2D
+
+Reconstrua a pipeline de sprites do jogo.
+
+Avalie a utilização de sprites com células de:
+
+- 64 × 96 pixels.
+- 96 × 128 pixels.
+- 128 × 192 pixels.
+- 192 × 256 pixels.
+
+Essas resoluções são referências técnicas, não uma obrigação indiscriminada.
+
+Escolha a resolução que apresentar o melhor equilíbrio entre qualidade, proporção, legibilidade, consistência artística e desempenho.
+
+Não confunda aumento artificial de resolução com melhoria de qualidade.
+
+Reconstrua os detalhes dos personagens quando necessário.
+
+Os sprites deverão possuir:
+
+- Fundo realmente transparente.
+- Canal alfa correto.
+- Contornos limpos.
+- Ausência de fundos residuais.
+- Ausência de bordas brancas.
+- Proporções constantes.
+- Escala consistente entre animações.
+- Pivôs estáveis.
+- Alinhamento correto dos pés.
+- Quadros organizados.
+- Texturas sem deformações.
+- Identidade cromática preservada.
+
+Não utilize uma imagem estática movimentada artificialmente como substituição de uma animação profissional.
+
+---
+
+# 07. SPRITE SHEETS MULTIDIRECIONAIS
+
+Implemente animações em oito direções sempre que tecnicamente viável.
+
+Direções:
+
+- Norte.
+- Nordeste.
+- Leste.
+- Sudeste.
+- Sul.
+- Sudoeste.
+- Oeste.
+- Noroeste.
+
+As direções deverão corresponder corretamente ao movimento dentro do mundo tridimensional e à orientação da câmera.
+
+Não permita que o personagem caminhe para uma direção enquanto o sprite aponta para outra.
+
+Se a câmera mudar de orientação, ajuste corretamente o cálculo da direção visual.
+
+Evite inversões incorretas de acessórios e roupas assimétricas.
+
+Utilize espelhamento somente quando artisticamente apropriado.
+
+---
+
+# 08. ANIMAÇÕES DE QUALIDADE SUPERIOR
+
+Estabeleça uma biblioteca consistente de animações.
+
+Metas sugeridas por animação:
+
+| Animação | Quantidade desejável de quadros |
+|---|---:|
+| Idle | 4–8 |
+| Caminhada | 8–12 |
+| Corrida | 8–12 |
+| Interação | 6–12 |
+| Conversação | 4–8 |
+| Uso de objetos | 6–12 |
+| Gestos contextuais | 4–12 |
+| Atividades dos NPCs | 6–12 |
+
+A quantidade de quadros deverá ser adaptada à qualidade real dos assets e às limitações do projeto.
+
+Priorize continuidade visual e movimento natural.
+
+Corrija:
+
+- Pés deslizando.
+- Animações aceleradas artificialmente.
+- Mudanças bruscas de posição.
+- Alterações de altura entre quadros.
+- Deslocamento involuntário do sprite.
+- Trocas incorretas de direção.
+- Animações reiniciadas a cada atualização.
+- Estados que permanecem ativos incorretamente.
+- Quadros cortados.
+- Personagens tremendo.
+- Inconsistência de proporções.
+
+A velocidade da caminhada deverá estar sincronizada com a velocidade física de deslocamento.
+
+Utilize máquinas de estados e transições coerentes.
+
+A animação deverá preservar sua continuidade sempre que possível.
+
+---
+
+# 09. PIPELINE AVANÇADA DE CRIAÇÃO DE PERSONAGENS
+
+Avalie diferentes metodologias para obtenção de sprites de alta qualidade.
+
+## Pipeline A — Pixel art HD
+
+Criação de personagens com sprites desenhados ou gerados, seguida de refinamento artístico e correção manual dos quadros.
+
+## Pipeline B — Ilustração 2D animada
+
+Criação de personagens com acabamento ilustrado, utilizando animações quadro a quadro ou sistemas de animação esquelética 2D.
+
+## Pipeline C — Modelos 3D convertidos em sprites
+
+Criação ou utilização autorizada de modelos tridimensionais estilizados, seguida de:
+
+- Configuração de proporções.
+- Rigging.
+- Configuração de animações.
+- Iluminação controlada.
+- Renderização ortográfica.
+- Captura em múltiplas direções.
+- Renderização de quadros.
+- Remoção de fundo.
+- Tratamento artístico.
+- Organização em sprite sheets.
+- Integração ao jogo.
+
+A terceira abordagem poderá contribuir significativamente para a consistência entre direções e animações.
+
+Não transforme necessariamente os personagens jogáveis em modelos 3D dentro do jogo.
+
+Utilize modelos tridimensionais como ferramenta de produção, quando vantajoso, mantendo os personagens finais representados por sprites 2D.
+
+Compare as três abordagens.
+
+Escolha a que produzir o melhor resultado visual e funcional.
+
+---
+
+# 10. CONTROLE DE QUALIDADE DOS SPRITES GERADOS
+
+Não aceite automaticamente qualquer imagem produzida por inteligência artificial.
+
+Inspecione cada sprite sheet.
+
+Verifique:
+
+- Identidade constante do personagem.
+- Quantidade correta de quadros.
+- Distribuição uniforme.
+- Ausência de quadros sobrepostos.
+- Ausência de membros inconsistentes.
+- Ausência de alterações indevidas nas roupas.
+- Ausência de fundos residuais.
+- Ausência de cortes.
+- Direções corretas.
+- Pivôs consistentes.
+- Transparência real.
+- Compatibilidade com o sistema de animação.
+- Continuidade temporal.
+
+Caso um asset apresente inconsistências, refine-o, regenere-o ou substitua-o por uma alternativa adequada.
+
+Crie um manifesto de assets contendo:
+
+- Identificador.
+- Caminho do arquivo.
+- Resolução.
+- Dimensão de cada célula.
+- Quantidade de quadros.
+- Direção.
+- Tipo de animação.
+- Velocidade da animação.
+- Ponto de ancoragem.
+- Configuração de repetição.
+- Origem e licença.
+
+Automatize verificações sempre que possível.
+
+---
+
+# 11. INTEGRAÇÃO AVANÇADA ENTRE SPRITES E AMBIENTE
+
+O maior desafio visual de um RPG 2,5D é fazer com que personagens bidimensionais pareçam fisicamente presentes em um mundo tridimensional.
+
+Aprimore:
+
+- Billboard rendering.
+- Cylindrical billboards, quando apropriado.
+- Depth testing.
+- Depth writing.
+- Alpha testing.
+- Alpha blending.
+- Render ordering.
+- Occlusion handling.
+- Shadow receivers.
+- Ground anchoring.
+- Sprite batching.
+- Texture atlases.
+
+Os sprites deverão:
+
+- Permanecer corretamente posicionados no terreno.
+- Receber influência visual coerente da iluminação.
+- Projetar sombras de contato.
+- Ser parcialmente ocultados por obstáculos quando necessário.
+- Respeitar a profundidade real do cenário.
+- Não aparecer indevidamente sobre casas.
+- Não atravessar visualmente árvores.
+- Não flutuar acima do chão.
+- Não desaparecer incorretamente atrás de objetos.
+
+Considere técnicas de iluminação direcional aproximada para sprites.
+
+Avalie normal maps bidimensionais para personagens quando a qualidade artística justificar a implementação.
+
+Não permita que os personagens pareçam adesivos posicionados sobre uma fotografia.
+
+---
+
+# 12. RECONSTRUÇÃO COMPLETA DOS MODELOS TRIDIMENSIONAIS
+
+Revise todos os modelos do mundo.
+
+Identifique objetos com acabamento insuficiente.
+
+Substitua ou aprimore:
+
+- Casas.
+- Oficinas.
+- Estábulos.
+- Bancas.
+- Pontes.
+- Poços.
+- Fontes.
+- Cercas.
+- Árvores.
+- Rochas.
+- Montanhas.
+- Estruturas comerciais.
+- Elementos decorativos.
+- Construções históricas.
+
+Não utilize primitivas geométricas como acabamento definitivo quando modelos detalhados forem viáveis.
+
+As casas deverão possuir estrutura arquitetônica real.
+
+Inclua:
+
+- Beirais.
+- Telhas individuais ou materiais convincentes.
+- Vigas.
+- Janelas profundas.
+- Molduras.
+- Portas.
+- Chaminés.
+- Alicerces.
+- Degraus.
+- Variações de madeira.
+- Revestimentos de pedra.
+- Pequenas imperfeições naturais.
+- Elementos decorativos.
+- Detalhes estruturais.
+
+Crie variações arquitetônicas.
+
+Não repita a mesma casa com pequenas alterações de escala em todo o vilarejo.
+
+---
+
+# 13. SISTEMA MODULAR DE ARQUITETURA
+
+Desenvolva ou utilize uma biblioteca modular de elementos.
+
+Módulos sugeridos:
+
+- Paredes.
+- Telhados.
+- Portas.
+- Janelas.
+- Vigas.
+- Chaminés.
+- Varandas.
+- Cercas.
+- Escadas.
+- Fundações.
+- Decorações.
+
+Combine módulos para gerar construções visualmente diferentes.
+
+Utilize instancing e compartilhamento de materiais quando apropriado.
+
+A modularidade deverá aumentar a variedade sem multiplicar desnecessariamente o consumo de memória.
+
+Não permita desalinhamentos entre peças.
+
+Revise junções, escalas e orientações.
+
+---
+
+# 14. MATERIAIS E TEXTURAS DE ALTO NÍVEL
+
+Implemente uma biblioteca coerente de materiais.
+
+Materiais prioritários:
+
+- Madeira antiga.
+- Madeira polida.
+- Pedra natural.
+- Pedra trabalhada.
+- Telhas.
+- Metal.
+- Tecido.
+- Terra.
+- Grama.
+- Cascalho.
+- Lama.
+- Musgo.
+- Vegetação.
+- Água.
+- Areia.
+- Neve.
+
+Quando apropriado, utilize:
+
+- Base color maps.
+- Normal maps.
+- Roughness maps.
+- Metallic maps.
+- Ambient occlusion maps.
+- Height maps.
+- Emissive maps.
+
+Avalie materiais PBR estilizados.
+
+Não procure realismo fotográfico indiscriminado.
+
+O objetivo é uma aparência artística sofisticada.
+
+Utilize texturas de 1K, 2K ou 4K somente onde houver benefício visual demonstrável.
+
+Evite texturas gigantes em objetos pequenos.
+
+Utilize compressão e mipmaps apropriados.
+
+Corrija repetição perceptível de texturas.
+
+---
+
+# 15. TERRENO COM DETALHAMENTO PROCEDURAL CONTROLADO
+
+Reconstrua a superfície do mundo.
+
+Elimine gramados excessivamente uniformes.
+
+Utilize técnicas de mistura de materiais, como:
+
+- Texture splatting.
+- Vertex colors.
+- Máscaras de terreno.
+- Mistura baseada em altura.
+- Mistura baseada em inclinação.
+- Distribuição procedural controlada.
+- Decals ambientais.
+
+Adicione:
+
+- Caminhos desgastados.
+- Pequenas pedras.
+- Variações de grama.
+- Flores.
+- Musgo.
+- Terra exposta.
+- Folhas.
+- Raízes.
+- Diferenças de umidade.
+- Elevações naturais.
+
+Os detalhes deverão acompanhar a lógica ambiental.
+
+Caminhos frequentemente utilizados deverão apresentar aparência diferente de áreas naturais preservadas.
+
+A vegetação não deverá invadir indiscriminadamente ruas ou passagens.
+
+---
+
+# 16. VEGETAÇÃO AVANÇADA
+
+Crie uma vegetação densa, variada e visualmente sofisticada.
+
+Utilize:
+
+- Diferentes modelos de árvores.
+- Diferentes espécies de arbustos.
+- Grama de múltiplas alturas.
+- Flores.
+- Folhagens.
+- Plantas próximas ao rio.
+- Vegetação de montanha.
+- Vegetação de floresta.
+- Vegetação ornamental do vilarejo.
+
+Implemente variações controladas de:
+
+- Escala.
+- Rotação.
+- Cor.
+- Densidade.
+- Distribuição.
+- Inclinação.
+- Altura.
+
+Avalie shaders de vento para folhas, flores e gramados.
+
+A vegetação deverá se movimentar discretamente.
+
+Evite movimentos sincronizados em todas as plantas.
+
+Utilize GPU instancing para grandes quantidades de elementos compatíveis.
+
+Utilize níveis de detalhe e redução de densidade em regiões distantes.
+
+O cenário deverá permanecer visualmente rico sem comprometer excessivamente o desempenho.
+
+---
+
+# 17. WORLD BUILDING E DENSIDADE AMBIENTAL
+
+Reconstrua o entorno do vilarejo.
+
+Cada área deverá possuir elementos visualmente interessantes e funcionalmente coerentes.
+
+Preencha espaços atualmente vazios com:
+
+- Pequenas áreas residenciais.
+- Campos agrícolas.
+- Jardins.
+- Hortas.
+- Áreas comerciais.
+- Trilhas secundárias.
+- Vegetação.
+- Bosques.
+- Rochas.
+- Pequenos desníveis.
+- Estruturas ambientais.
+- Pontos de interesse.
+- Elementos relacionados às missões.
+
+Não transforme o mapa em uma distribuição aleatória de objetos.
+
+Utilize princípios de composição ambiental.
+
+Estabeleça áreas de alta densidade, áreas de transição e áreas de circulação.
+
+Mantenha caminhos claros e intuitivos.
+
+Não bloqueie missões ou interações com novos elementos decorativos.
+
+Todo novo elemento sólido deverá ser integrado ao sistema de colisões e navegação.
+
+---
+
+# 18. MONTANHAS CINEMATOGRÁFICAS
+
+Reconstrua as extremidades do mundo com uma composição montanhosa natural.
+
+Utilize múltiplas camadas:
+
+1. Formações rochosas próximas.
+2. Colinas intermediárias.
+3. Montanhas de média distância.
+4. Cadeias montanhosas distantes.
+5. Silhuetas atmosféricas.
+
+Crie diferenças reais de altura e volume.
+
+Evite montanhas triangulares simples.
+
+Utilize materiais coerentes com:
+
+- Rocha.
+- Terra.
+- Grama.
+- Vegetação.
+- Musgo.
+- Neve, quando apropriado.
+
+Utilize perspectiva atmosférica para transmitir profundidade.
+
+As montanhas distantes deverão possuir menor contraste e detalhamento proporcional à distância.
+
+Os limites do mapa deverão parecer parte natural do universo.
+
+Não deixe visíveis superfícies externas incompletas.
+
+---
+
+# 19. RECONSTRUÇÃO CINEMATOGRÁFICA DA ÁGUA
+
+O rio deverá receber tratamento gráfico avançado.
+
+Reconstrua sua geometria e seu percurso.
+
+Crie uma origem natural nas montanhas ou em uma nascente coerente.
+
+O rio deverá possuir um destino identificável, preferencialmente um lago ou uma transição natural através de um vale.
+
+Aprimore:
+
+- Geometria das margens.
+- Variações de largura.
+- Curvas naturais.
+- Diferenças de profundidade.
+- Rochas parcialmente submersas.
+- Vegetação ribeirinha.
+- Ondulações.
+- Movimento direcional da água.
+- Reflexos ambientais.
+- Espuma localizada.
+- Transparência.
+- Coloração baseada em profundidade.
+
+Avalie:
+
+- Fresnel.
+- Normal maps animados.
+- Refração aproximada.
+- Reflexos planares, quando viáveis.
+- Environment reflections.
+- Depth-based shading.
+- Fluxo por flow maps.
+
+Não utilize todos os efeitos simultaneamente sem avaliação de desempenho.
+
+A água deverá parecer integrada à iluminação do mundo.
+
+Revise também as pontes, margens e colisões.
+
+---
+
+# 20. SISTEMA AVANÇADO DE ILUMINAÇÃO
+
+A iluminação deverá ser um dos principais diferenciais gráficos do Chronos.
+
+Implemente uma iluminação cinematográfica estilizada.
+
+Avalie:
+
+- Directional lighting.
+- Hemisphere lighting.
+- Image-based lighting.
+- Environment lighting.
+- Ambient lighting.
+- Iluminação indireta aproximada.
+- Light probes.
+- Lightmaps.
+- Baked lighting.
+- Contact shadows.
+- Ambient occlusion.
+
+Crie hierarquia de iluminação.
+
+Os pontos importantes do cenário deverão receber tratamento visual que facilite sua identificação.
+
+Utilize iluminação quente em ambientes acolhedores e variações cromáticas coerentes em florestas, áreas montanhosas e outras regiões.
+
+Não utilize iluminação excessivamente branca e uniforme.
+
+Evite que o cenário pareça sem volume.
+
+Os personagens deverão permanecer legíveis em diferentes situações de iluminação.
+
+---
+
+# 21. SOMBRAS DE QUALIDADE SUPERIOR
+
+Reconstrua o sistema de sombras.
+
+Avalie:
+
+- Percentage Closer Filtering.
+- Soft shadow maps.
+- Cascaded Shadow Maps.
+- Variance Shadow Maps.
+- Contact shadow techniques.
+- Iluminação pré-calculada.
+
+Corrija:
+
+- Shadow acne.
+- Peter-panning.
+- Sombras serrilhadas.
+- Sombras instáveis.
+- Vazamentos de iluminação.
+- Sombras desconectadas.
+- Objetos que parecem flutuar.
+
+Configure corretamente:
+
+- Shadow bias.
+- Normal bias.
+- Resolução dos mapas.
+- Distância de renderização.
+- Frustum das sombras.
+- Intensidade.
+- Suavidade.
+
+Priorize sombras de alta qualidade próximas ao jogador.
+
+Reduza custos em regiões distantes.
+
+---
+
+# 22. PIPELINE DE PÓS-PROCESSAMENTO HD-2D
+
+Crie uma pipeline de pós-processamento coerente.
+
+Avalie:
+
+- ACES Filmic Tone Mapping.
+- Color grading.
+- LUTs.
+- SMAA.
+- MSAA.
+- TAA, quando suportado.
+- SSAO.
+- GTAO.
+- Bloom seletivo.
+- Depth of field discreto.
+- Fog atmosférico.
+- Light shafts estilizados.
+- Vignette extremamente sutil.
+
+Não aplique efeitos excessivos.
+
+O cenário deverá permanecer nítido.
+
+Os sprites deverão permanecer legíveis.
+
+Não deixe a interface borrada por efeitos de pós-processamento.
+
+Evite que o depth of field prejudique a jogabilidade.
+
+O acabamento gráfico deverá melhorar a imagem, não esconder deficiências dos modelos.
+
+---
+
+# 23. CÂMERA E COMPOSIÇÃO VISUAL
+
+Revise profundamente a composição do mundo.
+
+A câmera deverá:
+
+- Apresentar o cenário de forma equilibrada.
+- Manter o protagonista adequadamente centralizado.
+- Preservar profundidade.
+- Evitar distorções.
+- Evitar inclinação lateral indevida.
+- Evitar enquadramento excessivamente vertical.
+- Evitar construções visualmente tortas.
+- Exibir regiões relevantes.
+- Preservar a legibilidade dos personagens.
+
+Avalie câmeras ortográficas e perspectivas controladas.
+
+Compare diferentes ângulos e distâncias em uma área de teste.
+
+Selecione a configuração mais apropriada à estética 2,5D.
+
+Não altere arbitrariamente o posicionamento da câmera sem verificar todo o mapa.
+
+A centralização deverá ocorrer no mundo renderizado, não apenas na interface HTML.
+
+---
+
+# 24. COMPOSIÇÃO EM CAMADAS
+
+Organize o ambiente em múltiplos planos visuais.
+
+## Primeiro plano
+
+Elementos próximos à câmera, utilizados cuidadosamente para enriquecer a composição.
+
+## Plano jogável
+
+Personagens, caminhos, construções acessíveis, NPCs e objetivos.
+
+## Plano intermediário
+
+Construções adicionais, vegetação, elevações e áreas ambientais.
+
+## Plano distante
+
+Florestas, montanhas, vales e paisagem.
+
+## Camada atmosférica
+
+Névoa, iluminação ambiental e profundidade visual.
+
+O mundo deverá transmitir volume e continuidade.
+
+Não permita que todos os objetos pareçam posicionados sobre o mesmo plano.
+
+---
+
+# 25. INTERFACE DE ALTO PADRÃO VISUAL
+
+A interface deverá acompanhar a evolução gráfica do cenário.
+
+Reconstrua visualmente:
+
+- HUD.
+- Minimapa.
+- Marcadores de missão.
+- Painel do protagonista.
+- Painel de companheiros.
+- Inventário.
+- Equipamentos.
+- Talentos.
+- Códice.
+- Diálogos.
+- Menus.
+- Configurações.
+- Notificações.
+
+Utilize uma linguagem visual medieval elegante e funcional.
+
+Evite elementos excessivamente grandes.
+
+Preserve a maior área possível para visualização do mundo.
+
+Os ícones deverão possuir acabamento consistente.
+
+O minimapa deverá apresentar claramente a localização atual do jogador e o próximo personagem relacionado à missão rastreada.
+
+Os marcadores deverão atualizar automaticamente.
+
+A interface não deverá parecer desconectada do universo artístico do Chronos.
+
+---
+
+# 26. QUALIDADE GRÁFICA ADAPTATIVA
+
+Desenvolva configurações gráficas que permitam diferentes níveis de hardware.
+
+| Recurso | Baixo | Médio | Alto | Ultra |
+|---|---|---|---|---|
+| Texturas | Econômicas | Moderadas | Detalhadas | Máxima qualidade útil |
+| Sombras | Simplificadas | Moderadas | Suaves | Avançadas |
+| Vegetação | Reduzida | Equilibrada | Densa | Alta densidade |
+| Reflexos | Simplificados | Básicos | Avançados | Máxima qualidade viável |
+| Ambient occlusion | Opcional | Leve | Ativa | Refinada |
+| Pós-processamento | Mínimo | Moderado | Avançado | Completo e seletivo |
+| Distância visual | Reduzida | Equilibrada | Ampla | Máxima viável |
+
+O modo Ultra deverá representar o maior potencial gráfico possível dentro da arquitetura existente.
+
+Não limite desnecessariamente a qualidade do modo Ultra por causa dos computadores menos potentes.
+
+Os perfis inferiores deverão preservar a identidade artística.
+
+Não transforme o modo Baixo em um cenário completamente vazio.
+
+---
+
+# 27. UTILIZAÇÃO AVANÇADA DE ENGINES E PLUGINS
+
+Identifique todos os recursos disponíveis.
+
+Avalie:
+
+- Three.js.
+- Babylon.js.
+- WebGL.
+- WebGPU.
+- PixiJS.
+- Phaser.
+- Blender, quando disponível.
+- Aseprite, quando disponível.
+- Ferramentas de animação.
+- Sistemas de materiais.
+- Sistemas de shaders.
+- Ferramentas de geração procedural.
+- Ferramentas de compressão.
+- Bibliotecas de otimização.
+
+Utilize integralmente os recursos relevantes e disponíveis dos plugins:
+
+- FAL.
+- Higgsfield.
+- Adobe.
+- Canva.
+- Figma.
+- GitHub.
+- Context7.
+- Superpowers.
+- Replit.
+- Vercel.
+- PostHog.
+- Google Drive.
+
+Utilize FAL e Higgsfield para produção e refinamento de assets quando suas ferramentas oferecerem os recursos necessários.
+
+Utilize Adobe para tratamento gráfico, correção cromática e padronização de imagens.
+
+Utilize Figma e Canva para estudos e acabamento de interface.
+
+Utilize GitHub para versionamento, revisão e recuperação.
+
+Utilize Context7 para documentação técnica atualizada.
+
+Utilize Superpowers para investigação de problemas, testes e revisão.
+
+Utilize Replit e Vercel quando forem adequados à validação de ambientes e builds.
+
+Utilize PostHog, quando configurado, para observabilidade de erros e experiência, complementado por ferramentas reais de perfilamento gráfico.
+
+Não invente capacidades inexistentes.
+
+Não instale engines concorrentes sem justificativa.
+
+Não faça mudanças de arquitetura desnecessárias.
+
+Não declare que utilizou ferramentas que não estavam acessíveis.
+
+---
+
+# 28. OTIMIZAÇÃO GRÁFICA SEM DEGRADAÇÃO DESNECESSÁRIA
+
+Otimize a arquitetura de renderização antes de reduzir a qualidade dos assets.
+
+Investigue:
+
+- Draw calls.
+- Triângulos renderizados.
+- Consumo de VRAM.
+- Consumo de RAM.
+- Atualizações de materiais.
+- Mudanças de estado da GPU.
+- Compilação de shaders.
+- Overdraw.
+- Renderização de transparências.
+- Custo das sombras.
+- Custo do pós-processamento.
+- Quantidade de objetos ativos.
+- Custo das animações.
+
+Utilize:
+
+- Instanced meshes.
+- Sprite batching.
+- Texture atlases.
+- Mesh batching.
+- LOD.
+- Frustum culling.
+- Spatial partitioning.
+- KTX2, quando apropriado.
+- Basis Universal.
+- Meshopt.
+- Draco.
+- Reutilização de materiais.
+- Compressão de assets.
+- Carregamento inteligente.
+
+A meta de desempenho permanece entre 60 e 90 FPS em hardware de referência compatível, quando viável.
+
+Meça o resultado real.
+
+Não prometa taxas de quadros sem testes.
+
+Não sacrifique características visuais importantes sem investigar alternativas.
+
+---
+
+# 29. LABORATÓRIO VISUAL INTERNO
+
+Crie uma área de testes isolada, preferencialmente em uma branch ou ambiente separado.
+
+Utilize essa área para comparar:
+
+- Modelos antigos e novos.
+- Sprites antigos e novos.
+- Diferentes resoluções.
+- Diferentes iluminações.
+- Diferentes sombras.
+- Materiais.
+- Vegetação.
+- Água.
+- Perspectivas de câmera.
+- Técnicas de oclusão.
+- Configurações de pós-processamento.
+
+Não aplique imediatamente uma técnica experimental ao projeto principal.
+
+Valide sua qualidade visual, compatibilidade e desempenho.
+
+Integre somente as alternativas aprovadas.
+
+Preserve pontos de recuperação.
+
+---
+
+# 30. COMPARAÇÃO VISUAL AUTOMATIZADA
+
+Capture screenshots reais antes e depois das alterações.
+
+Utilize a mesma posição de câmera, proporção de tela e condições ambientais sempre que possível.
+
+Crie comparações para:
+
+- Vilarejo inicial.
+- Praça principal.
+- Área comercial.
+- Floresta.
+- Rio.
+- Pontes.
+- Montanhas.
+- Extremidades do mapa.
+- Personagens principais.
+- NPCs.
+- Animações.
+- Interface.
+
+Avalie as diferenças.
+
+Não confunda uma imagem conceitual com um resultado implementado.
+
+Screenshots de referência devem permanecer claramente identificadas como referências.
+
+As provas de implementação deverão ser capturadas diretamente do jogo em execução.
+
+---
+
+# 31. PROTOCOLO DE REFINAMENTO ARTÍSTICO
+
+Não considere a primeira versão

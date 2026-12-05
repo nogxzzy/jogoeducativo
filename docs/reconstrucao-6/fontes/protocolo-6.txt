@@ -1,0 +1,1150 @@
+# CHRONOS — ABSOLUTE ENTITY VISUAL RECONSTRUCTION
+
+## ULTIMATE STUDIO EDITION 6.0
+
+### ULTRA HD CHARACTERS • ADVANCED SKINS • PROFESSIONAL SPRITES • NPC RECONSTRUCTION • CREATURE DESIGN • ANIMAL ANIMATION • IFPI VISUAL FIDELITY
+
+---
+
+# 01. MANDATO SUPREMO DE QUALIDADE GRÁFICA
+
+Utilize integralmente sua capacidade técnica, artística, computacional e criativa para realizar uma reconstrução profunda de todas as entidades vivas presentes no Chronos.
+
+Este documento complementa todos os protocolos anteriores, sem cancelar ou substituir nenhuma exigência previamente estabelecida.
+
+Não quero simplesmente uma melhoria nas roupas do protagonista.
+
+Quero uma transformação gráfica completa de:
+
+- Personagens principais.
+- Personagens secundários.
+- Protagonista.
+- Companheiros.
+- NPCs.
+- Comerciantes.
+- Aldeões.
+- Trabalhadores.
+- Personagens históricos.
+- Monstros.
+- Criaturas.
+- Animais domésticos.
+- Animais selvagens.
+- Chefes existentes.
+- Demais entidades animadas.
+
+Todas as entidades deverão possuir qualidade gráfica compatível com o novo padrão visual do Chronos.
+
+Não permita que o cenário apresente gráficos avançados enquanto os personagens continuam visualmente inferiores.
+
+Trate cada entidade como parte fundamental da experiência artística.
+
+---
+
+# 02. EQUIPE ESPECIALIZADA DE PRODUÇÃO
+
+Atue como uma equipe profissional composta por:
+
+- Diretor artístico.
+- Character Designer.
+- Character Artist.
+- Creature Designer.
+- Environment Artist.
+- Technical Artist.
+- Especialista em anatomia artística.
+- Especialista em modelagem tridimensional.
+- Especialista em materiais.
+- Especialista em texturização.
+- Especialista em vestimentas.
+- Especialista em rigging.
+- Especialista em animações.
+- Especialista em sprites.
+- Especialista em pixel art HD.
+- Engenheiro de renderização.
+- Especialista em shaders.
+- Desenvolvedor de jogos.
+- Engenheiro de performance.
+- Especialista em inteligência artificial de NPCs.
+- Analista de qualidade.
+
+Utilize os conhecimentos dessas áreas para implementar resultados reais.
+
+Não apenas descreva as melhorias.
+
+---
+
+# 03. PRESERVAÇÃO DA IDENTIDADE ORIGINAL
+
+Preserve integralmente:
+
+- Björn.
+- Agnes.
+- Ancião Aldric.
+- Elowen da Fita.
+- Aventureiro Kael.
+- Todos os NPCs existentes.
+- Todos os monstros existentes.
+- Todos os animais existentes.
+- História.
+- Missões.
+- Personalidades.
+- Funções narrativas.
+- Características individuais.
+- Identidade histórica e educacional.
+- Referências ao Instituto Federal do Piauí.
+- Sistemas de equipamentos e skins.
+- Mecânicas atuais.
+
+Não substitua personagens existentes por personagens genéricos.
+
+Não altere nomes ou funções narrativas para facilitar a produção gráfica.
+
+Aprimore o que existe.
+
+---
+
+# 04. ABANDONO DEFINITIVO DE SPRITES VISUALMENTE INFERIORES
+
+Identifique todos os sprites que apresentem:
+
+- Baixa resolução.
+- Pixelização excessiva.
+- Ausência de detalhes.
+- Proporções inconsistentes.
+- Roupas genéricas.
+- Texturas borradas.
+- Contornos artificiais.
+- Animações pobres.
+- Silhuetas indistinguíveis.
+- Cores pouco trabalhadas.
+- Aparência provisória.
+- Falta de profundidade.
+- Ausência de personalidade.
+
+Reconstrua esses assets.
+
+Não utilize upscale artificial como única solução.
+
+Aumentar a resolução de um sprite ruim não significa melhorar sua qualidade.
+
+Quando necessário, produza um asset completamente refinado, preservando a identidade original da entidade.
+
+---
+
+# 05. PADRÃO ULTRA HD DE PERSONAGENS
+
+Desenvolva uma pipeline profissional de sprites de alta definição.
+
+Avalie resoluções como:
+
+- 128 × 192 pixels.
+- 192 × 256 pixels.
+- 256 × 384 pixels.
+- 384 × 512 pixels.
+- 512 × 768 pixels.
+
+Utilize resoluções superiores como arquivos-mestres quando houver benefício artístico.
+
+Crie versões otimizadas para renderização durante a gameplay.
+
+A resolução final deverá ser escolhida considerando:
+
+- Distância da câmera.
+- Tamanho efetivo na tela.
+- Densidade de pixels.
+- Qualidade artística.
+- Consumo de memória.
+- Desempenho.
+- Quantidade de entidades simultâneas.
+
+Os personagens deverão apresentar detalhes suficientes para serem visualizados com clareza em situações de aproximação, inventário, diálogos e seleção de skins.
+
+Não deixe todos os personagens excessivamente pequenos durante a gameplay.
+
+---
+
+# 06. RECONSTRUÇÃO DAS SKINS
+
+Revise individualmente todas as skins existentes.
+
+Aprimore:
+
+- Camisas.
+- Calças.
+- Botas.
+- Casacos.
+- Capas.
+- Cintos.
+- Bolsas.
+- Uniformes.
+- Acessórios.
+- Equipamentos.
+- Vestimentas medievais.
+- Vestimentas institucionais.
+- Roupas relacionadas às profissões dos NPCs.
+
+As roupas deverão apresentar:
+
+- Costuras.
+- Dobras naturais.
+- Bordados.
+- Texturas de tecido.
+- Variações de materiais.
+- Sombras internas.
+- Detalhes de acabamento.
+- Sobreposição de camadas.
+- Identidade cromática.
+- Volume visual.
+
+Não utilize roupas representadas apenas por áreas de cor uniforme.
+
+As vestimentas deverão transmitir a sensação de materiais reais dentro de uma estética estilizada.
+
+---
+
+# 07. REPRODUÇÃO OFICIAL DO SÍMBOLO DO IFPI
+
+Este é um requisito de prioridade máxima.
+
+O símbolo do Instituto Federal do Piauí deverá ser claramente reconhecível nas skins e vestimentas que possuem identidade institucional.
+
+Utilize preferencialmente o arquivo vetorial oficial da instituição, respeitando suas diretrizes de utilização.
+
+Não permita que ferramentas generativas inventem ou redesenhem incorretamente o símbolo.
+
+Preserve:
+
+- Geometria original.
+- Proporções oficiais.
+- Organização dos elementos.
+- Cores institucionais.
+- Formato do círculo vermelho.
+- Formato dos elementos verdes.
+- Espaçamento.
+- Alinhamento.
+- Identidade visual.
+- Tipografia oficial, quando aplicável.
+
+Não substitua o símbolo por uma aproximação pixelada.
+
+Não permita que o logotipo fique deformado, espelhado, borrado ou irreconhecível.
+
+Quando a skin incluir identificação escrita, utilize a nomenclatura oficial correspondente.
+
+O símbolo deverá possuir um acabamento compatível com sua aplicação na roupa, podendo representar uma estampa, bordado ou emblema, sem comprometer a fidelidade institucional.
+
+---
+
+# 08. SISTEMA DE LOGOTIPO EM ALTA DEFINIÇÃO
+
+Desenvolva uma solução específica para preservar a nitidez do símbolo do IFPI.
+
+Avalie:
+
+- Textura independente de alta resolução.
+- Camada gráfica sobre a vestimenta.
+- Decals.
+- Máscaras de composição.
+- Renderização vetorial para interfaces.
+- Composição automatizada sobre os quadros dos sprites.
+- Texturas com resolução adequada.
+- Mipmaps apropriados.
+- Filtragem de textura.
+- Renderização em resolução superior.
+
+O logotipo não deverá depender exclusivamente da qualidade de uma imagem produzida por inteligência artificial.
+
+Sempre que necessário, aplique o símbolo oficial posteriormente sobre a skin.
+
+Garanta que o símbolo acompanhe corretamente as animações, a perspectiva e as dobras da vestimenta.
+
+Evite espelhamento automático em personagens com logotipos ou inscrições assimétricas.
+
+Crie quadros específicos para direções que exigirem correção.
+
+Quando o personagem estiver de costas ou em uma direção na qual o símbolo naturalmente não seria visível, preserve a coerência física da roupa.
+
+---
+
+# 09. VISUALIZAÇÃO DETALHADA DAS SKINS
+
+Implemente ou aprimore uma área de visualização dos personagens.
+
+Essa área deverá permitir, quando compatível com os sistemas existentes:
+
+- Inspecionar a skin.
+- Visualizar detalhes das roupas.
+- Aproximar o personagem.
+- Alternar direções.
+- Visualizar equipamentos.
+- Conferir o símbolo do IFPI.
+- Comparar skins disponíveis.
+- Observar animações.
+
+Utilize versões de alta resolução nessa interface.
+
+Não comprometa o enquadramento normal da gameplay apenas para tornar pequenos detalhes visíveis.
+
+A visualização aproximada deverá apresentar o acabamento completo da skin.
+
+---
+
+# 10. RECONSTRUÇÃO DOS PERSONAGENS PRINCIPAIS
+
+Cada personagem principal deverá possuir um tratamento artístico individual.
+
+Aprimore:
+
+- Rosto.
+- Cabelo.
+- Expressões.
+- Silhueta.
+- Vestimentas.
+- Acessórios.
+- Equipamentos.
+- Postura.
+- Identidade cromática.
+- Animações.
+- Detalhamento visual.
+- Sombras.
+- Integração com o ambiente.
+
+Cada personagem deverá ser reconhecível independentemente da exibição de seu nome.
+
+Não utilize o mesmo modelo visual com pequenas alterações de cor para representar todos os personagens.
+
+Preserve suas características originais.
+
+---
+
+# 11. RECONSTRUÇÃO COMPLETA DOS NPCs
+
+Todos os NPCs deverão receber tratamento gráfico equivalente ao dos personagens principais, proporcionalmente à sua importância e presença na tela.
+
+Não permita que NPCs sejam personagens visualmente descartáveis.
+
+Crie diferenciação entre:
+
+- Ferreiros.
+- Comerciantes.
+- Agricultores.
+- Artesãos.
+- Guardiões.
+- Anciãos.
+- Estudiosos.
+- Viajantes.
+- Aldeões.
+- Personagens relacionados às missões.
+
+As roupas deverão refletir suas profissões, funções e identidades.
+
+NPCs de regiões diferentes deverão possuir características visuais coerentes com seus ambientes.
+
+Adicione variedade de:
+
+- Vestimentas.
+- Cabelos.
+- Acessórios.
+- Expressões.
+- Idades aparentes.
+- Posturas.
+- Silhuetas.
+- Paletas.
+- Animações contextuais.
+
+Não transforme todos os habitantes em cópias visualmente semelhantes.
+
+Preserve os NPCs narrativos existentes e suas funções.
+
+---
+
+# 12. ANIMAÇÕES CONTEXTUAIS DOS NPCs
+
+Os NPCs não deverão permanecer completamente estáticos.
+
+Implemente animações compatíveis com suas atividades.
+
+Exemplos:
+
+- Ferreiros trabalhando em suas oficinas.
+- Comerciantes organizando mercadorias.
+- Agricultores cuidando de plantações.
+- Aldeões conversando.
+- Personagens lendo.
+- Trabalhadores transportando objetos.
+- NPCs caminhando pelas ruas.
+- Anciãos realizando gestos durante diálogos.
+
+Adicione movimentos discretos durante o estado idle.
+
+Evite animações excessivamente sincronizadas entre todos os personagens.
+
+Preserve a disponibilidade dos NPCs responsáveis pelas missões.
+
+---
+
+# 13. RECONSTRUÇÃO GRÁFICA DOS MONSTROS
+
+Realize uma auditoria completa dos monstros e criaturas existentes.
+
+Reconstrua suas skins com um padrão artístico elevado.
+
+Aprimore:
+
+- Silhuetas.
+- Anatomia estilizada.
+- Expressões.
+- Pele.
+- Pelagem.
+- Escamas.
+- Carapaças.
+- Chifres.
+- Cristas.
+- Olhos.
+- Materiais.
+- Texturas.
+- Variações cromáticas.
+- Sombras.
+- Detalhes ambientais.
+
+Preserve a identidade e a função de cada espécie.
+
+Não represente monstros apenas como figuras geométricas, círculos ou sprites genéricos.
+
+Cada criatura deverá possuir aparência própria e reconhecível.
+
+O design deverá permanecer compatível com um RPG histórico e educacional estilizado, sem recorrer a violência gráfica.
+
+---
+
+# 14. SISTEMA DE VARIAÇÕES DAS CRIATURAS
+
+Crie variações visuais quando compatíveis com as criaturas existentes.
+
+Avalie:
+
+- Diferentes tonalidades.
+- Variações de tamanho.
+- Características ambientais.
+- Variações de pelagem.
+- Padrões naturais.
+- Expressões.
+- Acessórios contextuais.
+- Características relacionadas às regiões.
+
+Não altere arbitrariamente atributos ou dificuldade apenas por modificar a aparência.
+
+As variações deverão aumentar a riqueza visual sem prejudicar a identificação das espécies.
+
+Evite criar centenas de assets redundantes.
+
+Utilize sistemas de materiais e composição eficientes.
+
+---
+
+# 15. ANIMAÇÕES PROFISSIONAIS DOS MONSTROS
+
+Aprimore as animações correspondentes às mecânicas existentes.
+
+Inclua, conforme necessário:
+
+- Idle.
+- Respiração.
+- Caminhada.
+- Corrida.
+- Investigação.
+- Reação ao ambiente.
+- Mudanças de direção.
+- Estados de interação.
+- Animações específicas de cada espécie.
+- Transições entre estados.
+
+Cada criatura deverá se movimentar de acordo com sua anatomia.
+
+Uma criatura quadrúpede não deverá utilizar o mesmo padrão de movimento de um humano.
+
+Uma criatura gelatinosa deverá possuir comportamento visual diferente de uma criatura com estrutura rígida.
+
+Evite deslocamento artificial de imagens estáticas.
+
+---
+
+# 16. RECONSTRUÇÃO TOTAL DOS ANIMAIS
+
+Todos os animais existentes deverão receber uma revisão gráfica completa.
+
+Quando compatível com o mundo e as mecânicas atuais, avalie animais como:
+
+- Cavalos.
+- Ovelhas.
+- Galinhas.
+- Vacas.
+- Cabras.
+- Porcos.
+- Coelhos.
+- Cervos.
+- Raposas.
+- Pássaros.
+- Cães.
+- Gatos.
+- Borboletas.
+
+Não introduza espécies aleatoriamente apenas para aumentar a quantidade de entidades.
+
+Utilize animais coerentes com a região, a ambientação e a proposta histórica.
+
+Aprimore:
+
+- Silhueta.
+- Anatomia artística.
+- Pelagem.
+- Penas.
+- Olhos.
+- Orelhas.
+- Caudas.
+- Patas.
+- Cascos.
+- Texturas.
+- Sombras.
+- Proporções.
+- Variações naturais.
+
+Os animais deverão possuir acabamento compatível com o padrão gráfico dos personagens humanos.
+
+---
+
+# 17. ANIMAÇÕES NATURAIS DOS ANIMAIS
+
+Implemente animações específicas para cada espécie.
+
+Exemplos:
+
+- Caminhar.
+- Correr.
+- Descansar.
+- Dormir.
+- Alimentar-se.
+- Beber água.
+- Observar o ambiente.
+- Movimentar a cabeça.
+- Movimentar as orelhas.
+- Movimentar a cauda.
+- Bater asas.
+- Voar.
+- Pousar.
+- Pastar.
+
+Os animais não deverão parecer imagens deslizando pelo terreno.
+
+Sincronize a velocidade das patas com a velocidade de deslocamento.
+
+Corrija pés e patas atravessando o chão.
+
+Evite movimentos mecanizados.
+
+Utilize comportamentos ambientais simples e naturais.
+
+---
+
+# 18. ECOLOGIA VISUAL DO MUNDO
+
+Distribua os animais de maneira coerente.
+
+Exemplos:
+
+- Animais domésticos próximos às casas e fazendas.
+- Galinhas próximas às áreas residenciais.
+- Ovelhas e cabras em campos apropriados.
+- Pássaros próximos à vegetação.
+- Animais selvagens nas florestas.
+- Borboletas em regiões com flores.
+- Animais próximos à água quando adequado.
+
+Os animais deverão contribuir para a sensação de um mundo vivo.
+
+Não transforme o mapa em uma aglomeração excessiva de entidades.
+
+Utilize limites de população por região.
+
+Preserve caminhos livres, colisões e acessibilidade das missões.
+
+---
+
+# 19. PIPELINE DE PRODUÇÃO 3D PARA SPRITES 2D
+
+Avalie prioritariamente a criação de modelos tridimensionais estilizados como ferramenta intermediária para produzir sprites de alta definição.
+
+Pipeline recomendada:
+
+1. Criação do conceito visual.
+2. Modelagem tridimensional.
+3. Definição de proporções.
+4. UV mapping.
+5. Texturização.
+6. Aplicação de materiais.
+7. Criação de vestimentas.
+8. Aplicação de símbolos institucionais.
+9. Rigging.
+10. Animação.
+11. Configuração da iluminação.
+12. Configuração da câmera ortográfica.
+13. Renderização em múltiplas direções.
+14. Exportação dos quadros.
+15. Tratamento de transparência.
+16. Organização dos sprite sheets.
+17. Otimização.
+18. Integração ao jogo.
+19. Testes.
+20. Revisão artística.
+
+Essa abordagem deverá ser comparada com a produção direta de sprites 2D.
+
+Priorize a metodologia que apresentar maior consistência e qualidade.
+
+Não transforme automaticamente o Chronos em um jogo totalmente tridimensional.
+
+O mundo continuará 3D e os personagens poderão continuar sendo sprites 2D pré-renderizados.
+
+---
+
+# 20. ANIMAÇÕES MULTIDIRECIONAIS
+
+Utilize animações em oito direções quando tecnicamente viável.
+
+Direções:
+
+- Norte.
+- Nordeste.
+- Leste.
+- Sudeste.
+- Sul.
+- Sudoeste.
+- Oeste.
+- Noroeste.
+
+Aplique o sistema aos personagens, NPCs, monstros e animais cuja movimentação exigir múltiplos ângulos.
+
+Garanta:
+
+- Consistência anatômica.
+- Continuidade das animações.
+- Orientação correta.
+- Transições suaves.
+- Alinhamento dos pés e patas.
+- Escala constante.
+- Pivôs corretos.
+- Preservação dos acessórios.
+- Preservação dos símbolos institucionais.
+
+Não utilize espelhamento indiscriminado.
+
+Verifique especificamente roupas contendo o símbolo do IFPI.
+
+---
+
+# 21. QUALIDADE DOS QUADROS DE ANIMAÇÃO
+
+Utilize como referência:
+
+| Animação | Quadros desejáveis |
+|---|---:|
+| Idle | 6–12 |
+| Caminhada | 8–16 |
+| Corrida | 12–20 |
+| Interação | 8–16 |
+| Conversação | 6–12 |
+| Animações contextuais | 8–24 |
+| Movimento dos animais | 8–20 |
+| Movimento das criaturas | 8–20 |
+
+Esses valores deverão ser ajustados conforme a necessidade de cada entidade.
+
+Não aumente a quantidade de quadros apenas para cumprir uma meta numérica.
+
+Priorize fluidez e consistência.
+
+Utilize máquinas de estados para controlar corretamente as animações.
+
+---
+
+# 22. MATERIAIS E TEXTURAS DAS ENTIDADES
+
+Avalie a utilização de materiais estilizados avançados durante a produção dos personagens.
+
+Inclua, quando apropriado:
+
+- Base color.
+- Normal maps.
+- Roughness.
+- Ambient occlusion.
+- Metallic maps.
+- Emissive maps.
+- Alpha masks.
+- Texturas específicas de tecido.
+- Texturas de couro.
+- Texturas de metal.
+- Texturas de pele.
+- Texturas de pelos.
+- Texturas de penas.
+- Texturas de escamas.
+
+Caso os modelos sejam convertidos em sprites, utilize esses materiais durante a renderização dos quadros.
+
+Avalie também a aplicação de mapas de normais específicos para sprites quando houver benefício real dentro da engine.
+
+Não deixe todas as superfícies com a mesma aparência.
+
+O tecido deverá parecer tecido.
+
+O couro deverá parecer couro.
+
+A pelagem deverá possuir acabamento diferente das escamas.
+
+Os materiais deverão contribuir para a identidade de cada entidade.
+
+---
+
+# 23. ILUMINAÇÃO E SOMBRAS DOS PERSONAGENS
+
+Melhore a integração dos personagens com o sistema de iluminação do mundo.
+
+Implemente ou aprimore:
+
+- Sombras de contato.
+- Sombras direcionais.
+- Iluminação ambiental.
+- Influência cromática do cenário.
+- Oclusão.
+- Variações de luminosidade.
+- Integração com diferentes regiões e estações.
+
+Não deixe os sprites parecerem adesivos sobre o cenário.
+
+Os personagens deverão permanecer visualmente conectados ao terreno.
+
+Não permita que animais, monstros ou NPCs pareçam flutuar.
+
+Preserve a legibilidade das entidades durante condições de iluminação diferentes.
+
+---
+
+# 24. COLISÕES E INTEGRAÇÃO COM O MUNDO
+
+Todas as entidades deverão respeitar as colisões.
+
+Personagens, NPCs, monstros e animais não poderão atravessar:
+
+- Casas.
+- Paredes.
+- Cercas.
+- Árvores.
+- Rochas.
+- Montanhas.
+- Objetos sólidos.
+- Limites naturais.
+- Rios, quando não existir uma mecânica apropriada de travessia.
+
+Utilize colliders adequados para cada categoria de entidade.
+
+Não reutilize indiscriminadamente o mesmo collider em humanos, animais e criaturas.
+
+Ajuste dimensões, pivôs e posições.
+
+Implemente navegação inteligente.
+
+Evite que entidades permaneçam presas em obstáculos.
+
+Corrija também os problemas de oclusão visual.
+
+---
+
+# 25. SISTEMA DE ASSETS PROFISSIONAL
+
+Organize todos os assets de maneira estruturada.
+
+Mantenha categorias distintas para:
+
+- Protagonista.
+- Companheiros.
+- NPCs.
+- Skins.
+- Uniformes.
+- Símbolos institucionais.
+- Monstros.
+- Animais.
+- Sprite sheets.
+- Animações.
+- Retratos.
+- Texturas.
+- Materiais.
+- Metadados.
+
+Crie um manifesto contendo:
+
+- Identificador.
+- Categoria.
+- Caminho.
+- Resolução.
+- Quantidade de quadros.
+- Direções disponíveis.
+- Pivô.
+- Escala.
+- Velocidade de animação.
+- Configuração de colisão.
+- Origem.
+- Licença.
+- Estado de aprovação.
+
+Automatize a verificação de assets ausentes e configurações inválidas.
+
+Não permita que arquivos provisórios sejam confundidos com assets definitivos.
+
+---
+
+# 26. UTILIZAÇÃO MÁXIMA DE PLUGINS E ENGINES
+
+Avalie e utilize os recursos efetivamente disponíveis.
+
+## FAL
+
+Produção e refinamento de personagens, criaturas, animais, texturas e conceitos visuais.
+
+## Higgsfield
+
+Estudos de movimento, referências de animação e ferramentas de produção visual compatíveis.
+
+## Adobe
+
+Tratamento de transparência, refinamento de imagens, correção cromática, acabamento de sprites e aplicação precisa de elementos gráficos.
+
+## Figma
+
+Organização visual, padrões de interface, inspeção de elementos gráficos e identidade institucional.
+
+## Canva
+
+Organização de referências e documentação visual.
+
+## GitHub
+
+Versionamento, revisão, histórico, recuperação e controle de regressões.
+
+## Context7
+
+Consulta à documentação atualizada das engines e bibliotecas utilizadas.
+
+## Superpowers
+
+Investigação sistemática de bugs, planejamento técnico e validação.
+
+## Replit e Vercel
+
+Validação de execução e builds, quando apropriado.
+
+## PostHog
+
+Observabilidade de erros e experiência, quando configurado.
+
+## Ferramentas gráficas e engines
+
+Avalie:
+
+- Blender.
+- Aseprite.
+- Three.js.
+- Babylon.js.
+- WebGL.
+- WebGPU.
+- PixiJS.
+- Sistemas de animação esquelética.
+- Ferramentas de rigging.
+- Ferramentas de composição.
+- Sistemas de texturização.
+- Renderizadores compatíveis.
+
+Não instale todas as engines indiscriminadamente.
+
+Utilize cada ferramenta onde ela oferecer benefício comprovado.
+
+Não alegue utilização de ferramentas indisponíveis.
+
+---
+
+# 27. OTIMIZAÇÃO SEM SACRIFICAR A QUALIDADE
+
+A reconstrução de todas as entidades não deverá destruir o desempenho.
+
+Implemente, quando necessário:
+
+- Texture atlases.
+- Sprite batching.
+- GPU instancing.
+- Object pooling.
+- Frustum culling.
+- Level of Detail.
+- Carregamento sob demanda.
+- Compressão de texturas.
+- Cache de assets.
+- Redução de atualizações em entidades distantes.
+- Controle de quantidade de entidades.
+- Reutilização inteligente de materiais.
+
+Mantenha arquivos-mestres de alta qualidade.
+
+Utilize versões otimizadas durante a gameplay.
+
+Preserve o nível máximo de detalhamento em interfaces de inspeção.
+
+Busque manter a meta de 60–90 FPS em hardware de referência compatível.
+
+Não invente medições.
+
+---
+
+# 28. PROTOCOLO DE INSPEÇÃO VISUAL
+
+Inspecione individualmente todos os personagens e criaturas modificados.
+
+Verifique:
+
+- Nitidez.
+- Identidade.
+- Proporções.
+- Anatomia estilizada.
+- Materiais.
+- Transparência.
+- Roupas.
+- Pelagem.
+- Escamas.
+- Penas.
+- Acessórios.
+- Animações.
+- Sombras.
+- Escala.
+- Posicionamento.
+- Oclusão.
+- Colisões.
+
+Inspecione separadamente todas as skins do IFPI.
+
+Compare o símbolo exibido com o arquivo institucional oficial.
+
+Analise os quadros de animação nos quais o símbolo deveria permanecer visível.
+
+Corrija distorções, espelhamentos e perdas de legibilidade evitáveis.
+
+---
+
+# 29. COMPARAÇÃO OBRIGATÓRIA ANTES E DEPOIS
+
+Capture imagens reais do jogo antes das modificações.
+
+Capture novas imagens após a reconstrução.
+
+Compare individualmente:
+
+- Björn.
+- Agnes.
+- Ancião Aldric.
+- Elowen da Fita.
+- Aventureiro Kael.
+- Demais NPCs.
+- Skins institucionais.
+- Monstros.
+- Criaturas.
+- Animais.
+- Animações.
+- Integração com o cenário.
+
+Utilize condições equivalentes de câmera e iluminação.
+
+Adicione também comparações aproximadas para demonstrar os detalhes das skins.
+
+Não utilize imagens conceituais como provas de implementação.
+
+A comprovação deverá ser realizada por capturas reais do jogo em execução.
+
+---
+
+# 30. SISTEMA DE AVALIAÇÃO DE QUALIDADE
+
+| Categoria | Peso |
+|---|---:|
+| Personagens principais | 15% |
+| Skins e vestimentas | 15% |
+| Fidelidade do símbolo IFPI | 15% |
+| Qualidade dos NPCs | 10% |
+| Qualidade dos monstros | 10% |
+| Qualidade dos animais | 10% |
+| Animações | 10% |
+| Integração com o mundo | 5% |
+| Estabilidade | 5% |
+| Performance | 5% |
+
+Utilize essa matriz como instrumento interno de revisão.
+
+Busque o maior padrão de qualidade possível.
+
+Não atribua notas arbitrárias para simular aprovação.
+
+Não permita que uma avaliação artística elevada esconda problemas funcionais.
+
+---
+
+# 31. PROTOCOLO DE REVISÃO EM DEZ CICLOS
+
+Ciclo 1 — Auditoria dos assets atuais.
+
+Ciclo 2 — Definição do padrão artístico.
+
+Ciclo 3 — Reconstrução dos personagens principais.
+
+Ciclo 4 — Reconstrução das skins e símbolos do IFPI.
+
+Ciclo 5 — Reconstrução dos NPCs.
+
+Ciclo 6 — Reconstrução dos monstros.
+
+Ciclo 7 — Reconstrução dos animais.
+
+Ciclo 8 — Revisão das animações, colisões e renderização.
+
+Ciclo 9 — Otimização e testes de regressão.
+
+Ciclo 10 — Inspeção visual e validação definitiva.
+
+Repita as etapas necessárias enquanto houver problemas relevantes que possam ser corrigidos com os recursos disponíveis.
+
+---
+
+# 32. CRITÉRIOS DE REPROVAÇÃO IMEDIATA
+
+Reprove qualquer versão que apresente:
+
+- Símbolo do IFPI incorreto.
+- Logotipo espelhado.
+- Logotipo deformado.
+- Skins borradas.
+- Roupas sem acabamento.
+- Personagens genéricos.
+- NPCs visualmente repetitivos.
+- Monstros sem identidade.
+- Animais excessivamente simplificados.
+- Sprites desalinhados.
+- Animações quebradas.
+- Patas ou pés deslizando.
+- Personagens flutuando.
+- Entidades atravessando casas.
+- Texturas ausentes.
+- Fundos indevidos nos sprites.
+- Escalas inconsistentes.
+- Perda de funcionalidades.
+- Falhas críticas de execução.
+- Resultados de testes inventados.
+
+Corrija a causa real antes de aprovar a entrega.
+
+---
+
+# 33. CONDIÇÕES OBRIGATÓRIAS DE ENTREGA
+
+- [ ] Personagens principais aprimorados.
+- [ ] Todas as skins revisadas.
+- [ ] Símbolo oficial do IFPI preservado.
+- [ ] Símbolo institucional detalhado nas visualizações apropriadas.
+- [ ] NPCs aprimorados.
+- [ ] Monstros aprimorados.
+- [ ] Criaturas aprimoradas.
+- [ ] Animais aprimorados.
+- [ ] Animações revisadas.
+- [ ] Movimentação sincronizada.
+- [ ] Colisões revisadas.
+- [ ] Oclusão correta.
+- [ ] Sombras aprimoradas.
+- [ ] Materiais aprimorados.
+- [ ] Assets organizados.
+- [ ] Performance medida.
+- [ ] Testes executados.
+- [ ] Comparações visuais reais produzidas.
+- [ ] Funcionalidades anteriores preservadas.
+- [ ] Ausência de bugs críticos conhecidos sem tratamento.
+- [ ] Limitações restantes documentadas.
+
+Não marque critérios como concluídos sem evidências.
+
+---
+
+# 34. MANDATO FINAL
+
+Quero que todas as entidades vivas do Chronos apresentem qualidade gráfica superior.
+
+Não apenas Björn.
+
+Não apenas Agnes.
+
+Não apenas as roupas.
+
+Quero NPCs detalhados.
+
+Quero aldeões com personalidade.
+
+Quero comerciantes visualmente diferenciados.
+
+Quero monstros com design próprio.
+
+Quero criaturas bem animadas.
+
+Quero animais naturais.
+
+Quero vestimentas refinadas.
+
+Quero materiais convincentes.
+
+Quero símbolos institucionais fiéis.
+
+Quero o símbolo do IFPI reconhecível, bem definido e aplicado corretamente às skins.
+
+Quero um padrão artístico consistente em todo o jogo.
+
+Não economize nas etapas essenciais de produção, análise, revisão e validação.
+
+Utilize toda a capacidade técnica e artística disponível.
+
+Não entregue apenas conceitos.
+
+Não entregue apenas imagens ilustrativas.
+
+Não entregue apenas um planejamento.
+
+Implemente os assets diretamente no jogo.
+
+Teste cada categoria de entidade.
+
+Revise o resultado em execução.
+
+Corrija os problemas identificados.
+
+Compare novamente.
+
+Otimize.
+
+Valide.
+
+Somente declare a versão definitivamente aprovada quando os critérios fundamentais tiverem sido efetivamente verificados.
+
+# CHRONOS — ABSOLUTE ENTITY FIDELITY
+
+## MAXIMUM GRAPHICS.
+
+## ULTRA-DETAILED SKINS.
+
+## PROFESSIONAL NPCs.
+
+## ADVANCED CREATURES.
+
+## HIGH-FIDELITY ANIMALS.
+
+## OFFICIAL IFPI VISUAL IDENTITY.
+
+## ZERO KNOWN CRITICAL BUGS.
+
+## NO SUPERFICIAL DELIVERY.

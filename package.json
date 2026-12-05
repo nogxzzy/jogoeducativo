@@ -21,7 +21,9 @@
     "test:studio": "node tests/studio-qa.cjs",
     "test:studio-aim": "node tests/studio-aim.cjs",
     "bench:studio": "node tools/studio-benchmark.cjs",
-    "test:visual": "node tests/visual-fidelity.cjs"
+    "test:visual": "node tests/visual-fidelity.cjs",
+    "test:reconstruction": "node tests/movimento-suave.cjs && node tests/colisoes-continuas.cjs && node tests/hero-poses.cjs && node tests/trajes.cjs && node tests/fauna-art.cjs && node tests/quest-guidance.cjs && node tests/render-batches.cjs && node tests/navegacao-rio.cjs",
+    "test:release": "npm test && npm run test:reconstruction && npm run test:studio && npm run test:studio-aim && node tests/reconstrucao-regression.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1"

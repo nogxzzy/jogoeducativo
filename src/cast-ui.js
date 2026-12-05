@@ -208,6 +208,7 @@
         const list=[['Björn','bjorn'],['Agnes','agnes'],...npcs.filter(n=>humanDetailIndex[n.id]).map(n=>[n.name,n.id]).sort((a,b)=>a[0].localeCompare(b[0],'pt-BR'))];
         options(actor,list);actor.value=list.some(v=>v[1]===id)?id:'bjorn';
         brand.querySelector('img').src=humanDetailSources.ifpi;
+        clearPlayerInput();
         panel.showModal();void select();
       }
       const entry=(target,label,id)=>{

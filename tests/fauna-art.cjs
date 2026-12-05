@@ -75,11 +75,16 @@ async function run(renderer) {
     for (const [label,x,z] of views) {
       const capture = async (legacy = false) => page.evaluate(({x,z,legacy}) => {
         setViewHeight(235);
+        document.body.classList.add('infinity-photo');
         worldClockMinutes = 10*60;
         for (const enemy of enemies) if (enemy.nocturnalOnly) enemy.sprite.visible = true;
         const animal = world.animals.find(item=>Math.hypot(item.pos.x-x,item.pos.z-z)<6);
         if (animal) animal.facing=1;
         player.pos.set(x+2,z+3);
+        cameraFocus.set(x,z);
+        updateRegion();
+        updateHUD();
+        drawMinimap();
         const seen=[];
         const animalArt=drawRemasterAnimal, enemyArt=drawRemasterEnemy, faunaFrame=drawFaunaFrame;
         if(legacy)drawFaunaFrame=()=>false;
@@ -95,7 +100,7 @@ async function run(renderer) {
           if(painted)seen.push(args[1].id);
           return painted;
         };
-        try { painter.render(world,new WorldPoint(x,z),0,141.16); }
+        try { painter.render(world,new WorldPoint(x,z),0,141.16); syncCharacterLabels(); }
         finally { drawRemasterAnimal=animalArt; drawRemasterEnemy=enemyArt; drawFaunaFrame=faunaFrame; }
         return {seen,error:painter.remaster?.gl.getError()||0};
       },{x,z,legacy});

@@ -1,0 +1,64 @@
+{
+  "initial": {
+    "id": "q1",
+    "kind": "next",
+    "npc": "elder",
+    "name": "Ancião Aldric",
+    "x": -2.5,
+    "z": 46
+  },
+  "accepted": {
+    "id": "water",
+    "kind": "next",
+    "npc": "miller",
+    "name": "Mila do Moinho",
+    "x": 17,
+    "z": 34.8
+  },
+  "movement": {
+    "start": {
+      "x": 17,
+      "z": 34.8
+    },
+    "actual": {
+      "x": 17.599999999999994,
+      "z": 34.8
+    },
+    "pin": {
+      "x": 17.599999999999994,
+      "z": 34.8
+    }
+  },
+  "edge": {
+    "x": 19.864039805641525,
+    "y": 55.32883684334011,
+    "offscreen": true,
+    "angle": -2.7522759317566523,
+    "gold": 240,
+    "distance": "Mila do Moinho · 84 m"
+  },
+  "next": {
+    "id": "water",
+    "kind": "next",
+    "npc": "porter",
+    "name": "Nuno das Barcas",
+    "x": 26.2,
+    "z": 29.8
+  },
+  "restored": {
+    "id": "water",
+    "npc": "porter",
+    "actual": true
+  },
+  "deliver": {
+    "npc": "elder",
+    "kind": "turnin"
+  },
+  "chain": {
+    "id": "q2",
+    "kind": "area",
+    "hidden": false,
+    "lockedRejected": true
+  },
+  "errors": []
+}

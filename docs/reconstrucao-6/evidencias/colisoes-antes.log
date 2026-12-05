@@ -1,0 +1,20 @@
+{"houses":28,"wallTrials":109,"failed":["NPC em quadro longo com orçamento de navegação ocupado","inimigo atravessou a porta","Agnes atravessou a porta"]}
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'NPC em quadro longo com orçamento de navegação ocupado',
++   'inimigo atravessou a porta',
++   'Agnes atravessou a porta'
++ ]
+- []
+
+    at /workspace/work/jogoeducativo/tests/colisoes-continuas.cjs:58:10
+    at async withBrowser (/workspace/work/jogoeducativo/tests/browser.cjs:29:16) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

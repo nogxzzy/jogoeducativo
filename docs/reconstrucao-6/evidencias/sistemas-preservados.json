@@ -1,0 +1,47 @@
+[
+  {
+    "file": "src/catalog.js",
+    "equal": true,
+    "sha256": "c11b21db17a9a18c4fbea556dc52a752a24dc533d3ee9e7db0975c8d13b52172"
+  },
+  {
+    "file": "src/chapters.js",
+    "equal": true,
+    "sha256": "8e82060912aea38f8e409acb4876229c61401e172a7f610a8ba35c7fa6e67356"
+  },
+  {
+    "file": "src/festival.js",
+    "equal": true,
+    "sha256": "406f627e247b3afc9daa60730343ccb1f02205f5bc93fa97804c991a64b01bde"
+  },
+  {
+    "file": "src/history.js",
+    "equal": true,
+    "sha256": "696d1a9d84af6fac17367b605fb310a252d0e3a89bd513b9e0d60f035de02d6a"
+  },
+  {
+    "file": "src/infinity-echo-data.js",
+    "equal": true,
+    "sha256": "ea62a5e10cff4a8d7317e33a0870663d4618b6aa4e63f58687ef9dc32eaba925"
+  },
+  {
+    "file": "src/inventory-core.js",
+    "equal": true,
+    "sha256": "7472a3631385483dcba5332c0919d68d71391c33f2482c9320835101eac40106"
+  },
+  {
+    "file": "src/inventory-view.js",
+    "equal": true,
+    "sha256": "820d6e4f0e0e01dd7dc428d3fffbe452491f264bce0345a600d0780282486388"
+  },
+  {
+    "file": "src/save-migration.js",
+    "equal": true,
+    "sha256": "8fdde7562181cc2bd7899de88e0457ec87065c98509691928038b85e65cb3019"
+  },
+  {
+    "file": "src/save.js",
+    "equal": true,
+    "sha256": "2c9b51a3d4e3d4ab02dc97f7998889365a2e65b7f91e46336a60762cdc13eadc"
+  }
+]

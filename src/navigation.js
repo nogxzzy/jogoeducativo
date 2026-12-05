@@ -84,18 +84,45 @@
 
     function walkableLine(from,to,lookLimit=Infinity) {
       const dx=to.x-from.x,dz=to.z-from.z;
-      const full=Math.hypot(dx,dz);
-      if (full<0.1) return true;
-      const distance=Math.min(full,lookLimit);
-      const steps=Math.ceil(distance/0.36);
-      for (let i=1;i<=steps;i++) {
-        const t=distance/full*i/steps;
-        if (world.isPointBlocked(from.x+dx*t,from.z+dz*t,0.32)) return false;
-      }
-      return true;
+      const length=Math.hypot(dx,dz);
+      const t=length>lookLimit?lookLimit/length:1;
+      return !world.isSegmentBlocked(from.x,from.z,from.x+dx*t,from.z+dz*t,.32,true);
     }
 
     function planRoute(from,to) {
+      // A fisher's historical workplace is a coordinate just inside the lake.
+      // Navigate to its bank while keeping the original schedule address.
+      if(world.isWaterAt(to.x,to.z)){
+        to=nearestNpcShore(to);
+        if(!to)return [];
+      }
+      if(world.isWaterAt(from.x,from.z)){
+        const shore=nearestNpcShore(from);
+        if(!shore)return [];
+        const rest=planRoute(shore,to);
+        return rest.length?[shore,...rest]:[];
+      }
+      const side=p=>Math.sign(p.z-world.getRiverZ(p.x));
+      if(side(from)===side(to))return planLandRoute(from,to);
+      if(walkableLine(from,to))return [to];
+
+      // Route each bank to a real deck. A narrow search corridor between the
+      // two addresses may contain no crossing, even when both banks are clear.
+      const centers=world.invisibleIslandUnlocked?[...bridgeCenters,52]:bridgeCenters;
+      const crossings=centers.map(x=>new WorldPoint(x,world.getRiverZ(x)));
+      const cost=p=>Math.hypot(p.x-from.x,p.z-from.z)+Math.hypot(p.x-to.x,p.z-to.z);
+      crossings.sort((a,b)=>cost(a)-cost(b));
+      for(const deck of crossings){
+        const first=planLandRoute(from,deck);
+        if(!first.length)continue;
+        const last=planLandRoute(deck,to);
+        if(last.length)return first.concat(last);
+      }
+      return [];
+    }
+
+    function planLandRoute(from,to) {
+      if(walkableLine(from,to))return [to];
       const unit=1.05;
       const sx=Math.round(from.x/unit),sz=Math.round(from.z/unit);
       const tx=Math.round(to.x/unit),tz=Math.round(to.z/unit);
@@ -104,13 +131,16 @@
       const root={x:sx,z:sz,g:0,rank:Math.hypot(sx-tx,sz-tz),parent:null};
       const pending=[root];
       const costs=new Map([[sx*512+sz,0]]);
-      for (let n=0; n<700 && pending.length; n++) {
+      const budget=Math.min(4000,700+Math.ceil(Math.hypot(tx-sx,tz-sz))*18);
+      for (let n=0; n<budget && pending.length; n++) {
         let smallest=0;
         for (let i=1;i<pending.length;i++) if (pending[i].rank<pending[smallest].rank) smallest=i;
         const cell=pending[smallest];
         pending[smallest]=pending.at(-1);
         pending.pop();
-        if (Math.hypot(cell.x-tx,cell.z-tz)<1.25 && walkableLine({x:cell.x*unit,z:cell.z*unit},to)) {
+        if(cell.g!==costs.get(cell.x*512+cell.z))continue;
+        const at=cell.parent?{x:cell.x*unit,z:cell.z*unit}:from;
+        if (Math.hypot(cell.x-tx,cell.z-tz)<1.25 && walkableLine(at,to)) {
           const path=[to];
           let cursor=cell;
           while (cursor.parent) {
@@ -123,10 +153,9 @@
           const x=cell.x+dx,z=cell.z+dz,key=x*512+z;
           const g=cell.g+(dx&&dz?1.414:1);
           if (x<lowerX || x>upperX || z<lowerZ || z>upperZ || costs.get(key)<=g) continue;
-          const fromPoint=cell.parent ? {x:cell.x*unit,z:cell.z*unit} : from;
-          if (!walkableLine(fromPoint,{x:x*unit,z:z*unit})) continue;
+          if (!walkableLine(at,{x:x*unit,z:z*unit})) continue;
           costs.set(key,g);
-          pending.push({x,z,g,rank:g+Math.hypot(x-tx,z-tz),parent:cell});
+          pending.push({x,z,g,rank:g+1.12*Math.hypot(x-tx,z-tz),parent:cell});
         }
       }
       return [];
@@ -137,17 +166,44 @@
       return house ? nearestPassable(house.x+0.6,house.maxZ+1.4) || npc.work : nearestPassable(npc.home.x,npc.home.z) || npc.work;
     }
 
+    // Some legacy placements and goals lie in water. Find a nearby shore that
+    // is reachable without going through rocks, houses or bridge parapets.
+    function nearestNpcShore(position) {
+      for(let ring=1;ring<=32;ring++){
+        const r=ring*.5;
+        for(let i=0;i<24;i++){
+          const theta=(i+.5)*Math.PI/12;
+          const x=position.x+r*Math.cos(theta),z=position.z+r*Math.sin(theta);
+          if(!world.isWaterAt(x,z)&&!world.isPointBlocked(x,z,.32)
+            &&!world.isSegmentBlocked(position.x,position.z,x,z,.32))return new WorldPoint(x,z);
+        }
+      }
+      return null;
+    }
+
     function walkNPC(npc,destination,dt) {
       if (npc.navGoal!==destination) {
         npc.navGoal=destination;
-        npc.navTarget=nearestPassable(destination.x,destination.z);
+        npc.navTarget=world.isWaterAt(destination.x,destination.z)?nearestNpcShore(destination)
+          :nearestPassable(destination.x,destination.z);
+        npc.shoreTarget=null;
         npc.path=[];
         npc.routeRetry=0;
       }
+      if(world.isWaterAt(npc.pos.x,npc.pos.z)){
+        npc.shoreTarget??=nearestNpcShore(npc.pos);
+        const shore=npc.shoreTarget;
+        if(!shore)return false;
+        const dx=shore.x-npc.pos.x,dz=shore.z-npc.pos.z;
+        const t=Math.min(1,2.1*dt/Math.hypot(dx,dz));
+        npc.sprite.facing=Math.atan2(dx,dz);
+        return moveWorldBody(npc.pos,dx*t,dz*t,.32);
+      }
+      if(npc.shoreTarget){npc.shoreTarget=null;npc.path=[];npc.routeRetry=0;}
       const goal=npc.navTarget;
       if (!goal || Math.hypot(goal.x-npc.pos.x,goal.z-npc.pos.z)<0.55) return false;
       npc.routeRetry-=dt;
-      while (npc.path.length && Math.hypot(npc.path[0].x-npc.pos.x,npc.path[0].z-npc.pos.z)<0.27) npc.path.shift();
+      while (npc.path.length && Math.hypot(npc.path[0].x-npc.pos.x,npc.path[0].z-npc.pos.z)<0.045) npc.path.shift();
       if (!npc.path.length && !walkableLine(npc.pos,goal,1.65) && npc.routeRetry<=0 && routeBudget>0) {
         routeBudget--;
         npc.path=planRoute(npc.pos,goal);
@@ -156,10 +212,10 @@
       const waypoint=npc.path[0]||goal;
       const dx=waypoint.x-npc.pos.x,dz=waypoint.z-npc.pos.z;
       const distance=Math.hypot(dx,dz);
-      if (distance<0.05) return false;
+      if (distance<0.00001) return false;
       const meters=Math.min(distance,2.1*dt);
       const x=npc.pos.x+dx/distance*meters,z=npc.pos.z+dz/distance*meters;
-      if (world.isSegmentBlocked(npc.pos.x,npc.pos.z,x,z,0.32)) {
+      if (world.isSegmentBlocked(npc.pos.x,npc.pos.z,x,z,0.32,true)) {
         npc.path=[];
         return false;
       }

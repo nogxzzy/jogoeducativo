@@ -1,0 +1,51 @@
+{
+  "totalRegistros": 1898,
+  "porOrigem": {
+    "Ultimate Studio Edition 2.0": 499,
+    "Extreme Graphics Remaster": 791,
+    "Índice do documento em 4dafc17": 222,
+    "Absolute Execution Protocol": 279,
+    "Extreme Graphics Reconstruction": 107
+  },
+  "porClasse": {
+    "Critério": 953,
+    "Referência": 41,
+    "Enunciado desdobrado": 18,
+    "Condicional": 137,
+    "Índice histórico": 279,
+    "Protocolo transcrito na matriz": 130,
+    "Critério desdobrado": 313,
+    "Aceite do tester": 27
+  },
+  "porAplicabilidade": {
+    "APLICÁVEL": 1691,
+    "REFERÊNCIA": 41,
+    "A AVALIAR": 151,
+    "NÃO APLICÁVEL": 15
+  },
+  "criteriosAplicaveisContados": 1372,
+  "estadosNoDenominador": {
+    "PENDENTE": 1338,
+    "EM IMPLEMENTAÇÃO": 0,
+    "IMPLEMENTADO": 14,
+    "EM TESTE": 0,
+    "VALIDADO": 15,
+    "REPROVADO": 0,
+    "BLOQUEADO": 5
+  },
+  "conformidadeEstritaPct": 1.09,
+  "repeticoesEquivalentesMapeadas": 38,
+  "idsHistoricosPreservados": 409,
+  "originaisDeProtocolosNoCheckout": false,
+  "rubrica": {
+    "vistas": 3,
+    "criteriosPorVista": 9,
+    "notaMaximaReservadaAoTester": 4
+  },
+  "fontesSha256": {
+    "DOCX": "073e38956f31903c0bbb6dd68519ceba95710e9049faae9922850b7623044c2e",
+    "TXT": "80101b6c84fe10a6911658f43399bc4159b93393a99b534c81396bdf2a94d096",
+    "matriz371": "cca2d43981df7d7a40c856d89dc1284a69235afc673418ad2df461f670229208",
+    "matriz409": "88a356e9833655fe48f0a8efb48707a4f5ccd670f6649ce2e1a3247d00036cdd"
+  }
+}

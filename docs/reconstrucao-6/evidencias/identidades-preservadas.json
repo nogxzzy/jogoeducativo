@@ -1,0 +1,12 @@
+[
+  {
+    "file": "art/genesis-registry.json",
+    "equal": true,
+    "sha256": "06e59114e82fd9ee27daacfa8186dd08c3998c0fae6ccd85cf605dc2731f65d4"
+  },
+  {
+    "file": "art/cast-atlas.json",
+    "equal": true,
+    "sha256": "f24af6353c1fa7f72f88e394717ceba5e9a9c1fb19596fcd76069034b13a82a5"
+  }
+]

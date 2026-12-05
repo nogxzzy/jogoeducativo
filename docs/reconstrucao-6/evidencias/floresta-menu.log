@@ -1,0 +1,35 @@
+{
+  "forest": [
+    {
+      "preset": "low",
+      "active": true,
+      "lost": false,
+      "triangles": 29240,
+      "error": 0
+    },
+    {
+      "preset": "medium",
+      "active": true,
+      "lost": false,
+      "triangles": 101303,
+      "error": 0
+    },
+    {
+      "preset": "high",
+      "active": true,
+      "lost": false,
+      "triangles": 126607,
+      "error": 0
+    },
+    {
+      "preset": "ultra",
+      "active": true,
+      "lost": false,
+      "triangles": 141250,
+      "error": 0
+    }
+  ],
+  "quickbar": true,
+  "menu": true,
+  "errors": []
+}

@@ -1,0 +1,162 @@
+{
+  "ponte": {
+    "position": [
+      0,
+      23.4
+    ],
+    "stats": {
+      "drawCalls": 67,
+      "triangles": 66399,
+      "billboards": 31,
+      "spriteOverflow": 0,
+      "shadows": 32,
+      "reflections": 2,
+      "resolution": 79
+    },
+    "gl": 0
+  },
+  "nascente": {
+    "position": [
+      -149,
+      20.5
+    ],
+    "stats": {
+      "drawCalls": 18,
+      "triangles": 15047,
+      "billboards": 1,
+      "spriteOverflow": 0,
+      "shadows": 0,
+      "reflections": 0,
+      "resolution": 79
+    },
+    "gl": 0
+  },
+  "foz": {
+    "position": [
+      156,
+      27.5
+    ],
+    "stats": {
+      "drawCalls": 22,
+      "triangles": 15610,
+      "billboards": 1,
+      "spriteOverflow": 0,
+      "shadows": 0,
+      "reflections": 0,
+      "resolution": 79
+    },
+    "gl": 0
+  },
+  "montanhas": {
+    "position": [
+      -95,
+      -124
+    ],
+    "stats": {
+      "drawCalls": 64,
+      "triangles": 50852,
+      "billboards": 6,
+      "spriteOverflow": 0,
+      "shadows": 28,
+      "reflections": 0,
+      "resolution": 79
+    },
+    "gl": 0
+  },
+  "borda-norte": {
+    "position": [
+      -104,
+      -152
+    ],
+    "stats": {
+      "drawCalls": 39,
+      "triangles": 33116,
+      "billboards": 5,
+      "spriteOverflow": 0,
+      "shadows": 16,
+      "reflections": 0,
+      "resolution": 79
+    },
+    "gl": 0
+  },
+  "borda-sul": {
+    "position": [
+      59,
+      159
+    ],
+    "stats": {
+      "drawCalls": 15,
+      "triangles": 15204,
+      "billboards": 1,
+      "spriteOverflow": 0,
+      "shadows": 0,
+      "reflections": 0,
+      "resolution": 79
+    },
+    "gl": 0
+  },
+  "borda-oeste": {
+    "position": [
+      -156,
+      -76
+    ],
+    "stats": {
+      "drawCalls": 15,
+      "triangles": 15058,
+      "billboards": 1,
+      "spriteOverflow": 0,
+      "shadows": 0,
+      "reflections": 0,
+      "resolution": 79
+    },
+    "gl": 0
+  },
+  "borda-leste": {
+    "position": [
+      157,
+      -37
+    ],
+    "stats": {
+      "drawCalls": 20,
+      "triangles": 16536,
+      "billboards": 7,
+      "spriteOverflow": 0,
+      "shadows": 2,
+      "reflections": 0,
+      "resolution": 79
+    },
+    "gl": 0
+  },
+  "water": {
+    "a": {
+      "samples": 1199,
+      "bridges": [
+        {
+          "x": 0,
+          "traversable": true
+        },
+        {
+          "x": -62,
+          "traversable": true
+        },
+        {
+          "x": 68,
+          "traversable": true
+        }
+      ],
+      "problems": []
+    },
+    "crossing": [
+      {
+        "status": false,
+        "bridge": true,
+        "foot": -0.14
+      },
+      {
+        "status": true,
+        "bridge": false,
+        "foot": 0.11
+      }
+    ]
+  }
+}

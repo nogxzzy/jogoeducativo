@@ -1,0 +1,38 @@
+{
+  "coverage": [
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "pixels": 77493,
+      "percent": 7.57
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "pixels": 86121,
+      "percent": 26.16
+    },
+    {
+      "viewport": [
+        320,
+        620
+      ],
+      "pixels": 79522,
+      "percent": 40.08
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "pixels": 88689,
+      "percent": 26.94
+    }
+  ],
+  "interactions": true,
+  "errors": []
+}

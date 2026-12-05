@@ -1,0 +1,179 @@
+{
+  "fontesSha256": {
+    "DOCX": "073e38956f31903c0bbb6dd68519ceba95710e9049faae9922850b7623044c2e",
+    "TXT": "80101b6c84fe10a6911658f43399bc4159b93393a99b534c81396bdf2a94d096",
+    "matriz371": "cca2d43981df7d7a40c856d89dc1284a69235afc673418ad2df461f670229208",
+    "matriz409": "88a356e9833655fe48f0a8efb48707a4f5ccd670f6649ce2e1a3247d00036cdd"
+  },
+  "htmlSha256": "fd5099c6a9d3ca1690a79f896641f634780aed09088df01602277d1f47dacd0d",
+  "verificacoes": {
+    "referencia-image1.png": {
+      "resultado": "O SHA-256 dos bytes locais coincide com o membro original do DOCX.",
+      "arquivos": {
+        "docs/reconstrucao/referencias/image1.png": "d5a5335ad5a7c49ec5fd89171650c4d9a2a6facd1580ac71bf8133eaa0a44136"
+      }
+    },
+    "referencia-image2.jpg": {
+      "resultado": "O SHA-256 dos bytes locais coincide com o membro original do DOCX.",
+      "arquivos": {
+        "docs/reconstrucao/referencias/image2.jpg": "67db3268937b38e6c7f055f1befcfdd605c77e1cbf707658af655b9da05bd617"
+      }
+    },
+    "referencia-image3.jpg": {
+      "resultado": "O SHA-256 dos bytes locais coincide com o membro original do DOCX.",
+      "arquivos": {
+        "docs/reconstrucao/referencias/image3.jpg": "3a09f5990691f31c3d9eb18296652d51f43b9760e5e8f76b049a96ad0b63c543"
+      }
+    },
+    "referencia-image4.png": {
+      "resultado": "O SHA-256 dos bytes locais coincide com o membro original do DOCX.",
+      "arquivos": {
+        "docs/reconstrucao/referencias/image4.png": "9103fef4615240aaa9fc47f080b9dbf6b934da680f10aa2cdb05052ff348471b"
+      }
+    },
+    "referencia-image5.jpg": {
+      "resultado": "O SHA-256 dos bytes locais coincide com o membro original do DOCX.",
+      "arquivos": {
+        "docs/reconstrucao/referencias/image5.jpg": "9e75ae2b52c5727141ee7b0e450879c48bef3afa5c809ff54712d40d9e059417"
+      }
+    },
+    "referencia-image6.jpg": {
+      "resultado": "O SHA-256 dos bytes locais coincide com o membro original do DOCX.",
+      "arquivos": {
+        "docs/reconstrucao/referencias/image6.jpg": "c87d6f7247f09384e6091546c97639bd5d6743f97af4ea45e065678b9432baf5"
+      }
+    },
+    "referencia-image7.png": {
+      "resultado": "O SHA-256 dos bytes locais coincide com o membro original do DOCX.",
+      "arquivos": {
+        "docs/reconstrucao/referencias/image7.png": "b3917569a7f30dd176bfdc0cef4ecb38a210a2f106e1b46292ccc3b6eddff6f6"
+      }
+    },
+    "referencia-image8.jpg": {
+      "resultado": "O SHA-256 dos bytes locais coincide com o membro original do DOCX.",
+      "arquivos": {
+        "docs/reconstrucao/referencias/image8.jpg": "598ea7dbd7cc7c4cf27e46ce9d729928df3f5f339b2b47528e9d91e1fa4ba971"
+      }
+    },
+    "referencia-image9.jpg": {
+      "resultado": "O SHA-256 dos bytes locais coincide com o membro original do DOCX.",
+      "arquivos": {
+        "docs/reconstrucao/referencias/image9.jpg": "ab4d489cf24425ba50c0ff7fb80dc9c74240dfecae232983c645ff12f036824e"
+      }
+    },
+    "pacote": {
+      "resultado": "Integridade CRC do ZIP aprovada. O HTML extraído é idêntico ao arquivo distribuído.",
+      "arquivos": {
+        "dist/chronos.html": "fd5099c6a9d3ca1690a79f896641f634780aed09088df01602277d1f47dacd0d",
+        "dist/Chronos-Remaster-25D.zip": "77e8ee750f3d6523ed9d9e6762a4d166ddc8eb554959328906cd98a686741d46"
+      }
+    },
+    "glb-malhas": {
+      "resultado": "Biblioteca GLB 2.0 lida diretamente, com 31 registros em meshes.",
+      "arquivos": {
+        "art/remaster-modelos.glb": "22bfbd6e21fe6febb76243ab0a2833f32fa105a61ed8b8f18df57a5657ed130e"
+      }
+    },
+    "glb-materiais": {
+      "resultado": "Biblioteca GLB 2.0 lida diretamente, com 13 registros em materials.",
+      "arquivos": {
+        "art/remaster-modelos.glb": "22bfbd6e21fe6febb76243ab0a2833f32fa105a61ed8b8f18df57a5657ed130e"
+      }
+    },
+    "selecao-bjorn": {
+      "resultado": "Opção individual presente no HTML empacotado. Seleção e início da aventura aguardam evidência funcional.",
+      "arquivos": {
+        "dist/chronos.html": "fd5099c6a9d3ca1690a79f896641f634780aed09088df01602277d1f47dacd0d"
+      }
+    },
+    "selecao-agnes": {
+      "resultado": "Opção individual presente no HTML empacotado. Seleção e início da aventura aguardam evidência funcional.",
+      "arquivos": {
+        "dist/chronos.html": "fd5099c6a9d3ca1690a79f896641f634780aed09088df01602277d1f47dacd0d"
+      }
+    },
+    "preset-low": {
+      "resultado": "Definição de low encontrada na tabela de presets do HTML.",
+      "arquivos": {
+        "dist/chronos.html": "fd5099c6a9d3ca1690a79f896641f634780aed09088df01602277d1f47dacd0d"
+      }
+    },
+    "preset-medium": {
+      "resultado": "Definição de medium encontrada na tabela de presets do HTML.",
+      "arquivos": {
+        "dist/chronos.html": "fd5099c6a9d3ca1690a79f896641f634780aed09088df01602277d1f47dacd0d"
+      }
+    },
+    "preset-high": {
+      "resultado": "Definição de high encontrada na tabela de presets do HTML.",
+      "arquivos": {
+        "dist/chronos.html": "fd5099c6a9d3ca1690a79f896641f634780aed09088df01602277d1f47dacd0d"
+      }
+    },
+    "preset-ultra": {
+      "resultado": "Definição de ultra encontrada na tabela de presets do HTML.",
+      "arquivos": {
+        "dist/chronos.html": "fd5099c6a9d3ca1690a79f896641f634780aed09088df01602277d1f47dacd0d"
+      }
+    },
+    "atlas-herois": {
+      "resultado": "Atlas dos dois protagonistas embutidos. Dimensões 2048 × 832, células 64, metadados de direções, pivô e tempo.",
+      "arquivos": {
+        "art/hero-poses.json": "17d19a69bbffca457e1e0208c39f9f51161e411f237cecb6df5f359554a1f1cc",
+        "art/bjorn-poses.png": "db684aa8f028b765ae5c93e2721f89a112f61b45198125e3197e4ad1c9d2af6f",
+        "art/agnes-poses.png": "27dc63b00cd827aca2644da6dfb159e92796078aa8300176818ee9160e09f8b9",
+        "dist/chronos.html": "fd5099c6a9d3ca1690a79f896641f634780aed09088df01602277d1f47dacd0d"
+      }
+    },
+    "atlas-north": {
+      "resultado": "Direção presente nos metadados de ambos os atlas integrados. A continuidade artística exige inspeção.",
+      "arquivos": {
+        "art/hero-poses.json": "17d19a69bbffca457e1e0208c39f9f51161e411f237cecb6df5f359554a1f1cc",
+        "art/bjorn-poses.png": "db684aa8f028b765ae5c93e2721f89a112f61b45198125e3197e4ad1c9d2af6f",
+        "art/agnes-poses.png": "27dc63b00cd827aca2644da6dfb159e92796078aa8300176818ee9160e09f8b9"
+      }
+    },
+    "atlas-east": {
+      "resultado": "Direção presente nos metadados de ambos os atlas integrados. A continuidade artística exige inspeção.",
+      "arquivos": {
+        "art/hero-poses.json": "17d19a69bbffca457e1e0208c39f9f51161e411f237cecb6df5f359554a1f1cc",
+        "art/bjorn-poses.png": "db684aa8f028b765ae5c93e2721f89a112f61b45198125e3197e4ad1c9d2af6f",
+        "art/agnes-poses.png": "27dc63b00cd827aca2644da6dfb159e92796078aa8300176818ee9160e09f8b9"
+      }
+    },
+    "atlas-south": {
+      "resultado": "Direção presente nos metadados de ambos os atlas integrados. A continuidade artística exige inspeção.",
+      "arquivos": {
+        "art/hero-poses.json": "17d19a69bbffca457e1e0208c39f9f51161e411f237cecb6df5f359554a1f1cc",
+        "art/bjorn-poses.png": "db684aa8f028b765ae5c93e2721f89a112f61b45198125e3197e4ad1c9d2af6f",
+        "art/agnes-poses.png": "27dc63b00cd827aca2644da6dfb159e92796078aa8300176818ee9160e09f8b9"
+      }
+    },
+    "atlas-west": {
+      "resultado": "Direção presente nos metadados de ambos os atlas integrados. A continuidade artística exige inspeção.",
+      "arquivos": {
+        "art/hero-poses.json": "17d19a69bbffca457e1e0208c39f9f51161e411f237cecb6df5f359554a1f1cc",
+        "art/bjorn-poses.png": "db684aa8f028b765ae5c93e2721f89a112f61b45198125e3197e4ad1c9d2af6f",
+        "art/agnes-poses.png": "27dc63b00cd827aca2644da6dfb159e92796078aa8300176818ee9160e09f8b9"
+      }
+    },
+    "glb-normais": {
+      "resultado": "Cada primitiva possui atributo NORMAL associado a um accessor. A direção artística das normais ainda exige inspeção.",
+      "arquivos": {
+        "art/remaster-modelos.glb": "22bfbd6e21fe6febb76243ab0a2833f32fa105a61ed8b8f18df57a5657ed130e"
+      }
+    },
+    "glb-atribuicao": {
+      "resultado": "127 primitivas com material válido e 13 texturas declaradas no GLB.",
+      "arquivos": {
+        "art/remaster-modelos.glb": "22bfbd6e21fe6febb76243ab0a2833f32fa105a61ed8b8f18df57a5657ed130e"
+      }
+    },
+    "glb-poligonos": {
+      "resultado": "Contagem estrutural do catálogo GLB: 50299 triângulos em 127 primitivas.",
+      "arquivos": {
+        "art/remaster-modelos.glb": "22bfbd6e21fe6febb76243ab0a2833f32fa105a61ed8b8f18df57a5657ed130e"
+      }
+    }
+  }
+}

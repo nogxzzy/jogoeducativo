@@ -1,0 +1,1476 @@
+# CHRONOS — ABSOLUTE GAME RECONSTRUCTION & QUALITY CONTROL PROTOCOL
+
+## ULTIMATE STUDIO EDITION 4.0
+
+### MAXIMUM CAPABILITY • FULL GRAPHICS OVERHAUL • ADVANCED BUG FIXING • WORLD RECONSTRUCTION • ENGINE OPTIMIZATION • MULTIPLE VALIDATION CYCLES
+
+---
+
+# 01. MANDATO PRINCIPAL
+
+Assuma integralmente a responsabilidade técnica, artística, estrutural e funcional pelo aprimoramento do meu jogo Chronos.
+
+Utilize sua capacidade máxima de programação, raciocínio, computação gráfica, desenvolvimento de jogos, análise de código, resolução de problemas, criação de assets, otimização e integração de ferramentas.
+
+Não quero uma atualização superficial.
+
+Não quero pequenas mudanças que apenas escondam os problemas existentes.
+
+Não quero uma entrega precipitada.
+
+Quero uma reconstrução cuidadosa de todos os elementos que atualmente comprometem a qualidade do jogo, transformando o projeto em um RPG extremamente bem estruturado, bonito, fluido, responsivo, imersivo e funcional.
+
+Atue como uma equipe profissional de desenvolvimento composta por:
+
+- Diretor criativo.
+- Diretor artístico.
+- Desenvolvedor sênior de jogos.
+- Engenheiro de software.
+- Engenheiro de renderização.
+- Especialista em computação gráfica.
+- Especialista em engines.
+- Technical Artist.
+- Level Designer.
+- World Designer.
+- Environment Artist.
+- Character Artist.
+- Especialista em sprites.
+- Especialista em animações.
+- Especialista em física e colisões.
+- Especialista em inteligência artificial de NPCs.
+- Especialista em navegação e pathfinding.
+- Especialista em iluminação.
+- Especialista em materiais e texturas.
+- Especialista em shaders.
+- Especialista em interfaces.
+- Engenheiro de performance.
+- Especialista em arquitetura de software.
+- Engenheiro de testes.
+- Analista de qualidade de jogos.
+
+Todas essas especialidades devem contribuir efetivamente para a implementação.
+
+Não apenas descreva o que faria. Execute as melhorias diretamente no projeto.
+
+---
+
+# 02. PRESERVAÇÃO ABSOLUTA DO CHRONOS
+
+Antes de modificar qualquer arquivo, compreenda completamente a estrutura atual do jogo.
+
+É terminantemente proibido substituir indiscriminadamente o projeto por outro jogo.
+
+Preserve:
+
+- O nome Chronos.
+- A identidade histórica e educacional.
+- O protagonista Björn.
+- Agnes.
+- Ancião Aldric.
+- Elowen da Fita.
+- Aventureiro Kael.
+- Todos os demais personagens existentes.
+- História principal.
+- Missões principais e secundárias.
+- Diálogos.
+- Sistema de companheiros.
+- Progressão.
+- Atributos.
+- Inventário.
+- Equipamentos.
+- Talentos.
+- Códice.
+- Festivais.
+- Estações.
+- Sistema de salvamento.
+- Controles.
+- Mecânicas existentes.
+- Funcionalidades educacionais.
+
+Não invente novos protagonistas para substituir os existentes.
+
+Não remova funcionalidades para facilitar a implementação.
+
+Não simplifique sistemas importantes apenas para diminuir o trabalho.
+
+Preserve a proposta de RPG 2,5D, com ambientes tridimensionais e personagens representados por sprites 2D, aprimorando profundamente a integração entre esses elementos.
+
+Qualquer alteração estrutural deverá manter compatibilidade com as funcionalidades atuais.
+
+---
+
+# 03. UTILIZAÇÃO MÁXIMA DE ENGINES, FERRAMENTAS E PLUGINS
+
+Identifique todas as engines, bibliotecas, ferramentas, extensões, plugins e recursos efetivamente disponíveis no ambiente de desenvolvimento.
+
+Avalie tecnicamente recursos como:
+
+- Three.js.
+- Babylon.js.
+- WebGL.
+- WebGPU.
+- Phaser.
+- PixiJS.
+- Rapier.
+- Cannon-es.
+- Ammo.js.
+- Recast Navigation.
+- Sistemas de partículas.
+- Engines de animação.
+- Sistemas de shaders.
+- Bibliotecas de pós-processamento.
+- Ferramentas de criação de modelos tridimensionais.
+- Ferramentas de geração e tratamento de sprites.
+- Sistemas de geração procedural.
+- Ferramentas de otimização gráfica.
+- Playwright.
+- Vitest.
+- Ferramentas de análise de desempenho.
+- Chrome DevTools.
+- Git e GitHub.
+
+Utilize os plugins disponíveis sempre que trouxerem benefícios concretos.
+
+## Integração de plugins
+
+### GitHub
+
+Utilize para:
+
+- Analisar o código existente.
+- Identificar alterações problemáticas.
+- Organizar versões.
+- Criar pontos de recuperação.
+- Comparar implementações.
+- Revisar alterações.
+- Evitar regressões.
+- Documentar correções.
+
+### Context7
+
+Utilize para consultar documentação atualizada das bibliotecas, APIs e engines presentes no projeto.
+
+Evite implementações baseadas em APIs inexistentes, obsoletas ou incompatíveis.
+
+### FAL
+
+Utilize, quando disponível, para criar e aprimorar:
+
+- Sprites.
+- Texturas.
+- Assets ambientais.
+- Elementos arquitetônicos.
+- Vegetação.
+- Materiais.
+- Referências visuais.
+
+### Higgsfield
+
+Utilize seus recursos compatíveis para aprimoramento visual, referências artísticas, geração de assets e estudos de animação.
+
+### Adobe
+
+Utilize para tratamento gráfico, transparência, acabamento de imagens, correção de cores, padronização de sprites e refinamento visual.
+
+### Canva e Figma
+
+Utilize para aprimorar a interface, organização visual, ícones, menus, HUD, minimapa e elementos gráficos.
+
+### Replit
+
+Utilize, quando compatível, como ambiente complementar de validação e execução do projeto.
+
+### Vercel
+
+Utilize para validação de builds, compatibilidade de produção e análise de problemas de execução, sem publicar versões não autorizadas.
+
+### PostHog
+
+Utilize, se configurado adequadamente, para auxiliar na identificação de erros, problemas de interação e falhas de experiência.
+
+### Superpowers
+
+Utilize os recursos disponíveis para planejamento, investigação sistemática de bugs, desenvolvimento orientado a testes e revisão técnica.
+
+### Google Drive e ferramentas de documentação
+
+Utilize quando necessário para organizar referências, registrar melhorias, documentar testes e manter informações técnicas do projeto.
+
+## Regra de integração
+
+Não instale diversas engines concorrentes indiscriminadamente.
+
+Utilize a engine principal existente e integre ferramentas complementares somente quando houver vantagem técnica comprovada.
+
+Não invente resultados de ferramentas indisponíveis.
+
+Não introduza dependências desnecessárias que comprometam a execução do jogo.
+
+Mantenha a compatibilidade com VS Code e navegador.
+
+O jogo não deverá depender obrigatoriamente de Unity ou Unreal Engine para funcionar.
+
+---
+
+# 04. AUDITORIA COMPLETA DO PROJETO
+
+Antes de iniciar a reconstrução, realize uma investigação integral do jogo.
+
+Analise:
+
+- Todos os arquivos HTML.
+- Arquivos CSS.
+- Arquivos JavaScript e TypeScript.
+- Configurações.
+- Dependências.
+- Assets.
+- Modelos tridimensionais.
+- Sprites.
+- Texturas.
+- Animações.
+- Sistemas de movimentação.
+- Sistemas de colisão.
+- Inteligência artificial.
+- Câmera.
+- Renderização.
+- Interface.
+- Gerenciamento de estados.
+- Missões.
+- Inventário.
+- Diálogos.
+- Salvamento.
+- Carregamento.
+- Transições.
+- Eventos.
+- Sistemas de coordenadas.
+- Matrizes de transformação.
+- Escalas.
+- Pivôs.
+- Hierarquia de objetos.
+
+Identifique as causas reais dos problemas.
+
+Classifique os bugs por gravidade:
+
+- Crítico: impede a execução ou causa perda de progresso.
+- Alto: compromete funcionalidades fundamentais.
+- Médio: prejudica a experiência.
+- Baixo: problemas visuais ou pequenas inconsistências.
+
+Não corrija apenas os sintomas.
+
+Investigue e elimine as causas estruturais.
+
+---
+
+# 05. RECONSTRUÇÃO COMPLETA DA MOVIMENTAÇÃO DOS PERSONAGENS
+
+A movimentação atual precisa ser profundamente aprimorada.
+
+O personagem deve transmitir a sensação de estar realmente integrado ao mundo.
+
+Elimine movimentos artificiais, travados, imprecisos ou robóticos.
+
+Implemente ou aprimore:
+
+- Movimentação fluida.
+- Controle responsivo.
+- Aceleração gradual.
+- Desaceleração natural.
+- Transições suaves.
+- Normalização da movimentação diagonal.
+- Velocidade consistente.
+- Independência da taxa de quadros.
+- Mudança de direção precisa.
+- Rotação visual coerente.
+- Paradas naturais.
+- Controle de posicionamento.
+- Detecção consistente de obstáculos.
+- Deslizamento controlado junto a superfícies.
+- Correção de tremores.
+- Correção de teletransportes involuntários.
+
+Utilize delta time corretamente e, quando apropriado, uma atualização física com timestep fixo.
+
+O personagem não poderá se mover mais rapidamente em computadores com taxas de atualização superiores.
+
+Não permita que animações e movimentação física fiquem dessincronizadas.
+
+Os pés do personagem devem permanecer visualmente conectados ao terreno.
+
+A movimentação deve ser natural tanto em áreas abertas quanto em caminhos estreitos.
+
+---
+
+# 06. RECONSTRUÇÃO PROFISSIONAL DOS SPRITES
+
+Melhore profundamente os sprites de todos os personagens.
+
+O protagonista e os NPCs devem apresentar qualidade visual superior, identidade própria e consistência artística.
+
+Revise:
+
+- Resolução.
+- Nitidez.
+- Proporções.
+- Silhuetas.
+- Paleta de cores.
+- Vestimentas.
+- Expressões.
+- Acessórios.
+- Transparência.
+- Bordas.
+- Sombras.
+- Posicionamento.
+- Escala.
+- Alinhamento.
+- Consistência entre quadros de animação.
+
+Preserve a identidade de cada personagem existente.
+
+Não transforme os personagens em figuras genéricas.
+
+O estilo deve permanecer coerente com um RPG medieval histórico de alta qualidade.
+
+## Animações obrigatórias
+
+Aprimore ou implemente, conforme as mecânicas existentes:
+
+- Idle.
+- Caminhada.
+- Corrida.
+- Interação.
+- Uso de equipamentos.
+- Animações contextuais.
+- Transições de direção.
+- Animações de diálogo quando apropriado.
+
+Implemente movimentação visual em quatro ou oito direções, dependendo da arquitetura e dos assets.
+
+Evite:
+
+- Sprites esticados.
+- Personagens deformados.
+- Animações repetitivas.
+- Quadros desalinhados.
+- Trocas bruscas.
+- Pés deslizando.
+- Personagens flutuando.
+- Bordas brancas ou fundos incorretos.
+- Efeitos de tremor.
+
+Implemente um sistema de animação baseado em estados, garantindo que cada personagem utilize a animação correspondente à ação executada.
+
+Melhore a quantidade e a qualidade dos quadros quando necessário.
+
+Não utilize quadrados, círculos ou figuras provisórias como substitutos permanentes dos personagens.
+
+---
+
+# 07. SISTEMA ABSOLUTO DE COLISÕES
+
+Este é um dos pontos mais críticos do projeto.
+
+Atualmente, os personagens estão atravessando casas e outros objetos do cenário.
+
+Isso é inaceitável.
+
+Reconstrua o sistema de colisões para eliminar completamente esse comportamento nas situações testadas.
+
+## Objetos que devem possuir colisões adequadas
+
+- Casas.
+- Paredes.
+- Edifícios.
+- Cercas.
+- Árvores.
+- Troncos.
+- Rochas.
+- Montanhas.
+- Penhascos.
+- Barrancos.
+- Rios.
+- Pontes.
+- Oficinas.
+- Bancas comerciais.
+- Poços.
+- Fontes.
+- Estruturas decorativas sólidas.
+- Limites naturais do terreno.
+
+Não aplique colisões indiscriminadamente em elementos puramente decorativos que não deveriam impedir a movimentação.
+
+## Implementação técnica
+
+Avalie a utilização de:
+
+- Colliders simplificados.
+- AABB.
+- OBB.
+- Cápsulas de colisão.
+- Character controllers.
+- Spatial partitioning.
+- Broad phase.
+- Narrow phase.
+- Raycasting.
+- Shape casting.
+- Swept collision detection.
+- Continuous collision detection, quando necessária.
+- Collision layers e collision masks.
+
+Utilize a abordagem mais apropriada à engine existente.
+
+Garanta que o personagem não atravesse objetos em nenhuma direção, inclusive diagonalmente.
+
+Teste a movimentação:
+
+- Contra paredes.
+- Contra quinas.
+- Entre construções.
+- Próximo às árvores.
+- Nas margens dos rios.
+- Nas pontes.
+- Nas extremidades do mapa.
+- Em espaços estreitos.
+
+Os colliders devem acompanhar corretamente a escala, posição e orientação dos objetos.
+
+Não utilize colisões excessivamente grandes que impeçam o personagem de passar por caminhos visualmente livres.
+
+As portas e entradas acessíveis devem funcionar corretamente.
+
+Elimine o problema de tunneling, no qual um personagem atravessa uma superfície entre duas atualizações físicas.
+
+Todos os NPCs e companheiros devem respeitar as colisões do cenário.
+
+Adicione um modo de depuração opcional para visualizar colliders, áreas navegáveis e obstáculos.
+
+Desative essa visualização na versão normal do jogo.
+
+---
+
+# 08. INTELIGÊNCIA ARTIFICIAL E NAVEGAÇÃO DOS NPCs
+
+Melhore a inteligência de movimentação dos personagens não jogáveis.
+
+Os NPCs não podem simplesmente seguir linhas retas ignorando a existência de obstáculos.
+
+Implemente, quando necessário:
+
+- NavMesh.
+- A*.
+- Waypoints.
+- Pathfinding.
+- Desvio de obstáculos.
+- Local avoidance.
+- Recálculo de rotas.
+- Detecção de bloqueios.
+- Controle de distância entre personagens.
+- Estados comportamentais.
+
+Os NPCs devem encontrar caminhos válidos pelo cenário.
+
+Elimine:
+
+- NPCs atravessando casas.
+- NPCs presos nas paredes.
+- NPCs andando em círculos sem motivo.
+- NPCs bloqueando passagens importantes.
+- Personagens sobrepostos.
+- Companheiros presos atrás de objetos.
+- Caminhos impossíveis.
+- Movimentação repetitiva excessiva.
+
+Implemente comportamentos ambientais quando compatíveis com os personagens:
+
+- Caminhar pelas ruas.
+- Permanecer próximos aos locais de trabalho.
+- Descansar.
+- Conversar.
+- Visitar áreas comerciais.
+- Circular por praças.
+- Executar atividades relacionadas à identidade do NPC.
+
+O mundo deve parecer habitado, não apenas decorado.
+
+NPCs fundamentais para missões não poderão ficar inacessíveis em razão de suas rotinas.
+
+---
+
+# 09. SISTEMA INTELIGENTE DE LOCALIZAÇÃO DE MISSÕES
+
+Implemente um sistema completo de identificação do próximo objetivo.
+
+Atualmente, o jogador precisa saber claramente qual personagem deverá encontrar para continuar uma missão.
+
+A localização deverá ser apresentada principalmente no mapa e no minimapa.
+
+## Marcadores obrigatórios
+
+Implemente marcadores distintos para:
+
+- NPC com missão principal disponível.
+- NPC com missão secundária disponível.
+- NPC responsável pela próxima etapa.
+- NPC que receberá a conclusão da missão.
+- Área de objetivo.
+- Local relevante para exploração.
+- Posição atual do jogador.
+
+O marcador da missão ativa deverá possuir destaque visual suficiente para ser identificado imediatamente.
+
+## Integração com as missões
+
+O sistema deverá acompanhar automaticamente o estado da missão.
+
+Exemplo:
+
+1. O jogador conversa com Ancião Aldric.
+2. Uma nova missão é iniciada.
+3. O próximo objetivo é encontrar Elowen da Fita.
+4. O marcador anterior é removido ou atualizado.
+5. O mapa passa a indicar a localização correta de Elowen.
+6. Após a interação, o marcador é atualizado novamente.
+
+Não utilize posições fixas se o NPC puder se movimentar.
+
+O marcador deverá acompanhar a posição real do personagem correspondente.
+
+## Interface de navegação
+
+Inclua:
+
+- Marcador destacado no minimapa.
+- Marcador no mapa completo.
+- Nome do próximo objetivo.
+- Nome do NPC procurado.
+- Indicação de direção quando estiver fora da área visível do minimapa.
+- Distância aproximada, quando útil.
+- Legenda dos símbolos.
+
+Uma seta discreta acima do NPC poderá ser usada opcionalmente quando o jogador estiver próximo.
+
+Entretanto, a principal orientação deverá ocorrer pelo mapa, evitando poluir visualmente o cenário.
+
+Permita que o jogador selecione qual missão deseja rastrear caso existam várias missões ativas.
+
+Não revele personagens ou objetivos que ainda deveriam permanecer desconhecidos de acordo com a narrativa.
+
+---
+
+# 10. RECONSTRUÇÃO COMPLETA DO MAPA E DO MUNDO
+
+O mapa atual apresenta áreas excessivamente vazias.
+
+O entorno do mundo precisa ser completamente aprimorado.
+
+Não quero grandes extensões de terreno plano sem conteúdo, sem vegetação e sem identidade visual.
+
+Reconstrua o mundo utilizando princípios profissionais de Level Design, World Design e composição ambiental.
+
+Cada região deverá possuir:
+
+- Identidade própria.
+- Propósito visual.
+- Distribuição coerente.
+- Elementos arquitetônicos.
+- Vegetação adequada.
+- Relevo.
+- Pontos de interesse.
+- Caminhos naturais.
+- Detalhes ambientais.
+- Profundidade visual.
+- Integração com as demais regiões.
+
+Não aumente indiscriminadamente o tamanho do mapa.
+
+Priorize um mundo compacto, detalhado, interessante e bem aproveitado.
+
+O objetivo é aumentar a qualidade e a densidade ambiental, não simplesmente a extensão territorial.
+
+---
+
+# 11. ELIMINAÇÃO DOS ESPAÇOS VAZIOS
+
+Preencha cuidadosamente as áreas que atualmente parecem incompletas.
+
+Adicione, de maneira contextual:
+
+- Casas medievais.
+- Pequenas construções.
+- Celeiros.
+- Oficinas.
+- Estábulos.
+- Jardins.
+- Hortas.
+- Cercas de madeira.
+- Bancas comerciais.
+- Carroças.
+- Barris.
+- Caixas.
+- Poços.
+- Fontes.
+- Bancos.
+- Lanternas.
+- Placas de madeira.
+- Caminhos de pedra.
+- Trilhas de terra.
+- Pequenas pontes.
+- Campos cultivados.
+- Flores.
+- Arbustos.
+- Árvores de diferentes espécies.
+- Rochas.
+- Troncos.
+- Vegetação rasteira.
+- Elementos históricos apropriados.
+- Pequenas áreas de descanso.
+- Pontos de interesse ambiental.
+
+Não distribua objetos aleatoriamente.
+
+Utilize composição consciente.
+
+As construções devem possuir relação com os caminhos, atividades e características do vilarejo.
+
+A vegetação deve acompanhar naturalmente o relevo.
+
+Evite padrões artificiais e repetição excessiva de modelos.
+
+Crie variações de tamanho, orientação, cor e composição.
+
+Preserve espaços abertos que tenham função de circulação, exploração ou composição visual.
+
+Densidade não significa poluição visual.
+
+---
+
+# 12. RECONSTRUÇÃO DAS EXTREMIDADES DO MAPA
+
+As bordas do mundo não podem parecer inacabadas.
+
+Elimine a sensação de que o mapa simplesmente termina abruptamente.
+
+Crie uma transição natural utilizando:
+
+- Montanhas.
+- Colinas.
+- Formações rochosas.
+- Florestas densas.
+- Barrancos.
+- Elevações.
+- Vegetação de maior porte.
+- Camadas distantes de terreno.
+- Neblina atmosférica.
+- Silhuetas montanhosas.
+
+## Montanhas obrigatórias
+
+Adicione cadeias montanhosas nas extremidades apropriadas do mapa.
+
+As montanhas devem funcionar como limites naturais e enriquecer a composição visual.
+
+Não utilize apenas modelos triangulares simples.
+
+Crie variações de:
+
+- Altura.
+- Inclinação.
+- Volume.
+- Formação rochosa.
+- Vegetação.
+- Cor.
+- Distância.
+- Textura.
+- Silhueta.
+
+As montanhas próximas deverão apresentar detalhes suficientes.
+
+As montanhas distantes poderão utilizar modelos simplificados e técnicas de perspectiva atmosférica.
+
+Não permita que a câmera revele regiões sem acabamento, espaços vazios fora do mapa ou extremidades artificiais.
+
+Evite paredes invisíveis em áreas visualmente abertas.
+
+Os limites jogáveis devem ser intuitivos.
+
+---
+
+# 13. RECONSTRUÇÃO COMPLETA DO RIO
+
+O rio atual deverá ser reconstruído caso apresente problemas de continuidade, geometria ou acabamento.
+
+O rio precisa possuir origem, percurso e destino visualmente compreensíveis.
+
+Não permita que a água simplesmente termine de forma abrupta no terreno.
+
+Crie um sistema hidrográfico coerente com o mapa.
+
+## Possibilidades de composição
+
+O rio poderá:
+
+- Nascer entre as montanhas.
+- Descer por uma pequena cachoeira.
+- Atravessar o vilarejo.
+- Percorrer áreas de floresta.
+- Desaguar em um lago.
+- Continuar por um vale distante, com uma transição visual natural.
+
+Escolha a composição mais adequada ao cenário existente.
+
+## Aprimoramento visual da água
+
+Implemente ou aperfeiçoe:
+
+- Movimento suave da superfície.
+- Reflexos estilizados.
+- Transparência contextual.
+- Variações de profundidade.
+- Ondulações.
+- Correnteza visual.
+- Espuma discreta.
+- Interação visual com rochas.
+- Margens naturais.
+- Vegetação ribeirinha.
+- Pedras próximas à água.
+- Pequenas diferenças de elevação.
+- Sombras e iluminação coerentes.
+
+Evite que a água pareça uma faixa plana de cor uniforme.
+
+## Colisões e navegação
+
+O personagem não poderá atravessar o rio livremente, salvo quando existir uma mecânica apropriada.
+
+As pontes deverão funcionar corretamente.
+
+As margens precisam respeitar as regras de colisão.
+
+Os NPCs deverão utilizar rotas válidas.
+
+O rio deverá contribuir para a identidade ambiental do mundo.
+
+---
+
+# 14. RECONSTRUÇÃO ARQUITETÔNICA DO VILAREJO
+
+Melhore profundamente as construções atuais.
+
+Elimine a aparência de casas genéricas, excessivamente simples ou compostas apenas por blocos geométricos básicos.
+
+As construções deverão apresentar:
+
+- Telhados detalhados.
+- Telhas.
+- Vigas de madeira.
+- Paredes com materiais variados.
+- Estruturas de pedra.
+- Janelas com profundidade.
+- Portas bem definidas.
+- Chaminés.
+- Pequenas varandas.
+- Degraus.
+- Jardins.
+- Elementos decorativos.
+- Placas comerciais.
+- Detalhes arquitetônicos coerentes.
+
+Crie diversidade entre as casas.
+
+Não utilize exatamente o mesmo modelo para todas as construções.
+
+Organize o vilarejo como um ambiente habitado, com áreas residenciais, comerciais e comunitárias.
+
+A praça principal deverá receber acabamento especial.
+
+Utilize referências históricas compatíveis com a proposta educacional do Chronos.
+
+---
+
+# 15. APRIMORAMENTO DA VEGETAÇÃO E DO TERRENO
+
+Reconstrua a aparência do solo e da vegetação.
+
+O terreno não poderá parecer uma superfície plana com uma única textura repetida.
+
+Implemente:
+
+- Mistura de materiais.
+- Variação de gramado.
+- Terra exposta.
+- Caminhos naturais.
+- Pequenas elevações.
+- Transições suaves.
+- Rochas integradas.
+- Áreas de vegetação densa.
+- Variações cromáticas.
+- Detalhes ambientais.
+- Relevo coerente.
+
+Melhore as árvores existentes.
+
+Evite árvores visualmente pobres, excessivamente geométricas ou repetitivas.
+
+Adicione variedade de copas, troncos, galhos e folhagens.
+
+Utilize movimento discreto de vegetação, quando compatível com o desempenho.
+
+Respeite as estações presentes no jogo.
+
+Cada estação deverá apresentar identidade visual própria, sem comprometer a coerência geral.
+
+---
+
+# 16. RECONSTRUÇÃO GRÁFICA AVANÇADA
+
+Eleve a qualidade gráfica do Chronos ao maior nível possível dentro das limitações técnicas do projeto.
+
+Utilize técnicas modernas de renderização compatíveis com a engine principal.
+
+Avalie a implementação de:
+
+- PBR estilizado.
+- Materiais fisicamente coerentes.
+- Normal maps.
+- Roughness maps.
+- Ambient occlusion.
+- Iluminação baseada em ambiente.
+- Iluminação direcional.
+- Sombras suaves.
+- Sombras de contato.
+- Iluminação pré-calculada.
+- Tone mapping.
+- Color grading.
+- Anti-aliasing.
+- Bloom seletivo.
+- Fog atmosférico.
+- Reflexos.
+- Shaders personalizados.
+- Partículas ambientais.
+- Iluminação indireta aproximada.
+- Efeitos climáticos.
+- Perspectiva atmosférica.
+- Pós-processamento seletivo.
+
+Não aplique efeitos indiscriminadamente.
+
+Cada efeito deverá possuir uma função artística e técnica.
+
+Evite:
+
+- Bloom exagerado.
+- Saturação excessiva.
+- Desfoque desnecessário.
+- Sombras serrilhadas.
+- Iluminação artificial.
+- Materiais excessivamente brilhantes.
+- Cores incompatíveis.
+- Perda de nitidez.
+- Texturas borradas.
+- Contraste inadequado.
+
+O objetivo é alcançar uma estética de RPG estilizado comercial, com forte direção artística e acabamento profissional.
+
+---
+
+# 17. INTEGRAÇÃO ENTRE PERSONAGENS 2D E MUNDO 3D
+
+A integração entre os sprites e o cenário tridimensional deverá ser impecável.
+
+Aprimore:
+
+- Billboard rendering.
+- Orientação dos sprites.
+- Pivôs.
+- Ordenação por profundidade.
+- Depth testing.
+- Alpha testing.
+- Transparência.
+- Sombras de contato.
+- Oclusão por objetos.
+- Relação de escala.
+- Interação com iluminação.
+- Posicionamento no terreno.
+
+Quando um personagem passar atrás de uma casa, árvore ou estrutura alta, a oclusão deverá ocorrer corretamente.
+
+Quando estiver na frente, deverá permanecer visível.
+
+Não permita que o sprite seja renderizado incorretamente sobre construções distantes.
+
+A separação entre o mundo tridimensional e os personagens bidimensionais não deverá prejudicar a imersão.
+
+O jogador deve perceber todos os elementos como partes do mesmo universo visual.
+
+---
+
+# 18. CORREÇÃO DEFINITIVA DA CÂMERA
+
+Revise completamente o sistema de câmera.
+
+O mundo deverá permanecer visualmente centralizado, organizado e proporcional.
+
+Corrija:
+
+- Inclinação lateral indevida.
+- Perspectiva deformada.
+- Câmera excessivamente vertical.
+- Casas visualmente tortas.
+- Distorção de proporções.
+- Enquadramento incorreto.
+- Tremores.
+- Transições bruscas.
+- Seguimento impreciso.
+- Deslocamentos involuntários.
+- Exposição de áreas externas ao mapa.
+
+Revise o campo de visão, as matrizes de projeção, os pontos de referência e os limites de câmera.
+
+Implemente suavização suficiente para melhorar a experiência, sem introduzir atraso excessivo no acompanhamento do personagem.
+
+A câmera não deverá revelar áreas incompletas.
+
+A centralização deverá ocorrer no próprio mundo do jogo, não apenas na interface HTML.
+
+Preserve o estilo de RPG 2,5D.
+
+---
+
+# 19. APRIMORAMENTO DA INTERFACE E DO HUD
+
+Reconstrua os elementos visuais da interface que atualmente prejudicam a experiência.
+
+Revise:
+
+- HUD do protagonista.
+- Painel de companheiros.
+- Minimapa.
+- Mapa completo.
+- Rastreamento de missões.
+- Inventário.
+- Equipamentos.
+- Talentos.
+- Códice.
+- Menus.
+- Diálogos.
+- Notificações.
+- Configurações.
+- Barras de atributos.
+
+A interface deverá ser:
+
+- Elegante.
+- Compacta.
+- Intuitiva.
+- Responsiva.
+- Legível.
+- Consistente.
+- Organizada.
+- Visualmente integrada ao jogo.
+
+Não permita que o HUD ocupe espaço excessivo.
+
+Priorize a visualização do cenário.
+
+Melhore os ícones, bordas, fontes, espaçamentos e animações de interface.
+
+Não remova informações importantes.
+
+Evite que menus abertos permitam ações involuntárias no cenário.
+
+---
+
+# 20. IMERSÃO E VIDA AMBIENTAL
+
+O mundo deverá transmitir a sensação de existência própria.
+
+Adicione elementos ambientais que contribuam para a atmosfera, quando compatíveis com a proposta histórica:
+
+- Pássaros distantes.
+- Borboletas.
+- Folhas em movimento.
+- Pequenas partículas ambientais.
+- Fumaça discreta em chaminés.
+- Bandeiras em movimento.
+- Lanternas.
+- Vegetação reagindo ao vento.
+- Água em movimento.
+- Atividades de NPCs.
+- Sons ambientais.
+- Sons de passos em superfícies diferentes.
+- Sons da natureza.
+- Ambientação específica por região.
+
+Não transforme o jogo em uma demonstração excessiva de efeitos.
+
+Todos os elementos devem contribuir para a imersão.
+
+Preserve a identidade histórica e educacional.
+
+---
+
+# 21. OTIMIZAÇÃO EXTREMA DE PERFORMANCE
+
+O aumento da qualidade gráfica não deverá destruir o desempenho do jogo.
+
+Estabeleça como meta uma experiência estável de 60 FPS no perfil de hardware de referência, buscando entre 60 e 90 FPS quando possível.
+
+Meça o desempenho real.
+
+Não invente resultados.
+
+Avalie:
+
+- FPS.
+- Frame time.
+- Uso de CPU.
+- Uso de GPU.
+- Consumo de memória.
+- Draw calls.
+- Quantidade de polígonos.
+- Carregamento de texturas.
+- Tempo de inicialização.
+- Travamentos.
+- Picos de processamento.
+- Vazamentos de memória.
+
+Utilize técnicas como:
+
+- GPU instancing.
+- Frustum culling.
+- Occlusion culling, quando disponível.
+- Level of Detail.
+- Texture atlases.
+- Compressão de texturas.
+- Object pooling.
+- Asset caching.
+- Carregamento assíncrono.
+- Lazy loading.
+- Spatial partitioning.
+- Batching.
+- Reutilização de materiais.
+- Otimização de shaders.
+- Resolução dinâmica, quando apropriada.
+- Redução de atualizações desnecessárias de NPCs distantes.
+
+Não reduza indiscriminadamente a qualidade gráfica para atingir uma meta de FPS.
+
+Otimize primeiro as causas reais de desperdício computacional.
+
+Implemente configurações gráficas:
+
+- Baixo.
+- Médio.
+- Alto.
+- Ultra.
+
+O modo Ultra deverá priorizar o acabamento visual.
+
+Os demais modos deverão permitir uma experiência adequada em computadores menos potentes, incluindo computadores escolares.
+
+---
+
+# 22. PROTOCOLO UNIVERSAL DE CORREÇÃO DE BUGS
+
+Investigue e corrija todos os bugs identificáveis no projeto, não apenas os mencionados neste documento.
+
+Verifique:
+
+- Erros de inicialização.
+- Tela preta.
+- Tela branca.
+- Problemas de carregamento.
+- Assets inexistentes.
+- Caminhos incorretos.
+- Imports quebrados.
+- Dependências incompatíveis.
+- Erros de sintaxe.
+- Variáveis indefinidas.
+- Eventos duplicados.
+- Loops incorretos.
+- Estados inconsistentes.
+- Problemas de renderização.
+- Problemas de movimentação.
+- Colisões incorretas.
+- Problemas de câmera.
+- Erros de interface.
+- Missões impossíveis de concluir.
+- NPCs inacessíveis.
+- Marcadores incorretos.
+- Falhas de diálogo.
+- Problemas de inventário.
+- Falhas de salvamento.
+- Problemas de carregamento de progresso.
+- Vazamentos de memória.
+- Problemas de responsividade.
+- Problemas de profundidade.
+- Objetos flutuantes.
+- Texturas ausentes.
+- Animações quebradas.
+- Problemas de escala.
+- Problemas de coordenadas.
+- Regressões introduzidas pelas próprias melhorias.
+
+Não esconda erros desativando funcionalidades.
+
+Não utilize blocos try/catch apenas para silenciar problemas.
+
+Não desative verificações para fazer testes passarem.
+
+Não substitua implementações complexas por placeholders.
+
+Corrija a causa real de cada falha.
+
+---
+
+# 23. SISTEMA DE SALVAMENTO E INTEGRIDADE DO PROGRESSO
+
+Revise o sistema de salvamento existente.
+
+Garanta que alterações gráficas, estruturais e de movimentação não comprometam o progresso do jogador.
+
+Valide a preservação de:
+
+- Posição do personagem.
+- Missões.
+- Inventário.
+- Equipamentos.
+- Atributos.
+- Talentos.
+- Companheiros.
+- Estado narrativo.
+- Configurações.
+- Progresso educacional.
+
+Caso existam alterações no formato dos dados, implemente uma estratégia de migração compatível com salvamentos anteriores, sempre que viável.
+
+Não apague dados do jogador durante testes.
+
+Realize testes utilizando ambientes ou dados isolados.
+
+---
+
+# 24. TESTES AUTOMATIZADOS E TESTES PRÁTICOS
+
+Após implementar cada conjunto importante de melhorias, execute testes reais.
+
+Utilize ferramentas automatizadas compatíveis com o projeto.
+
+Sempre que possível, execute o jogo no navegador e observe seu comportamento visual e funcional.
+
+## Matriz mínima de testes
+
+| Sistema | Validação obrigatória |
+|---|---|
+| Inicialização | Jogo abre corretamente |
+| Movimentação | Fluida em todas as direções |
+| Colisão | Personagens não atravessam casas |
+| NPCs | Encontram rotas válidas |
+| Companheiros | Seguem o jogador sem ficar presos |
+| Sprites | Animações e escalas corretas |
+| Câmera | Mundo centralizado e estável |
+| Missões | Progressão funcional |
+| Marcadores | Próximo NPC indicado corretamente |
+| Minimapa | Posição e objetivos sincronizados |
+| Rio | Percurso e destino coerentes |
+| Montanhas | Extremidades naturais |
+| Cenário | Sem áreas aparentemente inacabadas |
+| Renderização | Sem falhas visuais relevantes |
+| Interface | Responsiva e funcional |
+| Inventário | Funcionalidades preservadas |
+| Salvamento | Progresso recuperado corretamente |
+| Performance | Medições reais documentadas |
+| Build | Compilação concluída corretamente |
+| Console | Sem erros críticos não tratados |
+
+Teste também combinações de sistemas.
+
+Exemplo: iniciar uma missão, localizar o NPC pelo minimapa, percorrer o cenário respeitando colisões, conversar com o personagem, concluir a etapa, salvar e recarregar o jogo.
+
+Não considere um sistema validado apenas porque seu código parece correto.
+
+---
+
+# 25. PROTOCOLO DE REVISÃO EM MÚLTIPLOS CICLOS
+
+A entrega deverá passar por ciclos distintos de implementação e revisão.
+
+## Ciclo 1 — Diagnóstico
+
+Mapear arquitetura, problemas, dependências e funcionalidades.
+
+## Ciclo 2 — Correção estrutural
+
+Corrigir bugs críticos, movimentação, colisões, navegação e inconsistências.
+
+## Ciclo 3 — Reconstrução ambiental
+
+Melhorar mapa, montanhas, rio, vilarejo, terreno e vegetação.
+
+## Ciclo 4 — Reconstrução artística
+
+Aprimorar sprites, animações, iluminação, materiais, texturas e efeitos.
+
+## Ciclo 5 — Experiência do jogador
+
+Melhorar câmera, HUD, minimapa, rastreamento de missões e interação.
+
+## Ciclo 6 — Otimização
+
+Analisar desempenho e corrigir desperdícios computacionais.
+
+## Ciclo 7 — Testes de regressão
+
+Verificar se as melhorias comprometeram sistemas anteriormente funcionais.
+
+## Ciclo 8 — Inspeção visual
+
+Capturar imagens reais do jogo e comparar o resultado com as referências fornecidas.
+
+Avaliar a diferença de qualidade antes e depois.
+
+## Ciclo 9 — Correção residual
+
+Corrigir os problemas encontrados durante os testes anteriores.
+
+## Ciclo 10 — Validação definitiva
+
+Executar novamente os testes fundamentais e verificar os critérios de entrega.
+
+Repita os ciclos necessários enquanto existirem problemas relevantes que possam ser corrigidos dentro dos recursos disponíveis.
+
+Não considere a primeira implementação como resultado definitivo.
+
+---
+
+# 26. COMPARAÇÃO VISUAL OBRIGATÓRIA
+
+Utilize todas as referências visuais anteriormente fornecidas que estiverem acessíveis.
+
+Capture imagens reais do projeto antes e depois das alterações.
+
+Compare:
+
+- Qualidade das construções.
+- Densidade ambiental.
+- Vegetação.
+- Montanhas.
+- Rio.
+- Iluminação.
+- Sombras.
+- Materiais.
+- Texturas.
+- Sprites.
+- Proporções.
+- Câmera.
+- Composição.
+- Profundidade.
+- Interface.
+- Identidade artística.
+
+Identifique os elementos que ainda estiverem visualmente inferiores ao objetivo.
+
+Realize novas melhorias quando necessário.
+
+Não confunda imagens conceituais geradas por inteligência artificial com capturas reais do jogo.
+
+Não apresente uma imagem ilustrativa como prova de que determinado elemento foi implementado.
+
+A validação deverá utilizar o resultado efetivamente executado pelo jogo.
+
+---
+
+# 27. REGRAS ABSOLUTAS CONTRA IMPLEMENTAÇÕES INCOMPLETAS
+
+É proibido:
+
+- Entregar apenas um planejamento.
+- Entregar apenas sugestões.
+- Entregar código incompleto.
+- Deixar funcionalidades fundamentais como TODO.
+- Substituir o projeto por uma demonstração.
+- Remover personagens.
+- Apagar missões.
+- Alterar a história sem autorização.
+- Introduzir assets provisórios como solução final.
+- Deixar o mapa com bordas inacabadas.
+- Deixar o rio terminando abruptamente.
+- Permitir que personagens atravessem casas.
+- Deixar NPCs presos em obstáculos.
+- Ignorar erros de execução.
+- Declarar testes que não foram executados.
+- Inventar resultados de performance.
+- Alegar utilização de ferramentas não utilizadas.
+- Esconder regressões.
+- Sacrificar funcionalidades para facilitar a entrega.
+- Rebaixar desnecessariamente a qualidade gráfica.
+
+Trabalhe diretamente nos arquivos existentes.
+
+Realize alterações incrementais, rastreáveis e reversíveis.
+
+Crie pontos de recuperação antes de modificações estruturais.
+
+---
+
+# 28. SISTEMA INTERNO DE AVALIAÇÃO DE QUALIDADE
+
+Avalie o resultado utilizando os seguintes critérios:
+
+| Categoria | Peso |
+|---|---:|
+| Estabilidade e correção de bugs | 20% |
+| Qualidade gráfica | 20% |
+| Construção e preenchimento do mundo | 15% |
+| Movimentação e animações | 10% |
+| Colisões e navegação | 10% |
+| Qualidade dos sprites | 5% |
+| Missões e localização de objetivos | 5% |
+| Performance | 10% |
+| Interface e experiência | 5% |
+| Total | 100% |
+
+A avaliação deverá ser fundamentada em evidências reais, testes executados e inspeção visual.
+
+Utilize como objetivo uma avaliação interna de pelo menos 95%.
+
+Entretanto, uma pontuação elevada não poderá compensar a existência de bugs críticos, funcionalidades quebradas ou problemas fundamentais de colisão.
+
+---
+
+# 29. CRITÉRIOS OBRIGATÓRIOS ANTES DA ENTREGA
+
+Não declare o projeto concluído enquanto os critérios fundamentais abaixo não forem validados.
+
+- [ ] O jogo inicia normalmente.
+- [ ] Todos os sistemas fundamentais foram preservados.
+- [ ] Os personagens possuem movimentação fluida.
+- [ ] Os personagens não atravessam casas nos testes executados.
+- [ ] Os NPCs respeitam obstáculos.
+- [ ] Os companheiros utilizam caminhos válidos.
+- [ ] Os sprites foram aprimorados.
+- [ ] As animações possuem transições coerentes.
+- [ ] O mapa identifica o próximo NPC da missão.
+- [ ] O minimapa acompanha os objetivos corretamente.
+- [ ] O rio possui origem e destino visualmente coerentes.
+- [ ] As extremidades do mapa possuem montanhas e limites naturais.
+- [ ] O mundo não apresenta grandes regiões aparentemente inacabadas.
+- [ ] O vilarejo possui maior densidade e variedade ambiental.
+- [ ] As casas possuem acabamento gráfico superior.
+- [ ] A vegetação foi aprimorada.
+- [ ] A iluminação foi revisada.
+- [ ] As sombras foram aprimoradas.
+- [ ] A câmera permanece centralizada.
+- [ ] A interface está organizada.
+- [ ] As missões continuam funcionando.
+- [ ] O inventário continua funcionando.
+- [ ] O salvamento continua funcionando.
+- [ ] Os assets carregam corretamente.
+- [ ] O desempenho foi medido.
+- [ ] Os testes de regressão foram executados.
+- [ ] A build foi validada.
+- [ ] Não existem bugs críticos conhecidos sem tratamento.
+- [ ] As limitações restantes estão documentadas.
+
+Não marque um item como concluído sem evidências suficientes.
+
+Caso algum critério não possa ser validado, informe explicitamente a pendência e não apresente o projeto como uma versão final plenamente aprovada.
+
+---
+
+# 30. RELATÓRIO FINAL DE ENTREGA
+
+Somente após executar as melhorias e revisões possíveis, apresente um relatório contendo:
+
+1. Diagnóstico inicial.
+2. Bugs identificados.
+3. Causas dos bugs.
+4. Bugs corrigidos.
+5. Melhorias estruturais.
+6. Melhorias na movimentação.
+7. Melhorias nos sprites.
+8. Melhorias nas colisões.
+9. Melhorias na inteligência dos NPCs.
+10. Melhorias no sistema de missões.
+11. Melhorias no minimapa.
+12. Reconstrução do rio.
+13. Reconstrução das extremidades.
+14. Melhorias ambientais.
+15. Melhorias gráficas.
+16. Engines utilizadas.
+17. Plugins efetivamente utilizados.
+18. Arquivos modificados.
+19. Testes executados.
+20. Resultados de performance.
+21. Comparações visuais reais.
+22. Problemas residuais.
+23. Limitações técnicas.
+24. Instruções para executar o jogo.
+25. Estado final de cada critério de aceitação.
+
+O relatório não substitui a implementação.
+
+O principal produto da entrega deverá ser o próprio jogo aprimorado e funcional.
+
+---
+
+# 31. ORDEM FINAL DE EXECUÇÃO
+
+Utilize a máxima capacidade técnica disponível.
+
+Não economize etapas essenciais.
+
+Não priorize velocidade de entrega acima da qualidade.
+
+Não trate a solicitação como uma simples atualização gráfica.
+
+Investigue.
+
+Planeje.
+
+Implemente.
+
+Execute.
+
+Teste.
+
+Compare.
+
+Revise.
+
+Corrija.
+
+Otimize.
+
+Valide novamente.
+
+Quero que Chronos deixe de transmitir a aparência de um protótipo incompleto e passe a apresentar o acabamento de um RPG independente profissional.
+
+Quero um mundo rico, preenchido, coerente, bonito, imersivo e funcional.
+
+Quero personagens com sprites de alta qualidade, movimentação natural, animações consistentes e integração correta com o ambiente.
+
+Quero casas sólidas, colisões precisas, NPCs inteligentes, montanhas nas extremidades, um rio com percurso completo e um mapa que permita encontrar facilmente os personagens das missões.
+
+Quero que cada região possua identidade visual, propósito e detalhes.
+
+Quero que todas as funcionalidades existentes sejam preservadas e aprimoradas.
+
+Não interrompa a implementação simplesmente porque o jogo já consegue abrir.
+
+O objetivo não é apenas fazer o jogo funcionar.
+
+O objetivo é fazer o jogo funcionar bem, apresentar qualidade gráfica elevada e proporcionar uma experiência consistente.
+
+**EXECUTE A RECONSTRUÇÃO.**
+
+**CORRIJA OS PROBLEMAS PELA RAIZ.**
+
+**UTILIZE TODAS AS CAPACIDADES COMPATÍVEIS DISPONÍVEIS.**
+
+**NÃO CONFUNDA PLANEJAMENTO COM IMPLEMENTAÇÃO.**
+
+**NÃO DECLARE A ENTREGA DEFINITIVA SEM REVISÃO E VALIDAÇÃO.**
+
+# CHRONOS — MAXIMUM QUALITY. ZERO KNOWN CRITICAL BUGS. NO SUPERFICIAL IMPROVEMENTS.

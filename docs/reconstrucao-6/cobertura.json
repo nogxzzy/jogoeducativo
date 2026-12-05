@@ -1,0 +1,20 @@
+{
+  "registros": 2304,
+  "criteriosCanonicos": 1999,
+  "validadosIndividualmente": 40,
+  "conformidadeIndividualPct": 2.15,
+  "porEstado": {
+    "BLOQUEADO": 3,
+    "EM TESTE": 994,
+    "PENDENTE": 1259,
+    "REPROVADO": 3,
+    "VALIDADO": 45
+  },
+  "canonicosAplicaveis": 1858,
+  "observacao": "As validações funcionais por suíte estão em evidencias/resultados.json. Esta matriz ainda requer associação individual. O protocolo 5 termina com uma frase incompleta na seção 31.",
+  "hashes": {
+    "protocolo-4.txt": "7d9a1dd0e2d6967827e2fab3f08e461cfb8bf81924186ce040f567c4decf872f",
+    "protocolo-5.txt": "bde660f85648a40c1d6bc059bb85a9d31cd9d2952145fb742b866d0838367420",
+    "protocolo-6.txt": "aa8d875aaf0fa07012aeb134a330f9cb72419602001e511c2af5fb8ab437c553"
+  }
+}

@@ -1,0 +1,433 @@
+{
+  "assets": [
+    {
+      "id": "bjorn-poses.png",
+      "path": "art/bjorn-poses.png",
+      "category": "Björn · jogo",
+      "dimensions": [
+        4096,
+        832
+      ],
+      "mode": "RGBA",
+      "bytes": 1708366,
+      "sha256": "83a00ee1aaae3cc5d6eed3aac9225603d8c4e530d143f2c5d179191ec2abb098",
+      "source": "art/hero-atlas.py",
+      "integration": "build.py",
+      "approval": "EM TESTE",
+      "origin": "Desenho original produzido localmente"
+    },
+    {
+      "id": "agnes-poses.png",
+      "path": "art/agnes-poses.png",
+      "category": "Agnes · jogo",
+      "dimensions": [
+        4096,
+        832
+      ],
+      "mode": "RGBA",
+      "bytes": 1785743,
+      "sha256": "dd46d73d52b9176afb75b8212fcf67992fff6f3aea50067d95a44649dc3db3a6",
+      "source": "art/hero-atlas.py",
+      "integration": "build.py",
+      "approval": "EM TESTE",
+      "origin": "Desenho original produzido localmente"
+    },
+    {
+      "id": "bjorn-detail.webp",
+      "path": "art/bjorn-detail.webp",
+      "category": "Björn · inspeção",
+      "dimensions": [
+        1536,
+        3072
+      ],
+      "mode": "RGBA",
+      "bytes": 373142,
+      "sha256": "3d33796988ab60d94dc4a14b2436d2df273b974c19b88763a84c8fb9c235ad4d",
+      "source": "art/hero-atlas.py",
+      "integration": "build.py",
+      "approval": "EM TESTE",
+      "origin": "Desenho original produzido localmente"
+    },
+    {
+      "id": "agnes-detail.webp",
+      "path": "art/agnes-detail.webp",
+      "category": "Agnes · inspeção",
+      "dimensions": [
+        1536,
+        3072
+      ],
+      "mode": "RGBA",
+      "bytes": 479068,
+      "sha256": "bedc82e34696175a0a6b0d46919de151d99dd9bfb1017f436f79ea25351da363",
+      "source": "art/hero-atlas.py",
+      "integration": "build.py",
+      "approval": "EM TESTE",
+      "origin": "Desenho original produzido localmente"
+    },
+    {
+      "id": "cast-atlas.png",
+      "path": "art/cast-atlas.png",
+      "category": "Elenco narrativo",
+      "dimensions": [
+        1920,
+        2496
+      ],
+      "mode": "RGBA",
+      "bytes": 4167694,
+      "sha256": "97d530ff96c9e772ff8277a56a096b39706e424a2e59f834eda85e0b55cc69cf",
+      "source": "art/cast.py",
+      "integration": "build.py",
+      "approval": "EM TESTE",
+      "origin": "Desenho original produzido localmente"
+    },
+    {
+      "id": "genesis-atlas.webp",
+      "path": "art/genesis-atlas.webp",
+      "category": "Moradores",
+      "dimensions": [
+        3072,
+        3536
+      ],
+      "mode": "RGBA",
+      "bytes": 6468894,
+      "sha256": "a099e79bba40950d646053f86e84fb4bf5871a2750ad920a50062a9101c9ab17",
+      "source": "art/genesis.py",
+      "integration": "build.py",
+      "approval": "EM TESTE",
+      "origin": "Desenho original produzido localmente"
+    },
+    {
+      "id": "fauna-atlas.webp",
+      "path": "art/fauna-atlas.webp",
+      "category": "Animais e criaturas",
+      "dimensions": [
+        1920,
+        4960
+      ],
+      "mode": "RGBA",
+      "bytes": 2603212,
+      "sha256": "39e47ad464c9d90266d656ef042205ba671b0ddce6d9fe9c59c38224a24c0a3c",
+      "source": "art/fauna-atlas.py",
+      "integration": "build.py",
+      "approval": "EM TESTE",
+      "origin": "Desenho original produzido localmente"
+    },
+    {
+      "id": "institucional/ifpi-portal.png",
+      "path": "art/institucional/ifpi-portal.png",
+      "category": "Identidade IFPI",
+      "dimensions": [
+        150,
+        131
+      ],
+      "mode": "RGBA",
+      "bytes": 5145,
+      "sha256": "61aa5b840c772280bd7dd3c227942fb0011872ac8c7a762c5f81a9ed13c6a48a",
+      "source": "art/institucional/FONTE.md",
+      "integration": "build.py",
+      "approval": "EM TESTE",
+      "origin": "Portal oficial do IFPI"
+    },
+    {
+      "id": "resident-detail-0.webp",
+      "path": "art/resident-detail-0.webp",
+      "category": "Inspeção de moradores",
+      "dimensions": [
+        2304,
+        1248
+      ],
+      "bytes": 107562,
+      "sha256": "1dd47444c96e6c06b76726351fc6d118eea2ef223a8d64344e1bac162fc5cdfe",
+      "source": "art/detail-residents.py",
+      "integration": "build.py",
+      "approval": "EM TESTE",
+      "origin": "Desenho original produzido localmente"
+    },
+    {
+      "id": "resident-detail-1.webp",
+      "path": "art/resident-detail-1.webp",
+      "category": "Inspeção de moradores",
+      "dimensions": [
+        2304,
+        1248
+      ],
+      "bytes": 100714,
+      "sha256": "cd68793f27b0ef394fdf38dba5d0598026c5e3fd983d89651bb4d8ffa6405c29",
+      "source": "art/detail-residents.py",
+      "integration": "build.py",
+      "approval": "EM TESTE",
+      "origin": "Desenho original produzido localmente"
+    },
+    {
+      "id": "resident-detail-2.webp",
+      "path": "art/resident-detail-2.webp",
+      "category": "Inspeção de moradores",
+      "dimensions": [
+        2304,
+        1248
+      ],
+      "bytes": 103684,
+      "sha256": "93eb30b42465737067188bd16676900b8178ecd1a50960da4584c3b717c8c1c3",
+      "source": "art/detail-residents.py",
+      "integration": "build.py",
+      "approval": "EM TESTE",
+      "origin": "Desenho original produzido localmente"
+    },
+    {
+      "id": "resident-detail-3.webp",
+      "path": "art/resident-detail-3.webp",
+      "category": "Inspeção de moradores",
+      "dimensions": [
+        2304,
+        1248
+      ],
+      "bytes": 104114,
+      "sha256": "e90cda2083e655722e5813ec4ebf37957c7a85bf7f0a5ca10fbd97b4c4e67dbc",
+      "source": "art/detail-residents.py",
+      "integration": "build.py",
+      "approval": "EM TESTE",
+      "origin": "Desenho original produzido localmente"
+    },
+    {
+      "id": "resident-detail-4.webp",
+      "path": "art/resident-detail-4.webp",
+      "category": "Inspeção de moradores",
+      "dimensions": [
+        2304,
+        1248
+      ],
+      "bytes": 103942,
+      "sha256": "089f1120ada1e853c3ece954633cf2f4c24202dfe7f195dca38d3910aa751fca",
+      "source": "art/detail-residents.py",
+      "integration": "build.py",
+      "approval": "EM TESTE",
+      "origin": "Desenho original produzido localmente"
+    }
+  ],
+  "heroFrames": 1664,
+  "heroNativeDirections": 8,
+  "humanInspectionPeople": 160,
+  "humanInspectionViews": 640,
+  "faunaFrames": 1480,
+  "faunaDesigns": 26,
+  "faunaNativeDirections": 5,
+  "faunaMirroredDirections": 3,
+  "npcNativeDirections": 4,
+  "licenses": "Arte local original. A marca institucional pertence ao IFPI. Referências visuais usadas para comparação, sem incorporação ao jogo.",
+  "heroAnimation": {
+    "cell": 64,
+    "columns": 64,
+    "directions": [
+      "south",
+      "west",
+      "east",
+      "north",
+      "southeast",
+      "southwest",
+      "northeast",
+      "northwest"
+    ],
+    "pivot": [
+      32,
+      60
+    ],
+    "modes": [
+      "field",
+      "idle",
+      "stride",
+      "attack",
+      "heavy",
+      "special",
+      "cast",
+      "bow",
+      "support",
+      "block",
+      "hurt",
+      "dodge",
+      "victory"
+    ],
+    "walkFrameMs": 111,
+    "framesPerDirectionAndMode": 8
+  },
+  "faunaAnimation": {
+    "cell": 80,
+    "pivot": [
+      40,
+      69
+    ],
+    "directionsOriginal": [
+      0,
+      45,
+      90,
+      135,
+      180
+    ],
+    "mirroredDirections": [
+      225,
+      270,
+      315
+    ],
+    "frames": {
+      "Vaca": [
+        0,
+        10
+      ],
+      "Ovelha": [
+        50,
+        10
+      ],
+      "Porco": [
+        100,
+        10
+      ],
+      "Cavalo": [
+        150,
+        10
+      ],
+      "Cachorro": [
+        200,
+        10
+      ],
+      "Gato": [
+        250,
+        10
+      ],
+      "Galinha": [
+        300,
+        10
+      ],
+      "GalinhaClara": [
+        350,
+        10
+      ],
+      "Pato": [
+        400,
+        10
+      ],
+      "goblin": [
+        450,
+        14
+      ],
+      "goblin_archer": [
+        520,
+        14
+      ],
+      "goblin_warrior": [
+        590,
+        14
+      ],
+      "goblin_king": [
+        660,
+        14
+      ],
+      "ghost_knight": [
+        730,
+        14
+      ],
+      "ghost_king": [
+        800,
+        14
+      ],
+      "skeleton_wraith": [
+        870,
+        14
+      ],
+      "dragon_knight": [
+        940,
+        14
+      ],
+      "ignis": [
+        1010,
+        14
+      ],
+      "sem-cabeca": [
+        1080,
+        14
+      ],
+      "swamp_beast": [
+        1150,
+        14
+      ],
+      "frost_yeti": [
+        1220,
+        14
+      ],
+      "crystal_golem": [
+        1290,
+        14
+      ],
+      "peixe": [
+        1360,
+        6
+      ],
+      "borboleta": [
+        1390,
+        6
+      ],
+      "vagalume": [
+        1420,
+        6
+      ],
+      "gaivota": [
+        1450,
+        6
+      ]
+    },
+    "fpsBySpecies": {
+      "Galinha": 7.7,
+      "Vaca": 5,
+      "Ovelha": 6.2,
+      "Porco": 6.6,
+      "Cavalo": 4.7,
+      "Cachorro": 7,
+      "Gato": 7.4,
+      "Pato": 6.5
+    },
+    "walkingFrames": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "idleFrames": [
+      0,
+      1
+    ],
+    "loopWalking": true
+  },
+  "npcAnimation": {
+    "cell": [
+      48,
+      52
+    ],
+    "directions": 4,
+    "framesPerDirection": 8,
+    "pivot": "sprite.size × 0.94; recorte de elenco mantém a âncora dos pés",
+    "metadata": [
+      "art/cast-atlas.json",
+      "art/genesis-registry.json"
+    ],
+    "collisionRadius": 0.32
+  },
+  "heroCollisionRadius": 0.42,
+  "companionCollisionRadius": 0.34,
+  "enemyCollisionRadius": 0.45,
+  "animalCollisionRadii": {
+    "Vaca": 0.44,
+    "Cavalo": 0.44,
+    "others": 0.25
+  },
+  "worldHouses": 28,
+  "exportedModels": 40,
+  "modelLibrary": {
+    "path": "art/remaster-modelos.glb",
+    "sha256": "7f8ebd24f9901e184de5bac5bee042df9c532cf99739bb38a337d7d7848a7dbd",
+    "houses": 28,
+    "additionalProps": 12,
+    "meshes": 40,
+    "embeddedImages": 13,
+    "usedImages": 11,
+    "origin": "Malhas originais construídas pelo motor; exportação para intercâmbio GLB",
+    "validation": "evidencias/glb-blender.json"
+  }
+}

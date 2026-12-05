@@ -1,0 +1,44 @@
+Extensions: writing cache failed ([Errno 30] Read-only file system: '/home/agent/.config/blender/4.3/extensions').
+13:13:20 | INFO: Data are loaded, start creating Blender stuff
+13:13:20 | INFO: Blender create Mesh node Casa do Ancião Aldric
+13:13:20 | INFO: Blender create Mesh node Mercado da Lira
+13:13:20 | INFO: Blender create Mesh node Forja de Borin
+13:13:20 | INFO: Blender create Mesh node Torre da Alquimista Morgana
+13:13:20 | INFO: Blender create Mesh node Biblioteca dos Cronistas
+13:13:20 | INFO: Blender create Mesh node Armazém do Cais
+13:13:20 | INFO: Blender create Mesh node Ateliê dos Vidreiros
+13:13:20 | INFO: Blender create Mesh node Casa da Jardineira
+13:13:20 | INFO: Blender create Mesh node Oficina do Entalhador
+13:13:20 | INFO: Blender create Mesh node Pouso da Guarda
+13:13:20 | INFO: Blender create Mesh node Abrigo do Bosque
+13:13:20 | INFO: Blender create Mesh node Casa dos Teares
+13:13:20 | INFO: Blender create Mesh node Oficina de Encadernação
+13:13:20 | INFO: Blender create Mesh node Tinturaria da Ribeira
+13:13:20 | INFO: Blender create Mesh node Oficina dos Toneleiros
+13:13:20 | INFO: Blender create Mesh node Casa dos Apiários
+13:13:20 | INFO: Blender create Mesh node Celeiro da Estrada Oeste
+13:13:20 | INFO: Blender create Mesh node Hospedaria da Ponte Oeste
+13:13:20 | INFO: Blender create Mesh node Ferraria das Cavalariças
+13:13:20 | INFO: Blender create Mesh node Ponte de Alvenaria
+13:13:20 | INFO: Blender create Mesh node Barca das Memórias
+13:13:20 | INFO: Blender create Mesh node Roda do Moinho
+13:13:20 | INFO: Blender create Mesh node Carvalho
+13:13:20 | INFO: Blender create Mesh node Pinheiro nevado
+13:13:20 | INFO: Blender create Mesh node Arco Ancestral
+13:13:20 | INFO: Blender create Mesh node Fonte do Vilarejo
+13:13:20 | INFO: Blender create Mesh node Lanterna do Cais
+13:13:21 | INFO: Blender create Mesh node Barraca da Feira
+13:13:21 | INFO: Blender create Mesh node Samambaia
+13:13:21 | INFO: Blender create Mesh node Carga do Cais
+13:13:21 | INFO: Blender create Mesh node Rochedo com Musgo
+13:13:21 | INFO: glTF import finished in 0.16s
+Traceback (most recent call last):
+  File "/tmp/chronos-glb-final.py", line 8, in <module>
+    assert report['meshes']==31 and report['images']==13 and report['uv_all'] and report['finite']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: '/tmp/chronos-glb-final.py', exiting.
+Blender 4.3.2
+
+Blender quit

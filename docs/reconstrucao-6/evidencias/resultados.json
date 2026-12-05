@@ -1,0 +1,104 @@
+[
+  {
+    "teste": "navegacao",
+    "status": 0,
+    "htmlSha256": "2bb01734a435dd7867eb42970703983e8df93d15be67af5d2ccd988045fb2b45",
+    "log": "navegacao.log"
+  },
+  {
+    "teste": "movimento",
+    "status": 0,
+    "htmlSha256": "2bb01734a435dd7867eb42970703983e8df93d15be67af5d2ccd988045fb2b45",
+    "log": "movimento.log"
+  },
+  {
+    "teste": "colisoes",
+    "status": 0,
+    "htmlSha256": "2bb01734a435dd7867eb42970703983e8df93d15be67af5d2ccd988045fb2b45",
+    "log": "colisoes.log"
+  },
+  {
+    "teste": "personagens",
+    "status": 0,
+    "htmlSha256": "2bb01734a435dd7867eb42970703983e8df93d15be67af5d2ccd988045fb2b45",
+    "log": "personagens.log"
+  },
+  {
+    "teste": "trajes",
+    "status": 0,
+    "htmlSha256": "2bb01734a435dd7867eb42970703983e8df93d15be67af5d2ccd988045fb2b45",
+    "log": "trajes.log"
+  },
+  {
+    "teste": "fauna",
+    "status": 0,
+    "htmlSha256": "2bb01734a435dd7867eb42970703983e8df93d15be67af5d2ccd988045fb2b45",
+    "log": "fauna.log"
+  },
+  {
+    "teste": "missoes",
+    "status": 0,
+    "htmlSha256": "2bb01734a435dd7867eb42970703983e8df93d15be67af5d2ccd988045fb2b45",
+    "log": "missoes.log"
+  },
+  {
+    "teste": "studio",
+    "status": 0,
+    "htmlSha256": "2bb01734a435dd7867eb42970703983e8df93d15be67af5d2ccd988045fb2b45",
+    "log": "studio.log"
+  },
+  {
+    "teste": "mira",
+    "status": 0,
+    "htmlSha256": "2bb01734a435dd7867eb42970703983e8df93d15be67af5d2ccd988045fb2b45",
+    "log": "mira.log"
+  },
+  {
+    "teste": "floresta-menu",
+    "status": 0,
+    "htmlSha256": "2bb01734a435dd7867eb42970703983e8df93d15be67af5d2ccd988045fb2b45",
+    "log": "floresta-menu.log"
+  },
+  {
+    "teste": "hud",
+    "status": 0,
+    "htmlSha256": "2bb01734a435dd7867eb42970703983e8df93d15be67af5d2ccd988045fb2b45",
+    "log": "hud.log"
+  },
+  {
+    "teste": "lotes",
+    "status": 0,
+    "htmlSha256": "2bb01734a435dd7867eb42970703983e8df93d15be67af5d2ccd988045fb2b45",
+    "log": "lotes.log"
+  },
+  {
+    "teste": "render",
+    "status": 0,
+    "htmlSha256": "2bb01734a435dd7867eb42970703983e8df93d15be67af5d2ccd988045fb2b45",
+    "log": "render.log"
+  },
+  {
+    "teste": "capturas",
+    "status": 0,
+    "htmlSha256": "2bb01734a435dd7867eb42970703983e8df93d15be67af5d2ccd988045fb2b45",
+    "log": "capturas.log"
+  },
+  {
+    "teste": "paisagem",
+    "status": 0,
+    "htmlSha256": "2bb01734a435dd7867eb42970703983e8df93d15be67af5d2ccd988045fb2b45",
+    "log": "paisagem.log"
+  },
+  {
+    "teste": "regressoes",
+    "status": 0,
+    "htmlSha256": "2bb01734a435dd7867eb42970703983e8df93d15be67af5d2ccd988045fb2b45",
+    "log": "regressoes.log"
+  },
+  {
+    "teste": "benchmark",
+    "status": 0,
+    "htmlSha256": "2bb01734a435dd7867eb42970703983e8df93d15be67af5d2ccd988045fb2b45",
+    "log": "benchmark.log"
+  }
+]

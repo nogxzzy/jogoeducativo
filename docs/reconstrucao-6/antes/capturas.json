@@ -1,0 +1,193 @@
+{
+  "sourceSha256": "fd5099c6a9d3ca1690a79f896641f634780aed09088df01602277d1f47dacd0d",
+  "baselineRevision": "08d00a2c5c644fc3fbca56cb586a967bfea251d3",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "dpr": 1,
+  "seed": 1251196961,
+  "scenes": {
+    "praca": {
+      "center": [
+        0,
+        48
+      ],
+      "hour": 10,
+      "weather": "Limpo",
+      "season": 0,
+      "height": 365,
+      "frameTime": 204.25,
+      "region": "village",
+      "first": [
+        0.3535533905932738,
+        49.95355339059328
+      ],
+      "actors": [
+        {
+          "name": "Björn",
+          "position": [
+            0.3535533905932738,
+            49.95355339059328
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 631.9204522905083,
+            "y": 448.73946588705246
+          }
+        },
+        {
+          "name": "Agnes",
+          "position": [
+            1.4035533905932738,
+            50.15355339059328
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 670.7366759960496,
+            "y": 459.70252821062377
+          }
+        }
+      ],
+      "webgl": true,
+      "glError": 0,
+      "framebuffer": [
+        820,
+        513
+      ],
+      "stats": {
+        "drawCalls": 116,
+        "triangles": 131851,
+        "billboards": 47,
+        "spriteOverflow": 0,
+        "shadows": 54,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "archivedSha256": "be983f4342e539d71db7a1f924aac15cbf589ad9372a517dc07232d4814c47fd",
+      "withHud": "praca.jpg",
+      "withoutHud": "praca-limpa.jpg"
+    },
+    "residencial": {
+      "center": [
+        -25,
+        47
+      ],
+      "hour": 10,
+      "weather": "Limpo",
+      "season": 0,
+      "height": 365,
+      "frameTime": 204.25,
+      "region": "village",
+      "first": [
+        -25,
+        48.6
+      ],
+      "actors": [
+        {
+          "name": "Björn",
+          "position": [
+            -25,
+            48.6
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 622.0595574392513,
+            "y": 434.60319581102743
+          }
+        },
+        {
+          "name": "Agnes",
+          "position": [
+            -23.95,
+            48.800000000000004
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 660.8757811447927,
+            "y": 445.39876254757496
+          }
+        }
+      ],
+      "webgl": true,
+      "glError": 0,
+      "framebuffer": [
+        820,
+        513
+      ],
+      "stats": {
+        "drawCalls": 80,
+        "triangles": 109539,
+        "billboards": 49,
+        "spriteOverflow": 0,
+        "shadows": 35,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "archivedSha256": "9ea12685aa0c65da6cdfe4a8d10a40eafe862d2c3d6ba57b9abb99c085230ace",
+      "withHud": "residencial.jpg",
+      "withoutHud": "residencial-limpa.jpg"
+    },
+    "floresta": {
+      "center": [
+        -25,
+        -35
+      ],
+      "hour": 7.6,
+      "weather": "Névoa Mística",
+      "season": 0,
+      "height": 365,
+      "frameTime": 204.25,
+      "region": "goblin_forest",
+      "first": [
+        -25,
+        -33.4
+      ],
+      "actors": [
+        {
+          "name": "Björn",
+          "position": [
+            -25,
+            -33.4
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 622.0595574392513,
+            "y": 440.88104233089996
+          }
+        },
+        {
+          "name": "Agnes",
+          "position": [
+            -23.95,
+            -33.199999999999996
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 660.8757811447927,
+            "y": 446.03552322226085
+          }
+        }
+      ],
+      "webgl": true,
+      "glError": 0,
+      "framebuffer": [
+        820,
+        513
+      ],
+      "stats": {
+        "drawCalls": 100,
+        "triangles": 141302,
+        "billboards": 18,
+        "spriteOverflow": 0,
+        "shadows": 39,
+        "reflections": 2,
+        "resolution": 64
+      },
+      "archivedSha256": "840952811fe8b188bf25b0b676189557466dc8f478bc94990b53537b9f8f174e",
+      "withHud": "floresta.jpg",
+      "withoutHud": "floresta-limpa.jpg"
+    }
+  },
+  "browser": "151.0.7922.34"
+}

@@ -1,0 +1,47 @@
+Extensions: writing cache failed ([Errno 30] Read-only file system: '/home/agent/.config/blender/4.3/extensions').
+08:29:42 | INFO: Data are loaded, start creating Blender stuff
+08:29:42 | INFO: Blender create Mesh node Casa do Ancião Aldric
+08:29:42 | INFO: Blender create Mesh node Mercado da Lira
+08:29:42 | INFO: Blender create Mesh node Forja de Borin
+08:29:42 | INFO: Blender create Mesh node Torre da Alquimista Morgana
+08:29:42 | INFO: Blender create Mesh node Padaria do Davi
+08:29:42 | INFO: Blender create Mesh node Casa da Família Tomaz
+08:29:42 | INFO: Blender create Mesh node Sítio do Fazendeiro Bento
+08:29:42 | INFO: Blender create Mesh node Quartel do Comandante Roland
+08:29:42 | INFO: Blender create Mesh node Cabana Abandonada Oeste
+08:29:42 | INFO: Blender create Mesh node Biblioteca dos Cronistas
+08:29:42 | INFO: Blender create Mesh node Mosteiro de Santa Brisa
+08:29:42 | INFO: Blender create Mesh node Armazém do Cais
+08:29:42 | INFO: Blender create Mesh node Castelo do Marco Leste
+08:29:42 | INFO: Blender create Mesh node Casa do Moinho Oeste
+08:29:42 | INFO: Blender create Mesh node Residência do aventureiro
+08:29:42 | INFO: Blender create Mesh node Ateliê dos Vidreiros
+08:29:42 | INFO: Blender create Mesh node Casa da Jardineira
+08:29:42 | INFO: Blender create Mesh node Oficina do Entalhador
+08:29:42 | INFO: Blender create Mesh node Pouso da Guarda
+08:29:42 | INFO: Blender create Mesh node Abrigo do Bosque
+08:29:42 | INFO: Blender create Mesh node Casa dos Teares
+08:29:42 | INFO: Blender create Mesh node Oficina de Encadernação
+08:29:42 | INFO: Blender create Mesh node Tinturaria da Ribeira
+08:29:42 | INFO: Blender create Mesh node Oficina dos Toneleiros
+08:29:42 | INFO: Blender create Mesh node Casa dos Apiários
+08:29:42 | INFO: Blender create Mesh node Celeiro da Estrada Oeste
+08:29:42 | INFO: Blender create Mesh node Hospedaria da Ponte Oeste
+08:29:42 | INFO: Blender create Mesh node Ferraria das Cavalariças
+08:29:42 | INFO: Blender create Mesh node Ponte de Alvenaria
+08:29:42 | INFO: Blender create Mesh node Barca das Memórias
+08:29:42 | INFO: Blender create Mesh node Roda do Moinho
+08:29:42 | INFO: Blender create Mesh node Carvalho
+08:29:42 | INFO: Blender create Mesh node Pinheiro nevado
+08:29:42 | INFO: Blender create Mesh node Arco Ancestral
+08:29:42 | INFO: Blender create Mesh node Fonte do Vilarejo
+08:29:42 | INFO: Blender create Mesh node Lanterna do Cais
+08:29:42 | INFO: Blender create Mesh node Barraca da Feira
+08:29:42 | INFO: Blender create Mesh node Samambaia
+08:29:42 | INFO: Blender create Mesh node Carga do Cais
+08:29:42 | INFO: Blender create Mesh node Rochedo com Musgo
+08:29:42 | INFO: glTF import finished in 0.31s
+{'meshes': 40, 'embeddedImages': 11, 'materials': 11, 'uvAll': True, 'finite': True}
+Blender 4.3.2
+
+Blender quit

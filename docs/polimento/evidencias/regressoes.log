@@ -1,0 +1,379 @@
+
+> chronos-cronicas-do-vale@14.0.0 test
+> node tests/stability.cjs dist/chronos.html && node tests/systems.cjs && node tests/story.cjs && node tests/quality.cjs && node tests/edges.cjs && node tests/render-check.cjs && node tests/omega-bugs.cjs && node tests/omega-play.cjs && node tests/vibrant.cjs && node tests/personagens.cjs && node tests/genesis.cjs && node tests/genesis-routines.cjs && node tests/infinity.cjs && node tests/infinity-stress.cjs && node tests/living.cjs && node tests/evolution.cjs && node tests/combat-evolution.cjs && node tests/project-infinity.cjs && node tests/visual-fidelity.cjs
+
+{
+  "safePurchase": true,
+  "rewardSafe": true,
+  "safeSwap": true,
+  "noEquippedSale": true,
+  "retainedRefinement": true,
+  "retainedInbox": true,
+  "rejectsIncomplete": true,
+  "priorLootCounts": true,
+  "q24Ready": true,
+  "onePrize": true,
+  "bothCraftsRetained": true,
+  "noFreePurchase": true,
+  "summary": "Resultado Geral: 18 / 18 Testes Aprovados✅ 100% APROVADO"
+}
+Ofícios, talentos, preço, horários, busca, atalhos, slots, integridade e recuperação passaram.
+Três soluções do canal, três crônicas, consequências, recompensas únicas e diário/mapa passaram.
+Falha de retrato, modo mudo, preferências, importação pela UI, clima/invasão, chefe, limpeza do arco e exportação passaram.
+{
+  "checks": [
+    "renderização em Canvas 2D",
+    "entradas opostas, perda de foco e remapeamento",
+    "pausa congela a simulação",
+    "3.000 colisões comparadas com referência linear",
+    "15 portas com colisão e passagem",
+    "44 viagens rápidas, 11 regiões",
+    "pontos históricos fora de colisores",
+    "diálogo interrompido preserva controle",
+    "ocultar/retomar missão mantém progresso",
+    "migração de versões 7 e 8",
+    "falha durante escrita preserva cópia válida",
+    "proteção contra gravação concorrente",
+    "falha de integridade detectada",
+    "redimensionamento 320×620",
+    "redimensionamento 390×844",
+    "redimensionamento 844×390",
+    "redimensionamento 1280×800",
+    "7.200 s acelerados, estado finito e caches limitados",
+    "controle por toque e cancelamento",
+    "menu de talentos por toque"
+  ],
+  "metrics": {
+    "ticks": 120,
+    "view": "1200x760",
+    "cpuMs": {
+      "median": 4.8,
+      "p95": 7.4
+    },
+    "frameMs": {
+      "median": 16.7,
+      "p95": 16.7
+    },
+    "estimatedFps": 58.5
+  },
+  "stress": {
+    "elapsedMs": 82627.1,
+    "simulatedSeconds": 7200,
+    "entities": 186,
+    "particles": 0,
+    "runtimeErrors": 0,
+    "finite": true,
+    "bounded": true
+  }
+}
+{
+  "samples": 14000,
+  "index": {
+    "ms": 3,
+    "blocked": 298
+  },
+  "linear": {
+    "ms": 144.8,
+    "blocked": 298
+  }
+}
+{
+  "backupPreserved": true,
+  "oldBag": true,
+  "staticBanner": true,
+  "highRefreshSteps": true
+}
+Três rotas persistiram após recarga, com recompensa única. Passaram predefinições gráficas, câmera, resolução, acesso ao cais e saturação do pool.
+{
+  "number": 28,
+  "inside": true,
+  "overlap": false,
+  "towns": true,
+  "delivery": true,
+  "routes": "repair,record,mediate",
+  "swimming": true,
+  "lakePassable": true,
+  "shore": true,
+  "motion": true,
+  "changed": true,
+  "paused": true
+}
+Fallback confirmado com atlas indisponível.
+{
+  "npcs": 30,
+  "enemies": 26,
+  "identities": 57,
+  "names": 57,
+  "frames": 57,
+  "skins": 57,
+  "ready": true
+}
+Proximidade, sobreposição, distância, personagem oculto, pausa, retrato e toque aprovados.
+{
+  "npcs": 160,
+  "newcomers": 130,
+  "permanent": 156,
+  "ids": 160,
+  "names": 160,
+  "front": 160,
+  "silhouettes": 160,
+  "lines": 2240,
+  "personal": 160,
+  "reachableCells": 99647,
+  "fullyApproachable": 130,
+  "legacyApproached": 26,
+  "workVariants": 520,
+  "actionCount": 1280,
+  "residentProfessions": 22,
+  "regions": {
+    "Fundadores de Chronos": 1,
+    "Guilda Comercial": 1,
+    "Clã da Bigorna": 1,
+    "Círculo Arcano": 1,
+    "Guarda do Vale": 1,
+    "Cartógrafos Livres": 1,
+    "Família Davi": 1,
+    "Família Tomaz": 3,
+    "Família Bento": 3,
+    "Ordem Real": 2,
+    "Cavalaria Real": 1,
+    "Anciãos do Vale": 1,
+    "Ribeirinhos": 1,
+    "Ordem dos Cronistas": 1,
+    "Menestréis Errantes": 1,
+    "Criadores de Chronos": 1,
+    "Hóspede da Cabana Oeste": 1,
+    "Viajante Dimensional": 1,
+    "Aldeia da Ponte Oeste": 12,
+    "Porto das Memórias": 21,
+    "Mosteiro de Santa Brisa": 11,
+    "Biblioteca dos Cronistas": 11,
+    "Mercado do Vale": 1,
+    "Castelo do Marco Leste": 11,
+    "Vilarejo de Chronos": 10,
+    "Fazendas do Oeste": 10,
+    "Lago de Chronos": 10,
+    "Bosque Ancestral": 10,
+    "Estradas do Bosque": 10,
+    "Montanhas Congeladas": 10,
+    "Ruínas Antigas": 10
+  },
+  "issuesCount": 0,
+  "issues": []
+}
+Moradores, 1.280 ações, atlas, quatro direções, alcançabilidade, afinidade, migração, toque e proteção da economia aprovados.
+{
+  "problems": [],
+  "steps": 7800,
+  "walked": 115950,
+  "gestures": 248,
+  "saves": 8,
+  "routeCases": {
+    "work": 60993,
+    "home": 53046,
+    "festival": 5839,
+    "rest": 43862,
+    "shelter": 38085
+  },
+  "saveSize": 5217
+}
+{"population":160,"newcomers":130,"stops":520,"profiles":{"praca":10,"cais":10,"ribeira":10,"hortas":10,"aldeia":10,"orla":10,"bosque":10,"trilhas":10,"marco":10,"letras":10,"brisa":10,"neve":10,"pedras":10},"area":{"village":29,"farmers":28,"knights_kingdom":28,"caverns":1,"cemetery":1,"goblin_forest":9,"haunted_forest":5,"ruins":17,"swamp":1,"frozen_mountains":10,"dragons_territory":1},"bad":0,"nearDoor":0,"unsafe":0,"bunched":0,"closest":4.156416319630463}
+{"stones":[{"kind":"expedition","id":"root","count":1},{"kind":"expedition","id":"tide","count":2},{"kind":"expedition","id":"stone","count":3}],"blockedBeforeVictory":true,"archive":true,"archiveOnce":true,"saveDone":true,"aimIsFrozen":true,"dodgeAvoided":true,"stillHit":true,"bossPhase":true,"victoryRecorded":true,"guarded":true,"guardSaved":true,"legacyRead":true,"noDuplicate":true,"rangedDifferent":true,"pausedProjectile":true,"wallsStopShots":true,"bounded":true,"expired":true}
+{"elapsedMs":4674,"actors":184,"largest":24,"draws":515,"checks":60,"loads":10,"positions":20,"ticks":3600,"particlePoolTotal":24}
+{
+  "population": 161,
+  "poses": true,
+  "breathDirections": [
+    {
+      "x": 0,
+      "y": -11,
+      "vx": 4,
+      "vy": 0,
+      "unique": 1,
+      "dissipates": true
+    },
+    {
+      "x": 10,
+      "y": -15,
+      "vx": 14,
+      "vy": -6,
+      "unique": 1,
+      "dissipates": true
+    },
+    {
+      "x": 0,
+      "y": -19,
+      "vx": 4,
+      "vy": -12,
+      "unique": 1,
+      "dissipates": true
+    },
+    {
+      "x": -10,
+      "y": -15,
+      "vx": -6,
+      "vy": -6,
+      "unique": 1,
+      "dissipates": true
+    }
+  ],
+  "cloudPool": 48,
+  "seasonSave": {
+    "firstCycle": 0,
+    "fixed": 3,
+    "old": true,
+    "restores": [
+      3,
+      "Nevasca"
+    ],
+    "unchanged": true
+  },
+  "social": {
+    "greeting": "Curiosidade · Cumprimento",
+    "anger": "Irritação · Desagrado",
+    "first": true,
+    "noRepeat": true,
+    "minus": -1,
+    "apology": "Alívio · Reconciliação",
+    "restored": 0,
+    "saved": true,
+    "reset": true,
+    "remembered": true,
+    "sadness": "Tristeza · Desagrado",
+    "unchanged": true
+  },
+  "mobile": true,
+  "errors": 0
+}
+{
+  "map": {
+    "view": {
+      "outer": 620,
+      "inner": 0,
+      "contact": true,
+      "recovered": true
+    },
+    "route": {
+      "steps": 4,
+      "from": 55,
+      "remaining": 33,
+      "valid": true,
+      "invalid": true,
+      "restored": "Encruzilhada do Norte",
+      "arrived": true,
+      "modal": true,
+      "checked": 214,
+      "bypassed": true
+    }
+  },
+  "migration": {
+    "preserved": true,
+    "clean": true,
+    "retiredMarker": true,
+    "invalid": true,
+    "baseWorld": true
+  },
+  "touch": {
+    "zoom": 3.741916101200303,
+    "pan": -11.080889815244367,
+    "stationary": true,
+    "pinned": true
+  },
+  "errors": 0
+}
+{
+  "combat": {
+    "actionTiming": {
+      "before": 58,
+      "after": 21,
+      "id": 2,
+      "marker": 0.105
+    },
+    "earned": 22,
+    "projectilePool": 32,
+    "cycleCount": 300,
+    "companionXp": 42,
+    "questCount": 39,
+    "assistModes": 3,
+    "adaptive": true
+  },
+  "body": {
+    "motion": {
+      "bjorn": 8,
+      "agnes": 8,
+      "idle": 8
+    },
+    "travelled": true,
+    "projection": true,
+    "safeFollow": true,
+    "arrived": true,
+    "duo": true
+  },
+  "save": true,
+  "mobile": true,
+  "errors": 0
+}
+{
+  "water": [
+    {
+      "samples": 1199,
+      "bridges": [
+        {
+          "x": 0,
+          "traversable": true
+        },
+        {
+          "x": -62,
+          "traversable": true
+        },
+        {
+          "x": 68,
+          "traversable": true
+        }
+      ],
+      "problems": []
+    },
+    {
+      "samples": 1199,
+      "bridges": [
+        {
+          "x": 0,
+          "traversable": true
+        },
+        {
+          "x": -62,
+          "traversable": true
+        },
+        {
+          "x": 68,
+          "traversable": true
+        }
+      ],
+      "problems": []
+    }
+  ],
+  "completion": {
+    "solved": 15,
+    "future": true,
+    "loaded": true,
+    "duoEnabled": true,
+    "issues": [],
+    "states": [
+      "public",
+      "archive"
+    ],
+    "learned": 8,
+    "partyGrowth": true
+  },
+  "ferry": true,
+  "pad": true,
+  "photo": true,
+  "touch": true,
+  "errors": 0
+}
+{"review":{"canvas2d":true,"direction":true,"shadowLength":true,"originals":true,"wheel":true,"river":true,"combatFrames":[8,8,8,8],"budget":true,"saves":true,"pixels":true},"mobile":true,"presets":5}
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

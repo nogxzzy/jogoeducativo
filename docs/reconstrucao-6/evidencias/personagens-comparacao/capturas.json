@@ -1,0 +1,313 @@
+{
+  "before": {
+    "htmlSha256": "fd5099c6a9d3ca1690a79f896641f634780aed09088df01602277d1f47dacd0d",
+    "actors": {
+      "bjorn/frente": {
+        "name": "Björn",
+        "position": [
+          0,
+          52
+        ],
+        "height": 235,
+        "glError": 0,
+        "billboards": 19,
+        "framebuffer": [
+          743,
+          540
+        ],
+        "file": "bjorn-frente-antes.jpg"
+      },
+      "bjorn/costas": {
+        "name": "Björn",
+        "position": [
+          0,
+          52
+        ],
+        "height": 235,
+        "glError": 0,
+        "billboards": 19,
+        "framebuffer": [
+          743,
+          540
+        ],
+        "file": "bjorn-costas-antes.jpg"
+      },
+      "agnes/frente": {
+        "name": "Agnes",
+        "position": [
+          0,
+          52
+        ],
+        "height": 235,
+        "glError": 0,
+        "billboards": 19,
+        "framebuffer": [
+          743,
+          540
+        ],
+        "file": "agnes-frente-antes.jpg"
+      },
+      "agnes/costas": {
+        "name": "Agnes",
+        "position": [
+          0,
+          52
+        ],
+        "height": 235,
+        "glError": 0,
+        "billboards": 19,
+        "framebuffer": [
+          743,
+          540
+        ],
+        "file": "agnes-costas-antes.jpg"
+      },
+      "elder/frente": {
+        "name": "Ancião Aldric",
+        "position": [
+          0,
+          52
+        ],
+        "height": 235,
+        "glError": 0,
+        "billboards": 19,
+        "framebuffer": [
+          743,
+          540
+        ],
+        "file": "elder-frente-antes.jpg"
+      },
+      "elder/costas": {
+        "name": "Ancião Aldric",
+        "position": [
+          0,
+          52
+        ],
+        "height": 235,
+        "glError": 0,
+        "billboards": 19,
+        "framebuffer": [
+          743,
+          540
+        ],
+        "file": "elder-costas-antes.jpg"
+      },
+      "resident-flor-de-fita/frente": {
+        "name": "Elowen da Fita",
+        "position": [
+          0,
+          52
+        ],
+        "height": 235,
+        "glError": 0,
+        "billboards": 19,
+        "framebuffer": [
+          743,
+          540
+        ],
+        "file": "resident-flor-de-fita-frente-antes.jpg"
+      },
+      "resident-flor-de-fita/costas": {
+        "name": "Elowen da Fita",
+        "position": [
+          0,
+          52
+        ],
+        "height": 235,
+        "glError": 0,
+        "billboards": 19,
+        "framebuffer": [
+          743,
+          540
+        ],
+        "file": "resident-flor-de-fita-costas-antes.jpg"
+      },
+      "adventurer/frente": {
+        "name": "Aventureiro Kael",
+        "position": [
+          0,
+          52
+        ],
+        "height": 235,
+        "glError": 0,
+        "billboards": 19,
+        "framebuffer": [
+          743,
+          540
+        ],
+        "file": "adventurer-frente-antes.jpg"
+      },
+      "adventurer/costas": {
+        "name": "Aventureiro Kael",
+        "position": [
+          0,
+          52
+        ],
+        "height": 235,
+        "glError": 0,
+        "billboards": 19,
+        "framebuffer": [
+          743,
+          540
+        ],
+        "file": "adventurer-costas-antes.jpg"
+      }
+    }
+  },
+  "after": {
+    "htmlSha256": "2bb01734a435dd7867eb42970703983e8df93d15be67af5d2ccd988045fb2b45",
+    "actors": {
+      "bjorn/frente": {
+        "name": "Björn",
+        "position": [
+          0,
+          52
+        ],
+        "height": 235,
+        "glError": 0,
+        "billboards": 19,
+        "framebuffer": [
+          743,
+          540
+        ],
+        "file": "bjorn-frente-depois.jpg"
+      },
+      "bjorn/costas": {
+        "name": "Björn",
+        "position": [
+          0,
+          52
+        ],
+        "height": 235,
+        "glError": 0,
+        "billboards": 19,
+        "framebuffer": [
+          743,
+          540
+        ],
+        "file": "bjorn-costas-depois.jpg"
+      },
+      "agnes/frente": {
+        "name": "Agnes",
+        "position": [
+          0,
+          52
+        ],
+        "height": 235,
+        "glError": 0,
+        "billboards": 19,
+        "framebuffer": [
+          743,
+          540
+        ],
+        "file": "agnes-frente-depois.jpg"
+      },
+      "agnes/costas": {
+        "name": "Agnes",
+        "position": [
+          0,
+          52
+        ],
+        "height": 235,
+        "glError": 0,
+        "billboards": 19,
+        "framebuffer": [
+          743,
+          540
+        ],
+        "file": "agnes-costas-depois.jpg"
+      },
+      "elder/frente": {
+        "name": "Ancião Aldric",
+        "position": [
+          0,
+          52
+        ],
+        "height": 235,
+        "glError": 0,
+        "billboards": 19,
+        "framebuffer": [
+          743,
+          540
+        ],
+        "file": "elder-frente-depois.jpg"
+      },
+      "elder/costas": {
+        "name": "Ancião Aldric",
+        "position": [
+          0,
+          52
+        ],
+        "height": 235,
+        "glError": 0,
+        "billboards": 19,
+        "framebuffer": [
+          743,
+          540
+        ],
+        "file": "elder-costas-depois.jpg"
+      },
+      "resident-flor-de-fita/frente": {
+        "name": "Elowen da Fita",
+        "position": [
+          0,
+          52
+        ],
+        "height": 235,
+        "glError": 0,
+        "billboards": 19,
+        "framebuffer": [
+          743,
+          540
+        ],
+        "file": "resident-flor-de-fita-frente-depois.jpg"
+      },
+      "resident-flor-de-fita/costas": {
+        "name": "Elowen da Fita",
+        "position": [
+          0,
+          52
+        ],
+        "height": 235,
+        "glError": 0,
+        "billboards": 19,
+        "framebuffer": [
+          743,
+          540
+        ],
+        "file": "resident-flor-de-fita-costas-depois.jpg"
+      },
+      "adventurer/frente": {
+        "name": "Aventureiro Kael",
+        "position": [
+          0,
+          52
+        ],
+        "height": 235,
+        "glError": 0,
+        "billboards": 19,
+        "framebuffer": [
+          743,
+          540
+        ],
+        "file": "adventurer-frente-depois.jpg"
+      },
+      "adventurer/costas": {
+        "name": "Aventureiro Kael",
+        "position": [
+          0,
+          52
+        ],
+        "height": 235,
+        "glError": 0,
+        "billboards": 19,
+        "framebuffer": [
+          743,
+          540
+        ],
+        "file": "adventurer-costas-depois.jpg"
+      }
+    }
+  },
+  "note": "Inspeção isolada dos sprites no motor. Os demais personagens estão ocultos apenas durante este ensaio."
+}

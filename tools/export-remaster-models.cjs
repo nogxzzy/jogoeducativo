@@ -114,9 +114,7 @@ function buildGLB({assets,textures}) {
         paint(mesh);
         items.push({ name, origin, vertices: mesh.vertices });
       };
-      for (const id of ['h_elder', 'h_merchant', 'h_blacksmith', 'h_alchemist', 'h_archive', 'h_quay',
-        ...studioHousePlans.map(plan=>plan.id)]) {
-        const house = world.houses.find(h => h.id === id);
+      for (const house of world.houses) {
         model(house.name, mesh => meshHouse(mesh, { ...house, x: 0, z: 0 }, 0, false, false, false));
       }
       model('Ponte de Alvenaria', mesh => meshBridge(mesh, 0, 0));

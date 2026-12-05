@@ -50,6 +50,12 @@ withBrowser(process.argv[2] || path.join(root,'dist/chronos.html'), async (open,
     partyCompanion.pos.set(approach.x,approach.z);trailLength=0;
     movePartyCompanion(1.0);
     verify(!(partyCompanion.pos.x>house.minX&&partyCompanion.pos.x<house.maxX&&partyCompanion.pos.z<house.maxZ),'Agnes atravessou a porta');
+    for(const animal of world.animals){
+      animal.pos.set(approach.x,approach.z);
+      animal.target.set(inside.x,inside.z);
+      world.update(2,600,player.pos,'Limpo');
+      verify(animal.pos.z>=house.maxZ,animal.species+' atravessou uma construção');
+    }
     const barrier={x:0,z:0,radius:.12,active:true};
     const grid=new CollisionGrid([barrier]);
     verify(grid.segmentBlocked(-8,0,8,0,.42),'segmento longo atravessou círculo fino');
@@ -66,7 +72,7 @@ withBrowser(process.argv[2] || path.join(root,'dist/chronos.html'), async (open,
       verify(body.x<h.minX,h.id+' atravessada num segmento longo');
       longSweeps++;
     }
-    return {houses:world.houses.length,wallTrials:trials,longSweeps,failed};
+    return {houses:world.houses.length,wallTrials:trials,longSweeps,animals:world.animals.length,failed};
 
   });
   console.log(JSON.stringify(result));

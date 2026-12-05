@@ -1,0 +1,118 @@
+[
+  {
+    "name": "Mestre Elias em serviço",
+    "passableGoal": true,
+    "arrived": false,
+    "dry": true,
+    "enteredWater": false,
+    "hitSolid": false,
+    "maxStep": 0.21000000000000513,
+    "limit": 0.21000000000000002,
+    "crossings": []
+  },
+  {
+    "name": "Mestre Elias volta para casa",
+    "passableGoal": true,
+    "arrived": true,
+    "dry": true,
+    "enteredWater": true,
+    "hitSolid": false,
+    "maxStep": 0.21000000000000524,
+    "limit": 0.21000000000000002,
+    "crossings": []
+  },
+  {
+    "name": "Margem do cais, fora do corredor de busca antigo",
+    "passableGoal": true,
+    "arrived": true,
+    "dry": true,
+    "enteredWater": true,
+    "hitSolid": false,
+    "maxStep": 1.1550000000000011,
+    "limit": 1.1550000000000002,
+    "crossings": []
+  },
+  {
+    "name": "Ponte oeste",
+    "passableGoal": true,
+    "arrived": true,
+    "dry": true,
+    "enteredWater": false,
+    "hitSolid": false,
+    "maxStep": 0.21000000000000085,
+    "limit": 0.21000000000000002,
+    "crossings": [
+      -62
+    ]
+  },
+  {
+    "name": "Ponte leste",
+    "passableGoal": true,
+    "arrived": true,
+    "dry": true,
+    "enteredWater": false,
+    "hitSolid": false,
+    "maxStep": 0.21000000000000085,
+    "limit": 0.21000000000000002,
+    "crossings": [
+      68
+    ]
+  },
+  {
+    "name": "Cristal fechado",
+    "passableGoal": true,
+    "arrived": true,
+    "dry": true,
+    "enteredWater": true,
+    "hitSolid": false,
+    "maxStep": 0.21000000000000085,
+    "limit": 0.21000000000000002,
+    "crossings": []
+  },
+  {
+    "name": "Cristal liberado",
+    "passableGoal": true,
+    "arrived": true,
+    "dry": true,
+    "enteredWater": false,
+    "hitSolid": false,
+    "maxStep": 0.21000000000000085,
+    "limit": 0.21000000000000002,
+    "crossings": [
+      "cristal"
+    ]
+  },
+  {
+    "name": "Recuperação de posição antiga dentro do rio",
+    "passableGoal": true,
+    "arrived": true,
+    "dry": true,
+    "enteredWater": false,
+    "hitSolid": false,
+    "maxStep": 0.21000000000000085,
+    "limit": 0.21000000000000002,
+    "crossings": []
+  },
+  {
+    "name": "Local de pesca histórico de Jonas",
+    "passableGoal": false,
+    "arrived": true,
+    "dry": false,
+    "enteredWater": true,
+    "hitSolid": false,
+    "bank": {
+      "x": 26,
+      "z": 48
+    }
+  }
+]
+AssertionError [ERR_ASSERTION]: Mestre Elias em serviço
+    at /workspace/work/jogoeducativo/tests/navegacao-rio.cjs:68:12
+    at async withBrowser (/workspace/work/jogoeducativo/tests/browser.cjs:29:16) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

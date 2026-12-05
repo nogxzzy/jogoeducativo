@@ -1,0 +1,1140 @@
+{
+  "sourceSha256": "2bb01734a435dd7867eb42970703983e8df93d15be67af5d2ccd988045fb2b45",
+  "baselineRevision": "08d00a2c5c644fc3fbca56cb586a967bfea251d3",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "dpr": 1,
+  "seed": 1251196961,
+  "scenes": {
+    "praca": {
+      "center": [
+        0,
+        48
+      ],
+      "hour": 10,
+      "weather": "Limpo",
+      "season": 0,
+      "height": 365,
+      "frameTime": 204.25,
+      "region": "village",
+      "first": [
+        0.3535533905932738,
+        49.95355339059328
+      ],
+      "actors": [
+        {
+          "name": "Björn",
+          "position": [
+            0.3535533905932738,
+            49.95355339059328
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 631.9204522905083,
+            "y": 448.73946588705246
+          }
+        },
+        {
+          "name": "Agnes",
+          "position": [
+            1.4035533905932738,
+            50.15355339059328
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 670.7366759960496,
+            "y": 459.70252821062377
+          }
+        }
+      ],
+      "webgl": true,
+      "glError": 0,
+      "framebuffer": [
+        820,
+        513
+      ],
+      "stats": {
+        "drawCalls": 116,
+        "triangles": 131595,
+        "billboards": 47,
+        "spriteOverflow": 0,
+        "shadows": 54,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "archivedSha256": "be983f4342e539d71db7a1f924aac15cbf589ad9372a517dc07232d4814c47fd",
+      "withHud": "praca.jpg",
+      "withoutHud": "praca-limpa.jpg"
+    },
+    "residencial": {
+      "center": [
+        -25,
+        47
+      ],
+      "hour": 10,
+      "weather": "Limpo",
+      "season": 0,
+      "height": 365,
+      "frameTime": 204.25,
+      "region": "village",
+      "first": [
+        -25,
+        48.6
+      ],
+      "actors": [
+        {
+          "name": "Björn",
+          "position": [
+            -25,
+            48.6
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 622.0595574392513,
+            "y": 434.60319581102743
+          }
+        },
+        {
+          "name": "Agnes",
+          "position": [
+            -23.95,
+            48.800000000000004
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 660.8757811447927,
+            "y": 445.39876254757496
+          }
+        }
+      ],
+      "webgl": true,
+      "glError": 0,
+      "framebuffer": [
+        820,
+        513
+      ],
+      "stats": {
+        "drawCalls": 80,
+        "triangles": 109331,
+        "billboards": 49,
+        "spriteOverflow": 0,
+        "shadows": 35,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "archivedSha256": "9ea12685aa0c65da6cdfe4a8d10a40eafe862d2c3d6ba57b9abb99c085230ace",
+      "withHud": "residencial.jpg",
+      "withoutHud": "residencial-limpa.jpg"
+    },
+    "comercio": {
+      "center": [
+        -10,
+        49
+      ],
+      "hour": 10,
+      "weather": "Limpo",
+      "season": 0,
+      "height": 365,
+      "frameTime": 204.25,
+      "region": "village",
+      "first": [
+        -10,
+        50.6
+      ],
+      "actors": [
+        {
+          "name": "Björn",
+          "position": [
+            -10,
+            50.6
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 622.0595574392513,
+            "y": 436.86320174011905
+          }
+        },
+        {
+          "name": "Agnes",
+          "position": [
+            -8.95,
+            50.800000000000004
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 660.8757811447927,
+            "y": 448.8269497039979
+          }
+        }
+      ],
+      "webgl": true,
+      "glError": 0,
+      "framebuffer": [
+        820,
+        513
+      ],
+      "stats": {
+        "drawCalls": 107,
+        "triangles": 126200,
+        "billboards": 48,
+        "spriteOverflow": 0,
+        "shadows": 48,
+        "reflections": 1,
+        "resolution": 64
+      },
+      "archivedSha256": "cd61547a39b48947ed1f55ae73f01b58e55184e7afb8c796c80a1f834274e46d",
+      "withHud": "comercio.jpg",
+      "withoutHud": "comercio-limpa.jpg"
+    },
+    "floresta": {
+      "center": [
+        -25,
+        -35
+      ],
+      "hour": 7.6,
+      "weather": "Névoa Mística",
+      "season": 0,
+      "height": 365,
+      "frameTime": 204.25,
+      "region": "goblin_forest",
+      "first": [
+        -25,
+        -33.4
+      ],
+      "actors": [
+        {
+          "name": "Björn",
+          "position": [
+            -25,
+            -33.4
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 622.0595574392513,
+            "y": 440.88104233089996
+          }
+        },
+        {
+          "name": "Agnes",
+          "position": [
+            -23.95,
+            -33.199999999999996
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 660.8757811447927,
+            "y": 446.03552322226085
+          }
+        }
+      ],
+      "webgl": true,
+      "glError": 0,
+      "framebuffer": [
+        820,
+        513
+      ],
+      "stats": {
+        "drawCalls": 100,
+        "triangles": 141302,
+        "billboards": 18,
+        "spriteOverflow": 0,
+        "shadows": 39,
+        "reflections": 2,
+        "resolution": 64
+      },
+      "archivedSha256": "840952811fe8b188bf25b0b676189557466dc8f478bc94990b53537b9f8f174e",
+      "withHud": "floresta.jpg",
+      "withoutHud": "floresta-limpa.jpg"
+    },
+    "trilha": {
+      "center": [
+        -27,
+        -43
+      ],
+      "hour": 8.5,
+      "weather": "Limpo",
+      "season": 0,
+      "height": 365,
+      "frameTime": 204.25,
+      "region": "goblin_forest",
+      "first": [
+        -27.461939766255643,
+        -41.59134171618254
+      ],
+      "actors": [
+        {
+          "name": "Björn",
+          "position": [
+            -27.461939766255643,
+            -41.59134171618254
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 606.1415219420668,
+            "y": 413.1372701549725
+          }
+        },
+        {
+          "name": "Agnes",
+          "position": [
+            -26.411939766255642,
+            -41.39134171618254
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 644.9577456476082,
+            "y": 424.6544138833478
+          }
+        }
+      ],
+      "webgl": true,
+      "glError": 0,
+      "framebuffer": [
+        820,
+        513
+      ],
+      "stats": {
+        "drawCalls": 92,
+        "triangles": 131134,
+        "billboards": 18,
+        "spriteOverflow": 0,
+        "shadows": 36,
+        "reflections": 2,
+        "resolution": 64
+      },
+      "archivedSha256": "a48409032ac9e41c5e59717618aa73bd0c1c8d963643a3b0a40d4e5b9d05f019",
+      "withHud": "trilha.jpg",
+      "withoutHud": "trilha-limpa.jpg"
+    },
+    "interior": {
+      "center": [
+        -23,
+        42.7
+      ],
+      "hour": 11,
+      "weather": "Limpo",
+      "season": 0,
+      "height": 365,
+      "frameTime": 204.25,
+      "region": "village",
+      "first": [
+        -23,
+        42.65
+      ],
+      "actors": [
+        {
+          "name": "Björn",
+          "position": [
+            -23,
+            42.65
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 640.5606388300234,
+            "y": 392.00049742253157
+          }
+        },
+        {
+          "name": "Agnes",
+          "position": [
+            -22,
+            42.6
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 680.22487673208,
+            "y": 397.4419762032319
+          }
+        }
+      ],
+      "webgl": true,
+      "glError": 0,
+      "framebuffer": [
+        820,
+        513
+      ],
+      "stats": {
+        "drawCalls": 82,
+        "triangles": 101916,
+        "billboards": 47,
+        "spriteOverflow": 0,
+        "shadows": 36,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "archivedSha256": "1479a0de9ffee6d55cd12a5cbb2d69b5cac4a91ae99d170fd7ffc9e1a69e9e20",
+      "withHud": "interior.jpg",
+      "withoutHud": "interior-limpa.jpg"
+    },
+    "village": {
+      "center": [
+        0,
+        52
+      ],
+      "hour": 10,
+      "weather": "Limpo",
+      "season": 0,
+      "height": 365,
+      "frameTime": 204.25,
+      "region": "village",
+      "first": [
+        0,
+        53.6
+      ],
+      "actors": [
+        {
+          "name": "Björn",
+          "position": [
+            0,
+            53.6
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 622.0595574392513,
+            "y": 434.55903391252866
+          }
+        },
+        {
+          "name": "Agnes",
+          "position": [
+            1.05,
+            53.800000000000004
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 660.8757811447927,
+            "y": 445.477595081247
+          }
+        }
+      ],
+      "webgl": true,
+      "glError": 0,
+      "framebuffer": [
+        820,
+        513
+      ],
+      "stats": {
+        "drawCalls": 109,
+        "triangles": 122678,
+        "billboards": 44,
+        "spriteOverflow": 0,
+        "shadows": 50,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "archivedSha256": "bfa15f9718dc09cca40318125cac074608c2893b0bd31d2d424c104e51aaeef0",
+      "withHud": "village.jpg"
+    },
+    "farmers": {
+      "center": [
+        -52,
+        52
+      ],
+      "hour": 10,
+      "weather": "Limpo",
+      "season": 0,
+      "height": 365,
+      "frameTime": 204.25,
+      "region": "farmers",
+      "first": [
+        -52,
+        53.6
+      ],
+      "actors": [
+        {
+          "name": "Björn",
+          "position": [
+            -52,
+            53.6
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 622.0595574392513,
+            "y": 432.6133384001108
+          }
+        },
+        {
+          "name": "Agnes",
+          "position": [
+            -50.95,
+            53.800000000000004
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 660.8757811447925,
+            "y": 444.23163263607256
+          }
+        }
+      ],
+      "webgl": true,
+      "glError": 0,
+      "framebuffer": [
+        820,
+        513
+      ],
+      "stats": {
+        "drawCalls": 68,
+        "triangles": 53650,
+        "billboards": 69,
+        "spriteOverflow": 0,
+        "shadows": 15,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "archivedSha256": "d635fd21681facfba06a0a0a856a53f1693e656a9cc9fe86b9ed7372da72794c",
+      "withHud": "farmers.jpg"
+    },
+    "knights_kingdom": {
+      "center": [
+        64,
+        50
+      ],
+      "hour": 10,
+      "weather": "Limpo",
+      "season": 0,
+      "height": 365,
+      "frameTime": 204.25,
+      "region": "knights_kingdom",
+      "first": [
+        64,
+        51.6
+      ],
+      "actors": [
+        {
+          "name": "Björn",
+          "position": [
+            64,
+            51.6
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 622.0595574392513,
+            "y": 434.83498934473687
+          }
+        },
+        {
+          "name": "Agnes",
+          "position": [
+            65.05,
+            51.800000000000004
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 660.8757811447925,
+            "y": 445.7306805794799
+          }
+        }
+      ],
+      "webgl": true,
+      "glError": 0,
+      "framebuffer": [
+        820,
+        513
+      ],
+      "stats": {
+        "drawCalls": 30,
+        "triangles": 39649,
+        "billboards": 53,
+        "spriteOverflow": 0,
+        "shadows": 8,
+        "reflections": 1,
+        "resolution": 64
+      },
+      "archivedSha256": "785cfe4154a2e5b4086de621f6537f645ee33107ae45aa56100997863cb4ea92",
+      "withHud": "knights_kingdom.jpg"
+    },
+    "goblin_forest": {
+      "center": [
+        0,
+        -14
+      ],
+      "hour": 10,
+      "weather": "Névoa Mística",
+      "season": 0,
+      "height": 365,
+      "frameTime": 204.25,
+      "region": "goblin_forest",
+      "first": [
+        0,
+        -12.4
+      ],
+      "actors": [
+        {
+          "name": "Björn",
+          "position": [
+            0,
+            -12.4
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 622.0595574392513,
+            "y": 437.6020154931812
+          }
+        },
+        {
+          "name": "Agnes",
+          "position": [
+            1.05,
+            -12.200000000000001
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 660.8757811447928,
+            "y": 448.94365751106915
+          }
+        }
+      ],
+      "webgl": true,
+      "glError": 0,
+      "framebuffer": [
+        820,
+        513
+      ],
+      "stats": {
+        "drawCalls": 70,
+        "triangles": 101009,
+        "billboards": 8,
+        "spriteOverflow": 0,
+        "shadows": 35,
+        "reflections": 1,
+        "resolution": 64
+      },
+      "archivedSha256": "a85a7b503c6db63a222e21dbcdfbf21be6f48482814829fd911f13a92181e6af",
+      "withHud": "goblin_forest.jpg"
+    },
+    "haunted_forest": {
+      "center": [
+        -78,
+        -18
+      ],
+      "hour": 20.2,
+      "weather": "Névoa Mística",
+      "season": 0,
+      "height": 365,
+      "frameTime": 204.25,
+      "region": "haunted_forest",
+      "first": [
+        -78,
+        -16.4
+      ],
+      "actors": [
+        {
+          "name": "Björn",
+          "position": [
+            -78,
+            -16.4
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 622.0595574392513,
+            "y": 436.64789263417146
+          }
+        },
+        {
+          "name": "Agnes",
+          "position": [
+            -76.95,
+            -16.2
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 660.8757811447927,
+            "y": 447.7260532400171
+          }
+        }
+      ],
+      "webgl": true,
+      "glError": 0,
+      "framebuffer": [
+        820,
+        513
+      ],
+      "stats": {
+        "drawCalls": 52,
+        "triangles": 67587,
+        "billboards": 11,
+        "spriteOverflow": 0,
+        "shadows": 24,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "archivedSha256": "103beb729b44abbce88407526f6250a7da8652de58df0d92844e6a088fdd3c21",
+      "withHud": "haunted_forest.jpg"
+    },
+    "cemetery": {
+      "center": [
+        -135,
+        -18
+      ],
+      "hour": 10,
+      "weather": "Limpo",
+      "season": 0,
+      "height": 365,
+      "frameTime": 204.25,
+      "region": "cemetery",
+      "first": [
+        -135,
+        -16.4
+      ],
+      "actors": [
+        {
+          "name": "Björn",
+          "position": [
+            -135,
+            -16.4
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 622.0595574392513,
+            "y": 432.008532409658
+          }
+        },
+        {
+          "name": "Agnes",
+          "position": [
+            -133.95,
+            -16.2
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 660.8757811447931,
+            "y": 443.26750772686336
+          }
+        }
+      ],
+      "webgl": true,
+      "glError": 0,
+      "framebuffer": [
+        820,
+        513
+      ],
+      "stats": {
+        "drawCalls": 22,
+        "triangles": 28766,
+        "billboards": 17,
+        "spriteOverflow": 0,
+        "shadows": 6,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "archivedSha256": "b48243da66c8a0c68c425be4e3bae642ceab9c948b0a590bbffe9c3b5b673194",
+      "withHud": "cemetery.jpg"
+    },
+    "swamp": {
+      "center": [
+        78,
+        -18
+      ],
+      "hour": 10,
+      "weather": "Limpo",
+      "season": 0,
+      "height": 365,
+      "frameTime": 204.25,
+      "region": "swamp",
+      "first": [
+        78,
+        -16.4
+      ],
+      "actors": [
+        {
+          "name": "Björn",
+          "position": [
+            78,
+            -16.4
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 622.0595574392513,
+            "y": 432.04309955240484
+          }
+        },
+        {
+          "name": "Agnes",
+          "position": [
+            79.05,
+            -16.2
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 660.8757811447927,
+            "y": 443.9207045573109
+          }
+        }
+      ],
+      "webgl": true,
+      "glError": 0,
+      "framebuffer": [
+        820,
+        513
+      ],
+      "stats": {
+        "drawCalls": 50,
+        "triangles": 60451,
+        "billboards": 5,
+        "spriteOverflow": 0,
+        "shadows": 18,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "archivedSha256": "f4831fc0a20cbf28f5bc47674b99c6b13ac03494518c78eea96b8d123f8ddc95",
+      "withHud": "swamp.jpg"
+    },
+    "caverns": {
+      "center": [
+        138,
+        -18
+      ],
+      "hour": 10,
+      "weather": "Limpo",
+      "season": 0,
+      "height": 365,
+      "frameTime": 204.25,
+      "region": "caverns",
+      "first": [
+        138,
+        -16.4
+      ],
+      "actors": [
+        {
+          "name": "Björn",
+          "position": [
+            138,
+            -16.4
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 622.0595574392513,
+            "y": 436.0901174006163
+          }
+        },
+        {
+          "name": "Agnes",
+          "position": [
+            139.05,
+            -16.2
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 660.8757811447931,
+            "y": 447.9031591933117
+          }
+        }
+      ],
+      "webgl": true,
+      "glError": 0,
+      "framebuffer": [
+        820,
+        513
+      ],
+      "stats": {
+        "drawCalls": 26,
+        "triangles": 21076,
+        "billboards": 16,
+        "spriteOverflow": 0,
+        "shadows": 3,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "archivedSha256": "1651792ffc649e6df94cc6a7bd45ec92eff781c3281954e44ee7df79a6a3394e",
+      "withHud": "caverns.jpg"
+    },
+    "ruins": {
+      "center": [
+        0,
+        -84
+      ],
+      "hour": 10,
+      "weather": "Limpo",
+      "season": 0,
+      "height": 365,
+      "frameTime": 204.25,
+      "region": "ruins",
+      "first": [
+        0,
+        -82.4
+      ],
+      "actors": [
+        {
+          "name": "Björn",
+          "position": [
+            0,
+            -82.4
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 622.0595574392513,
+            "y": 433.7435169566473
+          }
+        },
+        {
+          "name": "Agnes",
+          "position": [
+            1.05,
+            -82.2
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 660.8757811447928,
+            "y": 446.0438748726829
+          }
+        }
+      ],
+      "webgl": true,
+      "glError": 0,
+      "framebuffer": [
+        820,
+        513
+      ],
+      "stats": {
+        "drawCalls": 37,
+        "triangles": 16341,
+        "billboards": 17,
+        "spriteOverflow": 0,
+        "shadows": 12,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "archivedSha256": "439a75a6cb096cd3c9d8a8d0133a5855a0c81ee2c6441e88fd85336079406c81",
+      "withHud": "ruins.jpg"
+    },
+    "frozen_mountains": {
+      "center": [
+        -95,
+        -125
+      ],
+      "hour": 10,
+      "weather": "Limpo",
+      "season": 3,
+      "height": 365,
+      "frameTime": 204.25,
+      "region": "frozen_mountains",
+      "first": [
+        -95,
+        -123.4
+      ],
+      "actors": [
+        {
+          "name": "Björn",
+          "position": [
+            -95,
+            -123.4
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 622.0595574392513,
+            "y": 418.95888355091046
+          }
+        },
+        {
+          "name": "Agnes",
+          "position": [
+            -93.95,
+            -123.2
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 660.8757811447927,
+            "y": 431.69201067861724
+          }
+        }
+      ],
+      "webgl": true,
+      "glError": 0,
+      "framebuffer": [
+        820,
+        513
+      ],
+      "stats": {
+        "drawCalls": 74,
+        "triangles": 62593,
+        "billboards": 8,
+        "spriteOverflow": 0,
+        "shadows": 30,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "archivedSha256": "2f4f0e71160cd3592ffe1515af17d60cf5d3a7fbbd7ebfc5ae0b5544db1a0d33",
+      "withHud": "frozen_mountains.jpg"
+    },
+    "dragons_territory": {
+      "center": [
+        95,
+        -125
+      ],
+      "hour": 10,
+      "weather": "Limpo",
+      "season": 0,
+      "height": 365,
+      "frameTime": 204.25,
+      "region": "dragons_territory",
+      "first": [
+        95,
+        -123.4
+      ],
+      "actors": [
+        {
+          "name": "Björn",
+          "position": [
+            95,
+            -123.4
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 622.0595574392513,
+            "y": 439.0026570607045
+          }
+        },
+        {
+          "name": "Agnes",
+          "position": [
+            96.05,
+            -123.2
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 660.8757811447927,
+            "y": 449.9649187948904
+          }
+        }
+      ],
+      "webgl": true,
+      "glError": 0,
+      "framebuffer": [
+        820,
+        513
+      ],
+      "stats": {
+        "drawCalls": 13,
+        "triangles": 16216,
+        "billboards": 14,
+        "spriteOverflow": 0,
+        "shadows": 0,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "archivedSha256": "45e863853a4786f21e331635479c910b067e76319c43911ada0c39e6515cd8c6",
+      "withHud": "dragons_territory.jpg"
+    },
+    "fachada": {
+      "center": [
+        -23,
+        42.3
+      ],
+      "hour": 10,
+      "weather": "Limpo",
+      "season": 0,
+      "height": 235,
+      "frameTime": 204.25,
+      "region": "village",
+      "first": [
+        -22.8,
+        46.3
+      ],
+      "actors": [
+        {
+          "name": "Björn",
+          "position": [
+            -22.8,
+            46.3
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 582.4847187045754,
+            "y": 538.360592104091
+          }
+        },
+        {
+          "name": "Agnes",
+          "position": [
+            -21.75,
+            46.5
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 642.7737470131822,
+            "y": 555.5386058634436
+          }
+        }
+      ],
+      "webgl": true,
+      "glError": 0,
+      "framebuffer": [
+        820,
+        513
+      ],
+      "stats": {
+        "drawCalls": 51,
+        "triangles": 66245,
+        "billboards": 25,
+        "spriteOverflow": 0,
+        "shadows": 27,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "withHud": "fachada.jpg",
+      "withoutHud": "fachada-limpa.jpg"
+    },
+    "movimento": {
+      "center": [
+        0,
+        51.8
+      ],
+      "hour": 10,
+      "weather": "Limpo",
+      "season": 0,
+      "height": 235,
+      "frameTime": 204.25,
+      "region": "village",
+      "first": [
+        -1.4,
+        52.2
+      ],
+      "actors": [
+        {
+          "name": "Björn",
+          "position": [
+            -0.40121687239649984,
+            52.2
+          ],
+          "state": "walk",
+          "screen": {
+            "x": 608.6657062078722,
+            "y": 408.97004639310074
+          }
+        },
+        {
+          "name": "Agnes",
+          "position": [
+            -2.5012062109246056,
+            52.64335171622395
+          ],
+          "state": "walk",
+          "screen": {
+            "x": 473.4008300884585,
+            "y": 403.82669249860203
+          }
+        }
+      ],
+      "webgl": true,
+      "glError": 0,
+      "framebuffer": [
+        820,
+        513
+      ],
+      "stats": {
+        "drawCalls": 87,
+        "triangles": 94082,
+        "billboards": 32,
+        "spriteOverflow": 0,
+        "shadows": 42,
+        "reflections": 0,
+        "resolution": 64
+      },
+      "withHud": "movimento.jpg",
+      "withoutHud": "movimento-limpa.jpg"
+    }
+  },
+  "browser": "151.0.7922.34"
+}

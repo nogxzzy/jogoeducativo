@@ -1,25 +1,11 @@
-# Progresso verificável
+# Progresso de Chronos
 
-A branch local é remaster/reconstrucao-grafica, baseada em 08d00a2.
-A reconstrução inclui fachadas, telhados, praça, árvores, materiais, luz, câmera, sprites do elenco, 130 habitantes e HUD compacto.
-As malhas do motor foram exportadas para GLB com UV e 13 texturas. O jogo continua com WebGL 2 e fallback Canvas.
+A branch local remaster/polimento-do-vale contém a reconstrução das entidades, a navegação de missões, as colisões contínuas e as alterações ambientais. O checkpoint 23766c3 preserva a implementação. A build para testes fica em dist/chronos.html e dist/Chronos-Remaster-25D.zip.
 
-A documentação mestre foi extraída e suas nove imagens foram examinadas localmente.
-A matriz foi ampliada para 409 linhas e distingue implementação de validação.
-As validações históricas foram reabertas para evitar transportar aceite automático à nova edição.
+A vila possui 28 casas. Björn e Agnes possuem 1.664 poses, e a fauna possui 1.480 quadros. Foram preservadas as identidades, os sistemas e a compatibilidade de salvamento verificada pelos testes.
 
-Foram identificados e corrigidos o estouro de pilha na floresta, a adaptação incompleta da entrada à câmera diagonal e o comando ausente de expansão dos atalhos.
-A versão foi executada com capturas reais das regiões existentes. Testes específicos e regressões estão em TEST_REPORT.md.
+A descrição das alterações e dos bugs está em docs/reconstrucao-6/IMPLEMENTACAO.md. O registro de execução da build atual está em docs/reconstrucao-6/evidencias/resultados.json. Estados pendentes e limitações permanecem explícitos.
 
-GitHub foi consultado para metadados e origem, e o histórico e diff foram inspecionados localmente.
-Context7 foi consultado para documentação MDN/WebGL. Superpowers orientou inspeção, revisão e divisão de tarefas.
-fal foi consultado para seleção de modelos sem orçamento pago e Higgsfield para estimativa de custo.
-A geração paga permanece bloqueada pela instrução do usuário. Os novos recursos desta revisão foram produzidos localmente.
-O protótipo Figma e as operações Adobe pertencem à etapa anterior, registrados em docs/ultimate-studio-2/plugins.tsv.
-Canva e Drive tiveram transferência de material rejeitada pela revisão automática na etapa anterior. Não foi refeita.
-Replit não tinha instância correspondente verificada e Vercel retornou 403 na consulta anterior.
-PostHog, Gmail, Calendar e Contacts não foram usados nesta revisão. O diagnóstico permanece local.
-Documents e Spreadsheets têm relatórios Markdown e matriz XLSX locais.
+A equivalência ambiental profunda foi REPROVADA na comparação A/C das vistas gerais, que permanecem muito semelhantes. A revisão individual completa da matriz e a meta de 60–90 FPS em hardware físico continuam pendentes. Esta versão é destinada a testes e não encerra a remasterização. A produção artística nova foi local. A publicação pessoal mantém o mesmo Site privado do Chronos, com versão registrada na evidência de implantação quando concluída.
 
-Pendências prioritárias incluem equivalência artística, maior densidade arquitetônica com acesso comprovado, harmonização dos protagonistas com os novos atlas,
-polimento específico de todos os mapas e medição em hardware físico. A reconstrução completa permanece em andamento.
+A build de entrega tem SHA256 2bb01734a435dd7867eb42970703983e8df93d15be67af5d2ccd988045fb2b45. As 17 etapas de execução terminaram com código zero, incluindo 16 grupos funcionais/visuais e o benchmark de 12 amostras. A medição por software apresentou médias por preset de 1,43 a 3,66 FPS, abaixo da meta. O Site privado recebeu a versão registrada em evidencias/implantacao.json, com status succeeded.

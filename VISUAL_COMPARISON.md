@@ -1,34 +1,31 @@
-# Comparação visual de Chronos
+# Comparação visual · edição 6
 
-A corresponde à captura arquivada de 08d00a2 em docs/ultimate-studio-2/capturas/depois.
-B corresponde às nove imagens fornecidas no documento do usuário, incluídas exclusivamente para avaliação visual em docs/reconstrucao/referencias.
-C corresponde a screenshots reais em docs/reconstrucao/capturas, gerados por tests/reconstrucao-capturas.cjs.
-A galeria offline docs/reconstrucao/comparacao.html permite examinar A, B e C para cada uma das nove referências.
+A contém capturas reais da versão anterior à edição 6, com SHA256 fd5099c6a9d3ca1690a79f896641f634780aed09088df01602277d1f47dacd0d, preservadas em docs/reconstrucao-6/antes. B contém as nove referências incorporadas ao documento anterior, preservadas para avaliação em docs/reconstrucao/referencias. C contém capturas reais da build atual em docs/reconstrucao-6/capturas, com hash, câmera, horário, clima, atores e framebuffer registrados em capturas.json.
 
-Praça e residencial mantêm centro e horário da captura anterior, a 1280 × 800. A câmera foi alterada para 36 graus de elevação e 16 graus de azimute.
-O enquadramento C portanto reflete a mudança de projeção. O relatório capturas.json registra posição, horário, clima, hash do HTML e framebuffer.
-O framebuffer de software usa 820 × 513 e é apresentado na janela 1280 × 800. Esta limitação é explicitada para evitar confundir tamanho da captura com resolução interna.
-Os recortes sem HUD usam a mesma imagem efetivamente renderizada, com a interface ocultada.
+A galeria docs/reconstrucao-6/comparacao.html apresenta as nove referências e capturas de 19 regiões. comparacao-ABC.jpg reúne praça, residencial e floresta. comparacao-fauna.jpg compara o desenho anterior e o novo atlas na mesma build e enquadramento, mediante alternância controlada da arte. Essa comparação de componentes difere da comparação histórica A/C.
 
-As notas abaixo são avaliações artísticas subjetivas, em escala de 0 a 10. Avaliam as capturas da praça, residencial e floresta. O conjunto B funciona como padrão de direção artística.
+A janela das cenas principais mede 1280 × 800; o framebuffer interno por software mede 820 × 513. Imagens sem HUD ocultam a interface sobre a mesma renderização. Nenhuma imagem conceitual gerada é apresentada como implementação. As novas referências visíveis na conversa estão descritas em referencias.md; seus arquivos binários não estavam disponíveis no checkout para montar uma prancha local completa.
 
-| Critério | A | C | Evidência e diferença ainda observável |
-|---|---:|---:|---|
-| Arquitetura | 3 | 6 | Fachadas receberam cantaria, vigas, ferragens e volumes de janela. B tem arquitetura mais elaborada e orgânica. |
-| Modelos | 3 | 6 | Telhas em relevo e empenas substituem volumes lisos. Árvores ainda revelam sua construção geométrica. |
-| Texturas | 3 | 5 | Pedra, cerâmica e madeira têm desenho próprio. B possui maior detalhe e variedade em escala próxima. |
-| Materiais | 3 | 5 | Treze camadas compartilham acabamento e rugosidade. Resposta especular e superfícies continuam simplificadas. |
-| Iluminação | 4 | 6 | Luz solar e preenchimento mais contrastantes, variação espacial na clareira. B tem direção e contraste mais precisos. |
-| Sombras | 4 | 5 | Sombra projetada e contato existentes, definição ainda limitada pela resolução e técnica empregadas. |
-| Profundidade | 3 | 6 | A diagonal revela fachadas e sobreposição. Fundo e relevo ainda pouco articulados em várias regiões. |
-| Perspectiva | 4 | 7 | Base ortonormal com azimute, sem roll. Fachadas mais visíveis. A composição de B continua superior. |
-| Vegetação | 3 | 5 | Copas irregulares e ramificações novas. Folhagem ainda abaixo da densidade e variedade natural de B. |
-| Densidade | 4 | 5 | Vegetação e detalhes de fachada aumentaram. Quantidade de casas desta revisão permanece 20. |
-| Personagens | 3 | 5 | Elenco e habitantes ilustrados novamente. Protagonistas preservam a arte anterior e há mistura de acabamento. |
-| Animações | 4 | 5 | Novas poses articuladas nos atlas do elenco. Oito quadros e quatro direções ainda limitam fluidez. |
-| Interface | 4 | 7 | HUD compacto com painéis e comandos recolhíveis. Aceitação em dispositivos reais permanece com o tester. |
-| Atmosfera | 4 | 6 | Água, clareira, névoa e vegetação criam planos. Feixes e pós-processamento continuam simplificados. |
-| Acabamento | 3 | 5 | Evolução de arquitetura e terreno comprovável. Ainda precisa de harmonização artística e polimento por região. |
+As notas abaixo são avaliações artísticas subjetivas do resultado C, de 0 a 10. Não medem semelhança objetiva nem representam aceite do usuário. O resultado ainda fica abaixo das referências.
 
-A etapa demonstra evolução estrutural, com novas malhas, materiais, atlas, câmera e interface.
-A máxima equivalência às referências permanece EM TESTE. A aceitação final do usuário continua pendente.
+| Critério | C | Evidência e diferença observada |
+|---|---:|---|
+| Arquitetura | 6 | Fachadas, vigas, janelas e telhados possuem relevo. Volumes e silhuetas continuam mais regulares que B. |
+| Modelos | 6 | 28 casas com detalhes próprios; árvores ainda mostram construção geométrica. |
+| Texturas | 5 | Telhas, pedra e terra desenhadas; menor variedade e detalhe fino que B. |
+| Materiais | 5 | Superfícies coerentes, resposta de material e desgaste simplificados. |
+| Iluminação | 6 | Clareira, preenchimento e sol oferecem contraste; direção artística ainda pode ser refinada. |
+| Sombras | 5 | Projeção e contato presentes, resolução e técnica limitam o acabamento. |
+| Profundidade | 6 | Margens, maciços, copas e fachadas criam camadas; vários terrenos continuam planos. |
+| Perspectiva | 7 | Projeção coerente, fachadas visíveis e seleção alinhada; composição de B mais elaborada. |
+| Vegetação | 5 | Copas, arbustos e gramíneas variados; falta densidade orgânica comparável a B. |
+| Densidade | 6 | 28 casas e decoração adicional; áreas abertas ainda podem receber composição mais cuidadosa. |
+| Personagens | 6 | Björn, Agnes e elenco redesenhados, com inspeção; sprites do jogo limitados à célula nativa. |
+| Animações | 6 | Protagonistas em oito direções; NPCs mantêm quatro e fauna espelha três direções. |
+| Interface | 7 | Painéis recolhíveis e rastreamento; aceitação em dispositivos reais depende do tester. |
+| Atmosfera | 6 | Água, montanhas, floresta e variação de luz; distância relevante do acabamento cinematográfico de B. |
+| Acabamento | 5 | Evolução integrada com evidências; cercas simplificadas, repetição e harmonização ainda requerem polimento. |
+
+A equivalência artística integral desta etapa é REPROVADA perante a especificação: A e C permanecem muito semelhantes nas vistas gerais da praça, das residências e da floresta. A edição 6 demonstra mudanças sobretudo nos personagens, na fauna e no funcionamento; essas mudanças não equivalem à reconstrução ambiental profunda solicitada. As imagens e as avaliações tornam visíveis tanto as melhorias quanto os aspectos ainda abaixo da especificação. A meta de desempenho possui relatório independente e não é inferida das capturas.
+
+As capturas individuais de Björn, Agnes, Ancião Aldric, Elowen da Fita e Aventureiro Kael ficam em evidencias/personagens-comparacao, com frente e costas nas duas builds. Foram renderizadas no motor; outros personagens foram ocultados exclusivamente nesse ensaio de componentes.

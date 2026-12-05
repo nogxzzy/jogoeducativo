@@ -1,0 +1,110 @@
+[
+  {
+    "teste": "movimento",
+    "status": 0,
+    "htmlSha256": "a8d066ba59bceb2e9473f9d2803e081bd9efa17243e49f6aab1e97012d012f82",
+    "log": "movimento.log"
+  },
+  {
+    "teste": "personagens",
+    "status": 0,
+    "htmlSha256": "a8d066ba59bceb2e9473f9d2803e081bd9efa17243e49f6aab1e97012d012f82",
+    "log": "personagens.log"
+  },
+  {
+    "teste": "trajes",
+    "status": 0,
+    "htmlSha256": "a8d066ba59bceb2e9473f9d2803e081bd9efa17243e49f6aab1e97012d012f82",
+    "log": "trajes.log"
+  },
+  {
+    "teste": "missoes",
+    "status": 0,
+    "htmlSha256": "a8d066ba59bceb2e9473f9d2803e081bd9efa17243e49f6aab1e97012d012f82",
+    "log": "missoes.log"
+  },
+  {
+    "teste": "studio",
+    "status": 0,
+    "htmlSha256": "a8d066ba59bceb2e9473f9d2803e081bd9efa17243e49f6aab1e97012d012f82",
+    "log": "studio.log"
+  },
+  {
+    "teste": "mira",
+    "status": 0,
+    "htmlSha256": "a8d066ba59bceb2e9473f9d2803e081bd9efa17243e49f6aab1e97012d012f82",
+    "log": "mira.log"
+  },
+  {
+    "teste": "floresta-menu",
+    "status": 0,
+    "htmlSha256": "a8d066ba59bceb2e9473f9d2803e081bd9efa17243e49f6aab1e97012d012f82",
+    "log": "floresta-menu.log"
+  },
+  {
+    "teste": "hud",
+    "status": 0,
+    "htmlSha256": "a8d066ba59bceb2e9473f9d2803e081bd9efa17243e49f6aab1e97012d012f82",
+    "log": "hud.log"
+  },
+  {
+    "teste": "lotes",
+    "status": 0,
+    "htmlSha256": "a8d066ba59bceb2e9473f9d2803e081bd9efa17243e49f6aab1e97012d012f82",
+    "log": "lotes.log"
+  },
+  {
+    "teste": "render",
+    "status": 0,
+    "htmlSha256": "a8d066ba59bceb2e9473f9d2803e081bd9efa17243e49f6aab1e97012d012f82",
+    "log": "render.log"
+  },
+  {
+    "teste": "capturas",
+    "status": 0,
+    "htmlSha256": "a8d066ba59bceb2e9473f9d2803e081bd9efa17243e49f6aab1e97012d012f82",
+    "log": "capturas.log"
+  },
+  {
+    "teste": "paisagem",
+    "status": 0,
+    "htmlSha256": "a8d066ba59bceb2e9473f9d2803e081bd9efa17243e49f6aab1e97012d012f82",
+    "log": "paisagem.log"
+  },
+  {
+    "teste": "regressoes",
+    "status": 0,
+    "htmlSha256": "a8d066ba59bceb2e9473f9d2803e081bd9efa17243e49f6aab1e97012d012f82",
+    "log": "regressoes.log"
+  },
+  {
+    "teste": "benchmark",
+    "status": 0,
+    "htmlSha256": "a8d066ba59bceb2e9473f9d2803e081bd9efa17243e49f6aab1e97012d012f82",
+    "log": "benchmark.log"
+  },
+  {
+    "teste": "exportacao",
+    "status": 0,
+    "htmlSha256": "a8d066ba59bceb2e9473f9d2803e081bd9efa17243e49f6aab1e97012d012f82",
+    "log": "exportacao.log"
+  },
+  {
+    "teste": "glb-blender",
+    "status": 0,
+    "htmlSha256": "a8d066ba59bceb2e9473f9d2803e081bd9efa17243e49f6aab1e97012d012f82",
+    "log": "glb-blender.log"
+  },
+  {
+    "teste": "fauna",
+    "status": 0,
+    "htmlSha256": "a8d066ba59bceb2e9473f9d2803e081bd9efa17243e49f6aab1e97012d012f82",
+    "log": "fauna.log"
+  },
+  {
+    "teste": "colisoes",
+    "status": 0,
+    "htmlSha256": "a8d066ba59bceb2e9473f9d2803e081bd9efa17243e49f6aab1e97012d012f82",
+    "log": "colisoes.log"
+  }
+]

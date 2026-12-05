@@ -1,0 +1,11 @@
+AssertionError [ERR_ASSERTION]: crystal_golem
+    at /workspace/work/jogoeducativo/tests/fauna-art.cjs:66:14
+    at async withBrowser (/workspace/work/jogoeducativo/tests/browser.cjs:29:16)
+    at async /workspace/work/jogoeducativo/tests/fauna-art.cjs:121:18 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

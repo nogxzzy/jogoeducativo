@@ -10,7 +10,9 @@ withBrowser(file,async(open,errors)=>{
   });
   await start(page);
   await page.keyboard.press('i');
+  await page.evaluate(()=>{keys.KeyD=true;playerMotion.vx=4;});
   await page.getByRole('button',{name:'Inspecionar traje',exact:true}).click();
+  assert.ok(await page.evaluate(()=>!keys.KeyD&&playerMotion.vx===0),'held input remains in wardrobe');
   const panel=page.locator('#human-wardrobe');
   assert.equal(await panel.isVisible(),true);
   assert.equal(await page.evaluate(()=>isWorldInputBlocked()),true);

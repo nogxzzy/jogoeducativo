@@ -1,0 +1,33 @@
+[remaster/polimento-do-vale 23766c3] Integra entidades em oito direções, navegação de missões e colisões contínuas
+ 72 files changed, 4529 insertions(+), 324 deletions(-)
+ create mode 100644 art/agnes-detail.webp
+ create mode 100644 art/agnes-poses.png
+ create mode 100644 art/bjorn-detail.webp
+ create mode 100644 art/bjorn-poses.png
+ create mode 100644 art/detail-residents.py
+ create mode 100644 art/fauna-atlas.json
+ create mode 100644 art/fauna-atlas.py
+ create mode 100644 art/fauna-atlas.webp
+ create mode 100644 art/hero-atlas.py
+ create mode 100644 art/hero-poses.json
+ create mode 100644 art/institucional/FONTE.md
+ create mode 100644 art/institucional/ifpi-portal.png
+ create mode 100644 art/resident-detail-0.webp
+ create mode 100644 art/resident-detail-1.webp
+ create mode 100644 art/resident-detail-2.webp
+ create mode 100644 art/resident-detail-3.webp
+ create mode 100644 art/resident-detail-4.webp
+ create mode 100644 art/resident-detail.json
+ create mode 100644 src/fauna-art.js
+ create mode 100644 src/wardrobe.css
+ create mode 100644 tests/colisoes-continuas.cjs
+ create mode 100644 tests/fauna-art.cjs
+ create mode 100644 tests/field-hud.cjs
+ create mode 100644 tests/hero-poses.cjs
+ create mode 100644 tests/movimento-suave.cjs
+ create mode 100644 tests/quest-guidance.cjs
+ create mode 100644 tests/render-batches.cjs
+ create mode 100644 tests/trajes.cjs
+ create mode 100644 tests/vale-lotes.cjs
+ create mode 100644 tools/matriz-polimento.py
+ create mode 100644 tools/requisitos-edicao6.py

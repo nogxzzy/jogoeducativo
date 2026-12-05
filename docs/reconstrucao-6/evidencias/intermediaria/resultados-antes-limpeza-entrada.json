@@ -1,0 +1,86 @@
+[
+  {
+    "teste": "movimento",
+    "status": 0,
+    "htmlSha256": "7b9695a3ae2e367532f92a8c9e20bb12f19cbf1730c8eacac2909d4afe059a0b",
+    "log": "movimento.log"
+  },
+  {
+    "teste": "colisoes",
+    "status": 0,
+    "htmlSha256": "7b9695a3ae2e367532f92a8c9e20bb12f19cbf1730c8eacac2909d4afe059a0b",
+    "log": "colisoes.log"
+  },
+  {
+    "teste": "personagens",
+    "status": 0,
+    "htmlSha256": "7b9695a3ae2e367532f92a8c9e20bb12f19cbf1730c8eacac2909d4afe059a0b",
+    "log": "personagens.log"
+  },
+  {
+    "teste": "trajes",
+    "status": 0,
+    "htmlSha256": "7b9695a3ae2e367532f92a8c9e20bb12f19cbf1730c8eacac2909d4afe059a0b",
+    "log": "trajes.log"
+  },
+  {
+    "teste": "fauna",
+    "status": 0,
+    "htmlSha256": "7b9695a3ae2e367532f92a8c9e20bb12f19cbf1730c8eacac2909d4afe059a0b",
+    "log": "fauna.log"
+  },
+  {
+    "teste": "missoes",
+    "status": 0,
+    "htmlSha256": "7b9695a3ae2e367532f92a8c9e20bb12f19cbf1730c8eacac2909d4afe059a0b",
+    "log": "missoes.log"
+  },
+  {
+    "teste": "studio",
+    "status": 0,
+    "htmlSha256": "7b9695a3ae2e367532f92a8c9e20bb12f19cbf1730c8eacac2909d4afe059a0b",
+    "log": "studio.log"
+  },
+  {
+    "teste": "mira",
+    "status": 0,
+    "htmlSha256": "7b9695a3ae2e367532f92a8c9e20bb12f19cbf1730c8eacac2909d4afe059a0b",
+    "log": "mira.log"
+  },
+  {
+    "teste": "floresta-menu",
+    "status": 0,
+    "htmlSha256": "7b9695a3ae2e367532f92a8c9e20bb12f19cbf1730c8eacac2909d4afe059a0b",
+    "log": "floresta-menu.log"
+  },
+  {
+    "teste": "hud",
+    "status": 0,
+    "htmlSha256": "7b9695a3ae2e367532f92a8c9e20bb12f19cbf1730c8eacac2909d4afe059a0b",
+    "log": "hud.log"
+  },
+  {
+    "teste": "lotes",
+    "status": 0,
+    "htmlSha256": "7b9695a3ae2e367532f92a8c9e20bb12f19cbf1730c8eacac2909d4afe059a0b",
+    "log": "lotes.log"
+  },
+  {
+    "teste": "render",
+    "status": 0,
+    "htmlSha256": "7b9695a3ae2e367532f92a8c9e20bb12f19cbf1730c8eacac2909d4afe059a0b",
+    "log": "render.log"
+  },
+  {
+    "teste": "capturas",
+    "status": 0,
+    "htmlSha256": "7b9695a3ae2e367532f92a8c9e20bb12f19cbf1730c8eacac2909d4afe059a0b",
+    "log": "capturas.log"
+  },
+  {
+    "teste": "paisagem",
+    "status": 0,
+    "htmlSha256": "7b9695a3ae2e367532f92a8c9e20bb12f19cbf1730c8eacac2909d4afe059a0b",
+    "log": "paisagem.log"
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "houses": 28,
+  "lots": [
+    "h_vale_weaver",
+    "h_vale_binder",
+    "h_vale_dyer",
+    "h_vale_cooper",
+    "h_vale_beekeeper",
+    "h_vale_granary",
+    "h_vale_hostel",
+    "h_vale_ferrier"
+  ],
+  "protectedSites": 119,
+  "historicNPCs": 30,
+  "routesChecked": 140,
+  "scheduledResidents": 130,
+  "rescheduled": 13,
+  "migratedWallPositions": 32,
+  "migratedInteriors": 8,
+  "legacyDoorFlags": 20,
+  "referenceCompared": true
+}

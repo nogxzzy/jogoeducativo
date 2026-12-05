@@ -172,6 +172,8 @@
     }
 
     function clearPlayerInput() {
+      playerMotion.vx=playerMotion.vz=0;
+      playerMotion.x=null;
       for (const key of Object.keys(keys)) delete keys[key];
       touchMoves.clear();
       guardPointers.clear();

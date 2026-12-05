@@ -1,0 +1,368 @@
+[
+  {
+    "viewport": [
+      1280,
+      800
+    ],
+    "pixels": 77493,
+    "percent": 7.57,
+    "rectangles": [
+      {
+        "element": "status-hud",
+        "left": 10,
+        "right": 216,
+        "top": 10,
+        "bottom": 59
+      },
+      {
+        "element": "duo-hud",
+        "left": 10,
+        "right": 216,
+        "top": 64,
+        "bottom": 140
+      },
+      {
+        "element": "minimap-box",
+        "left": 1072,
+        "right": 1270,
+        "top": 10,
+        "bottom": 90
+      },
+      {
+        "element": "quest-tracker",
+        "left": 1072,
+        "right": 1270,
+        "top": 95,
+        "bottom": 135.296875
+      },
+      {
+        "element": "interact-prompt",
+        "left": 534.5078125,
+        "right": 745.4921875,
+        "top": 697,
+        "bottom": 746
+      },
+      {
+        "element": "bottom-hud",
+        "left": 562.0625,
+        "right": 717.9375,
+        "top": 754,
+        "bottom": 792
+      },
+      {
+        "element": "intro-guide",
+        "left": 10,
+        "right": 361.40625,
+        "top": 758.8125,
+        "bottom": 792
+      }
+    ],
+    "renderer": "canvas"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "pixels": 86121,
+    "percent": 26.16,
+    "rectangles": [
+      {
+        "element": "status-hud",
+        "left": 6,
+        "right": 189,
+        "top": 6,
+        "bottom": 56
+      },
+      {
+        "element": "duo-hud",
+        "left": 6,
+        "right": 189,
+        "top": 59,
+        "bottom": 158
+      },
+      {
+        "element": "minimap-box",
+        "left": 236,
+        "right": 384,
+        "top": 6,
+        "bottom": 68
+      },
+      {
+        "element": "interact-prompt",
+        "left": 104.9375,
+        "right": 285.0625,
+        "top": 635,
+        "bottom": 684
+      },
+      {
+        "element": "bottom-hud",
+        "left": 118.5625,
+        "right": 271.4375,
+        "top": 786,
+        "bottom": 836
+      },
+      {
+        "element": "intro-guide",
+        "left": 6,
+        "right": 384,
+        "top": 580,
+        "bottom": 632
+      },
+      {
+        "element": "Mover para cima",
+        "left": 52,
+        "right": 96,
+        "top": 691,
+        "bottom": 735
+      },
+      {
+        "element": "Mover para a esquerda",
+        "left": 6,
+        "right": 50,
+        "top": 737,
+        "bottom": 781
+      },
+      {
+        "element": "Mover para baixo",
+        "left": 52,
+        "right": 96,
+        "top": 737,
+        "bottom": 781
+      },
+      {
+        "element": "Mover para a direita",
+        "left": 98,
+        "right": 142,
+        "top": 737,
+        "bottom": 781
+      },
+      {
+        "element": "Alternar zoom",
+        "left": 242,
+        "right": 286,
+        "top": 737,
+        "bottom": 781
+      },
+      {
+        "element": "Interagir",
+        "left": 291,
+        "right": 335,
+        "top": 737,
+        "bottom": 781
+      },
+      {
+        "element": "Atacar",
+        "left": 340,
+        "right": 384,
+        "top": 737,
+        "bottom": 781
+      }
+    ],
+    "renderer": "canvas"
+  },
+  {
+    "viewport": [
+      320,
+      620
+    ],
+    "pixels": 79522,
+    "percent": 40.08,
+    "rectangles": [
+      {
+        "element": "status-hud",
+        "left": 6,
+        "right": 178.796875,
+        "top": 6,
+        "bottom": 56
+      },
+      {
+        "element": "duo-hud",
+        "left": 6,
+        "right": 178.796875,
+        "top": 59,
+        "bottom": 158
+      },
+      {
+        "element": "minimap-box",
+        "left": 189.203125,
+        "right": 314,
+        "top": 6,
+        "bottom": 68
+      },
+      {
+        "element": "interact-prompt",
+        "left": 69.9375,
+        "right": 250.0625,
+        "top": 411,
+        "bottom": 460
+      },
+      {
+        "element": "bottom-hud",
+        "left": 83.5625,
+        "right": 236.4375,
+        "top": 562,
+        "bottom": 612
+      },
+      {
+        "element": "intro-guide",
+        "left": 6,
+        "right": 314,
+        "top": 356,
+        "bottom": 408
+      },
+      {
+        "element": "Mover para cima",
+        "left": 52,
+        "right": 96,
+        "top": 467,
+        "bottom": 511
+      },
+      {
+        "element": "Mover para a esquerda",
+        "left": 6,
+        "right": 50,
+        "top": 513,
+        "bottom": 557
+      },
+      {
+        "element": "Mover para baixo",
+        "left": 52,
+        "right": 96,
+        "top": 513,
+        "bottom": 557
+      },
+      {
+        "element": "Mover para a direita",
+        "left": 98,
+        "right": 142,
+        "top": 513,
+        "bottom": 557
+      },
+      {
+        "element": "Alternar zoom",
+        "left": 172,
+        "right": 216,
+        "top": 513,
+        "bottom": 557
+      },
+      {
+        "element": "Interagir",
+        "left": 221,
+        "right": 265,
+        "top": 513,
+        "bottom": 557
+      },
+      {
+        "element": "Atacar",
+        "left": 270,
+        "right": 314,
+        "top": 513,
+        "bottom": 557
+      }
+    ],
+    "renderer": "canvas"
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "pixels": 88689,
+    "percent": 26.94,
+    "rectangles": [
+      {
+        "element": "status-hud",
+        "left": 6,
+        "right": 188,
+        "top": 6,
+        "bottom": 56
+      },
+      {
+        "element": "duo-hud",
+        "left": 6,
+        "right": 188,
+        "top": 59,
+        "bottom": 158
+      },
+      {
+        "element": "minimap-box",
+        "left": 661,
+        "right": 838,
+        "top": 6,
+        "bottom": 68
+      },
+      {
+        "element": "interact-prompt",
+        "left": 331.9375,
+        "right": 512.0625,
+        "top": 275,
+        "bottom": 324
+      },
+      {
+        "element": "bottom-hud",
+        "left": 345.5625,
+        "right": 498.4375,
+        "top": 332,
+        "bottom": 382
+      },
+      {
+        "element": "intro-guide",
+        "left": 224.1640625,
+        "right": 619.8359375,
+        "top": 6,
+        "bottom": 58
+      },
+      {
+        "element": "Mover para cima",
+        "left": 52,
+        "right": 96,
+        "top": 294,
+        "bottom": 338
+      },
+      {
+        "element": "Mover para a esquerda",
+        "left": 6,
+        "right": 50,
+        "top": 340,
+        "bottom": 384
+      },
+      {
+        "element": "Mover para baixo",
+        "left": 52,
+        "right": 96,
+        "top": 340,
+        "bottom": 384
+      },
+      {
+        "element": "Mover para a direita",
+        "left": 98,
+        "right": 142,
+        "top": 340,
+        "bottom": 384
+      },
+      {
+        "element": "Alternar zoom",
+        "left": 696,
+        "right": 740,
+        "top": 340,
+        "bottom": 384
+      },
+      {
+        "element": "Interagir",
+        "left": 745,
+        "right": 789,
+        "top": 340,
+        "bottom": 384
+      },
+      {
+        "element": "Atacar",
+        "left": 794,
+        "right": 838,
+        "top": 340,
+        "bottom": 384
+      }
+    ],
+    "renderer": "canvas"
+  }
+]

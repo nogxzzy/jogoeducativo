@@ -1,0 +1,74 @@
+[
+  {
+    "teste": "colisoes",
+    "status": 0,
+    "htmlSha256": "eb987de1c28a16ba2290107b0e963f7dbc850991e462165dd61b1dab5bf2cbb3",
+    "log": "colisoes.log"
+  },
+  {
+    "teste": "personagens",
+    "status": 0,
+    "htmlSha256": "eb987de1c28a16ba2290107b0e963f7dbc850991e462165dd61b1dab5bf2cbb3",
+    "log": "personagens.log"
+  },
+  {
+    "teste": "trajes",
+    "status": 1,
+    "htmlSha256": "eb987de1c28a16ba2290107b0e963f7dbc850991e462165dd61b1dab5bf2cbb3",
+    "log": "trajes.log"
+  },
+  {
+    "teste": "fauna",
+    "status": 1,
+    "htmlSha256": "eb987de1c28a16ba2290107b0e963f7dbc850991e462165dd61b1dab5bf2cbb3",
+    "log": "fauna.log"
+  },
+  {
+    "teste": "missoes",
+    "status": 0,
+    "htmlSha256": "eb987de1c28a16ba2290107b0e963f7dbc850991e462165dd61b1dab5bf2cbb3",
+    "log": "missoes.log"
+  },
+  {
+    "teste": "studio",
+    "status": 0,
+    "htmlSha256": "eb987de1c28a16ba2290107b0e963f7dbc850991e462165dd61b1dab5bf2cbb3",
+    "log": "studio.log"
+  },
+  {
+    "teste": "mira",
+    "status": 0,
+    "htmlSha256": "eb987de1c28a16ba2290107b0e963f7dbc850991e462165dd61b1dab5bf2cbb3",
+    "log": "mira.log"
+  },
+  {
+    "teste": "floresta-menu",
+    "status": 0,
+    "htmlSha256": "eb987de1c28a16ba2290107b0e963f7dbc850991e462165dd61b1dab5bf2cbb3",
+    "log": "floresta-menu.log"
+  },
+  {
+    "teste": "hud",
+    "status": 0,
+    "htmlSha256": "eb987de1c28a16ba2290107b0e963f7dbc850991e462165dd61b1dab5bf2cbb3",
+    "log": "hud.log"
+  },
+  {
+    "teste": "lotes",
+    "status": 0,
+    "htmlSha256": "eb987de1c28a16ba2290107b0e963f7dbc850991e462165dd61b1dab5bf2cbb3",
+    "log": "lotes.log"
+  },
+  {
+    "teste": "render",
+    "status": 0,
+    "htmlSha256": "eb987de1c28a16ba2290107b0e963f7dbc850991e462165dd61b1dab5bf2cbb3",
+    "log": "render.log"
+  },
+  {
+    "teste": "capturas",
+    "status": 0,
+    "htmlSha256": "eb987de1c28a16ba2290107b0e963f7dbc850991e462165dd61b1dab5bf2cbb3",
+    "log": "capturas.log"
+  }
+]

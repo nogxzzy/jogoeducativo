@@ -8,3 +8,5 @@ Grandes buffers de vértices devem ser concatenados sem expansão em argumentos.
 Execute testes pertinentes, incluindo npm test, test:studio, test:studio-aim e tests/reconstrucao-regression.cjs.
 Registre limitações reais. Capturas do motor comprovam a implementação. Aceitação artística e 60–90 FPS exigem evidências próprias.
 As alterações estão em branch local. Publicação e gastos pagos exigem autorização.
+
+A edição 6 registra evidências em docs/reconstrucao-6. npm run test:release reúne regressões e testes de reconstrução; tools/validar-entrega-edicao6.py também executa capturas e benchmark. Para comparação dos lotes, configure CHRONOS_BASELINE_HTML com a build preservada de 4dafc17. Não atribua validação de FPS em GPU física às medições SwiftShader.

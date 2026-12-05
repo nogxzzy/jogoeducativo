@@ -1,0 +1,11 @@
+locator.selectOption: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#human-wardrobe').getByLabel('Personagem', { exact: true })[22m
+
+    at /workspace/work/jogoeducativo/tests/trajes.cjs:22:55
+    at async withBrowser (/workspace/work/jogoeducativo/tests/browser.cjs:29:16) {
+  log: [
+    "  - waiting for locator('#human-wardrobe').getByLabel('Personagem', { exact: true })"
+  ],
+  name: 'TimeoutError'
+}

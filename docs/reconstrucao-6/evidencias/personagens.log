@@ -1,0 +1,18 @@
+{
+  "bodies": 1664,
+  "grips": 3328,
+  "combat": 1536,
+  "field": 128,
+  "distinctWeapons": 432,
+  "minFoot": 59,
+  "maxFoot": 59,
+  "perHero": {
+    "bjorn": 832,
+    "agnes": 832
+  },
+  "modes": 13,
+  "paths": [
+    "WebGL",
+    "Canvas"
+  ]
+}
