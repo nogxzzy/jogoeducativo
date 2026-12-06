@@ -78,7 +78,7 @@
     }
 
     function isWorldInputBlocked() {
-      return Boolean(currentDialogueNPC||photoView) || isAnyModalOpen();
+      return Boolean(currentDialogueNPC||photoView||(chronosBenchmark&&!chronosBenchmark.live)) || isAnyModalOpen();
     }
 
     function setFieldToolbar(section) {
@@ -381,7 +381,9 @@
         const time=showStudioGeometry?0:now*.001;
         if (gameRunning) {
           pollInfinityGamepad();
-          const paused=isAnyModalOpen()||Boolean(photoView)||showStudioGeometry;
+          updateChronosBenchmark(now);
+          const paused=isAnyModalOpen()||Boolean(photoView)||Boolean(chronosBenchmark&&!chronosBenchmark.live)||showStudioGeometry;
+          const simulationStart=chronosBenchmark?performance.now():0;
           if(!paused) stepStudioSimulation(dt);
           else {
             studioSimulationTime=0;
@@ -390,12 +392,14 @@
               if(!wayfinder.search) renderWayfinderMap();
             }
           }
+          if(chronosBenchmark)chronosBenchmark.pendingSimulationMs+=performance.now()-simulationStart;
           updateBattleOutcome(now);
-          if(canDrawFrame(now,paused&&!photoView)) {
-            const sample=chronosDiagnostics||uiSettings.adaptiveEffects;
+          if(canDrawFrame(now,paused&&!photoView&&!chronosBenchmark)) {
+            const sample=chronosDiagnostics||uiSettings.adaptiveEffects||chronosBenchmark;
             const renderStart=sample?performance.now():0;
-            painter.render(world,photoView?.focus||cameraFocus,currentSeasonIdx,time);
+            painter.render(world,chronosBenchmark?.focus||photoView?.focus||cameraFocus,currentSeasonIdx,time);
             syncCharacterLabels();
+            if(chronosBenchmark)recordChronosBenchmark(now,performance.now()-renderStart);
             if (sample) measureCombatFrame(now,performance.now()-renderStart,paused);
           }
         } else {

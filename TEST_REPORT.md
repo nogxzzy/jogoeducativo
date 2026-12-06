@@ -1,62 +1,30 @@
-# Testes da edição 6
+# Testes da recuperação 7
 
-A build com SHA256 2bb01734a435dd7867eb42970703983e8df93d15be67af5d2ccd988045fb2b45 concluiu os comandos registrados abaixo. A suíte original npm test contém 19 arquivos de testes. Os ensaios adicionais cobrem os recursos e os bugs desta reconstrução.
+Build `99d64bc1ea9c90bf2c77e2e5390d2b17cab9c0a32b7877bc7ed2e1b4e137a28f`. 16 grupos executados, 16 com código zero. Isto não equivale à aprovação integral da arte nem da meta de FPS. O comando de benchmark executou e registrou resultados abaixo da meta.
 
-| Verificação | Resultado | Evidência |
-|---|---|---|
-| navegacao | APROVADO nos casos executados | evidencias/navegacao.log |
-| movimento | APROVADO nos casos executados | evidencias/movimento.log |
-| colisoes | APROVADO nos casos executados | evidencias/colisoes.log |
-| personagens | APROVADO nos casos executados | evidencias/personagens.log |
-| trajes | APROVADO nos casos executados | evidencias/trajes.log |
-| fauna | APROVADO nos casos executados | evidencias/fauna.log |
-| missoes | APROVADO nos casos executados | evidencias/missoes.log |
-| studio | APROVADO nos casos executados | evidencias/studio.log |
-| mira | APROVADO nos casos executados | evidencias/mira.log |
-| floresta-menu | APROVADO nos casos executados | evidencias/floresta-menu.log |
-| hud | APROVADO nos casos executados | evidencias/hud.log |
-| lotes | APROVADO nos casos executados | evidencias/lotes.log |
-| render | APROVADO nos casos executados | evidencias/render.log |
-| capturas | APROVADO nos casos executados | evidencias/capturas.log |
-| paisagem | APROVADO nos casos executados | evidencias/paisagem.log |
-| regressoes | APROVADO nos casos executados | evidencias/regressoes.log |
-| benchmark | Executada, resultado local abaixo de 60 FPS | evidencias/benchmark.log |
+| Grupo | Código | Comando |
+|---|---:|---|
+| indices | 0 | `node tests/indexed-mesh.cjs` |
+| indices-render | 0 | `node tests/indexed-render.cjs dist/chronos.html` |
+| lotes-movimento | 0 | `node tests/moving-batches.cjs` |
+| uploads | 0 | `node tests/early-upload.cjs` |
+| benchmark-local | 0 | `node tests/local-benchmark.cjs` |
+| ifpi | 0 | `node tests/ifpi-vector.cjs` |
+| benchmark-mobile | 0 | `node tests/benchmark-mobile.cjs` |
+| oclusao | 0 | `node tests/tall-house-visibility.cjs` |
+| regressoes | 0 | `npm test` |
+| reconstrucao | 0 | `npm run test:reconstruction` |
+| studio | 0 | `npm run test:studio` |
+| mira | 0 | `npm run test:studio-aim` |
+| floresta-menu | 0 | `node tests/reconstrucao-regression.cjs` |
+| capturas | 0 | `node tests/reconstrucao-capturas.cjs dist/chronos.html docs/recuperacao-7/capturas` |
+| modelos | 0 | `node tools/export-remaster-models.cjs art/remaster-modelos.glb` |
+| benchmark | 0 | `env STUDIO_SECONDS=60 STUDIO_REPEATS=3 node tools/studio-benchmark.cjs docs/recuperacao-7/evidencias/benchmark.json` |
 
-As evidências ficam em docs/reconstrucao-6. O catálogo GLB foi importado no Blender com 40 malhas, UVs e coordenadas finitas. O pacote inclui 13 imagens de materiais, com 11 utilizadas pelas malhas exportadas. A abertura offline e a integridade do ZIP possuem relatórios próprios. A comparação adicional de cinco personagens, de frente e de costas, preserva os hashes das duas builds em evidencias/personagens-comparacao/capturas.json. A cena desse ensaio isola os personagens para inspecionar o componente, sem alterar o jogo publicado.
+O grupo npm test contém 19 scripts. Reconstrução reúne oito scripts para movimento, colisões, poses, trajes, fauna, missões, lotes e navegação no rio. As asserções cobrem situações específicas, não provam ausência absoluta de bugs. O teste de colisões verifica 109 verificações contra paredes, 27 varreduras e oito animais no conjunto informado pelo log. Compare as quantidades com evidencias/reconstrucao.log.
 
-## Dez revisões
+Novas regressões: indexação bit a bit de atributos/índices 16/32 bits; três cenas com zero pixels divergentes; lotes móveis com zero pixels divergentes; ordem de upload do atlas; ciclo de benchmark/resize/cancelamento/IA; interface móvel sem painel encobrindo jogo; símbolo vetorial sem espelhamento; visibilidade de mais de 99% dos pixels do herói atrás de dois telhados altos.
 
-| Revisão | Conferência realizada |
-|---|---|
-| Arquitetura | Sintaxe, ordem dos módulos, build autocontida e diff |
-| Recursos | 1.664 poses dos protagonistas, 1.480 quadros da fauna e bordas de 5.984 quadros de elenco |
-| Cenários | 28 casas, portas, circulação e 140 percursos comparados |
-| Câmera | Inversa da projeção, terreno, água, pontes e seleção |
-| Iluminação | Capturas reais e recepção de sombras pelos sprites |
-| Personagens | Identidades, pés, empunhaduras e visualização dos trajes |
-| Interface | HUD, mapa, missões, inspeção, teclado e viewports |
-| Desempenho | 12 amostras medidas por software, abaixo de 60 FPS |
-| Funcionalidades | 19 suítes originais, migração e testes específicos de navegação |
-| Fidelidade | Comparações com a versão anterior e referências. Equivalência ambiental profunda REPROVADA nas três vistas gerais |
+A fixture de combate foi corrigida: o alvo podia morrer por um crítico antes do teste do segundo ataque. Um caso separado valida a recusa contra alvo derrotado. Doze sementes passaram no ensaio específico preservado em evidencias/combate-sementes-corrigido.log. O jogo não recebeu uma falsa correção de combate.
 
-## Falhas encontradas e corrigidas
-
-O teste de colisão reproduziu travessia de uma porta por NPC, inimigo e Agnes em deslocamentos longos. A correção verifica o segmento completo. A verificação do atlas encontrou um joelho do golem abaixo do apoio na pose de queda. A interpolação da articulação foi corrigida e o atlas regenerado.
-
-A inspeção inicialmente não participava do bloqueio de modais e podia reter uma tecla de movimento. Os diálogos nativos bloqueiam a simulação, e a abertura limpa a entrada e a velocidade acumulada.
-
-A rotina de Mestre Elias não concluía a ida e atravessava água na volta. O planejador utiliza as pontes. O trabalho histórico de Jonas fica dentro do lago. A navegação o conduz à margem, mantendo os dados originais. Nove casos aquáticos cobrem pontes, cristal, quadro longo e recuperação gradual.
-
-Os resultados intermediários foram preservados separadamente. Os testes de aceitação desta build passaram nos casos executados. A aceitação artística, a associação completa da matriz e a meta em GPU física continuam pendentes.
-
-## Instruções para o tester
-
-1. Abra o link privado com a mesma conta do ChatGPT, ou extraia o ZIP e abra o HTML no Chrome ou Edge.
-2. Selecione Björn, Agnes e a dupla. Use WASD ou setas, E para interagir, M para o mapa, I para o inventário e Esc para os menus.
-3. Abra a inspeção de trajes. Confira direções, roupas, emblema, equipamentos, animação e fechamento da janela após segurar uma tecla.
-4. Rastreie uma missão no mapa. Observe a indicação do próximo NPC, o marcador na borda do minimapa e a atualização após diálogo.
-5. Confira portas, quinas, esquivas, companheiros e animais. Visite as três pontes, a nascente, a foz e as bordas montanhosas.
-6. Importe uma cópia da partida para conferir progresso, inventário, equipamentos, talentos e missões.
-7. Experimente os quatro presets. O parâmetro diagnostico no endereço habilita o painel técnico para observar o desempenho no seu computador.
-
-Para reproduzir a validação funcional do código, use npm run build e npm run test:release. A medição completa está em npm run bench:studio.
+Falhas anteriores preservadas: evidencias/oclusao-antes.*, benchmark-mobile-antes.log, combate-semente3-detalhe.log e laboratorio/floresta/. As candidatas intermediárias e suas métricas ficam em evidencias/candidata-indexada e candidata-5998. Nenhuma é apresentada como aprovação da build final.

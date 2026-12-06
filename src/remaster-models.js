@@ -551,6 +551,7 @@
     }
 
     function meshHouse(mesh,house,y,open,inside,night,bottom=y-.15,season=0) {
+      if(!inside&&recoveryHouseDesigns[house.id]){meshRecoveryHouse(mesh,house,y,open,night,bottom,season);return;}
       const {x,z,id,w,d}=house,a=x-w/2,b=x+w/2,n=z-d/2,s=z+d/2;
       const style=studioHouseStyles[house.studio]||{};
       const tower=id==='h_alchemist',iron=id==='h_blacksmith',keep=id==='h_keep';
@@ -660,6 +661,8 @@
     };
 
     function meshTree(mesh,tree,y,season,coarse) {
+      if(recoveryFirWanted(tree)){meshRecoveryFir(mesh,tree,y,season,coarse);return;}
+      if(tree.style!=='pine'&&tree.z>12){meshRecoveryOak(mesh,tree,y,season,coarse);return;}
       const {x,z,size,style}=tree;
       const seed=seededPixel(Math.round(x*13),Math.round(z*13),11);
       const noise=(i,j)=>seededPixel(i,j,seed%8191)/4294967296;

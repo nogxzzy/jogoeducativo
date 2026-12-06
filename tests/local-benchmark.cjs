@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict');const {withBrowser,start}=require('./browser.cjs');
+withBrowser(process.argv[2]||'dist/chronos.html',async(open,errors)=>{const {page,context}=await open();await start(page);
+const saved=await page.evaluate(()=>({save:JSON.stringify(buildSavePayload()),clock:worldClockMinutes,position:[player.pos.x,player.pos.z]}));
+await page.evaluate(()=>startChronosBenchmark({durationMs:1400,warmupMs:0}));await page.waitForFunction(()=>!chronosBenchmark&&lastChronosBenchmark);
+const report=await page.evaluate(()=>({report:lastChronosBenchmark,position:[player.pos.x,player.pos.z],clock:worldClockMinutes,blocked:isWorldInputBlocked()}));
+assert.equal(report.report.status,'concluído');assert.ok(report.report.frames>0);assert.ok(report.report.summary.p95>0);assert.deepEqual(report.position,saved.position);assert.ok(Math.abs(report.clock-saved.clock)<1);assert.equal(report.blocked,false);
+await page.evaluate(()=>{startChronosBenchmark({durationMs:1400,warmupMs:0,live:true});keys.KeyW=true;});
+assert.equal(await page.evaluate(()=>isWorldInputBlocked()),false);
+await page.waitForFunction(()=>!chronosBenchmark);await page.evaluate(()=>clearPlayerInput());
+const live=await page.evaluate(()=>({scope:lastChronosBenchmark.scope,samples:lastChronosBenchmark.samples,position:[player.pos.x,player.pos.z]}));
+assert.ok(live.scope.startsWith('Exploração normal'));assert.ok(live.samples.some(r=>r.simulationMs>0));assert.ok(Math.hypot(live.position[0]-saved.position[0],live.position[1]-saved.position[1])>.05);
+await page.evaluate(()=>startChronosBenchmark());await page.getByRole('button',{name:'Cancelar medição',exact:true}).click();assert.equal(await page.evaluate(()=>lastChronosBenchmark.status),'cancelado');
+await page.evaluate(()=>startChronosBenchmark());await page.setViewportSize({width:900,height:600});await page.waitForFunction(()=>!chronosBenchmark);assert.equal(await page.evaluate(()=>lastChronosBenchmark.status),'interrompido');assert.deepEqual(errors,[]);console.log(JSON.stringify({frames:report.report.frames,restored:true,cancel:true,resize:true,liveSimulation:true}));await context.close();}).catch(e=>{console.error(e);process.exitCode=1});

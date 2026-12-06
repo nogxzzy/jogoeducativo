@@ -1,0 +1,17 @@
+{
+  "devices": [
+    {
+      "path": "/dev/dri",
+      "exists": false
+    },
+    {
+      "path": "/dev/nvidia0",
+      "exists": false
+    },
+    {
+      "path": "/dev/nvidiactl",
+      "exists": false
+    }
+  ],
+  "note": "Verificação dos dispositivos expostos ao ambiente. A aceleração efetiva do navegador requer a leitura do renderizador."
+}

@@ -1,0 +1,11 @@
+[{"id":"h_elder","possible":1091,"visible":203,"ratio":0.1860678276810266,"position":[-15.756373558169992,30.38738304061681],"gl":0},{"id":"h_merchant","possible":1078,"visible":152,"ratio":0.14100185528756956,"position":[10.243626441830008,30.38738304061681],"gl":0}]
+AssertionError [ERR_ASSERTION]: Telhado alto ocultou o protagonista: h_elder
+    at /workspace/work/jogoeducativo/tests/tall-house-visibility.cjs:18:300
+    at async withBrowser (/workspace/work/jogoeducativo/tests/browser.cjs:29:16) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

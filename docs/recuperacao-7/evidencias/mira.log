@@ -1,0 +1,43 @@
+
+> chronos-cronicas-do-vale@14.0.0 test:studio-aim
+> node tests/studio-aim.cjs
+
+[
+  {
+    "scene": "Cais",
+    "samples": 1071,
+    "maxWorldDelta": 0.000001324420159248891,
+    "maxScreenResidual": 0.000028501129577307438,
+    "overOnePixel": 0,
+    "renderer": 0
+  },
+  {
+    "scene": "Ateliê",
+    "samples": 1071,
+    "maxWorldDelta": 0.00010205892228858134,
+    "maxScreenResidual": 0.0021256497817603304,
+    "overOnePixel": 0,
+    "renderer": 0
+  },
+  {
+    "scene": "Margem do Bosque",
+    "samples": 1071,
+    "maxWorldDelta": 0.03338370709991107,
+    "maxScreenResidual": 0.00232880940694713,
+    "overOnePixel": 0,
+    "renderer": 0
+  },
+  {
+    "scene": "Praça",
+    "samples": 1071,
+    "maxWorldDelta": 0.000015739242446860036,
+    "maxScreenResidual": 0.0003333772565383697,
+    "overOnePixel": 0,
+    "renderer": 0
+  }
+]
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

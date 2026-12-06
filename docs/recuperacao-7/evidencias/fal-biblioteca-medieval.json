@@ -1,0 +1,12 @@
+{
+  "operation": "search_assets",
+  "q": "medieval",
+  "mediaTypes": [
+    "3d"
+  ],
+  "items": [],
+  "totalCount": 0,
+  "nextCursor": null,
+  "scopeTruncated": false,
+  "generationExecuted": false
+}

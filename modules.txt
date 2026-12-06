@@ -65,8 +65,11 @@ infinity-controls
 fidelity-art
 fidelity-light
 remaster-models
+recovery-architecture
+recovery-botany
 remaster-materials
 remaster-shaders
 remaster-renderer
 remaster-effects
 studio-geometry
+local-benchmark

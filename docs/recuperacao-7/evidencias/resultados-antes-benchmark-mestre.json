@@ -1,0 +1,154 @@
+[
+  {
+    "teste": "indices",
+    "status": 0,
+    "htmlSha256": "99d64bc1ea9c90bf2c77e2e5390d2b17cab9c0a32b7877bc7ed2e1b4e137a28f",
+    "command": [
+      "node",
+      "tests/indexed-mesh.cjs"
+    ]
+  },
+  {
+    "teste": "indices-render",
+    "status": 0,
+    "htmlSha256": "99d64bc1ea9c90bf2c77e2e5390d2b17cab9c0a32b7877bc7ed2e1b4e137a28f",
+    "command": [
+      "node",
+      "tests/indexed-render.cjs",
+      "dist/chronos.html"
+    ]
+  },
+  {
+    "teste": "lotes-movimento",
+    "status": 0,
+    "htmlSha256": "99d64bc1ea9c90bf2c77e2e5390d2b17cab9c0a32b7877bc7ed2e1b4e137a28f",
+    "command": [
+      "node",
+      "tests/moving-batches.cjs"
+    ]
+  },
+  {
+    "teste": "uploads",
+    "status": 0,
+    "htmlSha256": "99d64bc1ea9c90bf2c77e2e5390d2b17cab9c0a32b7877bc7ed2e1b4e137a28f",
+    "command": [
+      "node",
+      "tests/early-upload.cjs"
+    ]
+  },
+  {
+    "teste": "benchmark-local",
+    "status": 0,
+    "htmlSha256": "99d64bc1ea9c90bf2c77e2e5390d2b17cab9c0a32b7877bc7ed2e1b4e137a28f",
+    "command": [
+      "node",
+      "tests/local-benchmark.cjs"
+    ]
+  },
+  {
+    "teste": "ifpi",
+    "status": 0,
+    "htmlSha256": "99d64bc1ea9c90bf2c77e2e5390d2b17cab9c0a32b7877bc7ed2e1b4e137a28f",
+    "command": [
+      "node",
+      "tests/ifpi-vector.cjs"
+    ]
+  },
+  {
+    "teste": "benchmark-mobile",
+    "status": 0,
+    "htmlSha256": "99d64bc1ea9c90bf2c77e2e5390d2b17cab9c0a32b7877bc7ed2e1b4e137a28f",
+    "command": [
+      "node",
+      "tests/benchmark-mobile.cjs"
+    ]
+  },
+  {
+    "teste": "oclusao",
+    "status": 0,
+    "htmlSha256": "99d64bc1ea9c90bf2c77e2e5390d2b17cab9c0a32b7877bc7ed2e1b4e137a28f",
+    "command": [
+      "node",
+      "tests/tall-house-visibility.cjs"
+    ]
+  },
+  {
+    "teste": "regressoes",
+    "status": 0,
+    "htmlSha256": "99d64bc1ea9c90bf2c77e2e5390d2b17cab9c0a32b7877bc7ed2e1b4e137a28f",
+    "command": [
+      "npm",
+      "test"
+    ]
+  },
+  {
+    "teste": "reconstrucao",
+    "status": 0,
+    "htmlSha256": "99d64bc1ea9c90bf2c77e2e5390d2b17cab9c0a32b7877bc7ed2e1b4e137a28f",
+    "command": [
+      "npm",
+      "run",
+      "test:reconstruction"
+    ]
+  },
+  {
+    "teste": "studio",
+    "status": 0,
+    "htmlSha256": "99d64bc1ea9c90bf2c77e2e5390d2b17cab9c0a32b7877bc7ed2e1b4e137a28f",
+    "command": [
+      "npm",
+      "run",
+      "test:studio"
+    ]
+  },
+  {
+    "teste": "mira",
+    "status": 0,
+    "htmlSha256": "99d64bc1ea9c90bf2c77e2e5390d2b17cab9c0a32b7877bc7ed2e1b4e137a28f",
+    "command": [
+      "npm",
+      "run",
+      "test:studio-aim"
+    ]
+  },
+  {
+    "teste": "floresta-menu",
+    "status": 0,
+    "htmlSha256": "99d64bc1ea9c90bf2c77e2e5390d2b17cab9c0a32b7877bc7ed2e1b4e137a28f",
+    "command": [
+      "node",
+      "tests/reconstrucao-regression.cjs"
+    ]
+  },
+  {
+    "teste": "capturas",
+    "status": 0,
+    "htmlSha256": "99d64bc1ea9c90bf2c77e2e5390d2b17cab9c0a32b7877bc7ed2e1b4e137a28f",
+    "command": [
+      "node",
+      "tests/reconstrucao-capturas.cjs",
+      "dist/chronos.html",
+      "docs/recuperacao-7/capturas"
+    ]
+  },
+  {
+    "teste": "modelos",
+    "status": 0,
+    "htmlSha256": "99d64bc1ea9c90bf2c77e2e5390d2b17cab9c0a32b7877bc7ed2e1b4e137a28f",
+    "command": [
+      "node",
+      "tools/export-remaster-models.cjs",
+      "art/remaster-modelos.glb"
+    ]
+  },
+  {
+    "teste": "benchmark",
+    "status": 1,
+    "htmlSha256": "99d64bc1ea9c90bf2c77e2e5390d2b17cab9c0a32b7877bc7ed2e1b4e137a28f",
+    "command": [
+      "node",
+      "tools/studio-benchmark.cjs",
+      "/workspace/work/jogoeducativo/docs/recuperacao-7/evidencias/benchmark.json"
+    ]
+  }
+]

@@ -1,0 +1,201 @@
+{
+  "ablation": "normal",
+  "scenario": "Percurso de câmera reproduzível com Björn e Agnes, transições e diferentes horários",
+  "htmlSha256": "2bb01734a435dd7867eb42970703983e8df93d15be67af5d2ccd988045fb2b45",
+  "platform": {
+    "release": "6.18.64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "ramGiB": 9.73,
+    "availableThreads": 2
+  },
+  "requested": {
+    "repeats": 1,
+    "seconds": 8,
+    "width": 1280,
+    "height": 720,
+    "presetNames": [
+      "high"
+    ]
+  },
+  "runs": [
+    {
+      "pass": 1,
+      "preset": "high",
+      "hardware": {
+        "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "css": [
+          1280,
+          720
+        ],
+        "dpr": 1,
+        "cores": 3,
+        "gpuTimer": true,
+        "antialias": true,
+        "framebufferSamples": 4,
+        "maxTextureSize": 8192
+      },
+      "elapsed": 8001.700000000012,
+      "averageFps": 0.874814102003323,
+      "refreshObservedMedianMs": 1149.9000000000015,
+      "all": {
+        "frames": 7,
+        "fpsFromIntervals": 0.8367383937412023,
+        "low1": 0.4959333465582312,
+        "median": 1151.7000000000116,
+        "p95": 2016.399999999965,
+        "p99": 2016.399999999965,
+        "max": 2016.399999999965,
+        "over50ms": 6,
+        "cpuP95": 117,
+        "gpuP95": null,
+        "calls": 106.42857142857143,
+        "triangles": 121990.85714285714
+      },
+      "stable": {
+        "frames": 3,
+        "fpsFromIntervals": 1.0838933448948669,
+        "low1": 0.7316894709885062,
+        "median": 1151.7000000000116,
+        "p95": 1366.7000000000116,
+        "p99": 1366.7000000000116,
+        "max": 1366.7000000000116,
+        "over50ms": 3,
+        "cpuP95": 43.40000000002328,
+        "gpuP95": null,
+        "calls": 114.33333333333333,
+        "triangles": 134990.66666666666
+      },
+      "transitions": [
+        {
+          "scene": "centro",
+          "transition": true,
+          "dt": null,
+          "cpu": 4.2000000000116415,
+          "calls": 116,
+          "triangles": 137695,
+          "pixels": [
+            754,
+            424
+          ]
+        },
+        {
+          "scene": "cais",
+          "transition": true,
+          "dt": 1148.7000000000116,
+          "cpu": 92.20000000001164,
+          "calls": 129,
+          "triangles": 81113,
+          "pixels": [
+            754,
+            424
+          ]
+        },
+        {
+          "scene": "bosque",
+          "transition": true,
+          "dt": 1237.7999999999884,
+          "cpu": 117,
+          "calls": 98,
+          "triangles": 123021,
+          "pixels": [
+            754,
+            424
+          ]
+        },
+        {
+          "scene": "residencias",
+          "transition": true,
+          "dt": 2016.399999999965,
+          "cpu": 41.300000000046566,
+          "calls": 59,
+          "triangles": 107135,
+          "pixels": [
+            754,
+            424
+          ]
+        }
+      ],
+      "byScene": {
+        "centro": {
+          "frames": 3,
+          "fpsFromIntervals": 1.4274498608236623,
+          "low1": 0.8682816705739254,
+          "median": 249.39999999996508,
+          "p95": 1151.7000000000116,
+          "p99": 1151.7000000000116,
+          "max": 1151.7000000000116,
+          "over50ms": 2,
+          "cpuP95": 43.40000000002328,
+          "gpuP95": null,
+          "calls": 119.33333333333333,
+          "triangles": 133173.66666666666
+        },
+        "cais": {
+          "frames": 1,
+          "fpsFromIntervals": 0.8705493166187777,
+          "low1": 0.8705493166187777,
+          "median": 1148.7000000000116,
+          "p95": 1148.7000000000116,
+          "p99": 1148.7000000000116,
+          "max": 1148.7000000000116,
+          "over50ms": 1,
+          "cpuP95": 92.20000000001164,
+          "gpuP95": null,
+          "calls": 129,
+          "triangles": 81113
+        },
+        "bosque": {
+          "frames": 2,
+          "fpsFromIntervals": 0.7679017085813016,
+          "low1": 0.7316894709885062,
+          "median": 1237.7999999999884,
+          "p95": 1366.7000000000116,
+          "p99": 1366.7000000000116,
+          "max": 1366.7000000000116,
+          "over50ms": 2,
+          "cpuP95": 117,
+          "gpuP95": null,
+          "calls": 99.5,
+          "triangles": 133083.5
+        },
+        "residencias": {
+          "frames": 1,
+          "fpsFromIntervals": 0.4959333465582312,
+          "low1": 0.4959333465582312,
+          "median": 2016.399999999965,
+          "p95": 2016.399999999965,
+          "p99": 2016.399999999965,
+          "max": 2016.399999999965,
+          "over50ms": 1,
+          "cpuP95": 41.300000000046566,
+          "gpuP95": null,
+          "calls": 59,
+          "triangles": 107135
+        }
+      },
+      "memory": [
+        {
+          "ms": 359.80000000004657,
+          "heapMiB": 87.45193481445312
+        },
+        {
+          "ms": 2909.600000000035,
+          "heapMiB": 87.45193481445312
+        },
+        {
+          "ms": 5514.100000000035,
+          "heapMiB": 87.45193481445312
+        },
+        {
+          "ms": 7530.5,
+          "heapMiB": 87.45193481445312
+        }
+      ],
+      "gpuDisjoint": false,
+      "error": 0
+    }
+  ],
+  "bootMs": 4276.200000000012,
+  "errors": []
+}

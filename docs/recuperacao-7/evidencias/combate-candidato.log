@@ -1,0 +1,32 @@
+{
+  "combat": {
+    "actionTiming": {
+      "before": 58,
+      "after": 22,
+      "id": 2,
+      "marker": 0.105
+    },
+    "earned": 22,
+    "projectilePool": 32,
+    "cycleCount": 300,
+    "companionXp": 42,
+    "questCount": 39,
+    "assistModes": 3,
+    "adaptive": true
+  },
+  "body": {
+    "motion": {
+      "bjorn": 8,
+      "agnes": 8,
+      "idle": 8
+    },
+    "travelled": true,
+    "projection": true,
+    "safeFollow": true,
+    "arrived": true,
+    "duo": true
+  },
+  "save": true,
+  "mobile": true,
+  "errors": 0
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "teste": "lotes-movimento",
+    "status": 0,
+    "htmlSha256": "646a989f1605371e952acdb9d2e2e7c5def21474e2f5b93820317299268e0962",
+    "command": [
+      "node",
+      "tests/moving-batches.cjs"
+    ]
+  },
+  {
+    "teste": "uploads",
+    "status": 0,
+    "htmlSha256": "646a989f1605371e952acdb9d2e2e7c5def21474e2f5b93820317299268e0962",
+    "command": [
+      "node",
+      "tests/early-upload.cjs"
+    ]
+  },
+  {
+    "teste": "benchmark-local",
+    "status": 0,
+    "htmlSha256": "646a989f1605371e952acdb9d2e2e7c5def21474e2f5b93820317299268e0962",
+    "command": [
+      "node",
+      "tests/local-benchmark.cjs"
+    ]
+  },
+  {
+    "teste": "regressoes",
+    "status": 1,
+    "htmlSha256": "646a989f1605371e952acdb9d2e2e7c5def21474e2f5b93820317299268e0962",
+    "command": [
+      "npm",
+      "test"
+    ]
+  }
+]

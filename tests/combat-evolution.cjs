@@ -22,10 +22,16 @@ async function combat(page) {
     companionMode='manual';
     a.pos.set(-14,-7.8);
     const initial=foe.hp;
+    // These scenarios require a surviving target. A maximum critical can kill
+    // Triz (58 HP) with the starting weapon before Agnes receives a command.
+    const attackWithoutCritical=()=>{
+      const random=Math.random;
+      try{Math.random=()=>.99;return performPlayerAttack();}finally{Math.random=random;}
+    };
     const playWeapon=audio.playWeaponSound;
     let cues=0;
     audio.playWeaponSound=function(...args){cues++;return playWeapon.apply(this,args);};
-    verify(performPlayerAttack()&&!performPlayerAttack(),'Ataque duplicado');
+    verify(attackWithoutCritical()&&!performPlayerAttack(),'Ataque duplicado');
     verify(foe.hp===initial,'Dano aplicado antes do quadro');
     const plan=player.action;
     stepCombatAction(player,.05);
@@ -115,7 +121,7 @@ async function combat(page) {
     verify(!a.action&&!commandCompanion('arrow'),'O alerta inimigo autorizou um disparo antes de Björn');
     player.attackCooldown=0;
     player.dodgeTimer=0;
-    verify(performPlayerAttack(),'Björn não iniciou a batalha');
+    verify(attackWithoutCritical(),'Björn não iniciou a batalha');
     stepCombatAction(player,.15);
     verify(isPartyEncounterStarted(),'Primeiro golpe de Björn não abriu o combate da dupla');
     companionDecision=0;
@@ -131,6 +137,12 @@ async function combat(page) {
     a.action=null;
     player.hp=player.getMaxHP();
     companionMode='manual';
+    resetCombatActions();place(foe,-12,-10);foe.hp=1;
+    player.attackCooldown=0;player.dodgeTimer=0;
+    verify(attackWithoutCritical(),'Golpe de derrota não iniciou');
+    stepCombatAction(player,.18);
+    verify(foe.state==='DEAD'&&!isPartyEncounterStarted()&&!commandCompanion('arrow'),
+      'Agnes tentou disparar contra um inimigo derrotado');
     const fixed=uiSettings.adaptiveEffects;
     uiSettings.adaptiveEffects=true;
     const mark=performance.now()+300;
@@ -191,7 +203,8 @@ async function framing(page) {
   });
 }
 
-(async()=>withBrowser(path.join(root,'dist/chronos.html'),async(open,errors)=>{
+module.exports={combat,framing};
+if(require.main===module)(async()=>withBrowser(path.join(root,'dist/chronos.html'),async(open,errors)=>{
   const desktop=await open({},muted);
   const {page}=desktop;
   await page.locator('[data-outfit="duo"]').click();

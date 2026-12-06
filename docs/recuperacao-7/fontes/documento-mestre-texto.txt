@@ -1,0 +1,387 @@
+DOCUMENTO MESTRE  /  VERSÃO DEFINITIVA 2.0
+PROJECT2.5D
+ULTIMATE STUDIO EDITION 2.0
+HD-2.5D • geometria alinhada • gráficos extremos • 60–90 FPS • QA • 17 plugins verificados
+Referência visual principal fornecida pelo usuário.
+Mandato de execução
+Use o documento integralmente como prompt mestre. Preserve o RPG single-player 2.5D existente; remasterize o mundo, corrija casas tortas e obstruções e persiga 60–90 FPS no hardware de referência. O usuário será o tester humano.
+Documento editável, compatível com Word e Google Docs. As referências são critérios de qualidade e composição; não são recursos licenciados para incorporação direta ao jogo.
+01 / MANDATO
+Missão e regras inegociáveis
+Assuma o papel de um estúdio de desenvolvimento: direção de arte, technical art, programação gráfica, level design, UI/UX, QA e engenharia de desempenho.
+Objetivo prioritário
+Execute uma remasterização real do repositório existente. Aumente a quantidade de casas e a densidade dos mapas urbanos, elimine vazios sem intenção, aprimore a floresta, povoamento, profundidade, materiais, iluminação e animações. Busque a qualidade visual das imagens anexadas, com recursos originais e consistentes.
+Mundo e arquitetura em 3D; protagonista cavaleiro sem capacete, NPCs e criaturas em sprites 2D. Câmera elevada isométrica ou semi-isométrica. Não converta para 3D integral, MMORPG ou mapa plano.
+Preserve os sistemas funcionais: controles, câmera, colisões, interação, missões, inventário, progressão e salvamento, quando existentes.
+Não use casas de cubos, árvores de cilindros e esferas, retângulos como personagens ou placeholders como resultado final. Primitivas invisíveis para colisão são aceitáveis.
+As três imagens fornecidas são referências obrigatórias de composição, densidade, profundidade, iluminação e acabamento. Não copie modelos, sprites ou interfaces proprietárias.
+Entregue arquivos reais, alterações integradas e evidências verificáveis. Não declare que executou um plugin, teste ou build que não executou.
+Ordem de decisão
+Prioridade
+Decisão
+P0 — essência
+Preservar a identidade 2.5D e o funcionamento.
+P1 — impacto
+Arquitetura, sprites, composição, densidade e iluminação.
+P2 — desempenho
+Manter jogabilidade estável por meio de perfilamento e presets.
+P3 — expansão
+Somente conteúdo que valorize os mapas existentes.
+Índice de execução
+02–04 Referências • 05 Mapas • 06 Sprites • 07 Renderização • 08 Assets • 09–10 Plugins • 11 Desempenho • 12 Execução • 13–19 Especificações definitivas: geometria, visibilidade, qualidade, FPS, integrações e QA.
+02
+Floresta: profundidade e atmosfera
+Referência obrigatória enviada pelo usuário. Usar como padrão visual, não como asset do jogo.
+Imagem original fornecida pelo usuário.
+A. Luz filtrada, névoa e distância visual
+B. Margem, relevo, vegetação e sprites
+Critérios obrigatórios de reprodução estética
+Vegetação abundante e irregular; árvores com silhuetas variadas, raízes e estratos de arbustos.
+Água integrada ao terreno com margens naturais, variação de cor e reflexos discretos.
+Luz quente filtrada por copas, sombras orgânicas e névoa ao fundo. Evite escurecer o personagem a ponto de prejudicar a leitura.
+Distribua a composição em primeiro plano, zona jogável e fundo; inclua cabanas ou ruínas apenas onde a narrativa justificar.
+03
+Vilarejo: arquitetura e densidade
+Referência obrigatória enviada pelo usuário. Usar como padrão visual, não como asset do jogo.
+Imagem original fornecida pelo usuário.
+C. Telhados, vigas, entradas e fachadas
+D. Cercas, sinalização, gramado e caminho
+Critérios obrigatórios de reprodução estética
+Amplie o número de casas e a ocupação de lotes ao redor das ruas, respeitando circulação e escala.
+Casas com volumes secundários, portas, janelas, telhas, vigas, degraus e materiais coerentes.
+Pavimento irregular, transição entre terra e pedra, jardins, cercas, placas e pequenos objetos.
+Crie ruas acolhedoras e ocupadas, com iluminação que valorize os detalhes e NPCs em posições naturais.
+04
+Praça: povoamento e acabamento
+Referência obrigatória enviada pelo usuário. Usar como padrão visual, não como asset do jogo.
+Imagem original fornecida pelo usuário.
+E. Água, canteiros e ornamentos urbanos
+F. NPCs, escala, sombras e circulação
+Critérios obrigatórios de reprodução estética
+Praças com função social, fonte ou monumento, bancas, bancos e vegetação ornamental.
+Personagens com proporções e escala coerentes; pés em contato com o piso e sombras de contato.
+Pisos com módulos irregulares, juntas, bordas e variação de materiais.
+Use a composição e o povoamento como referência, mantendo HUD e personagens originais.
+05 / LEVEL DESIGN
+Mapas densos e arquitetura contextual
+Não aumente o tamanho do mundo apenas para adicionar conteúdo. Aumente a qualidade por metro quadrado jogável.
+Ocupação planejada dos mapas
+Faça uma auditoria por setores ou células do mapa: registre área construída, circulação, pontos de missão, vegetação, obstáculos e espaços sem função. Em zonas residenciais ou comerciais, preencha lotes vazios com casas e estabelecimentos coerentes. Nas áreas naturais, preencha vazios com vegetação, relevo, água ou elementos narrativos. Preserve praças, trilhas, acessos, áreas de interação e respiros visuais deliberados; não bloqueie a passagem.
+Criar um kit modular de fachadas, telhados, anexos, varandas, degraus, cercas e jardins. Usar variações de silhueta, orientação e material para evitar repetição.
+Concentrar detalhes nos acessos, fachadas vistas da câmera, esquinas, marcos e pontos de interação. Integrar laterais do mapa com construções ou elementos naturais.
+Cada missão deve ter uma identidade visual que possa ser percebida sem ler o nome da região. Usar a arquitetura, os props, os NPCs e a paleta como comunicação narrativa.
+Usar colisões simplificadas, navmesh ou caminhos existentes; verificar entradas, rotas e interações após ocupar lotes.
+Identidade por estação ou missão
+Contexto
+Arquitetura e cenário
+NPCs e função
+Primavera / vila
+Casas com jardins, madeira clara, flores, cercas e fontes.
+Moradores, jardineiros, comerciantes.
+Inverno
+Chalés, telhas frias, neve localizada, luz quente nas janelas.
+Viajantes, comerciantes, moradores agasalhados.
+Outono
+Madeira quente, folhas douradas, depósitos e hortas.
+Agricultores, feirantes, trabalhadores.
+Floresta / exploração
+Cabanas rústicas, trilhas, ruínas, clareiras e pontes.
+Exploradores, guardas, criaturas de fantasia.
+Praça / mercado
+Lojas, oficinas, bancas, fonte, pavimento ornamentado.
+Ferreiro, vendedores, moradores.
+Santuário / missão
+Capela, jardim cerimonial, lanternas e pedra ornamentada.
+Guardiões e personagens da missão.
+Aplicar apenas contextos compatíveis com as missões existentes. Não inventar novas regiões obrigatórias.
+06 / PERSONAGENS
+Sprites 2D e mundo habitado
+Protagonista e NPCs
+Preserve o cavaleiro sem capacete, com identidade original, expressão legível, roupa e armadura de fantasia, paleta coerente e silhueta reconhecível. Produza sprites com transparência real, bordas limpas, dimensões e pivôs consistentes. Aumente NPCs em locais habitados, distribuindo funções por contexto e evitando aglomeração que impeça o movimento.
+Criar moradores, comerciantes, ferreiros, guardas, viajantes, curandeiros e NPCs de missão; manter variedade de roupa, silhueta e paleta.
+Usar animações idle, caminhada, corrida, interação e ações de fantasia não gráficas. Priorizar oito direções quando houver quadros consistentes; quatro direções bem feitas são melhores que oito deformadas.
+Gerar spritesheets e atlas com metadados de quadros, duração, pivô dos pés e direção; evitar distorção de proporções ou troca involuntária de identidade entre quadros.
+Adicionar rotinas leves para NPCs: andar entre pontos, conversar, observar vitrines ou trabalhar. Limitar atualizações de entidades distantes. Manter diálogos e interação funcional.
+Integração 2D + 3D
+Renderize sprites em quads/billboards apropriados à câmera, com âncora no chão. Resolva oclusão por edifícios e vegetação, depth testing, alpha test/blending, ordem de transparência e sombras de contato. Aplique iluminação adaptada à direção de arte sem apagar detalhes dos sprites. Escolha filtragem nearest para pixel art deliberada ou linear para ilustração de alta resolução; evite halos com padding de atlas e tratamento correto de alpha.
+Câmera e leitura
+Preserve a perspectiva elevada; compare projeção ortográfica e perspectiva de baixa distorção apenas se a arquitetura permitir.
+Suavizar o acompanhamento e limitar zoom; reduzir obstrução do protagonista por tetos e árvores com fade controlado.
+Usar profundidade de campo somente como opção leve e desativável; área jogável e NPCs devem permanecer nítidos.
+Testar sprite atrás e à frente de uma casa, em uma ponte, sob árvore, em terreno inclinado e durante transições de câmera.
+07 / ENGENHARIA GRÁFICA
+Renderização, luz e profundidade
+Aplique somente técnicas compatíveis com o motor e a versão de biblioteca realmente existentes. Context7 deve verificar APIs e exemplos antes de alterações relevantes.
+Pipeline de imagem
+Gerenciamento correto de cores: mapas base color/emissive em sRGB quando aplicável; mapas normal, roughness, metallic e AO como dados lineares. Exposição, tone mapping e saída de cor consistentes.
+Materiais estilizados PBR quando adequados; variar rugosidade e detalhes de madeira, pedra, telha, tecido, metal e solo. Evitar brilho plástico ou realismo incoerente.
+Luz solar direcional, ambiente/IBL equilibrado, sombras de contato e sombras suaves. Ajustar resolução e cobertura de shadow maps, bias e normalBias conforme o motor.
+Ambient occlusion pré-calculada ou em screen space, se compatível e medida; bloom seletivo, névoa por distância/altura, gradação de cor e antialiasing. Não empilhar filtros sem comparação.
+Feixes de luz simulados ou volumétricos quando o custo permitir; usar iluminação pré-calculada em objetos estáticos quando vantajoso. Manter uma versão visualmente consistente no preset baixo.
+Ambiente vivo e camadas
+Terreno com altura suave, transições orgânicas de terra, grama e pedra, decals localizados e vegetação em grupos.
+Árvores e folhas com variações de escala, formas e cores; vento em vertex shader, quando compatível. Não animar todos os objetos na mesma fase.
+Água com ondulação, cor por profundidade e reflexo estilizado; limitar reflexos em tempo real quando caros.
+Partículas de pólen, folhas, bruma, fumaça decorativa e efeitos mágicos discretos; evitar flashes e tremores de câmera excessivos.
+Critério de composição
+Em cada vista importante, identificar plano de entrada (folhagem ou arquitetura), plano jogável (personagem, rua e missão) e fundo (vegetação, casas e atmosfera). Comparar com as referências 02–04. A profundidade deverá vir de geometria, escala, oclusão, luz e contraste, não apenas de desfoque.
+08 / PRODUÇÃO ARTÍSTICA
+Assets, materiais e interface
+Pipeline de recursos
+Criar recursos originais a partir de um guia visual comum. Gerar conceitos com Higgsfield, modelos e texturas com fal, tratar imagens no Adobe, validar escala e importar no motor. Conceitos não substituem modelos jogáveis.
+Priorizar GLB/glTF quando compatível, modelos com UVs, normais, pivôs e escala corretos. Usar PNG/WebP com alpha para sprites e texturas adequadas ao motor; KTX2/Basis ou Meshopt/Draco apenas após medir e confirmar suporte.
+Definir resolução conforme a distância da câmera; reservar 2K–4K para elementos que realmente se beneficiem. Reutilizar materiais e atlas sem repetir visualmente fachadas.
+Criar manifesto com caminho, origem, autorização/licença, ferramenta, resolução, dimensões, material, tamanho em disco e estado de integração. Não importar recursos protegidos sem permissão.
+Kit mínimo de remasterização
+Conjunto
+Entregáveis desejados
+Arquitetura
+Casas variadas por região, módulos de telhado/fachada, portas, janelas, lojas e anexos.
+Natureza
+Árvores de silhuetas distintas, arbustos, grama, flores, rochas, raízes e margens.
+Props
+Cercas, poços, fontes, placas, bancos, caixas, barris, lanternas e bancas.
+Personagens
+Cavaleiro, NPCs variados, criaturas, atlas e animações coerentes.
+Materiais
+Pedra, madeira, telhas, chão, metal, tecido, água e folhagem.
+UI/UX premium
+Figma: criar HUD, retrato, barras de vida/mana, minimapa, inventário, diálogo, missões e configurações gráficas, com componentes reutilizáveis. Canva: ícones e sinalização originais, logotipo e identidade complementar. Adobe: harmonização e transparência. Implementar os componentes no código existente, mantendo legibilidade e navegação. Não copiar o minimapa ou HUD das referências.
+09 / ORQUESTRAÇÃO I
+Plugins: produção e engenharia
+As 12 integrações são atribuídas a etapas específicas. Executar operações úteis e autorizadas; não inventar resultados, links ou arquivos.
+Plugin
+Ação concreta obrigatória quando acessível
+Evidência de entrega
+GitHub
+Inspecionar repositório, arquitetura, dependências e assets. Criar branch de trabalho se autorizado; revisar diffs e preservar sistemas existentes.
+Arquivos, diff, commits/branch e testes.
+Context7
+Consultar a documentação da versão real do motor e bibliotecas para materiais, sprites, sombras, otimização e carregamento.
+APIs verificadas e decisões de compatibilidade.
+Superpowers
+Planejar tarefas incrementais, aplicar testes adequados, depuração sistemática e revisão de regressões.
+Plano, testes executados e falhas corrigidas.
+fal
+Gerar modelos 3D utilizáveis, texturas, sprites e variantes por região; verificar formatos, escala e consistência.
+Assets exportados, manifesto e integração.
+Higgsfield
+Produzir estudos visuais de floresta, vila, praça, arquitetura sazonal, iluminação e composição; explorar animação de referência.
+Pranchas de conceitos e escolha fundamentada.
+Adobe
+Tratar cores, alpha, bordas, recortes e acabamento dos recursos; padronizar a direção visual.
+Arquivos tratados e comparação visual.
+Sequência de trabalho
+GitHub → diagnóstico; Context7 + Superpowers → plano e validação; Higgsfield → conceito; fal → recurso de produção; Adobe → acabamento; GitHub/Codex → integração e revisão. Validar um lote pequeno antes de gerar todo o catálogo. Se uma ferramenta não oferecer a operação necessária, registrar o bloqueio e empregar uma alternativa viável.
+Não consumir créditos pagos sem autorização. Não presumir que as integrações do ChatGPT estarão disponíveis também no Codex.
+10 / ORQUESTRAÇÃO II
+Plugins: UI, execução e distribuição
+Plugin
+Ação concreta obrigatória quando acessível
+Evidência de entrega
+Figma
+Definir componentes de HUD, minimapa, menus, inventário, diálogos e configurações; validar legibilidade e integrar o design ao código.
+Arquivo ou especificação e UI implementada.
+Canva
+Criar identidade visual, ícones, placas e elementos complementares originais, sem substituir recursos 3D.
+Exports prontos e uso no jogo.
+Replit
+Executar build de teste compatível, verificar carregamento e controles; usar ambiente separado quando autorizado.
+Logs, versão testada e problemas.
+Vercel
+Preparar deploy de preview autorizado, verificar build, carregamento e distribuição dos assets. Não publicar versão final sem autorização.
+URL de preview, build e logs.
+PostHog
+Se autorizado, instrumentar erros e métricas técnicas mínimas em ambiente de teste. Evitar dados pessoais, gravação de sessão e rastreamento desnecessário.
+Eventos técnicos e diagnóstico, ou motivo de não instrumentar.
+Google Drive
+Organizar referências, guia artístico, manifesto de assets e relatórios em pasta autorizada; preservar acessos.
+Arquivos e links efetivamente criados.
+Controle de execução
+Antes de cada operação, confirme acesso, permissões e custos. Utilize todas as 12 integrações quando houver finalidade real; não force operações redundantes ou incompatíveis. Reporte por plugin: executado, parcialmente executado, bloqueado ou não aplicável; resultado, arquivo/link e próxima ação. Não exponha tokens ou segredos. Não altere permissões, publique dados ou realize ações irreversíveis sem autorização.
+Vercel melhora distribuição e carregamento; PostHog apoia observabilidade; nenhum deles aumenta FPS por si só.
+11 / DESEMPENHO
+Qualidade máxima com orçamento gráfico
+Medição antes e depois
+Registrar hardware, navegador, resolução, preset, versão e cenário. Medir FPS, frame time mediano e percentis 95/99, draw calls, triângulos, memória, assets e carregamento. Comparar rotas e câmeras idênticas. Meta: 60 FPS sustentados (16,67 ms) e 90 FPS quando viável (11,11 ms) no hardware de referência. Ver critérios da seção 16; não prometer antes de medir.
+Instancing para árvores, grama e props repetidos; batching de geometria, frustum culling e LOD seletivo.
+Limitar luzes dinâmicas, custo de sombras, transparências e partículas. Evitar overdraw; atualizar NPCs distantes com menor frequência.
+Carregar recursos por região, usar cache e compressão compatível, liberar geometrias/texturas descartadas. Não quebrar caminhos ou colisões.
+Usar Chrome DevTools, métricas do renderer e ferramentas WebGL disponíveis para identificar gargalos; não confundir latência de rede com desempenho de renderização.
+Presets gráficos
+Preset
+Comportamento
+Baixo
+Sombras simplificadas, partículas reduzidas, resolução adaptativa, vegetação controlada.
+Médio
+Sombras moderadas, vegetação e iluminação equilibradas, efeitos essenciais.
+Alto
+Sombras refinadas, AO quando suportado, densidade visual maior e antialiasing.
+Ultra
+Máxima qualidade viável: detalhes próximos, iluminação e atmosfera avançadas, reflexos e efeitos selecionados.
+Todos os presets preservam os mapas, a arquitetura, a identidade dos sprites e a jogabilidade; variar principalmente custo de renderização. Testar cada perfil com cenas densas e transições de mapa.
+12 / EXECUÇÃO
+Plano de entrega e aceite final
+Execução incremental
+Etapa
+Entrega verificável
+1. Auditoria
+Identificar arquivos, motor, versão, erros, mapas e recursos; registrar baseline.
+2. Direção visual
+Referências 02–04 aprovadas como padrão; guia de arte, paletas e kits regionais.
+3. Vertical slice
+Uma rua/praça e uma vista de floresta remasterizadas, com sprites, luz e desempenho.
+4. Expansão do acabamento
+Aplicar o padrão aos mapas existentes, preencher lotes, distribuir NPCs e decorar.
+5. UI e renderização
+Integrar interface, efeitos, presets e otimizações.
+6. QA e preview
+Testar regressões, comparar antes/depois, disponibilizar preview autorizado.
+7. Polimento
+Corrigir problemas encontrados e entregar relatório ao tester.
+Checklist de aceite obrigatório
+O jogo continua 2.5D single-player; sprites 2D e mundo 3D permanecem.
+Casas aumentaram em áreas urbanas; nenhum espaço grande permanece vazio sem justificativa. Circulação e missões continuam acessíveis.
+Cada região tem arquitetura, decoração, vegetação e NPCs coerentes com sua missão ou estação.
+Câmera, oclusão, transparência, sombras e animações funcionam; assets carregam sem erros críticos.
+Capturas reais antes/depois nos mesmos enquadramentos; métricas reais e hardware registrados; testes executados e limitações declaradas.
+Uso das 12 integrações documentado, com evidências ou bloqueios. Nenhum resultado fabricado.
+Mandato de continuidade
+As seções 13–19 detalham critérios adicionais obrigatórios e prevalecem quando houver conflito. Execute o documento inteiro como uma única especificação; não trate o suplemento como opcional. Preserve o conteúdo e as referências das seções anteriores.
+13 / P0 • GEOMETRIA E CÂMERA
+Mundo reto, câmera equilibrada
+O defeito relatado é no jogo em si: casas e cenário parecem tortos. Não confundir com centralização de HUD ou canvas. Investigue a causa antes de mudar a câmera ou reconstruir modelos.
+Diagnóstico obrigatório por isolamento
+Congele a câmera e desative temporariamente pós-processamento e animações. Mostre uma grade de chão, eixos XYZ, caixa delimitadora, pivô, normais e colisores em modo debug. Compare uma casa problemática, uma casa correta e um cubo de calibração invisível na versão final.
+Inspecione hierarquia de transformações local e mundial, eixos do importador, conversão de unidade, escala não uniforme ou negativa, rotação herdada, matrizes, pivô e base do modelo. Identifique deformações por cisalhamento ou dupla conversão de eixos.
+Padronize o eixo vertical do motor (Y-up no Three.js, se for o motor confirmado). Para casas, mantenha a vertical alinhada à gravidade; permita rotação em torno do eixo vertical para acompanhar ruas. Não incline casas ao normal de terrenos inclinados: use fundações, degraus ou plataformas.
+Corrija modelos GLB/glTF na origem quando estiverem deformados; verifique que portas, janelas e telhados acompanhem o corpo da casa. Aplique transformações coerentes, escala uniforme e pivô no chão; não zere rotações internas válidas indiscriminadamente.
+Inspecione câmera e seus pais: roll involuntário, vetor up, lookAt, quaternions, offsets, FOV, clipping e frustum. Preserve yaw e pitch isométricos intencionais. O eixo vertical projetado deve ficar estável, sem efeito de câmera inclinada lateralmente.
+Compare câmera ortográfica ou perspectiva de baixa distorção. Teste grade e fachadas em vários pontos da tela; não confunda diagonais naturais da projeção isométrica com defeitos. Não aplique rotação CSS, esticamento ou zoom como disfarce.
+Aceite da geometria
+Para cada modelo de casa, validar vertical, contato com o chão, orientação de fachada, escala, colisão, ausência de interpenetração não intencional e alinhamento com o lote. Registrar capturas com e sem debug, em todos os mapas. Nenhuma construção torta por erro de transformações pode passar para o lote final.
+14 / P0 • ENQUADRAMENTO
+Visibilidade sem obstáculos
+Centralize a experiência jogável, não cada objeto individual. O cenário deve permanecer equilibrado e legível, mantendo a composição isométrica das referências.
+Câmera e canvas: correções verificáveis
+Use alvo de acompanhamento ancorado no protagonista, com deslocamento artístico moderado apenas se necessário. Garanta retorno ao enquadramento em movimentos, teletransportes, mudança de mapa, pausa e retomada. Suavize com delta time e evite atraso excessivo ou jitter.
+Ajuste zoom, distância e limites da câmera a cada mapa para evitar exibir o vazio fora dos limites. Não cortar portas, rotas, NPCs de missão nem encobrir o jogador por longos períodos.
+Atualize dimensões do renderer e do compositor, aspect ratio ou extents ortográficos, projection matrix e coordenadas de input/raycast ao redimensionar. Preserve proporções com DPR controlado; nenhuma escala X/Y divergente.
+Canvas e contêiner sem transformações CSS involuntárias, margens, barras de rolagem ou deslocamentos; modo tela cheia consistente. Testar DPR 1 e 2, zoom do navegador e mudança de resolução. HUD fica independente da projeção do mundo.
+Implemente regra de oclusão por telhados, paredes e árvores: fade suave e reversível, recorte seletivo ou ocultação de módulos que bloqueiem o jogador. Não remova permanentemente casas ou vegetação. Preserve colisão e visibilidade de objetos atrás e à frente dos sprites.
+Mantenha a silhueta do personagem e indicadores de interação visíveis; limite sombras, desfoque e névoa na área jogável. Evite objetos que interceptem a câmera, placas gigantes e elementos de primeiro plano que prejudiquem cliques.
+Matriz de teste de enquadramento
+Caso
+Resultado obrigatório
+1280×720 / 1366×768 / 1920×1080
+Sem estiramento; mapa, personagem e UI proporcionais.
+2560×1440 / tela cheia / redimensionamento
+Projeção recalculada; sem cortes ou desalinhamentos.
+Ruas, praça, floresta, interiores existentes
+Casas estáveis; percurso, portas e NPCs acessíveis.
+Câmera parada e em movimento
+Sem roll acidental, tremor, drift ou perda de alvo.
+15 / P1 • CALIBRAÇÃO VISUAL
+Fidelidade máxima às referências
+As imagens e seis recortes das seções 02–04 são o padrão obrigatório. Busque a maior equivalência perceptual possível em composição, qualidade de materiais, profundidade e luz; não use a imagem como textura de fundo nem copie recursos proprietários.
+Ficha de direção de arte por região
+Floresta: reproduzir a separação entre copas escuras no primeiro plano, caminho jogável iluminado e fundo atmosférico. Usar relevo real, árvores com folhagem volumosa, água integrada e luz dourada/fria equilibrada. Manter legibilidade dos sprites.
+Vilarejo: criar famílias de casas de madeira e pedra, telhas com relevo, fachadas com entradas reais, cercas, jardins, placas e ruas de pedra irregular. Preencher todos os lotes urbanos úteis, sem casas sobre caminhos ou acessos.
+Praça: criar fonte/monumento, canteiros, pavimento rico, bordas e props com escala coerente. Povoar com NPCs variados e rotinas leves. Integrar pés, sombras de contato, oclusão e iluminação das sprites.
+Para cada estação ou missão existente, criar kit de arquitetura, vegetação, NPCs, materiais e paleta específicos. Não clonar casas iguais em todos os bairros. Reservar espaços abertos para circulação, missões e composição deliberada.
+Gerar primeiro uma rua, uma praça e uma vista florestal de referência (vertical slice). Fazer revisão artística comparativa em câmera equivalente antes de replicar o padrão. Priorizar geometria e materiais antes de efeitos de pós-processamento.
+Usar recursos originais em alta resolução útil, UVs e normais corretas, atlas com padding, PBR estilizado e texturas pintadas coerentes. Validar telhados, bordas, repetição e textura na escala real da câmera. Não aceitar imagens conceituais como assets integrados.
+Rubrica de equivalência visual
+Pontuar cada vista de 0 a 4 em: composição, arquitetura, densidade, materiais, iluminação, profundidade, sprites, sombras/oclusão e legibilidade. 0 = ausente; 1 = protótipo; 2 = aceitável; 3 = próximo da referência; 4 = equivalência perceptual aprovada pelo tester. Meta: 4 em cada critério, sem mascarar lacunas por uma média. O objetivo de 100% é uma meta artística, não uma garantia de igualdade pixel a pixel.
+16 / P0/P1 • PERFORMANCE
+60–90 FPS: qualidade primeiro
+Meta obrigatória de engenharia: 60 FPS sustentados e 90 FPS quando o hardware, a resolução e a taxa de atualização permitirem. Defina o computador de referência antes de afirmar que a meta foi alcançada. O preset Ultra deve preservar o máximo de qualidade viável.
+Meta
+Tempo por quadro
+Critério proposto
+60 FPS
+16,67 ms
+P95 de frame time ≤ 16,67 ms, em percurso estável.
+90 FPS
+11,11 ms
+P95 ≤ 11,11 ms, no perfil de 90 Hz ou superior.
+Otimizar sem reduzir aparência primeiro
+Perfilar CPU e GPU separadamente; corrigir renderizações duplicadas, loops de animação concorrentes, alocações por frame, atualização de matrizes estáticas e vazamentos. Usar um loop principal, delta time consistente e simulação independente da taxa de quadros.
+Aplicar instancing em props/vegetação, batching de estáticos por setor e material, frustum culling, descarte de objetos ocultos quando vantajoso e atlas. LOD apenas onde a diferença for imperceptível; evitar transições visíveis.
+Usar iluminação pré-calculada, AO e sombras estáticas onde adequado; otimizar mapas de sombra, shaders, overdraw e transparências. Manter luzes dinâmicas essenciais e medir cada efeito.
+Comprimir texturas/modelos com KTX2/Basis e Meshopt/Draco quando compatíveis; avaliar tempo de decodificação e qualidade. Carregar por setor, pré-carregar próximos mapas e liberar recursos não usados.
+Atualizar IA distante em menor frequência; manter interação e animação visível fluida. Não remover casas, NPCs essenciais ou cenários para melhorar uma métrica. Só reduzir efeitos ou resolução adaptativa se as otimizações anteriores forem insuficientes, com comparação visual e escolha explícita de preset.
+Protocolo de benchmark
+Registrar CPU/GPU/RAM, sistema, navegador, Hz, resolução e preset. Aquecer a cena; executar 3 passagens de 60 s pela mesma rota, incluindo região mais densa, NPCs, efeitos e transição. Reportar FPS médio, 1% low, P95/P99, picos, draw calls, triângulos e tempo de carga, separando transições. Comparar screenshots equivalentes antes/depois. Não alegar 60–90 FPS cravados se algum teste falhar; relatar gargalo e trade-off.
+17 / ORQUESTRAÇÃO III • INVENTÁRIO
+17 plugins verificados
+Inventário consultado no catálogo de integrações nesta revisão. As 12 ferramentas de desenvolvimento estão instaladas; outras cinco também estão identificadas. Instalação não garante acesso operacional em todos os ambientes nem créditos ilimitados.
+Plugin
+Uso máximo pertinente e entrega
+GitHub
+Auditoria, branch/diff, testes e revisão; preservar alterações do usuário.
+Context7
+Documentação da versão real das APIs; validar compatibilidade antes de programar.
+Superpowers
+Reproduzir falha, planejar, testar, revisar e executar regressões.
+fal
+Modelos 3D, materiais, sprites, atlas; validar lote piloto e importar recursos reais.
+Higgsfield
+Estudos de composição, conceitos sazonais e referências de animação; selecionar e registrar.
+Adobe
+Alpha, recortes, cor, acabamento e tratamento; exportar recursos finais.
+Canva
+Ícones, placas, identidade e artes complementares; integrar quando úteis.
+Figma
+HUD, menus, layout, componentes e protótipo; implementar no código.
+Replit
+Build isolada, testes funcionais e reprodução de bugs, quando acessível.
+Vercel
+Preview autorizado, logs, distribuição de assets e verificação da build.
+PostHog
+Somente diagnóstico técnico mínimo autorizado; sem dados pessoais ou rastreamento desnecessário.
+Google Drive
+Biblioteca visual, documentação, assets e evidências em pasta autorizada.
+18 / ORQUESTRAÇÃO IV • EXECUÇÃO
+Uso real, evidências e permissões
+Use 100% das capacidades pertinentes e acessíveis — não 100% de todos os comandos de cada plugin. Nenhuma ferramenta deve ser usada apenas para marcar presença. As integrações complementares abaixo não são necessárias para renderizar o jogo.
+Outros instalados
+Aplicação pertinente
+Documents
+Gerar e atualizar guia técnico, checklist, relatório e especificação editável.
+Spreadsheets
+Manifesto de assets, orçamento gráfico, matriz de QA e comparação de benchmarks.
+Google Calendar
+Opcional: agendar sessões de teste somente se o usuário solicitar.
+Gmail
+Não necessário. Enviar relatório somente se expressamente solicitado.
+Google Contacts
+Não necessário. Consultar destinatário somente em tarefa autorizada.
+Cadeia de produção por lote
+GitHub + Context7 + Superpowers: identificar a versão real, reproduzir o problema de casas tortas, criar baseline e testes. Priorizar correções P0 antes de multiplicar modelos.
+Higgsfield + fal + Adobe: produzir direção visual, kit de assets original e tratamento. Validar escala, pivô, geometria, licenças, transparência, consistência e custo. Figma + Canva: produzir UI e recursos complementares.
+GitHub/Codex: integrar arquivos reais; executar build e testes. Replit e Vercel: validar versão de teste, sem assumir que hospedagem melhora FPS. PostHog: apenas instrumentação mínima autorizada; perfilamento gráfico local continua obrigatório.
+Google Drive + Documents + Spreadsheets: guardar comparações, manifesto e resultados reais; manter arquivos privados por padrão. Se ferramenta indisponível no ambiente, executar alternativa local e registrar bloqueio.
+Registro de cada integração
+Para cada plugin: estado (executado, parcial, bloqueado, não aplicável), ação, entrada, saída, caminho/link, teste, efeito observado e pendência. Não expor segredos, gastar créditos, enviar mensagens, alterar acesso ou publicar sem autorização. Não inventar operações nem exigir acesso a dados privados sem necessidade.
+19 / P0 • QA E ENTREGA
+Revisão anti-bugs e aceite definitivo
+Nenhuma fase está concluída por mera geração de código. Corrija a causa dos defeitos, revise diffs, execute testes e repita a verificação após cada correção. Preserve o jogo existente e as alterações do usuário.
+Área
+Teste obrigatório
+Inicialização
+Build, console, rede, assets ausentes, caminhos e dependências; sem erros críticos.
+Geometria e câmera
+Cada família de casas em todos os mapas; pivôs, escala, vertical, oclusão, resolução e tela cheia.
+Jogabilidade
+Movimento, colisão, acesso a portas, NPCs, missões, combate de fantasia, inventário e salvamento existentes.
+Sprites e UI
+Direções, animações, transparência, depth, clique, foco, minimapa, menus e sobreposição.
+Estabilidade
+Mudança de mapa, pausa, retomada, reinício, reentrada, perda de contexto WebGL quando aplicável; memória sem crescimento contínuo.
+Desempenho
+Benchmark da seção 16 em cada preset; comparativos visuais e métricas reais.
+Portões de qualidade
+P0: erros que impedem jogar, casas tortas, câmera deformada, bloqueios de percurso ou perda de dados. P1: falhas visuais relevantes, regressões, desempenho abaixo da meta no hardware de referência. P2: polimento secundário. Não aprovar entrega com P0 aberto; registrar e corrigir P1 antes do aceite visual, ou documentar limitação e obter decisão do tester. Não afirmar “zero bugs” sem evidências.
+Comando final de execução
+Comece pela auditoria autorizada, registre a versão atual e reproduza os defeitos. Corrija geometria, projeção e obstruções. Produza a vertical slice calibrada pelas três referências, valide e expanda o padrão a todos os mapas existentes. Use as 12 integrações principais e as complementares pertinentes, implemente recursos reais, otimize sem perda perceptível, execute QA e entregue uma build jogável autorizada com evidências. Eu serei o tester. Não entregue apenas ideias, não reescreva tudo sem necessidade e não declare equivalência visual ou FPS sem medições. Registre arquivos, resultados, limitações e instruções de teste.

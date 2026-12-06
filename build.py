@@ -27,17 +27,19 @@ script = script.replace("/* REMASTER_KNIGHT_PNG */ ''",
 # Detail plates are decoded only when a portrait or the wardrobe requests them.
 import json
 detail_files = {'bjorn':'bjorn-detail.webp','agnes':'agnes-detail.webp',
-                'ifpi':'institucional/ifpi-portal.png'}
+                'ifpi':'institucional/ifpi-assinatura-oficial.svg'}
 indices = json.loads((root/'art'/'resident-detail.json').read_text())
 for page in sorted({v[0] for v in indices.values()}):
     detail_files[str(page)] = f'resident-detail-{page}.webp'
 detail_sources = {}
 for key, filename in detail_files.items():
     asset = root/'art'/filename
-    mime = 'image/png' if asset.suffix=='.png' else 'image/webp'
+    mime = {'.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp'}[asset.suffix]
     detail_sources[key] = f'data:{mime};base64,'+b64encode(asset.read_bytes()).decode('ascii')
 script = script.replace('/* HUMAN_DETAIL_IMAGES */ {}',json.dumps(detail_sources,separators=(',',':')),1)
 script = script.replace('/* HUMAN_DETAIL_FRAMES */ {}',json.dumps(indices,separators=(',',':')),1)
+institutional_symbol = root/'art'/'institucional'/'ifpi-simbolo-oficial.svg'
+script = script.replace("/* IFPI_SYMBOL_SVG */ ''", "'data:image/svg+xml;base64,"+b64encode(institutional_symbol.read_bytes()).decode('ascii')+"'",1)
 pose_manifest = root/'art'/'hero-poses.json'
 script = script.replace('/* HERO_POSE_LAYOUT */ {}', pose_manifest.read_text().strip(), 1)
 for hero in ('bjorn', 'agnes'):
@@ -70,6 +72,8 @@ Reconstrução visual 2.5D · Versão para testes
 2. Selecione Björn, Agnes ou a dupla e inicie uma aventura.
 3. Use WASD para andar, E para interagir, M para abrir o mapa e Esc para pausar.
 4. Marque a Pedra da Cheia para começar a investigação do rio.
+5. Em Configurações, use Medir desempenho durante exploração para registrar o computador.
+6. O resultado pode ser baixado em JSON. O percurso de câmera oferece uma medição separada.
 
 Em Configurações, escolha a qualidade ou alterne para a pixel art clássica.
 Acrescente ?diagnostico ao endereço para ver FPS e métricas do renderizador.

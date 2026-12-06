@@ -1,0 +1,292 @@
+CHRONOS — CRITICAL RECOVERY & ENGINEERING INTERVENTION
+ULTIMATE STUDIO EDITION 7.0
+FAILED DELIVERY RECOVERY • PERFORMANCE RECONSTRUCTION • GRAPHICAL REBUILD • MANDATORY VALIDATION
+
+01. REPROVAÇÃO DA ENTREGA ANTERIOR
+A entrega anterior foi reprovada pelos próprios resultados apresentados.
+A reconstrução ambiental permanece incompleta.
+A comparação visual não demonstrou evolução suficiente em relação às referências.
+As medições apresentadas ficaram entre 1,43 e 3,66 FPS, sem comprovação da meta de 60–90 FPS.
+Não considero a remasterização concluída.
+Retome o projeto existente exatamente do ponto em que parou.
+Não apague dados.
+Não reinicie o desenvolvimento do zero.
+Não descarte funcionalidades existentes.
+Não substitua o Chronos por outro projeto.
+Preserve todos os documentos e protocolos anteriores.
+
+02. INVESTIGAÇÃO DO FRACASSO ANTERIOR
+Antes de implementar novas melhorias, investigue por que os resultados anteriores foram insuficientes.
+Determine:
+* Quais alterações foram efetivamente implementadas.
+* Quais alterações ficaram apenas na documentação.
+* Quais assets foram realmente substituídos.
+* Quais melhorias foram apenas planejadas.
+* Quais ferramentas foram utilizadas.
+* Quais limitações impediram a conclusão.
+* Por que a comparação visual foi reprovada.
+* Por que o desempenho registrado foi tão baixo.
+* Se o ambiente de testes utilizava GPU real ou renderização por software.
+* Se o navegador estava utilizando aceleração por hardware.
+* Se existem gargalos arquitetônicos no projeto.
+Não trate a atualização de relatórios JSON como substituição de uma implementação gráfica real.
+
+03. PROTOCOLO DE RECUPERAÇÃO DO DESEMPENHO
+Investigue profundamente:
+* Main thread.
+* Game loop.
+* Render loop.
+* Uso de CPU.
+* Uso de GPU.
+* Draw calls.
+* Quantidade de polígonos.
+* Consumo de memória.
+* Custo das sombras.
+* Custo dos shaders.
+* Custo da vegetação.
+* Custo dos sprites.
+* Custo do pós-processamento.
+* Custo da inteligência artificial.
+* Custo das colisões.
+* Atualizações redundantes.
+* Vazamentos de memória.
+* Carregamento de assets.
+* Overdraw.
+* Compilação de shaders.
+Identifique os gargalos através de medições reais.
+Registre o frame time médio e os percentis relevantes.
+Determine se existem múltiplos loops de renderização ativos simultaneamente.
+Verifique se objetos, materiais, texturas ou geometrias estão sendo recriados desnecessariamente a cada frame.
+Corrija as causas estruturais.
+
+04. META DE FRAME TIME
+Utilize como referência:
+* 30 FPS: 33,33 ms por frame.
+* 60 FPS: 16,67 ms por frame.
+* 90 FPS: 11,11 ms por frame.
+Não declare a meta atingida sem medições reais.
+Se o ambiente em nuvem não possuir GPU adequada, registre explicitamente essa limitação.
+Prepare um modo de benchmark que permita medir o desempenho no computador do usuário.
+Não confunda limitações do ambiente de teste com limitações comprovadas do jogo.
+
+05. RECONSTRUÇÃO DA ARQUITETURA DE RENDERIZAÇÃO
+Avalie a arquitetura atual.
+Implemente, quando apropriado:
+* InstancedMesh.
+* GPU instancing.
+* Mesh batching.
+* Sprite batching.
+* Texture atlases.
+* Frustum culling.
+* Level of Detail.
+* Spatial partitioning.
+* Object pooling.
+* Atualização seletiva de entidades.
+* Carregamento sob demanda.
+* Reutilização de materiais.
+* Compressão de texturas.
+* Gerenciamento de memória.
+* Iluminação pré-calculada.
+* Sombras otimizadas.
+Não reduza indiscriminadamente a qualidade gráfica.
+Priorize a eliminação de desperdícios computacionais.
+
+06. LABORATÓRIO GRÁFICO EXPERIMENTAL
+Crie uma branch isolada para avaliar alternativas de renderização.
+Compare, quando tecnicamente viável:
+A — Arquitetura 2,5D atual otimizada.
+B — Arquitetura HD-2D com sprites pré-renderizados.
+C — Mundo 3D estilizado com uma pipeline mais eficiente.
+D — Alternativa WebGPU, caso exista suporte adequado.
+Não migre o projeto principal antes de comprovar os benefícios.
+Compare qualidade visual, estabilidade, complexidade e desempenho.
+Integre apenas a solução que apresentar benefícios reais.
+
+07. RECONSTRUÇÃO REAL DOS ASSETS
+Não utilize novamente os mesmos assets antigos apenas alterando iluminação, saturação ou contraste.
+Reconstrua os elementos visualmente insuficientes.
+Priorize:
+* Casas.
+* Telhados.
+* Fachadas.
+* Janelas.
+* Portas.
+* Terreno.
+* Caminhos.
+* Vegetação.
+* Montanhas.
+* Rio.
+* Pontes.
+* Elementos decorativos.
+* Personagens.
+* NPCs.
+* Monstros.
+* Criaturas.
+* Animais.
+* Skins.
+* Uniformes do IFPI.
+Produza assets efetivamente superiores.
+Integre os novos arquivos ao jogo.
+Verifique se a versão executada está realmente carregando os novos assets.
+
+08. RECONSTRUÇÃO DEFINITIVA DOS PERSONAGENS
+Aplique integralmente o protocolo Absolute Entity Visual Reconstruction 6.0.
+Melhore todos os personagens existentes.
+Não limite as melhorias ao protagonista.
+Reconstrua:
+* Rostos.
+* Cabelos.
+* Vestimentas.
+* Calçados.
+* Acessórios.
+* Equipamentos.
+* Texturas.
+* Silhuetas.
+* Expressões.
+* Animações.
+* Sombras.
+* Sprites multidirecionais.
+Preserve Björn, Agnes, Ancião Aldric, Elowen da Fita, Aventureiro Kael e todos os demais personagens.
+
+09. FIDELIDADE VISUAL DO IFPI
+Utilize o símbolo oficial do Instituto Federal do Piauí.
+Aplique o arquivo vetorial institucional às texturas das roupas.
+Não utilize símbolos inventados por inteligência artificial.
+Preserve a geometria, cores e proporções originais.
+Impeça espelhamentos incorretos.
+Garanta a maior nitidez possível durante a gameplay.
+Crie uma visualização aproximada das skins para inspeção dos detalhes.
+
+10. RECONSTRUÇÃO DOS NPCs, MONSTROS E ANIMAIS
+Todos os NPCs deverão possuir vestimentas, acessórios e características individuais.
+Todos os monstros deverão apresentar design próprio, texturas e animações específicas.
+Todos os animais deverão possuir anatomia estilizada coerente e movimentação natural.
+Não utilize sprites genéricos repetidos indiscriminadamente.
+Não utilize imagens estáticas deslizando pelo cenário.
+Implemente animações de acordo com cada espécie e entidade.
+
+11. RECONSTRUÇÃO AMBIENTAL EFETIVA
+A comparação visual anterior demonstrou que a reconstrução ambiental permanece insuficiente.
+Revise completamente:
+* Praça.
+* Residências.
+* Floresta.
+* Áreas comerciais.
+* Margens do rio.
+* Extremidades do mapa.
+* Áreas vazias.
+* Caminhos.
+* Montanhas.
+* Profundidade visual.
+* Distribuição arquitetônica.
+Crie ambientes ricos e coerentes.
+Não utilize as referências apenas como imagens decorativas no relatório.
+Extraia delas princípios de composição, iluminação, densidade ambiental, materiais e direção artística.
+Implemente esses princípios no jogo.
+
+12. REVISÃO DAS COLISÕES
+Verifique novamente todas as colisões.
+Nenhum personagem, NPC, monstro ou animal terrestre deverá atravessar objetos sólidos nas situações testadas.
+Valide:
+* Casas.
+* Paredes.
+* Cercas.
+* Árvores.
+* Rochas.
+* Montanhas.
+* Margens.
+* Pontes.
+* Caminhos.
+* Entradas.
+Utilize testes automatizados de movimentação e navegação.
+Preserve o funcionamento das missões.
+
+13. UTILIZAÇÃO REAL DAS FERRAMENTAS
+Utilize todos os plugins e ferramentas disponíveis que contribuam efetivamente para a recuperação.
+FAL: produção de assets.
+Higgsfield: referências e recursos visuais compatíveis.
+Adobe: tratamento de imagens e composição.
+Figma: aprimoramento da interface.
+Canva: organização das referências.
+GitHub: versionamento e revisão.
+Context7: documentação técnica.
+Superpowers: investigação sistemática e testes.
+Replit: validação complementar.
+Vercel: validação de builds.
+PostHog: observabilidade, quando configurado.
+Blender e outras ferramentas gráficas: produção e pré-renderização de assets, quando disponíveis.
+Não registre ferramentas como utilizadas sem efetivamente utilizá-las.
+Não instale engines incompatíveis apenas para cumprir uma exigência numérica.
+
+14. PORTÕES DE QUALIDADE
+A implementação deverá avançar por etapas.
+PORTÃO A — Diagnóstico técnico comprovado.
+PORTÃO B — Correção dos gargalos identificados.
+PORTÃO C — Reconstrução dos personagens.
+PORTÃO D — Reconstrução dos NPCs, monstros e animais.
+PORTÃO E — Reconstrução ambiental.
+PORTÃO F — Integração dos assets.
+PORTÃO G — Testes de colisão e navegação.
+PORTÃO H — Comparação visual.
+PORTÃO I — Testes de performance.
+PORTÃO J — Testes de regressão.
+Não avance automaticamente quando uma etapa fundamental estiver reprovada.
+Corrija as deficiências antes de integrar as mudanças à versão principal.
+
+15. COMPARAÇÃO VISUAL VERDADEIRA
+Capture screenshots reais utilizando posições equivalentes de câmera.
+Produza comparações entre:
+A — Versão original.
+B — Referência artística.
+C — Nova implementação.
+Avalie separadamente:
+* Geometria.
+* Materiais.
+* Iluminação.
+* Sombras.
+* Densidade ambiental.
+* Qualidade dos personagens.
+* Qualidade dos animais.
+* Qualidade dos monstros.
+* Fidelidade das skins.
+* Símbolo do IFPI.
+* Profundidade.
+* Composição.
+Se as versões A e C permanecerem praticamente idênticas, não declare uma reconstrução substancial.
+Não utilize imagens geradas externamente como se fossem screenshots reais.
+
+16. ENTREGA BASEADA EM EVIDÊNCIAS
+Apresente:
+* Arquivos de código efetivamente modificados.
+* Assets efetivamente produzidos.
+* Assets efetivamente integrados.
+* Capturas reais.
+* Resultados de testes.
+* Medições de desempenho.
+* Comparações antes e depois.
+* Problemas corrigidos.
+* Problemas pendentes.
+* Limitações do ambiente.
+* Instruções para execução.
+O jogo modificado deverá ser o produto principal.
+A documentação será apenas uma evidência complementar.
+
+17. MANDATO FINAL
+Não repita os erros da entrega anterior.
+Não entregue apenas novos relatórios.
+Não confunda planejamento com implementação.
+Não confunda alteração de configuração com reconstrução gráfica.
+Não declare o desempenho aprovado sem medições confiáveis.
+Não considere a atualização de arquivos JSON uma solução para problemas artísticos.
+Utilize a máxima capacidade disponível para recuperar, reconstruir, otimizar e validar o Chronos.
+Preserve todos os dados e funcionalidades existentes.
+Priorize melhorias reais.
+Caso existam limitações de ferramentas ou recursos, implemente tudo o que for viável e documente precisamente o que impedir a conclusão.
+Não encerre a tarefa voluntariamente enquanto existirem correções fundamentais executáveis dentro dos recursos disponíveis.
+
+CHRONOS — CRITICAL RECOVERY PROTOCOL.
+REAL IMPLEMENTATION.
+REAL GRAPHICAL IMPROVEMENTS.
+REAL PERFORMANCE MEASUREMENTS.
+NO FALSE APPROVAL.
+NO SUPERFICIAL DELIVERY.

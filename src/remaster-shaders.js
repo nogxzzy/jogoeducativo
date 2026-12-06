@@ -148,7 +148,7 @@
           vec3 d=p-uSight[i].xyz;
           float side=d.x*${reliefYawCos}-d.z*${reliefYawSin};
           float along=d.x*${reliefYawSin}+d.z*${reliefYawCos};
-          if(abs(side)>.94 || d.y<.17 || abs(along)>8.0 || along*uProjection.y+d.y*uProjection.x<.24) continue;
+          if(abs(side)>.94 || d.y<.17 || along*uProjection.y+d.y*uProjection.x<.24) continue;
           float relativeY=along*uProjection.x-d.y*uProjection.y;
           vec2 opening=vec2(side/.94,(relativeY+uSight[i].w*.46)/(uSight[i].w*.51));
           float shape=dot(opening,opening);

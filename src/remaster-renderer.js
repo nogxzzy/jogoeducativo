@@ -203,6 +203,29 @@
       return vao;
     }
 
+    function remasterIndexedVertices(vertices){
+      const count=vertices.length/7,bits=new Uint32Array(vertices.buffer,vertices.byteOffset,vertices.length);
+      const buckets=new Map(),offsets=new Int32Array(count),links=new Int32Array(count),indices=new Uint32Array(count);
+      let unique=0;
+      for(let index=0,offset=0;index<count;index++,offset+=7){
+        let hash=2166136261;
+        for(let j=0;j<7;j++)hash=Math.imul(hash^bits[offset+j],16777619);
+        let candidate=buckets.get(hash),found=-1;
+        while(candidate!==undefined&&candidate>=0){
+          const at=offsets[candidate];let same=true;
+          for(let j=0;j<7;j++)if(bits[at+j]!==bits[offset+j]){same=false;break;}
+          if(same){found=candidate;break;}candidate=links[candidate];
+        }
+        if(found<0){found=unique++;offsets[found]=offset;links[found]=buckets.get(hash)??-1;buckets.set(hash,found);}
+        indices[index]=found;
+      }
+      const compact=unique<=65535?new Uint16Array(indices):indices;
+      if(unique*28+compact.byteLength>=vertices.byteLength*.94)return {vertices,indices:null,unique:count};
+      const packed=new Float32Array(unique*7);
+      for(let i=0;i<unique;i++)packed.set(vertices.subarray(offsets[i],offsets[i]+7),i*7);
+      return {vertices:packed,indices:compact,unique};
+    }
+
     class RemasterScene {
       constructor() {
         this.canvas=document.createElement('canvas');
@@ -254,6 +277,7 @@
         this.models=new Map();
         this.modelSerial=0;
         this.batchCache=new Map();
+        this.batchCandidates=new Map();
         this.batchBytes=0;
         this.batchSources=new Map();
         this.batchSourceBytes=0;
@@ -293,12 +317,9 @@
             max[axis]=Math.max(max[axis],coordinate);
           }
         }
-        const buffer=gl.createBuffer();
-        const vao=remasterLayout(gl,buffer,7,[3,3,1]);
         const vertices=new Float32Array(mesh.vertices);
-        gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
-        gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);
-        const model={buffer,vao,count:mesh.vertices.length/7,id:this.modelSerial++,frame:this.painter.frame,
+        const gpu=this.uploadModel(vertices);
+        const model={...gpu,count:vertices.length/7,id:this.modelSerial++,frame:this.painter.frame,
           center:min.map((value,i)=>(value+max[i])*.5),extent:min.map((value,i)=>(max[i]-value)*.5)};
         const sourceBudget=24*1024*1024;
         if(vertices.byteLength<=sourceBudget){
@@ -314,10 +335,24 @@
           if(cache.size<=budget||expired.frame===this.painter.frame)break;
           gl.deleteVertexArray(expired.vao);
           gl.deleteBuffer(expired.buffer);
+          if(expired.indexBuffer)gl.deleteBuffer(expired.indexBuffer);
           this.dropBatchSource(expired);
           cache.delete(key);
         }
         return model;
+      }
+
+      uploadModel(vertices){
+        const gl=this.gl,data=this.indexMeshes===false?{vertices,indices:null,unique:vertices.length/7}:remasterIndexedVertices(vertices);
+        const buffer=gl.createBuffer(),vao=remasterLayout(gl,buffer,7,[3,3,1]);
+        gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,data.vertices,gl.STATIC_DRAW);
+        let indexBuffer=null,indexType=null;
+        if(data.indices){
+          indexBuffer=gl.createBuffer();gl.bindVertexArray(vao);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indexBuffer);
+          gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,data.indices,gl.STATIC_DRAW);gl.bindVertexArray(null);
+          indexType=data.indices instanceof Uint16Array?gl.UNSIGNED_SHORT:gl.UNSIGNED_INT;
+        }
+        return {buffer,vao,indexBuffer,indexType,uniqueVertices:data.unique,gpuBytes:data.vertices.byteLength+(data.indices?.byteLength||0)};
       }
 
       dropBatchSource(model){
@@ -613,7 +648,8 @@
         if(!model.count) return;
         const gl=this.gl;
         gl.bindVertexArray(model.vao);
-        gl.drawArrays(gl.TRIANGLES,0,model.count);
+        if(model.indexBuffer)gl.drawElements(gl.TRIANGLES,model.count,model.indexType,0);
+        else gl.drawArrays(gl.TRIANGLES,0,model.count);
         this.stats.drawCalls++;
         this.stats.triangles+=model.count/3;
       }
@@ -641,8 +677,18 @@
           cache.set(key,previous);
           return previous;
         }
-        // Keep camera moves on the original buffers. Existing batches are safe to reuse.
-        if(this.batchViewFrames<3)return null;
+        // The buffers depend on mesh IDs, not camera coordinates. Allow a
+        // moving camera to reuse a stable visible mesh set without rebuilding it.
+        if(this.motionBatches===false){if(this.batchViewFrames<3)return null;}
+        else {
+          const candidates=this.batchCandidates,frame=this.painter.frame;
+          let candidate=candidates.get(key);
+          if(!candidate||candidate.frame<frame-1)candidate={frame,count:1};
+          else if(candidate.frame!==frame){candidate.frame=frame;candidate.count++;}
+          candidates.delete(key);candidates.set(key,candidate);
+          while(candidates.size>128)candidates.delete(candidates.keys().next().value);
+          if(candidate.count<3)return null;
+        }
         const sources=models.map(model=>this.batchSources.get(model));
         if(sources.some(source=>!source))return null;
         const gl=this.gl, stride=7*Float32Array.BYTES_PER_ELEMENT;
@@ -652,21 +698,19 @@
           if(this.batchBytes+bytes<=budget&&cache.size<28)break;
           gl.deleteVertexArray(expired.vao);
           gl.deleteBuffer(expired.buffer);
-          this.batchBytes-=expired.count*stride;
+          if(expired.indexBuffer)gl.deleteBuffer(expired.indexBuffer);
+          this.batchBytes-=expired.gpuBytes??expired.count*stride;
           cache.delete(key);
         }
-        const buffer=gl.createBuffer(),vao=remasterLayout(gl,buffer,7,[3,3,1]);
         const vertices=new Float32Array(count*7);
         let offset=0;
         for(const source of sources){
           vertices.set(source,offset);
           offset+=source.length;
         }
-        gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
-        gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);
-        const model={buffer,vao,count};
+        const model={...this.uploadModel(vertices),count};
         cache.set(key,model);
-        this.batchBytes+=bytes;
+        this.batchBytes+=model.gpuBytes;
         return model;
       }
 
@@ -730,6 +774,7 @@
         this.batchViewFrames=view.every((coordinate,i)=>coordinate===this.batchView[i])?this.batchViewFrames+1:1;
         this.batchView=view;
         this.updateLight();
+        const preparedSprites=this.earlySpriteUpload===false?null:this.prepareBillboards(queue);
         gl.enable(gl.DEPTH_TEST);
         gl.disable(gl.BLEND);
         gl.depthMask(true);
@@ -781,7 +826,7 @@
         this.drawWaterAndReflections(this.frameModels.filter(item=>item.layer==='water'),u);
         this.drawWorldModels(this.frameModels.filter(item=>item.layer==='solid'||item.layer==='rotor'),u);
         this.drawContactShadows(queue,u);
-        this.billboardPass(queue);
+        this.billboardPass(queue,preparedSprites);
       }
 
       drawContactShadows(queue,u){
@@ -813,8 +858,8 @@
         gl.disable(gl.BLEND);
       }
 
-      billboardPass(queue){
-        if(!queue.length)return;
+      prepareBillboards(queue){
+        if(!queue.length)return [];
         const gl=this.gl,ctx=this.atlasContext;
         const {painter}=this;
         const slots=[];
@@ -826,7 +871,7 @@
           if (right < -this.halfX || left > this.halfX || bottom < -this.halfZ || top > this.halfZ) continue;
           slots.push({item,w,h,pivot,left,right,top,bottom,depth:point.depth});
         }
-        if(!slots.length)return;
+        if(!slots.length)return [];
         const packing=[...slots].sort((a,b)=>Number(Boolean(b.item.actorInfo?.essential))
           -Number(Boolean(a.item.actorInfo?.essential))||b.h-a.h);
         let x=1,y=1,band=0;
@@ -838,15 +883,13 @@
           x+=slot.w+2;
           band=Math.max(band,slot.h);
         }
-        const metrics=this.spriteVertices;
         const atlasW=this.atlas.width,atlasH=this.atlas.height;
-        let offset=0;
         ctx.setTransform(1,0,0,1,0,0);
         ctx.clearRect(0,0,atlasW,Math.min(atlasH,y+band+2));
         ctx.imageSmoothingEnabled=false;
         slots.sort((a,b)=>b.depth-a.depth);
         for(const slot of slots){
-          if(!slot.x||offset+60>metrics.length){this.stats.spriteOverflow++;continue;}
+          if(!slot.x)continue;
           const {item,w,h,pivot,left,right,top,bottom}=slot;
           const sx=Math.round(item.x*tilePixels-painter.left),sy=Math.round(item.z*tilePixels-painter.top);
           ctx.save();
@@ -856,6 +899,23 @@
           ctx.translate(slot.x+Math.floor(w/2)-sx,slot.y+pivot-sy);
           item.draw(sx,sy);
           ctx.restore();
+        }
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D,this.spriteTexture);
+        gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,atlasW,Math.min(atlasH,y+band+2),gl.RGBA,gl.UNSIGNED_BYTE,this.atlas);
+        this.stats.spriteUploadBytes=atlasW*Math.min(atlasH,y+band+2)*4;
+        return slots;
+      }
+
+      billboardPass(queue,prepared=null){
+        const slots=prepared||this.prepareBillboards(queue);
+        if(!slots.length)return;
+        const gl=this.gl,metrics=this.spriteVertices;
+        const atlasW=this.atlas.width,atlasH=this.atlas.height;
+        let offset=0;
+        for(const slot of slots){
+          if(!slot.x||offset+60>metrics.length){this.stats.spriteOverflow++;continue;}
+          const {item,w,h,pivot,left,right,top,bottom}=slot;
           const depth=slot.depth-.028/reliefDepthRange;
           const distance=(this.x-item.x)*reliefYawSin+(this.z-item.z)*reliefYawCos;
           const mist=Math.min(.66,Math.max(0,(distance-4)/(this.halfZ*1.4+2))*this.mist);
@@ -876,7 +936,7 @@
         gl.useProgram(this.sprite.program);
         gl.activeTexture(gl.TEXTURE0);
         gl.bindTexture(gl.TEXTURE_2D,this.spriteTexture);
-        gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,atlasW,Math.min(atlasH,y+band+2),gl.RGBA,gl.UNSIGNED_BYTE,this.atlas);
+
         gl.bindVertexArray(this.spriteLayout);
         gl.bindBuffer(gl.ARRAY_BUFFER,this.spritesBuffer);
         gl.bufferData(gl.ARRAY_BUFFER,metrics.subarray(0,offset),gl.DYNAMIC_DRAW);

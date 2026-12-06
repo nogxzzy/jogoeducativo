@@ -1,0 +1,11 @@
+{"viewport":[320,640],"box":{"x":16,"y":384.453125,"width":288,"height":239.546875}}
+AssertionError [ERR_ASSERTION]: A medição não pode cobrir a área inferior dos controles de toque.
+    at /workspace/work/jogoeducativo/tests/benchmark-mobile.cjs:4:62
+    at async withBrowser (/workspace/work/jogoeducativo/tests/browser.cjs:29:16) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

@@ -1,17 +1,3 @@
-# Recursos integrados · edição 6
+# Inventário real de recursos
 
-O inventário com dimensões, SHA256, origem e integração está em docs/reconstrucao-6/assets.json.
-
-| Recurso | Produção e integração verificadas |
-|---|---|
-| Biblioteca GLB | 40 malhas: todas as 28 casas e 12 elementos adicionais; UVs, 13 imagens incorporadas e 11 utilizadas. Importação verificada no Blender. O jogo constrói essas malhas localmente. |
-| Arquitetura e cenário | Telhas, vigas, cantaria, janelas, portas, chaminés, praça, árvores, samambaias, montanhas, margens e nascente em src/remaster-models.js e módulos ambientais. |
-| Materiais | 13 camadas de textura 128 × 128 produzidas localmente em src/remaster-materials.js. |
-| Björn e Agnes | 1.664 poses de jogo, oito direções, 13 modos e oito quadros por modo/direção. Células 64 × 64; mestres próprios de inspeção 192 × 192. |
-| Elenco e moradores | 30 NPCs narrativos e 130 moradores, com quatro direções e oito quadros por direção. Nomes e identidades anteriores preservados. |
-| Inspeção dos habitantes | 640 vistas estáticas de 160 pessoas, células 144 × 156 em cinco páginas carregadas sob demanda. |
-| Animais e criaturas | 1.480 quadros de 26 desenhos; células 80 × 80, cinco direções desenhadas e três espelhadas. Animais, inimigos e fauna ambiental integrados às entidades existentes. |
-| Emblema IFPI | PNG oficial preservado; recorte do pictograma aplicado às capas e assinatura completa na inspeção. Fonte registrada em art/institucional/FONTE.md. |
-| Interface | HUD compacto, rastreamento de missões e inspeção de trajes integrados ao código. |
-
-Os recursos novos foram produzidos localmente com Python/Pillow e geometria do motor. Nenhuma referência proprietária foi incorporada como recurso jogável. Não houve geração paga de assets nesta edição. A aceitação artística integral continua pendente; exportação e integração não comprovam equivalência visual às referências.
+Consulte docs/recuperacao-7/assets.json para caminhos, tamanhos e SHA256 dos recursos novos/modificados; ASSETS.md para alcance e integração. Oito casas de 28 foram reconstruídas, duas famílias de árvores substituídas e quatro atlas/inspeções de heróis regenerados com vetor oficial. Biblioteca GLB: 41 malhas para intercâmbio; o jogo gera buffers das mesmas funções em execução, sem carregar esse GLB. A importação no Blender é registrada separadamente. Arte de NPCs, fauna e monstros da edição 6 continua integrada e não conta como produção nova.

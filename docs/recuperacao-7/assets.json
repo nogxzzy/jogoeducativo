@@ -1,0 +1,110 @@
+{
+  "housesRebuilt": 8,
+  "worldHousesPreserved": 28,
+  "newTreeFamilies": 2,
+  "glbMeshes": 41,
+  "heroPosesPreserved": 1664,
+  "faunaFramesPreservedNotNew": 1480,
+  "htmlSha256": "99d64bc1ea9c90bf2c77e2e5390d2b17cab9c0a32b7877bc7ed2e1b4e137a28f",
+  "assets": [
+    {
+      "path": "src/recovery-architecture.js",
+      "bytes": 6178,
+      "sha256": "d086a9032285332daf840de6db9a3270c37db11d17dce8ab2121b5ce637d90a4",
+      "origin": "Produção local sobre o projeto existente; funções procedurais/atlas/exportação",
+      "tool": "JavaScript/motor Chronos",
+      "license": "Autoria local/projeto existente; sem nova licença externa atribuída",
+      "integration": "Incorporado na build"
+    },
+    {
+      "path": "src/recovery-botany.js",
+      "bytes": 6051,
+      "sha256": "8e3478de8ed3fb3d260ee44d494ffede3d08a4c693af8408392308e4e931b6e7",
+      "origin": "Produção local sobre o projeto existente; funções procedurais/atlas/exportação",
+      "tool": "JavaScript/motor Chronos",
+      "license": "Autoria local/projeto existente; sem nova licença externa atribuída",
+      "integration": "Incorporado na build"
+    },
+    {
+      "path": "art/bjorn-poses.png",
+      "bytes": 1709936,
+      "sha256": "1fa54a6abf7dab9de34ac0b82f04ce06820f6aef189e6afcdd8bef5a1ef507a9",
+      "origin": "Produção local sobre o projeto existente; funções procedurais/atlas/exportação",
+      "tool": "Python/Pillow",
+      "license": "Autoria local/projeto existente; sem nova licença externa atribuída",
+      "integration": "Incorporado na build"
+    },
+    {
+      "path": "art/agnes-poses.png",
+      "bytes": 1786221,
+      "sha256": "6d06d1f32177d5fb64e0cc1e4ca34b9d97c01c5c33f37c94d2808c57eafe2ec1",
+      "origin": "Produção local sobre o projeto existente; funções procedurais/atlas/exportação",
+      "tool": "Python/Pillow",
+      "license": "Autoria local/projeto existente; sem nova licença externa atribuída",
+      "integration": "Incorporado na build"
+    },
+    {
+      "path": "art/bjorn-detail.webp",
+      "bytes": 378436,
+      "sha256": "032c2b3a45adfd699c5999074524f8b2b31e1ba851b2ee4aff1e0dfd05121ba7",
+      "origin": "Produção local sobre o projeto existente; funções procedurais/atlas/exportação",
+      "tool": "Python/Pillow",
+      "license": "Autoria local/projeto existente; sem nova licença externa atribuída",
+      "integration": "Incorporado na build"
+    },
+    {
+      "path": "art/agnes-detail.webp",
+      "bytes": 479670,
+      "sha256": "4207dc4dbd591280e40c27e4848d803933fbf9507802dab15e152244eb619f21",
+      "origin": "Produção local sobre o projeto existente; funções procedurais/atlas/exportação",
+      "tool": "Python/Pillow",
+      "license": "Autoria local/projeto existente; sem nova licença externa atribuída",
+      "integration": "Incorporado na build"
+    },
+    {
+      "path": "art/remaster-modelos.glb",
+      "bytes": 11988888,
+      "sha256": "f0dc39be2fb190319b5da5b3f4bc2c4fc930cdb04a1a352c0f4c42f4325571a5",
+      "origin": "Produção local sobre o projeto existente; funções procedurais/atlas/exportação",
+      "tool": "JavaScript/motor Chronos",
+      "license": "Autoria local/projeto existente; sem nova licença externa atribuída",
+      "integration": "Biblioteca de intercâmbio; não carregada em runtime"
+    },
+    {
+      "path": "art/institucional/ifpi-vertical-oficial.ai",
+      "bytes": 402633,
+      "sha256": "50e8e320cfc6892fe0ff82efa770e29091ecef848e5c765df35c56a67d96d14b",
+      "origin": "Vetor oficial publicado pelo IFPI e derivações sem redesenho",
+      "tool": "PyMuPDF",
+      "license": "Marca institucional; a página de origem não declara uma licença aberta para a identidade",
+      "integration": "Fonte institucional preservada"
+    },
+    {
+      "path": "art/institucional/ifpi-assinatura-oficial.svg",
+      "bytes": 16717,
+      "sha256": "384fbdb88f170bfd67de868cf19e91395564da97d8385e22ed86a8a3caaa38dd",
+      "origin": "Vetor oficial publicado pelo IFPI e derivações sem redesenho",
+      "tool": "PyMuPDF",
+      "license": "Marca institucional; a página de origem não declara uma licença aberta para a identidade",
+      "integration": "Incorporado na build"
+    },
+    {
+      "path": "art/institucional/ifpi-simbolo-oficial.svg",
+      "bytes": 16723,
+      "sha256": "fa7916a45a79b2cd2dc8ffffade96ffcd5a34a1c29bcfa285324a8605db961a8",
+      "origin": "Vetor oficial publicado pelo IFPI e derivações sem redesenho",
+      "tool": "PyMuPDF",
+      "license": "Marca institucional; a página de origem não declara uma licença aberta para a identidade",
+      "integration": "Incorporado na build"
+    },
+    {
+      "path": "art/institucional/ifpi-simbolo-oficial.png",
+      "bytes": 15025,
+      "sha256": "31da68f4dc7385e037bda1f9eabcad0cbc55e46675eaca75dcd409950dd5d2a3",
+      "origin": "Vetor oficial publicado pelo IFPI e derivações sem redesenho",
+      "tool": "PyMuPDF",
+      "license": "Marca institucional; a página de origem não declara uma licença aberta para a identidade",
+      "integration": "Incorporado na build"
+    }
+  ]
+}

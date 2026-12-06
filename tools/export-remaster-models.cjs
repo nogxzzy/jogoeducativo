@@ -121,6 +121,7 @@ function buildGLB({assets,textures}) {
       model('Barca das Memórias', mesh => meshBoat(mesh, 0, 0, 1, 'vermilion'));
       model('Roda do Moinho', meshMillWheel, [millPivot[0], 0, millPivot[2]]);
       model('Carvalho', mesh => meshTree(mesh, { x: 0, z: 0, size: 1.1, style: 'oak' }, 0, 0, false));
+      model('Carvalho urbano · folhas individuais', mesh => meshTree(mesh, {x:0,z:40,size:1.1,style:'oak'},0,0,false),[0,0,40]);
       model('Pinheiro nevado', mesh => meshTree(mesh, { x: 0, z: 0, size: 1.2, style: 'pine' }, 0, 3, false));
       model('Arco Ancestral', mesh => meshArch(mesh, 0, 0, 0, 1.1));
       for (const [asset, name] of [['well', 'Fonte do Vilarejo'], ['lantern', 'Lanterna do Cais'], ['stall', 'Barraca da Feira']]) {

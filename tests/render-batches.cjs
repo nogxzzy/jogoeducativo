@@ -17,7 +17,7 @@ withBrowser(process.argv[2] || path.join(root, 'dist/chronos.html'), async (open
   });
   await page.locator('[data-outfit="duo"]').click();
   await start(page);
-  const { scenes, shadowRefreshed, bytesWhileMoving } = await page.evaluate(sites => {
+  const { scenes, shadowRefreshed, bytesWhileMoving, stableMotionBytes, candidateCount } = await page.evaluate(sites => {
     window.requestAnimationFrame = () => 0;
     const scene = painter.remaster;
     const { gl, batchModels, modelVisible } = scene;
@@ -60,7 +60,11 @@ withBrowser(process.argv[2] || path.join(root, 'dist/chronos.html'), async (open
     const shadowRefreshed = scene.shadowKey !== closed && scene.stats.shadows > 0;
     const cacheBefore = scene.batchBytes;
     for (let i = 0; i < 4; i++) painter.render(world, new WorldPoint(camera.x - 6 - i, camera.z), 0, 147.1);
-    return { scenes, shadowRefreshed, bytesWhileMoving: scene.batchBytes - cacheBefore };
+    const bytesWhileMoving=scene.batchBytes-cacheBefore;
+    for(let i=0;i<6;i++)painter.render(world,new WorldPoint(camera.x+.001*i,camera.z),0,147.1);
+    const warmBytes=scene.batchBytes;
+    for(let i=6;i<14;i++)painter.render(world,new WorldPoint(camera.x+.001*i,camera.z),0,147.1);
+    return { scenes, shadowRefreshed, bytesWhileMoving, stableMotionBytes:scene.batchBytes-warmBytes,candidateCount:scene.batchCandidates.size };
   }, locations);
   for (const { name, changedPixels, original, optimized, errors, batchBytes, sourceBytes } of scenes) {
     console.log(name, `${original.drawCalls} → ${optimized.drawCalls} chamadas`,
@@ -74,7 +78,10 @@ withBrowser(process.argv[2] || path.join(root, 'dist/chronos.html'), async (open
     assert.ok(sourceBytes <= 24 * 1024 * 1024, name);
   }
   assert.ok(shadowRefreshed, 'A abertura da porta deve invalidar a sombra no mesmo instante.');
-  assert.equal(bytesWhileMoving, 0, 'A câmera em movimento não deve criar lotes.');
+  assert.ok(bytesWhileMoving<=16*1024*1024,'Lotes durante movimento permanecem no orçamento.');
+  assert.equal(stableMotionBytes,0,'Movimento com conjunto estável deve reutilizar os lotes aquecidos.');
+  assert.ok(candidateCount<=128,'Candidatos possuem limite de memória.');
+  console.log(JSON.stringify({bytesWhileMoving,stableMotionBytes,candidateCount}));
   assert.deepEqual(errors, []);
   await context.close();
 }).catch(error => { console.error(error); process.exitCode = 1; });

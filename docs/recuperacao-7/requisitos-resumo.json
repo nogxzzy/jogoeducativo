@@ -1,0 +1,14 @@
+{
+  "enunciados": 236,
+  "contexto": 9,
+  "requisitosAplicaveis": 227,
+  "estados": {
+    "VALIDADO": 23,
+    "PENDENTE": 187,
+    "IMPLEMENTADO": 4,
+    "BLOQUEADO": 2,
+    "EM IMPLEMENTAÇÃO": 11
+  },
+  "conformidadeValidadaPercentual": 10.13,
+  "metodo": "Uma linha do protocolo por enunciado; introduções e títulos excluídos. Evidências associadas manualmente por correspondência explícita. Pendências mantidas, inclusive requisitos parcialmente implementados. Não é certificação dos protocolos anteriores."
+}

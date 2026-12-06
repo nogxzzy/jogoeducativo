@@ -1,0 +1,7 @@
+page.evaluate: Target page, context or browser has been closed
+    at measure (/workspace/work/jogoeducativo/tools/studio-benchmark.cjs:21:15)
+    at /workspace/work/jogoeducativo/tools/studio-benchmark.cjs:153:28
+    at async withBrowser (/workspace/work/jogoeducativo/tests/browser.cjs:29:16)
+    at async /workspace/work/jogoeducativo/tools/studio-benchmark.cjs:145:3 {
+  log: []
+}

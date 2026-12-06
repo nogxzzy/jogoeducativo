@@ -1,0 +1,136 @@
+[
+  {
+    "teste": "indices",
+    "status": 0,
+    "htmlSha256": "599812281cfa7943982180dd0968bd93c1fb92451a00e3bfe5713c1b492216fb",
+    "command": [
+      "node",
+      "tests/indexed-mesh.cjs"
+    ]
+  },
+  {
+    "teste": "indices-render",
+    "status": 0,
+    "htmlSha256": "599812281cfa7943982180dd0968bd93c1fb92451a00e3bfe5713c1b492216fb",
+    "command": [
+      "node",
+      "tests/indexed-render.cjs",
+      "dist/chronos.html"
+    ]
+  },
+  {
+    "teste": "lotes-movimento",
+    "status": 0,
+    "htmlSha256": "599812281cfa7943982180dd0968bd93c1fb92451a00e3bfe5713c1b492216fb",
+    "command": [
+      "node",
+      "tests/moving-batches.cjs"
+    ]
+  },
+  {
+    "teste": "uploads",
+    "status": 0,
+    "htmlSha256": "599812281cfa7943982180dd0968bd93c1fb92451a00e3bfe5713c1b492216fb",
+    "command": [
+      "node",
+      "tests/early-upload.cjs"
+    ]
+  },
+  {
+    "teste": "benchmark-local",
+    "status": 0,
+    "htmlSha256": "599812281cfa7943982180dd0968bd93c1fb92451a00e3bfe5713c1b492216fb",
+    "command": [
+      "node",
+      "tests/local-benchmark.cjs"
+    ]
+  },
+  {
+    "teste": "ifpi",
+    "status": 0,
+    "htmlSha256": "599812281cfa7943982180dd0968bd93c1fb92451a00e3bfe5713c1b492216fb",
+    "command": [
+      "node",
+      "tests/ifpi-vector.cjs"
+    ]
+  },
+  {
+    "teste": "regressoes",
+    "status": 0,
+    "htmlSha256": "599812281cfa7943982180dd0968bd93c1fb92451a00e3bfe5713c1b492216fb",
+    "command": [
+      "npm",
+      "test"
+    ]
+  },
+  {
+    "teste": "reconstrucao",
+    "status": 0,
+    "htmlSha256": "599812281cfa7943982180dd0968bd93c1fb92451a00e3bfe5713c1b492216fb",
+    "command": [
+      "npm",
+      "run",
+      "test:reconstruction"
+    ]
+  },
+  {
+    "teste": "studio",
+    "status": 0,
+    "htmlSha256": "599812281cfa7943982180dd0968bd93c1fb92451a00e3bfe5713c1b492216fb",
+    "command": [
+      "npm",
+      "run",
+      "test:studio"
+    ]
+  },
+  {
+    "teste": "mira",
+    "status": 0,
+    "htmlSha256": "599812281cfa7943982180dd0968bd93c1fb92451a00e3bfe5713c1b492216fb",
+    "command": [
+      "npm",
+      "run",
+      "test:studio-aim"
+    ]
+  },
+  {
+    "teste": "floresta-menu",
+    "status": 0,
+    "htmlSha256": "599812281cfa7943982180dd0968bd93c1fb92451a00e3bfe5713c1b492216fb",
+    "command": [
+      "node",
+      "tests/reconstrucao-regression.cjs"
+    ]
+  },
+  {
+    "teste": "capturas",
+    "status": 0,
+    "htmlSha256": "599812281cfa7943982180dd0968bd93c1fb92451a00e3bfe5713c1b492216fb",
+    "command": [
+      "node",
+      "tests/reconstrucao-capturas.cjs",
+      "dist/chronos.html",
+      "docs/recuperacao-7/capturas"
+    ]
+  },
+  {
+    "teste": "modelos",
+    "status": 0,
+    "htmlSha256": "599812281cfa7943982180dd0968bd93c1fb92451a00e3bfe5713c1b492216fb",
+    "command": [
+      "node",
+      "tools/export-remaster-models.cjs",
+      "art/remaster-modelos.glb"
+    ]
+  },
+  {
+    "teste": "benchmark",
+    "status": 0,
+    "htmlSha256": "599812281cfa7943982180dd0968bd93c1fb92451a00e3bfe5713c1b492216fb",
+    "command": [
+      "node",
+      "tools/studio-benchmark.cjs",
+      "/workspace/work/jogoeducativo/docs/recuperacao-7/evidencias/benchmark.json"
+    ]
+  }
+]

@@ -1,20 +1,24 @@
-# Desempenho medido
+# Desempenho real · recuperação 7
 
-Foram executadas 12 amostras, com três medições de 60 segundos por preset e oito segundos de aquecimento por amostra. O percurso reproduzível visita o centro, o cais, o bosque e as residências. A build medida tem SHA256 2bb01734a435dd7867eb42970703983e8df93d15be67af5d2ccd988045fb2b45.
+Build SHA256: `99d64bc1ea9c90bf2c77e2e5390d2b17cab9c0a32b7877bc7ed2e1b4e137a28f`. Chromium 151, Linux, CPU AMD EPYC 9V74 80-Core Processor, 2 threads disponíveis, RAM do ambiente 9.73 GiB. Viewport 1280×720, DPR 1. Resolução interna muda conforme preset e limite de software. Todos os doze ensaios abaixo usam SwiftShader, MSAA 4, sem GPU física. Três percursos de 60 s por preset, com aquecimento de 8 s.
 
-A janela usa 1280 × 720 CSS pixels, DPR 1. O renderizador observado é ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver). A plataforma registra AMD EPYC 9V74 80-Core Processor, 2 threads disponíveis e 9.73 GiB de RAM. O navegador é Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36.
+| Passe | Preset | Quadros | FPS observado | Média entre quadros (ms) | 1% low FPS | P95 (ms) | P99 (ms) | Draw calls médias |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | low | 181 | 3.02 | 332.81 | 1.16 | 687.20 | 829.80 | 17.67 |
+| 1 | medium | 103 | 1.72 | 580.38 | 0.57 | 1050.10 | 1506.50 | 47.03 |
+| 1 | high | 87 | 1.45 | 692.20 | 0.66 | 1397.20 | 1516.80 | 59.93 |
+| 1 | ultra | 72 | 1.20 | 827.85 | 0.53 | 1682.60 | 1874.80 | 67.86 |
+| 2 | low | 184 | 3.07 | 325.79 | 1.16 | 579.80 | 834.60 | 28.24 |
+| 2 | medium | 104 | 1.73 | 579.92 | 0.70 | 1129.50 | 1368.70 | 75.53 |
+| 2 | high | 91 | 1.52 | 658.23 | 0.67 | 1082.50 | 1496.30 | 78.67 |
+| 2 | ultra | 73 | 1.22 | 821.24 | 0.51 | 1802.20 | 1973.50 | 75.77 |
+| 3 | low | 178 | 2.97 | 335.12 | 1.10 | 586.00 | 901.50 | 28.35 |
+| 3 | medium | 108 | 1.80 | 554.18 | 0.84 | 1111.90 | 1167.40 | 74.53 |
+| 3 | high | 91 | 1.52 | 663.28 | 0.63 | 1286.90 | 1578.50 | 78.74 |
+| 3 | ultra | 74 | 1.23 | 817.93 | 0.50 | 1620.30 | 1994.70 | 73.93 |
 
-| Preset | FPS médio entre repetições | 1% low médio | P95 médio em ms | Framebuffer |
-|---|---:|---:|---:|---|
-| low | 3.66 | 1.59 | 518.5 | [504, 284] |
-| medium | 2.02 | 0.87 | 871.8 | [705, 397] |
-| high | 1.66 | 0.67 | 1158.9 | [754, 424] |
-| ultra | 1.43 | 0.63 | 1379.7 | [820, 461] |
+A meta de 60–90 FPS **não foi atingida nestes ensaios**. A ausência de GPU física impede validar o objetivo no computador do usuário. Não houve ganho de FPS confiável demonstrado em relação à edição anterior: as amostras variam e a nova vegetação acrescenta geometria. Não extrapolar estes números para uma placa gráfica real. As métricas por cena, consultas de GPU, amostras e heap ficam em evidencias/benchmark.json. As taxas muito baixas por software limitam o número de quadros e a robustez de 1% lows; leia a contagem de amostras, sem atribuir precisão de hardware físico a estes percentis. Heap JavaScript não equivale à memória total da GPU.
 
-A taxa de quadros local ficou abaixo da meta de 60 FPS. A meta de 60–90 FPS em GPU física permanece BLOQUEADA para validação, pois o hardware de referência do jogador é desconhecido e o ambiente disponível usa rasterização por software.
+O ensaio controlado de lotes móveis reduziu 60→12 chamadas e preservou os pixels. A indexação reduziu aproximadamente 40–50% dos buffers de geometria nas três vistas verificadas, preservando atributos, triângulos e pixels; isso não é uma medição de redução da VRAM total nem prova de 60 FPS. Caches mantêm limites de 24 MiB de fontes CPU e 16 MiB de lotes GPU, além dos limites de objetos.
 
-O arquivo evidencias/benchmark.json contém as 12 medições, 1% lows, percentis, transições, chamadas de desenho, triângulos, amostras de heap e identificação do renderizador. A extensão de timer foi consultada quando disponível. O tempo de submissão inclui bloqueios do driver. O heap JavaScript exclui memória de imagens e VRAM. A VRAM física permanece sem medição.
-
-Os limites internos de resolução e as configurações de cada preset estão registrados por amostra. O perfil Baixo conserva o limite selecionado de 30 FPS. Alto utiliza limite de 60 FPS e Ultra usa execução sem limite. O diagnóstico por software constitui um limite desta medição.
-
-A otimização de batches e culling foi comparada com o envio original em seis cenas na mesma build. O teste exige zero pixels diferentes e registra a redução de chamadas em evidencias/render.log. Esse resultado comprova equivalência de imagem no ensaio executado.
+Reprodução: `PLAYWRIGHT_BROWSERS_PATH=/tmp/chronos-browsers STUDIO_SECONDS=60 STUDIO_REPEATS=3 npm run bench:studio -- docs/recuperacao-7/evidencias/benchmark.json`. Esse comando força software por padrão. `STUDIO_GPU=native` remove a opção de SwiftShader; a saída ainda deve identificar o renderizador observado. Para teste pessoal, use o benchmark no menu conforme GUIA-TESTER.md. O preset Baixo preserva o limite de 30 FPS do projeto; use Alto/Ultra e limite compatível para investigar 60–90 FPS.

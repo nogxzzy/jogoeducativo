@@ -1,0 +1,13 @@
+{"seed":1,"ok":true}
+{"seed":2,"ok":true}
+{"seed":3,"ok":false,"error":"page.evaluate: Error: Comando de flecha recusado\n    at verify (eval at evaluate (:311:30), <anonymous>:2:51)\n    at eval (eval at evaluate (:311:30), <anonymous>:34:5)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"}
+page.evaluate: Error: Comando de flecha recusado
+    at verify (eval at evaluate (:311:30), <anonymous>:2:51)
+    at eval (eval at evaluate (:311:30), <anonymous>:34:5)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at combat (/workspace/work/jogoeducativo/tests/combat-seeds.cjs:9:15)
+    at /workspace/work/jogoeducativo/tests/combat-seeds.cjs:200:25
+    at async withBrowser (/workspace/work/jogoeducativo/tests/browser.cjs:29:16) {
+  log: []
+}

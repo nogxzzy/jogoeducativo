@@ -1,0 +1,37 @@
+from pathlib import Path
+root=Path('/workspace/work/jogoeducativo')
+original=(root/'src/remaster-renderer.js').read_text();s=original
+helper=Path('/tmp/chronos-index-helper.js').read_text()
+s=s.replace('    class RemasterScene {',helper+'\n    class RemasterScene {',1)
+a=s.index('        const buffer=gl.createBuffer();\n        const vao=remasterLayout',s.index('      buffer(cache'))
+b=s.index('        const sourceBudget=',a)
+s=s[:a]+'''        const vertices=new Float32Array(mesh.vertices);
+        const gpu=this.uploadModel(vertices);
+        const model={...gpu,count:vertices.length/7,id:this.modelSerial++,frame:this.painter.frame,
+          center:min.map((value,i)=>(value+max[i])*.5),extent:min.map((value,i)=>(max[i]-value)*.5)};
+'''+s[b:]
+pos=s.index('      dropBatchSource(model)')
+s=s[:pos]+'''      uploadModel(vertices){
+        const gl=this.gl,data=this.indexMeshes===false?{vertices,indices:null,unique:vertices.length/7}:remasterIndexedVertices(vertices);
+        const buffer=gl.createBuffer(),vao=remasterLayout(gl,buffer,7,[3,3,1]);
+        gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,data.vertices,gl.STATIC_DRAW);
+        let indexBuffer=null,indexType=null;
+        if(data.indices){
+          indexBuffer=gl.createBuffer();gl.bindVertexArray(vao);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indexBuffer);
+          gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,data.indices,gl.STATIC_DRAW);gl.bindVertexArray(null);
+          indexType=data.indices instanceof Uint16Array?gl.UNSIGNED_SHORT:gl.UNSIGNED_INT;
+        }
+        return {buffer,vao,indexBuffer,indexType,uniqueVertices:data.unique,gpuBytes:data.vertices.byteLength+(data.indices?.byteLength||0)};
+      }
+
+'''+s[pos:]
+s=s.replace('gl.deleteBuffer(expired.buffer);','gl.deleteBuffer(expired.buffer);\n          if(expired.indexBuffer)gl.deleteBuffer(expired.indexBuffer);')
+s=s.replace('gl.drawArrays(gl.TRIANGLES,0,model.count);','if(model.indexBuffer)gl.drawElements(gl.TRIANGLES,model.count,model.indexType,0);\n        else gl.drawArrays(gl.TRIANGLES,0,model.count);')
+s=s.replace('this.batchBytes-=expired.count*stride;','this.batchBytes-=expired.gpuBytes??expired.count*stride;')
+s=s.replace('        const buffer=gl.createBuffer(),vao=remasterLayout(gl,buffer,7,[3,3,1]);\n        const vertices=new Float32Array(count*7);','        const vertices=new Float32Array(count*7);')
+s=s.replace('        gl.bindBuffer(gl.ARRAY_BUFFER,buffer);\n        gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);\n        const model={buffer,vao,count};','        const model={...this.uploadModel(vertices),count};')
+s=s.replace('this.batchBytes+=bytes;','this.batchBytes+=model.gpuBytes;')
+Path('/tmp/chronos-indexed-renderer.js').write_text(s)
+html=(root/'dist/chronos.html').read_text();assert original.rstrip() in html
+Path('/workspace/Chronos-Edicao7-Indexed-Lab.html').write_text(html.replace(original.rstrip(),s.rstrip(),1))
+print('Laboratório de malhas indexadas gerado.')

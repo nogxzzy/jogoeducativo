@@ -217,7 +217,7 @@ def hair_lengths(p, side, back, swing):
 
 # Official transparent header graphic from www.ifpi.edu.br, cropped without
 # recolouring, tracing or synthesising its geometry. See institucional/FONTE.md.
-EMBLEM=Image.open(ROOT/'institucional'/'ifpi-portal.png').convert('RGBA').crop((52,8,98,70))
+EMBLEM=Image.open(ROOT/'institucional'/'ifpi-simbolo-oficial.png').convert('RGBA')
 
 
 def frame(head_layer, hero, direction, kind, i, master=False):

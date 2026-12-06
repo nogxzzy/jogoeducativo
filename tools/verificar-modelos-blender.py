@@ -1,4 +1,4 @@
-import bpy,json,struct
+import bpy,json,struct,sys,hashlib
 from pathlib import Path
 root=Path(__file__).resolve().parent.parent
 raw=(root/'art/remaster-modelos.glb').read_bytes()
@@ -13,6 +13,7 @@ images=[image for image in bpy.data.images if image.type=='IMAGE' and image.pack
 report={'meshes':len(meshes),'embeddedImages':len(images),'materials':len(bpy.data.materials),
 'uvAll':all(len(o.data.uv_layers)>0 for o in meshes),
 'finite':all(all(abs(v)<1e6 for v in p.co) for o in meshes for p in o.data.vertices)}
+report['sha256']=hashlib.sha256(raw).hexdigest()
 print(report)
-(root/'docs/reconstrucao-6/evidencias/glb-blender.json').write_text(json.dumps(report,indent=2)+'\n')
+Path(sys.argv[sys.argv.index('--')+1] if '--' in sys.argv else root/'docs/recuperacao-7/evidencias/glb-blender.json').write_text(json.dumps(report,indent=2)+'\n')
 assert report['meshes']==len(gltf['meshes']) and report['embeddedImages']==len(expectedImages) and report['uvAll'] and report['finite']

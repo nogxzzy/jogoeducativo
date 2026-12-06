@@ -1,0 +1,135 @@
+{
+  "sourceSha256": "f9b2f755cd443eee9d586d30f3ac96e396a617145764f13398d4966ac28d60f4",
+  "baselineRevision": "08d00a2c5c644fc3fbca56cb586a967bfea251d3",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "dpr": 1,
+  "seed": 1251196961,
+  "scenes": {
+    "floresta": {
+      "center": [
+        -25,
+        -35
+      ],
+      "hour": 7.6,
+      "weather": "Névoa Mística",
+      "season": 0,
+      "height": 365,
+      "frameTime": 204.25,
+      "region": "goblin_forest",
+      "first": [
+        -25,
+        -33.4
+      ],
+      "actors": [
+        {
+          "name": "Björn",
+          "position": [
+            -25,
+            -33.4
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 622.0595574392513,
+            "y": 440.88104233089996
+          }
+        },
+        {
+          "name": "Agnes",
+          "position": [
+            -23.95,
+            -33.199999999999996
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 660.8757811447927,
+            "y": 446.03552322226085
+          }
+        }
+      ],
+      "webgl": true,
+      "glError": 0,
+      "framebuffer": [
+        820,
+        513
+      ],
+      "stats": {
+        "drawCalls": 100,
+        "triangles": 172486,
+        "billboards": 18,
+        "spriteOverflow": 0,
+        "shadows": 39,
+        "reflections": 2,
+        "resolution": 64,
+        "spriteUploadBytes": 1200128
+      },
+      "archivedSha256": "840952811fe8b188bf25b0b676189557466dc8f478bc94990b53537b9f8f174e",
+      "withHud": "floresta.jpg",
+      "withoutHud": "floresta-limpa.jpg"
+    },
+    "trilha": {
+      "center": [
+        -27,
+        -43
+      ],
+      "hour": 8.5,
+      "weather": "Limpo",
+      "season": 0,
+      "height": 365,
+      "frameTime": 204.25,
+      "region": "goblin_forest",
+      "first": [
+        -27.461939766255643,
+        -41.59134171618254
+      ],
+      "actors": [
+        {
+          "name": "Björn",
+          "position": [
+            -27.461939766255643,
+            -41.59134171618254
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 606.1415219420668,
+            "y": 413.1372701549725
+          }
+        },
+        {
+          "name": "Agnes",
+          "position": [
+            -26.411939766255642,
+            -41.39134171618254
+          ],
+          "state": "idle",
+          "screen": {
+            "x": 644.9577456476082,
+            "y": 424.6544138833478
+          }
+        }
+      ],
+      "webgl": true,
+      "glError": 0,
+      "framebuffer": [
+        820,
+        513
+      ],
+      "stats": {
+        "drawCalls": 92,
+        "triangles": 160369,
+        "billboards": 18,
+        "spriteOverflow": 0,
+        "shadows": 36,
+        "reflections": 2,
+        "resolution": 64,
+        "spriteUploadBytes": 847872
+      },
+      "archivedSha256": "a48409032ac9e41c5e59717618aa73bd0c1c8d963643a3b0a40d4e5b9d05f019",
+      "withHud": "trilha.jpg",
+      "withoutHud": "trilha-limpa.jpg"
+    }
+  },
+  "browser": "151.0.7922.34"
+}

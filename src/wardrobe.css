@@ -13,3 +13,5 @@
 .wardrobe-emblem img {object-fit:contain;max-width:64%;height:76px}
 #human-wardrobe [hidden] {display:none!important}
 @media(max-width:500px){#human-wardrobe{padding:11px}.wardrobe-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.wardrobe-emblem{flex-direction:column;padding:5px}.wardrobe-emblem img{height:54px}}
+
+.wardrobe-emblem img{object-fit:contain;max-width:100%;height:150px;width:124px}

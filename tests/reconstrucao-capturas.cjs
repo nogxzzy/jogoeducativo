@@ -96,7 +96,7 @@ function renderScene({scene,frameTime}) {
   fs.mkdirSync(output,{recursive:true});
   const report = {
     sourceSha256:crypto.createHash('sha256').update(fs.readFileSync(source)).digest('hex'),
-    baselineRevision:'08d00a2c5c644fc3fbca56cb586a967bfea251d3', viewport, dpr:1,
+    captureRecipeOriginRevision:'08d00a2c5c644fc3fbca56cb586a967bfea251d3', viewport, dpr:1,
     seed:0x4a93c021, scenes:{}
   };
   await withBrowser(source,async (open,errors) => {

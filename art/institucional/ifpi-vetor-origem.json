@@ -1,0 +1,21 @@
+{
+  "source": "https://www.ifpi.edu.br/a-instituicao/reitoria/comunicacao/manuais-e-marcas",
+  "folder": "https://drive.google.com/drive/folders/1RsJI_RDhGuCzjRJ0nLfnS6wdolBZ8xYz",
+  "fileId": "1DXLpkpBZDb5qYbjZ4FKIeq2xucneLNDG",
+  "originalSha256": "50e8e320cfc6892fe0ff82efa770e29091ecef848e5c765df35c56a67d96d14b",
+  "vectorPaths": 10,
+  "embeddedRasterImages": 0,
+  "symbolBounds": [
+    383.3589782714844,
+    148.72520446777344,
+    517.635986328125,
+    330.2076110839844
+  ],
+  "signatureBounds": [
+    305.2421875,
+    148.72520446777344,
+    594.7609252929688,
+    501.2751159667969
+  ],
+  "process": "SVG extraído sem reconstruir caminhos; recorte por viewBox. PNG de textura rasterizado a partir do vetor oficial."
+}
