@@ -1,0 +1,15 @@
+{
+  "codeCheckpoint": "af76a5a79a832b9b02d0d06ab9f41f985669db89",
+  "branch": "lab/recuperacao-edicao7",
+  "htmlSha256": "99d64bc1ea9c90bf2c77e2e5390d2b17cab9c0a32b7877bc7ed2e1b4e137a28f",
+  "cleanRebuildSha256": "99d64bc1ea9c90bf2c77e2e5390d2b17cab9c0a32b7877bc7ed2e1b4e137a28f",
+  "sameBuild": true,
+  "siteSourceCommit": "41ff1e52accf3c6f109d5ee5abdf7bfa706df7d8",
+  "privatePreview": "https://chronos-laboratorio-recuperacao-7.cloudlesscucumber64.chatgpt.site",
+  "remasterComplete": false,
+  "fpsTargetApproved": false,
+  "packages": [
+    "Chronos-Edicao7-Jogavel.zip",
+    "Chronos-Edicao7-Fontes-e-QA.zip"
+  ]
+}

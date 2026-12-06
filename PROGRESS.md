@@ -7,3 +7,5 @@ Implementado: oito casas com novas malhas, duas famílias de árvores, vetor ins
 A build de laboratório tem SHA256 99d64bc1ea9c90bf2c77e2e5390d2b17cab9c0a32b7877bc7ed2e1b4e137a28f. Os 16 grupos de execução terminaram com código zero; capturas reais e medições estão em docs/recuperacao-7. A meta de 60–90 FPS não foi comprovada e o desempenho por software ficou abaixo da meta. A reconstrução integral e os portões artísticos continuam pendentes. Esta é uma candidata para testes, não a conclusão da remasterização.
 
 Leia docs/recuperacao-7/RELATORIO-FINAL.md, PORTOES.md, requisitos.xlsx e GUIA-TESTER.md. O Site de laboratório é privado e separado do Site anterior; a implantação, quando concluída, será registrada em evidencias/implantacao.json.
+
+Checkpoint de código e evidências: af76a5a79a832b9b02d0d06ab9f41f985669db89. A reconstrução limpa reproduziu o mesmo SHA256 do HTML implantado. Laboratório privado: https://chronos-laboratorio-recuperacao-7.cloudlesscucumber64.chatgpt.site. Implantação succeeded; versão anterior preservada.
