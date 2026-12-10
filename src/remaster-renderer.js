@@ -266,6 +266,11 @@
         this.spriteLayout=remasterLayout(gl,this.spritesBuffer,10,[3,2,1,4]);
         this.contactBuffer=gl.createBuffer();
         this.contactLayout=remasterLayout(gl,this.contactBuffer,7,[3,3,1]);
+        this.contactVertices=new Float32Array(0);
+        this.contactHouses=[];this.contactHouseScratch=[];this.contactStatic=new Float32Array(0);
+        this.contactCircle=Array.from({length:13},(_,i)=>[Math.cos(i*Math.PI/6),Math.sin(i*Math.PI/6)]);
+        gl.bindBuffer(gl.ARRAY_BUFFER,this.spritesBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER,this.spriteVertices.byteLength,gl.DYNAMIC_DRAW);
         this.spriteTexture=gl.createTexture();
         gl.bindTexture(gl.TEXTURE_2D,this.spriteTexture);
         gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA8,this.atlas.width,this.atlas.height);
@@ -290,7 +295,7 @@
         this.shadowKey='';
         this.lamps = new Float32Array(8*4);
         this.sight = new Float32Array(3*4);
-        this.stats={drawCalls:0,triangles:0,billboards:0,spriteOverflow:0,shadows:0,reflections:0,resolution:100};
+        this.stats={contactAllocations:0,contactUploadBytes:0,drawCalls:0,triangles:0,billboards:0,actorBillboards:0,spriteOverflow:0,shadows:0,reflections:0,resolution:100};
         this.frameModels=[];
         this.ready=true;
       }
@@ -392,7 +397,7 @@
           +(weatherState==='Névoa Mística'?.27:weatherState==='Chuva Suave'?.10:0):.035;
         this.fog=meshColor(this.sunlight<.41?'#697993':this.inForest?'#789e95':'#c9ccaa');
         this.frameModels.length=0;
-        Object.assign(this.stats,{drawCalls:0,triangles:0,billboards:0,spriteOverflow:0,shadows:0,reflections:0});
+        Object.assign(this.stats,{drawCalls:0,triangles:0,billboards:0,actorBillboards:0,spriteOverflow:0,shadows:0,reflections:0});
         const adaptive=[1,.84,.70][this.adaptiveLevel];
         const factor=[.82,.86,.92,1][this.detail]*uiSettings.resolution*.01*adaptive;
         const limit=this.software?820:this.detail>=3?2560:1920;
@@ -824,38 +829,54 @@
         gl.uniform1i(u.Materials,1);
         this.drawWorldModels(this.frameModels.filter(item=>item.layer==='ground'),u);
         this.drawWaterAndReflections(this.frameModels.filter(item=>item.layer==='water'),u);
-        this.drawWorldModels(this.frameModels.filter(item=>item.layer==='solid'||item.layer==='rotor'),u);
+        const solids=this.frameModels.filter(item=>item.layer==='solid'||item.layer==='rotor');
+        this.drawWorldModels(solids,u);
+        gl.depthMask(true);
         this.drawContactShadows(queue,u);
         this.billboardPass(queue,preparedSprites);
       }
 
       drawContactShadows(queue,u){
-        const mesh=new RemasterMesh();
+        const houses=this.contactHouseScratch;houses.length=0;
         if(uiSettings.lighting)for(const house of this.world.houses){
-          if(!this.painter.visible(house.x,house.z,120))continue;
-          mesh.vertices=mesh.vertices.concat(reliefHouseContact(this.world,house));
+          if(this.painter.visible(house.x,house.z,120))houses.push(house);
         }
+        if(houses.length!==this.contactHouses.length||houses.some((h,i)=>h!==this.contactHouses[i])){
+          this.contactHouses=houses.slice();
+          let count=0;for(const house of houses)count+=reliefHouseContact(this.world,house).length;
+          this.contactStatic=new Float32Array(count);let at=0;
+          for(const house of houses){const v=reliefHouseContact(this.world,house);this.contactStatic.set(v,at);at+=v.length;}
+        }
+        let actors=0;for(const item of queue)if(item.actorInfo?.shadow)actors++;
+        const length=this.contactStatic.length+actors*2*12*3*7;
+        if(!length)return;
+        const gl=this.gl;
+        gl.bindBuffer(gl.ARRAY_BUFFER,this.contactBuffer);
+        if(this.contactVertices.length<length){
+          this.contactVertices=new Float32Array(Math.max(4096,2**Math.ceil(Math.log2(length))));
+          gl.bufferData(gl.ARRAY_BUFFER,this.contactVertices.byteLength,gl.DYNAMIC_DRAW);
+          this.stats.contactAllocations++;
+        }
+        const data=this.contactVertices;data.set(this.contactStatic);let at=this.contactStatic.length;
+        const vertex=(x,y,z,opacity)=>{data[at++]=x;data[at++]=y;data[at++]=z;data[at++]=opacity;data[at++]=0;data[at++]=0;data[at++]=13;};
         for(const {actorInfo,x,z} of queue){
-          if(!actorInfo?.shadow) continue;
-          const size=actorInfo.spriteSize*.25;
-          const y=reliefFoot(this.world,x,z)+.024;
-          for(const [radius,opacity] of [[1.13,.12],[.71,.20]]){
-            const vertex=i=>[x+Math.cos(i*Math.PI/6)*size*radius,y,z+Math.sin(i*Math.PI/6)*size*.71*radius];
-            for(let i=0;i<12;i++) mesh.triangle([x,y,z],vertex(i),vertex(i+1),[opacity,0,0],13);
+          if(!actorInfo?.shadow)continue;
+          const size=actorInfo.spriteSize*.25,y=reliefFoot(this.world,x,z)+.024;
+          for(let ring=0;ring<2;ring++){
+            const radius=ring===0?1.13:.71,opacity=ring===0?.12:.20;
+            for(let i=0;i<12;i++){
+              vertex(x,y,z,opacity);
+              vertex(x+this.contactCircle[i][0]*size*radius,y,z+this.contactCircle[i][1]*size*.71*radius,opacity);
+              vertex(x+this.contactCircle[i+1][0]*size*radius,y,z+this.contactCircle[i+1][1]*size*.71*radius,opacity);
+            }
           }
         }
-        if(!mesh.vertices.length) return;
-        const gl=this.gl;
-        gl.uniform1i(u.Fade,false);
-        gl.uniform4f(u.Rotor,0,0,0,0);
-        gl.enable(gl.BLEND);
-        gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-        gl.depthMask(false);
-        gl.bindBuffer(gl.ARRAY_BUFFER,this.contactBuffer);
-        gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(mesh.vertices),gl.DYNAMIC_DRAW);
-        this.drawMesh({vao:this.contactLayout,count:mesh.vertices.length/7});
-        gl.depthMask(true);
-        gl.disable(gl.BLEND);
+        gl.uniform1i(u.Fade,false);gl.uniform4f(u.Rotor,0,0,0,0);
+        gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+        gl.bufferSubData(gl.ARRAY_BUFFER,0,data,0,length);
+        this.stats.contactUploadBytes=length*4;
+        this.drawMesh({vao:this.contactLayout,count:length/7});
+        gl.depthMask(true);gl.disable(gl.BLEND);
       }
 
       prepareBillboards(queue){
@@ -912,10 +933,11 @@
         if(!slots.length)return;
         const gl=this.gl,metrics=this.spriteVertices;
         const atlasW=this.atlas.width,atlasH=this.atlas.height;
-        let offset=0;
+        let offset=0,actors=0;
         for(const slot of slots){
           if(!slot.x||offset+60>metrics.length){this.stats.spriteOverflow++;continue;}
           const {item,w,h,pivot,left,right,top,bottom}=slot;
+          if(item.actorInfo)actors++;
           const depth=slot.depth-.028/reliefDepthRange;
           const distance=(this.x-item.x)*reliefYawSin+(this.z-item.z)*reliefYawCos;
           const mist=Math.min(.66,Math.max(0,(distance-4)/(this.halfZ*1.4+2))*this.mist);
@@ -939,7 +961,7 @@
 
         gl.bindVertexArray(this.spriteLayout);
         gl.bindBuffer(gl.ARRAY_BUFFER,this.spritesBuffer);
-        gl.bufferData(gl.ARRAY_BUFFER,metrics.subarray(0,offset),gl.DYNAMIC_DRAW);
+        gl.bufferSubData(gl.ARRAY_BUFFER,0,metrics,0,offset);
         const {u}=this.sprite;
         gl.uniform1i(u.Atlas,0);
         gl.uniform2f(u.HalfView,this.halfX,this.halfZ);
@@ -958,6 +980,6 @@
         gl.disable(gl.BLEND);
         this.stats.drawCalls++;
         this.stats.triangles+=offset/30;
-        this.stats.billboards=offset/60;
+        this.stats.billboards=offset/60;this.stats.actorBillboards=actors;
       }
     }

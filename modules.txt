@@ -50,6 +50,7 @@ living-actors
 frontier
 wayfinder-route
 wayfinder-map
+performance-metrics
 evolution-diagnostics
 combat-actions
 combat-projectiles

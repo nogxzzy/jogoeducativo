@@ -30,7 +30,7 @@
       const average=sorted.reduce((sum,ms)=>sum+ms,0)/sorted.length;
       combatFrameStats={average,p95:sorted[113],p99:sorted[118],cpu95:cpu[113]};
       if (!uiSettings.adaptiveEffects) return;
-      const budget=uiSettings.fps===30?33.33:16.67;
+      const budget=1000/(uiSettings.fps||120);
       const stressed=sorted[113]>budget*1.7||cpu[113]>budget*.75;
       const clear=sorted[113]<budget*1.22&&cpu[113]<budget*.42;
       slowWindows=stressed?slowWindows+1:0;

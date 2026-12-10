@@ -16,7 +16,7 @@ withBrowser(process.argv[2]||path.join(root,'dist/chronos.html'),async(open,erro
     }
     if(!origin)throw Error('Nenhum trecho aberto encontrado para o ensaio.');
     const rows=[];
-    for(const hz of [30,60,90,144]){
+    for(const hz of [30,60,90,120,144,165,240]){
       player.pos.set(origin.x,origin.z);
       Object.assign(playerMotion,{vx:0,vz:0,x:origin.x,z:origin.z});
       for(const code of Object.keys(keys))keys[code]=false;

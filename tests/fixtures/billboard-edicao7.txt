@@ -1,0 +1,53 @@
+      billboardPass(queue,prepared=null){
+        const slots=prepared||this.prepareBillboards(queue);
+        if(!slots.length)return;
+        const gl=this.gl,metrics=this.spriteVertices;
+        const atlasW=this.atlas.width,atlasH=this.atlas.height;
+        let offset=0;
+        for(const slot of slots){
+          if(!slot.x||offset+60>metrics.length){this.stats.spriteOverflow++;continue;}
+          const {item,w,h,pivot,left,right,top,bottom}=slot;
+          const depth=slot.depth-.028/reliefDepthRange;
+          const distance=(this.x-item.x)*reliefYawSin+(this.z-item.z)*reliefYawCos;
+          const mist=Math.min(.66,Math.max(0,(distance-4)/(this.halfZ*1.4+2))*this.mist);
+          const u0=slot.x/atlasW,u1=(slot.x+w)/atlasW,v0=slot.y/atlasH,v1=(slot.y+h)/atlasH;
+          const [cx,cz,hx,hz]=this.shadowArea||[0,0,1,1];
+          const [sunX,sunZ]=this.sunTangent||[0,0];
+          const sampleHeight=reliefFoot(this.world,item.x,item.z)+Math.min(1.1,(item.actorInfo?.spriteSize||0)*.38);
+          const light=[(item.x-sunX*sampleHeight-cx)/hx*.5+.5,
+            (item.z-sunZ*sampleHeight-cz)/hz*.5+.5,.4985-sampleHeight/80,item.actorInfo?.shadow?1:0];
+          const corners=[[left,top,u0,v0],[right,top,u1,v0],[right,bottom,u1,v1],
+            [left,top,u0,v0],[right,bottom,u1,v1],[left,bottom,u0,v1]];
+          for(const [px,py,tx,ty] of corners){
+            metrics.set([px,py,depth,tx,ty,mist,...light],offset);
+            offset+=10;
+          }
+        }
+        if(!offset)return;
+        gl.useProgram(this.sprite.program);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D,this.spriteTexture);
+
+        gl.bindVertexArray(this.spriteLayout);
+        gl.bindBuffer(gl.ARRAY_BUFFER,this.spritesBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER,metrics.subarray(0,offset),gl.DYNAMIC_DRAW);
+        const {u}=this.sprite;
+        gl.uniform1i(u.Atlas,0);
+        gl.uniform2f(u.HalfView,this.halfX,this.halfZ);
+        gl.uniform3f(u.Tint,.70+this.sunlight*.35,.79+this.sunlight*.24,.93+this.sunlight*.07);
+        gl.uniform3fv(u.Fog,this.fog.map(value=>value<=.0031308?value*12.92:1.055*value**(1/2.4)-.055));
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D,this.shadowDepth);
+        gl.uniform1i(u.Shadow,1);
+        gl.uniform1f(u.ShadowStep,1/this.shadowSize);
+        gl.uniform1f(u.ShadowStrength,uiSettings.shadows?this.sunlight*.24:0);
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+        gl.depthMask(false);
+        gl.drawArrays(gl.TRIANGLES,0,offset/10);
+        gl.depthMask(true);
+        gl.disable(gl.BLEND);
+        this.stats.drawCalls++;
+        this.stats.triangles+=offset/30;
+        this.stats.billboards=offset/60;
+      }

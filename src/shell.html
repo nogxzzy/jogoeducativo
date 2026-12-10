@@ -482,6 +482,7 @@
       <button class="ro-btn" onclick="triggerWorldEventNow()">⚡ Ativar Evento Dinâmico Agora</button>
       <button class="ro-btn" data-benchmark-start onclick="startChronosBenchmark({live:true})">Medir desempenho durante exploração</button>
       <button class="ro-btn" data-benchmark-start onclick="startChronosBenchmark()">Medir percurso de câmera</button>
+      <button class="ro-btn" id="diagnostics-toggle" aria-pressed="false" onclick="toggleChronosDiagnostics()">Mostrar/ocultar painel de desempenho</button>
       <p id="benchmark-menu-status" role="status">As medições ficam neste navegador.</p>
       <button class="ro-btn" id="benchmark-menu-stop" hidden onclick="finishChronosBenchmark('cancelado')">Parar medição</button>
       <button class="ro-btn" id="benchmark-menu-export" hidden onclick="downloadChronosBenchmark()">Baixar última medição JSON</button>

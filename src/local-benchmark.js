@@ -1,6 +1,6 @@
     // Reuses the main animation loop. Results stay in this browser until exported.
     let chronosBenchmark=null,lastChronosBenchmark=null;
-    const benchmarkViews=[['Praça',0,48],['Cais',26,27],['Floresta',-24,-34],['Residências',-25,47]];
+    const benchmarkViews=[['Praça',0,48],['Residências',-25,47],['Comércio',-12,48],['Floresta',-24,-34],['Trilha',-27,-43],['Margens do rio',26,27],['Ponte',0,21.4],['Montanhas',-95,-125],['Fazendeiros e animais',-52,52],['Monstros',0,-14],['Cais',35,24],['Residências ao entardecer',-25,47]];
     function startChronosBenchmark(options={}) {
       if(!gameRunning||chronosBenchmark)return;
       closeAllModals();clearPlayerInput();
@@ -13,8 +13,9 @@
       const state={active:true,live:options.live===true,pendingSimulationMs:0,start:performance.now(),duration,warmup,rows:[],previous:null,focus:new WorldPoint(0,48),
         saved:{hour:worldClockMinutes,weather:weatherState,focus:[cameraFocus.x,cameraFocus.z]},
         hardware:{renderer,software:gl?!!painter.remaster?.software:null,userAgent:navigator.userAgent,cores:navigator.hardwareConcurrency,
-          viewport:[innerWidth,innerHeight],dpr:devicePixelRatio,antialias:gl?.getContextAttributes().antialias??null},
-        settings:{...uiSettings},scene:0};
+          viewport:[innerWidth,innerHeight],dpr:devicePixelRatio,antialias:gl?.getContextAttributes().antialias??null,deviceMemoryGiB:navigator.deviceMemory??null,
+          cpuModel:null,physicalRefreshHz:null,screen:[screen.width,screen.height]},
+        initialConditions:{hour:worldClockMinutes,weather:weatherState,season:currentSeasonIdx,position:[player.pos.x,player.pos.z]},settings:JSON.parse(JSON.stringify(uiSettings)),scene:0};
       chronosBenchmark=state;
       const panel=document.createElement('aside');panel.id='chronos-benchmark';panel.setAttribute('aria-label','Medição de desempenho');
       panel.innerHTML='<strong>Medindo desempenho</strong><p>O percurso de câmera pausa a simulação. A partida permanece preservada.</p><output></output><button type="button" class="ro-btn">Cancelar medição</button>';
@@ -32,7 +33,7 @@
       const progress=Math.max(0,elapsed)/b.duration*benchmarkViews.length;
       b.scene=Math.min(benchmarkViews.length-1,Math.floor(progress));
       const [name,x,z]=benchmarkViews[b.scene];b.focus.set(x+Math.sin(progress*Math.PI*2)*1.2,z);
-      worldClockMinutes=b.scene===3?1224:600;weatherState='Limpo';updateAtmosphere(0,weatherState);
+      if(b.appliedScene!==b.scene){worldClockMinutes=b.scene===benchmarkViews.length-1?1224:600;weatherState='Limpo';updateAtmosphere(0,weatherState);b.appliedScene=b.scene;}
       labelChronosBenchmark(b,(elapsed<0?'Aquecimento':name)+' · '+Math.ceil(Math.max(0,b.duration-elapsed)/1000)+' s');
     }
     function labelChronosBenchmark(b,label){
@@ -48,9 +49,10 @@
     function recordChronosBenchmark(now,renderMs) {
       const b=chronosBenchmark;if(!b||now-b.start<b.warmup)return;
       const scene=painter.remaster&&!painter.remaster.canvas.hidden?painter.remaster:null;
+      if(!b.graphics||now>=b.nextGraphics){b.graphics=currentGraphicsSnapshot();b.graphics.sampledAtMs=now-b.start;b.nextGraphics=now+1000;}
       if(b.previous!==null)b.rows.push({ms:now-b.previous,renderMs,simulationMs:b.pendingSimulationMs,paused:isAnyModalOpen(),scene:b.live?currentRegionId:benchmarkViews[b.scene][0],calls:scene?.stats.drawCalls??null,
         triangles:scene?.stats.triangles??null,pixels:scene?[scene.canvas.width,scene.canvas.height]:[painter.canvas.width,painter.canvas.height],
-        heapMiB:performance.memory?performance.memory.usedJSHeapSize/1048576:null});
+        graphics:b.graphics,heapMiB:performance.memory?performance.memory.usedJSHeapSize/1048576:null});
       b.pendingSimulationMs=0;
       b.previous=now;
     }
@@ -58,12 +60,12 @@
       const b=chronosBenchmark;if(!b)return;
       chronosBenchmark=null;
       if(!b.live){worldClockMinutes=b.saved.hour;weatherState=b.saved.weather;cameraFocus.set(...b.saved.focus);updateAtmosphere(0,weatherState);clearPlayerInput();}
-      const intervals=b.rows.map(r=>r.ms).sort((a,b)=>a-b),average=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;
-      const mean=average(intervals),tail=intervals.slice(-Math.max(1,Math.ceil(intervals.length*.01)));
-      const q=p=>intervals.length?intervals[Math.ceil(intervals.length*p)-1]:null;
-      const report={version:7,status,scope:b.live?'Exploração normal, com simulação, IA e menus identificados nas amostras.':'Percurso de câmera com simulação pausada; não mede custo de IA durante exploração.',
-        hardware:b.hardware,settings:b.settings,durationMs:performance.now()-b.start-b.warmup,frames:b.rows.length,
-        summary:{fps:mean?1000/mean:null,meanFrameMs:mean,low1:tail.length?1000/average(tail):null,p50:q(.5),p95:q(.95),p99:q(.99),max:q(1)},samples:b.rows};
+      const summary=summarizeFrameTimes(b.rows.map(r=>r.ms));
+      const mean=summary.meanFrameMs,q=p=>p===.95?summary.p95:summary.p99;
+      const report={version:8,status,scope:b.live?'Exploração normal, com simulação, IA e menus identificados nas amostras.':'Percurso de câmera com simulação pausada; não mede custo de IA durante exploração.',
+        hardware:b.hardware,initialConditions:b.initialConditions,settings:b.settings,durationMs:performance.now()-b.start-b.warmup,frames:b.rows.length,
+        route:b.live?null:benchmarkViews.map(v=>({name:v[0],position:v.slice(1)})),
+        summary,byScene:Object.fromEntries([...new Set(b.rows.map(r=>r.scene))].map(name=>[name,summarizeFrameTimes(b.rows.filter(r=>r.scene===name).map(r=>r.ms))])),samples:b.rows};
       lastChronosBenchmark=report;
       b.panel.replaceChildren();const title=document.createElement('strong');title.textContent='Medição '+status;
       const result=document.createElement('p');result.textContent=mean?report.summary.fps.toFixed(1)+' FPS · P95 '+q(.95).toFixed(1)+' ms · '+(b.hardware.software?'Renderização por software':'Renderizador: '+b.hardware.renderer):'Sem amostras suficientes.';

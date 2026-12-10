@@ -1,37 +1,33 @@
-    const chronosDiagnostics=new URLSearchParams(location.search).has('diagnostico')?{since:0,frame:0,panel:null}:null;
-
-    function updateChronosDiagnostics(now) {
-      const sample=chronosDiagnostics;
-      if(!sample) return;
-      const elapsed=now-sample.since;
-      if(elapsed<650) return;
-      const frames=painter.frame-sample.frame;
-      const fps=frames*1000/elapsed;
-      sample.since=now;
-      sample.frame=painter.frame;
-      const scene=painter.remaster&&!painter.remaster.canvas.hidden?painter.remaster:null;
-      if(!sample.panel){
-        sample.panel=document.createElement('pre');
-        sample.panel.id='chronos-diagnostics';
-        sample.panel.setAttribute('aria-label','Diagnóstico de desenvolvimento de Chronos');
-        document.body.appendChild(sample.panel);
-      }
-      sample.panel.textContent=[
-        fps.toFixed(1)+' FPS do jogo'+(frames?' · '+(elapsed/frames).toFixed(1)+' ms':''),
-        scene?'WebGL 2 · '+scene.canvas.width+' × '+scene.canvas.height
-          +' · '+scene.stats.drawCalls+' chamadas · '+scene.stats.triangles+' triângulos enviados'
-          :'Canvas 2D · '+painter.canvas.width+' × '+painter.canvas.height,
-        'Estado: '+(isWorldInputBlocked()?'menu':'exploração'),
-        player.name+': '+player.pos.x.toFixed(1)+', '+player.pos.z.toFixed(1),
-        'Combate: '+(combatTimeline.engaged?'ativo':'livre')+' · '+(player.action?.kind||player.sprite.state)
-          +(duoEnabled?' / Agnes: '+(partyCompanion.action?.kind||partyCompanion.sprite.state):''),
-        'Entidades: '+(npcs.length+enemies.length+1+Number(duoEnabled))+' · Partículas: '+(feedbackParticles.length+battleParticles.length)
-          +' · Projéteis: '+projectiles.length+' · Eventos: '+[player.action,partyCompanion.action].filter(a=>a&&!a.fired).length,
-        combatFrameStats?'Render P95 '+combatFrameStats.cpu95.toFixed(1)+' ms · Quadros P95 '+combatFrameStats.p95.toFixed(1)
-          +' / P99 '+combatFrameStats.p99.toFixed(1)+' ms':'Amostrando quadros…',
-        'Efeitos: '+(uiSettings.adaptiveEffects?'automáticos · nível '+combatEffectTier:'fixos')+
-          ' · Falhas: '+SafeGuard.logs.filter(entry=>entry.level==='ERROR').length,
-        performance.memory?'Heap: '+(performance.memory.usedJSHeapSize/1048576).toFixed(1)+' MiB':'',
-        'Trajeto: '+(wayfinderDistanceText()||'sem destino')+'  ·  '+(wayfinder.status||'inativo'),
-      ].filter(Boolean).join('\n');
+    let chronosDiagnostics=new URLSearchParams(location.search).has('diagnostico')?createChronosDiagnostics():null;
+    function createChronosDiagnostics(){return {since:0,panel:null,previous:0,index:0,count:0,intervals:new Float64Array(4096),cpu:new Float64Array(4096)};}
+    function toggleChronosDiagnostics(){
+      if(chronosDiagnostics){chronosDiagnostics.panel?.remove();chronosDiagnostics=null;}
+      else chronosDiagnostics=createChronosDiagnostics();
+      const button=document.getElementById('diagnostics-toggle');
+      if(button)button.setAttribute('aria-pressed',String(!!chronosDiagnostics));
+    }
+    function recordChronosDiagnostics(now,cpuMs){
+      const s=chronosDiagnostics;if(!s)return;
+      if(s.previous&&now>s.previous){s.intervals[s.index]=now-s.previous;s.cpu[s.index]=cpuMs;s.index=(s.index+1)%s.intervals.length;s.count=Math.min(s.count+1,s.intervals.length);}
+      s.previous=now;
+    }
+    function updateChronosDiagnostics(now){
+      const s=chronosDiagnostics;if(!s||now-s.since<750)return;s.since=now;
+      const summary=summarizeFrameTimes(s.intervals.subarray(0,s.count)),g=currentGraphicsSnapshot();
+      const cpu=Array.from(s.cpu.subarray(0,s.count)).sort((a,b)=>a-b);const cpu95=cpu.length?cpu[Math.ceil(cpu.length*.95)-1]:null;
+      if(!s.panel){s.panel=document.createElement('pre');s.panel.id='chronos-diagnostics';s.panel.setAttribute('aria-label','Diagnóstico de desempenho de Chronos');document.body.append(s.panel);}
+      const number=(n,d=1)=>n===null?'—':n.toFixed(d);
+      s.panel.textContent=[
+        'FPS atual '+(s.count?number(1000/s.intervals[(s.index+s.intervals.length-1)%s.intervals.length]):'—')+' · média da janela '+number(summary.fps)+' · n='+summary.frames,
+        '1% low '+number(summary.low1)+' · 0,1% low '+(summary.low01===null?'— (mín. 1000 quadros)':number(summary.low01)),
+        'Quadro médio '+number(summary.meanFrameMs)+' ms · P95 '+number(summary.p95)+' · P99 '+number(summary.p99),
+        'Submissão CPU P95 '+number(cpu95)+' ms · GPU: medir pelo benchmark técnico',
+        g.backend+' · '+g.pixels.join(' × ')+' · perfil '+g.profile+' · limite '+(g.fpsLimit||'livre'),
+        'Chamadas '+(g.calls??'—')+' · triângulos '+(g.triangles??'—')+' · malhas no frustum '+(g.visibleMeshes??'—'),
+        'Atores desenhados '+(g.renderedActors??'—')+' · NPCs carregados '+g.npcsLoaded,
+        'Texturas GPU '+(g.textureObjects??'—')+' · camadas de material '+(g.materialLayers??'—'),
+        'Buffers geométricos '+number(g.geometryBufferMiB)+' MiB · heap JS '+number(g.heapMiB)+' MiB',
+        'Aceleração: '+(g.software===true?'renderização por software':g.software===false?'driver não identificado como software':'não identificada'),
+        'Estado: '+(isWorldInputBlocked()?'menu':'exploração')+' · '+player.name+' '+player.pos.x.toFixed(1)+', '+player.pos.z.toFixed(1),
+      ].join('\n');
     }

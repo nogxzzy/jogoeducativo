@@ -400,6 +400,7 @@
             painter.render(world,chronosBenchmark?.focus||photoView?.focus||cameraFocus,currentSeasonIdx,time);
             syncCharacterLabels();
             if(chronosBenchmark)recordChronosBenchmark(now,performance.now()-renderStart);
+            if(chronosDiagnostics)recordChronosDiagnostics(now,performance.now()-renderStart);
             if (sample) measureCombatFrame(now,performance.now()-renderStart,paused);
           }
         } else {

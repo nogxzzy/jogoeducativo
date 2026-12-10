@@ -2128,6 +2128,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       <button class="ro-btn" onclick="triggerWorldEventNow()">⚡ Ativar Evento Dinâmico Agora</button>
       <button class="ro-btn" data-benchmark-start onclick="startChronosBenchmark({live:true})">Medir desempenho durante exploração</button>
       <button class="ro-btn" data-benchmark-start onclick="startChronosBenchmark()">Medir percurso de câmera</button>
+      <button class="ro-btn" id="diagnostics-toggle" aria-pressed="false" onclick="toggleChronosDiagnostics()">Mostrar/ocultar painel de desempenho</button>
       <p id="benchmark-menu-status" role="status">As medições ficam neste navegador.</p>
       <button class="ro-btn" id="benchmark-menu-stop" hidden onclick="finishChronosBenchmark('cancelado')">Parar medição</button>
       <button class="ro-btn" id="benchmark-menu-export" hidden onclick="downloadChronosBenchmark()">Baixar última medição JSON</button>
@@ -11656,6 +11657,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
             painter.render(world,chronosBenchmark?.focus||photoView?.focus||cameraFocus,currentSeasonIdx,time);
             syncCharacterLabels();
             if(chronosBenchmark)recordChronosBenchmark(now,performance.now()-renderStart);
+            if(chronosDiagnostics)recordChronosDiagnostics(now,performance.now()-renderStart);
             if (sample) measureCombatFrame(now,performance.now()-renderStart,paused);
           }
         } else {
@@ -11722,14 +11724,17 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       low:{particles:0,shadows:0,reflections:0,lighting:1,environment:false,resolution:75,fps:30},
       medium:{particles:1,shadows:1,reflections:1,lighting:1,environment:true,resolution:100,fps:60},
       high:{particles:2,shadows:1,reflections:2,lighting:2,environment:true,resolution:100,fps:60},
-      ultra:{particles:2,shadows:2,reflections:2,lighting:2,environment:true,resolution:100,fps:0}
+      ultra:{particles:2,shadows:2,reflections:2,lighting:2,environment:true,resolution:100,fps:0},
+      performance120:{particles:2,shadows:1,reflections:2,lighting:2,environment:true,resolution:100,fps:120},
+      competitive:{particles:2,shadows:1,reflections:2,lighting:2,environment:true,resolution:100,fps:0},
+      economy:{particles:0,shadows:0,reflections:0,lighting:1,environment:false,resolution:75,fps:30}
     };
     const graphicOptions={
       shadows:{label:'Sombras',choices:{0:'Contato',1:'Direcionais',2:'Direcionais e suaves'}},
       reflections:{label:'Água e reflexos',choices:{0:'Superfície',1:'Reflexos',2:'Reflexos e ondulações'}},
       lighting:{label:'Iluminação',choices:{0:'Desligada',1:'Ambiente e lanternas',2:'Completa'}},
       resolution:{label:'Resolução do cenário',choices:{75:'75%',100:'100%'}},
-      fps:{label:'Limite de quadros',choices:{0:'Sem limite',30:'30 FPS',60:'60 FPS'}}
+      fps:{label:'Limite de quadros',choices:{0:'Sem limite artificial',30:'30 FPS',60:'60 FPS',90:'90 FPS',120:'120 FPS',144:'144 FPS',165:'165 FPS',240:'240 FPS'}}
     };
     const uiSettings = {
       immersiveHud:false,enableGamepad:true,difficulty:'adventure',warningScale:100,recoveryScale:100,damageScale:100,
@@ -11825,10 +11830,11 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
     }
 
     function renderGraphicPreferences() {
+      document.getElementById('diagnostics-toggle')?.setAttribute('aria-pressed',String(!!chronosDiagnostics));
       const root=document.getElementById('graphic-options');
       root.innerHTML=`<label>Qualidade <select id="pref-quality">
         <option value="custom">Personalizada</option><option value="low">Baixo · Desempenho</option><option value="medium">Médio · Equilibrado</option>
-        <option value="high">Alto</option><option value="ultra">Ultra cinematográfico</option><option value="auto">Automático adaptativo</option>
+        <option value="performance120">Performance 120 · meta</option><option value="competitive">Competitivo 144+ · sem limite</option><option value="economy">Econômico</option><option value="high">Alto</option><option value="ultra">Ultra cinematográfico</option><option value="auto">Automático adaptativo</option>
       </select></label>
       <label>Cenário <select id="pref-renderer"><option value="auto">Automático</option>
         <option value="webgl">Remaster 2.5D</option>
@@ -16136,42 +16142,60 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         }
       };
     }
-    const chronosDiagnostics=new URLSearchParams(location.search).has('diagnostico')?{since:0,frame:0,panel:null}:null;
-
-    function updateChronosDiagnostics(now) {
-      const sample=chronosDiagnostics;
-      if(!sample) return;
-      const elapsed=now-sample.since;
-      if(elapsed<650) return;
-      const frames=painter.frame-sample.frame;
-      const fps=frames*1000/elapsed;
-      sample.since=now;
-      sample.frame=painter.frame;
+    function summarizeFrameTimes(values){
+      const sorted=Array.from(values).filter(v=>Number.isFinite(v)&&v>0).sort((a,b)=>a-b);
+      const mean=sorted.length?sorted.reduce((sum,v)=>sum+v,0)/sorted.length:null;
+      const quantile=p=>sorted.length?sorted[Math.ceil(sorted.length*p)-1]:null;
+      const low=fraction=>{if(!sorted.length)return null;const count=Math.max(1,Math.ceil(sorted.length*fraction));let total=0;for(let i=sorted.length-count;i<sorted.length;i++)total+=sorted[i];return 1000/(total/count);};
+      return {frames:sorted.length,fps:mean?1000/mean:null,meanFrameMs:mean,low1:low(.01),low01:sorted.length>=1000?low(.001):null,
+        low01MinimumFrames:1000,p50:quantile(.5),p95:quantile(.95),p99:quantile(.99),max:quantile(1),stallsOver50Ms:sorted.filter(ms=>ms>50).length};
+    }
+    function currentGraphicsSnapshot(){
       const scene=painter.remaster&&!painter.remaster.canvas.hidden?painter.remaster:null;
-      if(!sample.panel){
-        sample.panel=document.createElement('pre');
-        sample.panel.id='chronos-diagnostics';
-        sample.panel.setAttribute('aria-label','Diagnóstico de desenvolvimento de Chronos');
-        document.body.appendChild(sample.panel);
-      }
-      sample.panel.textContent=[
-        fps.toFixed(1)+' FPS do jogo'+(frames?' · '+(elapsed/frames).toFixed(1)+' ms':''),
-        scene?'WebGL 2 · '+scene.canvas.width+' × '+scene.canvas.height
-          +' · '+scene.stats.drawCalls+' chamadas · '+scene.stats.triangles+' triângulos enviados'
-          :'Canvas 2D · '+painter.canvas.width+' × '+painter.canvas.height,
-        'Estado: '+(isWorldInputBlocked()?'menu':'exploração'),
-        player.name+': '+player.pos.x.toFixed(1)+', '+player.pos.z.toFixed(1),
-        'Combate: '+(combatTimeline.engaged?'ativo':'livre')+' · '+(player.action?.kind||player.sprite.state)
-          +(duoEnabled?' / Agnes: '+(partyCompanion.action?.kind||partyCompanion.sprite.state):''),
-        'Entidades: '+(npcs.length+enemies.length+1+Number(duoEnabled))+' · Partículas: '+(feedbackParticles.length+battleParticles.length)
-          +' · Projéteis: '+projectiles.length+' · Eventos: '+[player.action,partyCompanion.action].filter(a=>a&&!a.fired).length,
-        combatFrameStats?'Render P95 '+combatFrameStats.cpu95.toFixed(1)+' ms · Quadros P95 '+combatFrameStats.p95.toFixed(1)
-          +' / P99 '+combatFrameStats.p99.toFixed(1)+' ms':'Amostrando quadros…',
-        'Efeitos: '+(uiSettings.adaptiveEffects?'automáticos · nível '+combatEffectTier:'fixos')+
-          ' · Falhas: '+SafeGuard.logs.filter(entry=>entry.level==='ERROR').length,
-        performance.memory?'Heap: '+(performance.memory.usedJSHeapSize/1048576).toFixed(1)+' MiB':'',
-        'Trajeto: '+(wayfinderDistanceText()||'sem destino')+'  ·  '+(wayfinder.status||'inativo'),
-      ].filter(Boolean).join('\n');
+      const preset=Object.entries(qualityPresets).find(([,v])=>Object.entries(v).every(([key,value])=>uiSettings[key]===value))?.[0]||'custom';
+      let geometryBytes=null;
+      if(scene){geometryBytes=0;for(const cache of [scene.models,scene.terrain,scene.batchCache])for(const m of cache.values())geometryBytes+=m.gpuBytes||0;}
+      return {backend:scene?'WebGL 2':'Canvas 2D',software:scene?scene.software:null,profile:preset,fpsLimit:uiSettings.fps,
+        pixels:scene?[scene.canvas.width,scene.canvas.height]:[painter.canvas.width,painter.canvas.height],
+        calls:scene?.stats.drawCalls??null,triangles:scene?.stats.triangles??null,
+        visibleMeshes:scene?scene.frameModels.reduce((n,item)=>n+Number(scene.modelVisible(item.model,'world')),0):null,
+        renderedActors:scene?(scene.stats.billboards?scene.stats.actorBillboards??null:0):null,billboards:scene?.stats.billboards??null,npcsLoaded:npcs.length,
+        textureObjects:scene?3:null,materialLayers:scene?Object.keys(R).length:null,
+        geometryBufferMiB:geometryBytes===null?null:geometryBytes/1048576,
+        heapMiB:performance.memory?performance.memory.usedJSHeapSize/1048576:null};
+    }
+    let chronosDiagnostics=new URLSearchParams(location.search).has('diagnostico')?createChronosDiagnostics():null;
+    function createChronosDiagnostics(){return {since:0,panel:null,previous:0,index:0,count:0,intervals:new Float64Array(4096),cpu:new Float64Array(4096)};}
+    function toggleChronosDiagnostics(){
+      if(chronosDiagnostics){chronosDiagnostics.panel?.remove();chronosDiagnostics=null;}
+      else chronosDiagnostics=createChronosDiagnostics();
+      const button=document.getElementById('diagnostics-toggle');
+      if(button)button.setAttribute('aria-pressed',String(!!chronosDiagnostics));
+    }
+    function recordChronosDiagnostics(now,cpuMs){
+      const s=chronosDiagnostics;if(!s)return;
+      if(s.previous&&now>s.previous){s.intervals[s.index]=now-s.previous;s.cpu[s.index]=cpuMs;s.index=(s.index+1)%s.intervals.length;s.count=Math.min(s.count+1,s.intervals.length);}
+      s.previous=now;
+    }
+    function updateChronosDiagnostics(now){
+      const s=chronosDiagnostics;if(!s||now-s.since<750)return;s.since=now;
+      const summary=summarizeFrameTimes(s.intervals.subarray(0,s.count)),g=currentGraphicsSnapshot();
+      const cpu=Array.from(s.cpu.subarray(0,s.count)).sort((a,b)=>a-b);const cpu95=cpu.length?cpu[Math.ceil(cpu.length*.95)-1]:null;
+      if(!s.panel){s.panel=document.createElement('pre');s.panel.id='chronos-diagnostics';s.panel.setAttribute('aria-label','Diagnóstico de desempenho de Chronos');document.body.append(s.panel);}
+      const number=(n,d=1)=>n===null?'—':n.toFixed(d);
+      s.panel.textContent=[
+        'FPS atual '+(s.count?number(1000/s.intervals[(s.index+s.intervals.length-1)%s.intervals.length]):'—')+' · média da janela '+number(summary.fps)+' · n='+summary.frames,
+        '1% low '+number(summary.low1)+' · 0,1% low '+(summary.low01===null?'— (mín. 1000 quadros)':number(summary.low01)),
+        'Quadro médio '+number(summary.meanFrameMs)+' ms · P95 '+number(summary.p95)+' · P99 '+number(summary.p99),
+        'Submissão CPU P95 '+number(cpu95)+' ms · GPU: medir pelo benchmark técnico',
+        g.backend+' · '+g.pixels.join(' × ')+' · perfil '+g.profile+' · limite '+(g.fpsLimit||'livre'),
+        'Chamadas '+(g.calls??'—')+' · triângulos '+(g.triangles??'—')+' · malhas no frustum '+(g.visibleMeshes??'—'),
+        'Atores desenhados '+(g.renderedActors??'—')+' · NPCs carregados '+g.npcsLoaded,
+        'Texturas GPU '+(g.textureObjects??'—')+' · camadas de material '+(g.materialLayers??'—'),
+        'Buffers geométricos '+number(g.geometryBufferMiB)+' MiB · heap JS '+number(g.heapMiB)+' MiB',
+        'Aceleração: '+(g.software===true?'renderização por software':g.software===false?'driver não identificado como software':'não identificada'),
+        'Estado: '+(isWorldInputBlocked()?'menu':'exploração')+' · '+player.name+' '+player.pos.x.toFixed(1)+', '+player.pos.z.toFixed(1),
+      ].join('\n');
     }
     const combatTimeline = {
       nextId:1, active:0, encounter:0, engaged:false, focus:null,
@@ -16908,7 +16932,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       const average=sorted.reduce((sum,ms)=>sum+ms,0)/sorted.length;
       combatFrameStats={average,p95:sorted[113],p99:sorted[118],cpu95:cpu[113]};
       if (!uiSettings.adaptiveEffects) return;
-      const budget=uiSettings.fps===30?33.33:16.67;
+      const budget=1000/(uiSettings.fps||120);
       const stressed=sorted[113]>budget*1.7||cpu[113]>budget*.75;
       const clear=sorted[113]<budget*1.22&&cpu[113]<budget*.42;
       slowWindows=stressed?slowWindows+1:0;
@@ -20481,6 +20505,11 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         this.spriteLayout=remasterLayout(gl,this.spritesBuffer,10,[3,2,1,4]);
         this.contactBuffer=gl.createBuffer();
         this.contactLayout=remasterLayout(gl,this.contactBuffer,7,[3,3,1]);
+        this.contactVertices=new Float32Array(0);
+        this.contactHouses=[];this.contactHouseScratch=[];this.contactStatic=new Float32Array(0);
+        this.contactCircle=Array.from({length:13},(_,i)=>[Math.cos(i*Math.PI/6),Math.sin(i*Math.PI/6)]);
+        gl.bindBuffer(gl.ARRAY_BUFFER,this.spritesBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER,this.spriteVertices.byteLength,gl.DYNAMIC_DRAW);
         this.spriteTexture=gl.createTexture();
         gl.bindTexture(gl.TEXTURE_2D,this.spriteTexture);
         gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA8,this.atlas.width,this.atlas.height);
@@ -20505,7 +20534,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         this.shadowKey='';
         this.lamps = new Float32Array(8*4);
         this.sight = new Float32Array(3*4);
-        this.stats={drawCalls:0,triangles:0,billboards:0,spriteOverflow:0,shadows:0,reflections:0,resolution:100};
+        this.stats={contactAllocations:0,contactUploadBytes:0,drawCalls:0,triangles:0,billboards:0,actorBillboards:0,spriteOverflow:0,shadows:0,reflections:0,resolution:100};
         this.frameModels=[];
         this.ready=true;
       }
@@ -20607,7 +20636,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
           +(weatherState==='Névoa Mística'?.27:weatherState==='Chuva Suave'?.10:0):.035;
         this.fog=meshColor(this.sunlight<.41?'#697993':this.inForest?'#789e95':'#c9ccaa');
         this.frameModels.length=0;
-        Object.assign(this.stats,{drawCalls:0,triangles:0,billboards:0,spriteOverflow:0,shadows:0,reflections:0});
+        Object.assign(this.stats,{drawCalls:0,triangles:0,billboards:0,actorBillboards:0,spriteOverflow:0,shadows:0,reflections:0});
         const adaptive=[1,.84,.70][this.adaptiveLevel];
         const factor=[.82,.86,.92,1][this.detail]*uiSettings.resolution*.01*adaptive;
         const limit=this.software?820:this.detail>=3?2560:1920;
@@ -21039,38 +21068,54 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         gl.uniform1i(u.Materials,1);
         this.drawWorldModels(this.frameModels.filter(item=>item.layer==='ground'),u);
         this.drawWaterAndReflections(this.frameModels.filter(item=>item.layer==='water'),u);
-        this.drawWorldModels(this.frameModels.filter(item=>item.layer==='solid'||item.layer==='rotor'),u);
+        const solids=this.frameModels.filter(item=>item.layer==='solid'||item.layer==='rotor');
+        this.drawWorldModels(solids,u);
+        gl.depthMask(true);
         this.drawContactShadows(queue,u);
         this.billboardPass(queue,preparedSprites);
       }
 
       drawContactShadows(queue,u){
-        const mesh=new RemasterMesh();
+        const houses=this.contactHouseScratch;houses.length=0;
         if(uiSettings.lighting)for(const house of this.world.houses){
-          if(!this.painter.visible(house.x,house.z,120))continue;
-          mesh.vertices=mesh.vertices.concat(reliefHouseContact(this.world,house));
+          if(this.painter.visible(house.x,house.z,120))houses.push(house);
         }
+        if(houses.length!==this.contactHouses.length||houses.some((h,i)=>h!==this.contactHouses[i])){
+          this.contactHouses=houses.slice();
+          let count=0;for(const house of houses)count+=reliefHouseContact(this.world,house).length;
+          this.contactStatic=new Float32Array(count);let at=0;
+          for(const house of houses){const v=reliefHouseContact(this.world,house);this.contactStatic.set(v,at);at+=v.length;}
+        }
+        let actors=0;for(const item of queue)if(item.actorInfo?.shadow)actors++;
+        const length=this.contactStatic.length+actors*2*12*3*7;
+        if(!length)return;
+        const gl=this.gl;
+        gl.bindBuffer(gl.ARRAY_BUFFER,this.contactBuffer);
+        if(this.contactVertices.length<length){
+          this.contactVertices=new Float32Array(Math.max(4096,2**Math.ceil(Math.log2(length))));
+          gl.bufferData(gl.ARRAY_BUFFER,this.contactVertices.byteLength,gl.DYNAMIC_DRAW);
+          this.stats.contactAllocations++;
+        }
+        const data=this.contactVertices;data.set(this.contactStatic);let at=this.contactStatic.length;
+        const vertex=(x,y,z,opacity)=>{data[at++]=x;data[at++]=y;data[at++]=z;data[at++]=opacity;data[at++]=0;data[at++]=0;data[at++]=13;};
         for(const {actorInfo,x,z} of queue){
-          if(!actorInfo?.shadow) continue;
-          const size=actorInfo.spriteSize*.25;
-          const y=reliefFoot(this.world,x,z)+.024;
-          for(const [radius,opacity] of [[1.13,.12],[.71,.20]]){
-            const vertex=i=>[x+Math.cos(i*Math.PI/6)*size*radius,y,z+Math.sin(i*Math.PI/6)*size*.71*radius];
-            for(let i=0;i<12;i++) mesh.triangle([x,y,z],vertex(i),vertex(i+1),[opacity,0,0],13);
+          if(!actorInfo?.shadow)continue;
+          const size=actorInfo.spriteSize*.25,y=reliefFoot(this.world,x,z)+.024;
+          for(let ring=0;ring<2;ring++){
+            const radius=ring===0?1.13:.71,opacity=ring===0?.12:.20;
+            for(let i=0;i<12;i++){
+              vertex(x,y,z,opacity);
+              vertex(x+this.contactCircle[i][0]*size*radius,y,z+this.contactCircle[i][1]*size*.71*radius,opacity);
+              vertex(x+this.contactCircle[i+1][0]*size*radius,y,z+this.contactCircle[i+1][1]*size*.71*radius,opacity);
+            }
           }
         }
-        if(!mesh.vertices.length) return;
-        const gl=this.gl;
-        gl.uniform1i(u.Fade,false);
-        gl.uniform4f(u.Rotor,0,0,0,0);
-        gl.enable(gl.BLEND);
-        gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-        gl.depthMask(false);
-        gl.bindBuffer(gl.ARRAY_BUFFER,this.contactBuffer);
-        gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(mesh.vertices),gl.DYNAMIC_DRAW);
-        this.drawMesh({vao:this.contactLayout,count:mesh.vertices.length/7});
-        gl.depthMask(true);
-        gl.disable(gl.BLEND);
+        gl.uniform1i(u.Fade,false);gl.uniform4f(u.Rotor,0,0,0,0);
+        gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+        gl.bufferSubData(gl.ARRAY_BUFFER,0,data,0,length);
+        this.stats.contactUploadBytes=length*4;
+        this.drawMesh({vao:this.contactLayout,count:length/7});
+        gl.depthMask(true);gl.disable(gl.BLEND);
       }
 
       prepareBillboards(queue){
@@ -21127,10 +21172,11 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         if(!slots.length)return;
         const gl=this.gl,metrics=this.spriteVertices;
         const atlasW=this.atlas.width,atlasH=this.atlas.height;
-        let offset=0;
+        let offset=0,actors=0;
         for(const slot of slots){
           if(!slot.x||offset+60>metrics.length){this.stats.spriteOverflow++;continue;}
           const {item,w,h,pivot,left,right,top,bottom}=slot;
+          if(item.actorInfo)actors++;
           const depth=slot.depth-.028/reliefDepthRange;
           const distance=(this.x-item.x)*reliefYawSin+(this.z-item.z)*reliefYawCos;
           const mist=Math.min(.66,Math.max(0,(distance-4)/(this.halfZ*1.4+2))*this.mist);
@@ -21154,7 +21200,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
 
         gl.bindVertexArray(this.spriteLayout);
         gl.bindBuffer(gl.ARRAY_BUFFER,this.spritesBuffer);
-        gl.bufferData(gl.ARRAY_BUFFER,metrics.subarray(0,offset),gl.DYNAMIC_DRAW);
+        gl.bufferSubData(gl.ARRAY_BUFFER,0,metrics,0,offset);
         const {u}=this.sprite;
         gl.uniform1i(u.Atlas,0);
         gl.uniform2f(u.HalfView,this.halfX,this.halfZ);
@@ -21173,7 +21219,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
         gl.disable(gl.BLEND);
         this.stats.drawCalls++;
         this.stats.triangles+=offset/30;
-        this.stats.billboards=offset/60;
+        this.stats.billboards=offset/60;this.stats.actorBillboards=actors;
       }
     }
     function paintRemasterEffects(painter,scene,time,preview) {
@@ -21351,7 +21397,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
     }
     // Reuses the main animation loop. Results stay in this browser until exported.
     let chronosBenchmark=null,lastChronosBenchmark=null;
-    const benchmarkViews=[['Praça',0,48],['Cais',26,27],['Floresta',-24,-34],['Residências',-25,47]];
+    const benchmarkViews=[['Praça',0,48],['Residências',-25,47],['Comércio',-12,48],['Floresta',-24,-34],['Trilha',-27,-43],['Margens do rio',26,27],['Ponte',0,21.4],['Montanhas',-95,-125],['Fazendeiros e animais',-52,52],['Monstros',0,-14],['Cais',35,24],['Residências ao entardecer',-25,47]];
     function startChronosBenchmark(options={}) {
       if(!gameRunning||chronosBenchmark)return;
       closeAllModals();clearPlayerInput();
@@ -21364,8 +21410,9 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       const state={active:true,live:options.live===true,pendingSimulationMs:0,start:performance.now(),duration,warmup,rows:[],previous:null,focus:new WorldPoint(0,48),
         saved:{hour:worldClockMinutes,weather:weatherState,focus:[cameraFocus.x,cameraFocus.z]},
         hardware:{renderer,software:gl?!!painter.remaster?.software:null,userAgent:navigator.userAgent,cores:navigator.hardwareConcurrency,
-          viewport:[innerWidth,innerHeight],dpr:devicePixelRatio,antialias:gl?.getContextAttributes().antialias??null},
-        settings:{...uiSettings},scene:0};
+          viewport:[innerWidth,innerHeight],dpr:devicePixelRatio,antialias:gl?.getContextAttributes().antialias??null,deviceMemoryGiB:navigator.deviceMemory??null,
+          cpuModel:null,physicalRefreshHz:null,screen:[screen.width,screen.height]},
+        initialConditions:{hour:worldClockMinutes,weather:weatherState,season:currentSeasonIdx,position:[player.pos.x,player.pos.z]},settings:JSON.parse(JSON.stringify(uiSettings)),scene:0};
       chronosBenchmark=state;
       const panel=document.createElement('aside');panel.id='chronos-benchmark';panel.setAttribute('aria-label','Medição de desempenho');
       panel.innerHTML='<strong>Medindo desempenho</strong><p>O percurso de câmera pausa a simulação. A partida permanece preservada.</p><output></output><button type="button" class="ro-btn">Cancelar medição</button>';
@@ -21383,7 +21430,7 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       const progress=Math.max(0,elapsed)/b.duration*benchmarkViews.length;
       b.scene=Math.min(benchmarkViews.length-1,Math.floor(progress));
       const [name,x,z]=benchmarkViews[b.scene];b.focus.set(x+Math.sin(progress*Math.PI*2)*1.2,z);
-      worldClockMinutes=b.scene===3?1224:600;weatherState='Limpo';updateAtmosphere(0,weatherState);
+      if(b.appliedScene!==b.scene){worldClockMinutes=b.scene===benchmarkViews.length-1?1224:600;weatherState='Limpo';updateAtmosphere(0,weatherState);b.appliedScene=b.scene;}
       labelChronosBenchmark(b,(elapsed<0?'Aquecimento':name)+' · '+Math.ceil(Math.max(0,b.duration-elapsed)/1000)+' s');
     }
     function labelChronosBenchmark(b,label){
@@ -21399,9 +21446,10 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
     function recordChronosBenchmark(now,renderMs) {
       const b=chronosBenchmark;if(!b||now-b.start<b.warmup)return;
       const scene=painter.remaster&&!painter.remaster.canvas.hidden?painter.remaster:null;
+      if(!b.graphics||now>=b.nextGraphics){b.graphics=currentGraphicsSnapshot();b.graphics.sampledAtMs=now-b.start;b.nextGraphics=now+1000;}
       if(b.previous!==null)b.rows.push({ms:now-b.previous,renderMs,simulationMs:b.pendingSimulationMs,paused:isAnyModalOpen(),scene:b.live?currentRegionId:benchmarkViews[b.scene][0],calls:scene?.stats.drawCalls??null,
         triangles:scene?.stats.triangles??null,pixels:scene?[scene.canvas.width,scene.canvas.height]:[painter.canvas.width,painter.canvas.height],
-        heapMiB:performance.memory?performance.memory.usedJSHeapSize/1048576:null});
+        graphics:b.graphics,heapMiB:performance.memory?performance.memory.usedJSHeapSize/1048576:null});
       b.pendingSimulationMs=0;
       b.previous=now;
     }
@@ -21409,12 +21457,12 @@ body:has(.infinity-panel[style*='flex']) #discovery-banner {visibility:hidden;}
       const b=chronosBenchmark;if(!b)return;
       chronosBenchmark=null;
       if(!b.live){worldClockMinutes=b.saved.hour;weatherState=b.saved.weather;cameraFocus.set(...b.saved.focus);updateAtmosphere(0,weatherState);clearPlayerInput();}
-      const intervals=b.rows.map(r=>r.ms).sort((a,b)=>a-b),average=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;
-      const mean=average(intervals),tail=intervals.slice(-Math.max(1,Math.ceil(intervals.length*.01)));
-      const q=p=>intervals.length?intervals[Math.ceil(intervals.length*p)-1]:null;
-      const report={version:7,status,scope:b.live?'Exploração normal, com simulação, IA e menus identificados nas amostras.':'Percurso de câmera com simulação pausada; não mede custo de IA durante exploração.',
-        hardware:b.hardware,settings:b.settings,durationMs:performance.now()-b.start-b.warmup,frames:b.rows.length,
-        summary:{fps:mean?1000/mean:null,meanFrameMs:mean,low1:tail.length?1000/average(tail):null,p50:q(.5),p95:q(.95),p99:q(.99),max:q(1)},samples:b.rows};
+      const summary=summarizeFrameTimes(b.rows.map(r=>r.ms));
+      const mean=summary.meanFrameMs,q=p=>p===.95?summary.p95:summary.p99;
+      const report={version:8,status,scope:b.live?'Exploração normal, com simulação, IA e menus identificados nas amostras.':'Percurso de câmera com simulação pausada; não mede custo de IA durante exploração.',
+        hardware:b.hardware,initialConditions:b.initialConditions,settings:b.settings,durationMs:performance.now()-b.start-b.warmup,frames:b.rows.length,
+        route:b.live?null:benchmarkViews.map(v=>({name:v[0],position:v.slice(1)})),
+        summary,byScene:Object.fromEntries([...new Set(b.rows.map(r=>r.scene))].map(name=>[name,summarizeFrameTimes(b.rows.filter(r=>r.scene===name).map(r=>r.ms))])),samples:b.rows};
       lastChronosBenchmark=report;
       b.panel.replaceChildren();const title=document.createElement('strong');title.textContent='Medição '+status;
       const result=document.createElement('p');result.textContent=mean?report.summary.fps.toFixed(1)+' FPS · P95 '+q(.95).toFixed(1)+' ms · '+(b.hardware.software?'Renderização por software':'Renderizador: '+b.hardware.renderer):'Sem amostras suficientes.';

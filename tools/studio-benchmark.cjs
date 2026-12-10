@@ -12,7 +12,7 @@ const width=Number(process.env.STUDIO_WIDTH||1280);
 const height=Number(process.env.STUDIO_HEIGHT||720);
 const presetNames=(process.env.STUDIO_PRESETS||'low,medium,high,ultra').split(',');
 if(![seconds,repeats,width,height].every(Number.isInteger)||seconds<5||repeats<1||width<320||height<320||
-   presetNames.some(preset=>!['low','medium','high','ultra'].includes(preset))){
+   presetNames.some(preset=>!['low','medium','high','ultra','performance120','competitive','economy'].includes(preset))){
   throw new Error('Configuração de benchmark inválida.');
 }
 process.env.CHRONOS_WEBGL=process.env.STUDIO_GPU==='native'?'native':'1';
@@ -132,7 +132,7 @@ async function measure(page,preset){
       refreshObservedMedianMs:quantile(refresh,.5),all:summarize(frames),
       stable:summarize(frames.filter(row=>!row.transition)),transitions:frames.filter(row=>row.transition),
       byScene:Object.fromEntries(itinerary.map(({id})=>[id,summarize(frames.filter(r=>r.scene===id))])),
-      memory,gpuDisjoint,error:gl.getError()};
+      memory,samples:frames,gpuDisjoint,error:gl.getError()};
   },{preset,seconds});
 }
 

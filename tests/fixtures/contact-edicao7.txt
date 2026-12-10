@@ -1,0 +1,29 @@
+      drawContactShadows(queue,u){
+        const mesh=new RemasterMesh();
+        if(uiSettings.lighting)for(const house of this.world.houses){
+          if(!this.painter.visible(house.x,house.z,120))continue;
+          mesh.vertices=mesh.vertices.concat(reliefHouseContact(this.world,house));
+        }
+        for(const {actorInfo,x,z} of queue){
+          if(!actorInfo?.shadow) continue;
+          const size=actorInfo.spriteSize*.25;
+          const y=reliefFoot(this.world,x,z)+.024;
+          for(const [radius,opacity] of [[1.13,.12],[.71,.20]]){
+            const vertex=i=>[x+Math.cos(i*Math.PI/6)*size*radius,y,z+Math.sin(i*Math.PI/6)*size*.71*radius];
+            for(let i=0;i<12;i++) mesh.triangle([x,y,z],vertex(i),vertex(i+1),[opacity,0,0],13);
+          }
+        }
+        if(!mesh.vertices.length) return;
+        const gl=this.gl;
+        gl.uniform1i(u.Fade,false);
+        gl.uniform4f(u.Rotor,0,0,0,0);
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+        gl.depthMask(false);
+        gl.bindBuffer(gl.ARRAY_BUFFER,this.contactBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(mesh.vertices),gl.DYNAMIC_DRAW);
+        this.drawMesh({vao:this.contactLayout,count:mesh.vertices.length/7});
+        gl.depthMask(true);
+        gl.disable(gl.BLEND);
+      }
+

@@ -9,14 +9,17 @@
       low:{particles:0,shadows:0,reflections:0,lighting:1,environment:false,resolution:75,fps:30},
       medium:{particles:1,shadows:1,reflections:1,lighting:1,environment:true,resolution:100,fps:60},
       high:{particles:2,shadows:1,reflections:2,lighting:2,environment:true,resolution:100,fps:60},
-      ultra:{particles:2,shadows:2,reflections:2,lighting:2,environment:true,resolution:100,fps:0}
+      ultra:{particles:2,shadows:2,reflections:2,lighting:2,environment:true,resolution:100,fps:0},
+      performance120:{particles:2,shadows:1,reflections:2,lighting:2,environment:true,resolution:100,fps:120},
+      competitive:{particles:2,shadows:1,reflections:2,lighting:2,environment:true,resolution:100,fps:0},
+      economy:{particles:0,shadows:0,reflections:0,lighting:1,environment:false,resolution:75,fps:30}
     };
     const graphicOptions={
       shadows:{label:'Sombras',choices:{0:'Contato',1:'Direcionais',2:'Direcionais e suaves'}},
       reflections:{label:'Água e reflexos',choices:{0:'Superfície',1:'Reflexos',2:'Reflexos e ondulações'}},
       lighting:{label:'Iluminação',choices:{0:'Desligada',1:'Ambiente e lanternas',2:'Completa'}},
       resolution:{label:'Resolução do cenário',choices:{75:'75%',100:'100%'}},
-      fps:{label:'Limite de quadros',choices:{0:'Sem limite',30:'30 FPS',60:'60 FPS'}}
+      fps:{label:'Limite de quadros',choices:{0:'Sem limite artificial',30:'30 FPS',60:'60 FPS',90:'90 FPS',120:'120 FPS',144:'144 FPS',165:'165 FPS',240:'240 FPS'}}
     };
     const uiSettings = {
       immersiveHud:false,enableGamepad:true,difficulty:'adventure',warningScale:100,recoveryScale:100,damageScale:100,
@@ -112,10 +115,11 @@
     }
 
     function renderGraphicPreferences() {
+      document.getElementById('diagnostics-toggle')?.setAttribute('aria-pressed',String(!!chronosDiagnostics));
       const root=document.getElementById('graphic-options');
       root.innerHTML=`<label>Qualidade <select id="pref-quality">
         <option value="custom">Personalizada</option><option value="low">Baixo · Desempenho</option><option value="medium">Médio · Equilibrado</option>
-        <option value="high">Alto</option><option value="ultra">Ultra cinematográfico</option><option value="auto">Automático adaptativo</option>
+        <option value="performance120">Performance 120 · meta</option><option value="competitive">Competitivo 144+ · sem limite</option><option value="economy">Econômico</option><option value="high">Alto</option><option value="ultra">Ultra cinematográfico</option><option value="auto">Automático adaptativo</option>
       </select></label>
       <label>Cenário <select id="pref-renderer"><option value="auto">Automático</option>
         <option value="webgl">Remaster 2.5D</option>
