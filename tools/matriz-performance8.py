@@ -28,7 +28,7 @@ for n,line in enumerate((d/'PROTOCOLO-8.md').read_text().splitlines(),1):
  context=section.startswith('01.') and text.startswith(('Engenheiro','Especialista','Analista','Technical Artist'))
  if context:state='PENDENTE';pending='Papel de atuação no contexto; excluído do denominador de requisitos de produto.'
  rows.append({'Aplicabilidade':'CONTEXTO' if context else 'SIM','ID':f'R8-{len(rows)+1:03d}','Origem/linha':f'PROTOCOLO-8.md:{n}','Seção':section,'Descrição':text,'Prioridade':'P0' if section[:2] in ['02','03','04','12','29','34','36'] else 'P1','Ferramenta':'Git/Cloud/Playwright/Python; Context7 para API; Superpowers para investigação','Arquivos e evidências':proof,'Estratégia':strategy,'Estado':state,'Pendências':pending})
-with (d/'requisitos.tsv').open('w') as f:w=csv.DictWriter(f,fieldnames=rows[0],delimiter='\t');w.writeheader();w.writerows(rows)
+with (d/'requisitos.tsv').open('w') as f:w=csv.DictWriter(f,fieldnames=rows[0],delimiter='\t',lineterminator='\n');w.writeheader();w.writerows(rows)
 b=Workbook();s=b.active;s.title='Edição 8';s.append(list(rows[0]));
 for r in rows:s.append(list(r.values()))
 s.freeze_panes='D2';s.auto_filter.ref=s.dimensions
