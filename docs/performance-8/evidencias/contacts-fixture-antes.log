@@ -1,0 +1,14 @@
+[{"x":0,"z":48,"different":0,"cpuContactMs":[0.46,0.12600000001490116],"steadyAllocations":0,"bytes":262144,"gl":1282},{"x":-25,"z":-34,"different":0,"cpuContactMs":[0.01,0.00400000000372529],"steadyAllocations":0,"bytes":262144,"gl":1282},{"x":26,"z":27,"different":0,"cpuContactMs":[0.06900000000372529,0.006999999992549419],"steadyAllocations":0,"bytes":262144,"gl":1282}]
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+1282 !== 0
+
+    at /workspace/work/jogoeducativo/tests/contact-streaming.cjs:8:203
+    at async withBrowser (/workspace/work/jogoeducativo/tests/browser.cjs:29:16) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 1282,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

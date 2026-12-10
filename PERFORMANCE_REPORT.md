@@ -1,24 +1,35 @@
-# Desempenho real · recuperação 7
+# Medições de desempenho · edição 8
 
-Build SHA256: `99d64bc1ea9c90bf2c77e2e5390d2b17cab9c0a32b7877bc7ed2e1b4e137a28f`. Chromium 151, Linux, CPU AMD EPYC 9V74 80-Core Processor, 2 threads disponíveis, RAM do ambiente 9.73 GiB. Viewport 1280×720, DPR 1. Resolução interna muda conforme preset e limite de software. Todos os doze ensaios abaixo usam SwiftShader, MSAA 4, sem GPU física. Três percursos de 60 s por preset, com aquecimento de 8 s.
+Build `65e0725167712789dc287fc7bcbd9d5c7ef2c2a2e44127383ed7b45841493e1e`. {'release': '6.18.64', 'cpu': 'AMD EPYC 9V45 96-Core Processor', 'ramGiB': 9.73, 'availableThreads': 2}. Browser/driver, resolução efetiva, MSAA, hardware e amostras são registrados por execução no JSON. O arquivo é separado das medições históricas.
 
-| Passe | Preset | Quadros | FPS observado | Média entre quadros (ms) | 1% low FPS | P95 (ms) | P99 (ms) | Draw calls médias |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| 1 | low | 181 | 3.02 | 332.81 | 1.16 | 687.20 | 829.80 | 17.67 |
-| 1 | medium | 103 | 1.72 | 580.38 | 0.57 | 1050.10 | 1506.50 | 47.03 |
-| 1 | high | 87 | 1.45 | 692.20 | 0.66 | 1397.20 | 1516.80 | 59.93 |
-| 1 | ultra | 72 | 1.20 | 827.85 | 0.53 | 1682.60 | 1874.80 | 67.86 |
-| 2 | low | 184 | 3.07 | 325.79 | 1.16 | 579.80 | 834.60 | 28.24 |
-| 2 | medium | 104 | 1.73 | 579.92 | 0.70 | 1129.50 | 1368.70 | 75.53 |
-| 2 | high | 91 | 1.52 | 658.23 | 0.67 | 1082.50 | 1496.30 | 78.67 |
-| 2 | ultra | 73 | 1.22 | 821.24 | 0.51 | 1802.20 | 1973.50 | 75.77 |
-| 3 | low | 178 | 2.97 | 335.12 | 1.10 | 586.00 | 901.50 | 28.35 |
-| 3 | medium | 108 | 1.80 | 554.18 | 0.84 | 1111.90 | 1167.40 | 74.53 |
-| 3 | high | 91 | 1.52 | 663.28 | 0.63 | 1286.90 | 1578.50 | 78.74 |
-| 3 | ultra | 74 | 1.23 | 817.93 | 0.50 | 1620.30 | 1994.70 | 73.93 |
+| Perfil | FPS médio dos 3 percursos | Faixa FPS | P95 (ms), faixa | Quadros, total |
+|---|---:|---:|---:|---:|
+| low | 4.38 | 4.35–4.42 | 403.7–491.2 | 788 |
+| medium | 2.41 | 2.38–2.45 | 711.9–777.4 | 434 |
+| high | 1.99 | 1.97–2.03 | 967.8–1079.8 | 359 |
+| ultra | 1.67 | 1.63–1.68 | 1141.7–1260.1 | 300 |
+| performance120 | 2.04 | 2.02–2.07 | 652.7–998.2 | 367 |
+| competitive | 2.04 | 2.02–2.08 | 907.9–961.3 | 368 |
+| economy | 4.36 | 4.33–4.37 | 387.9–504.1 | 784 |
 
-A meta de 60–90 FPS **não foi atingida nestes ensaios**. A ausência de GPU física impede validar o objetivo no computador do usuário. Não houve ganho de FPS confiável demonstrado em relação à edição anterior: as amostras variam e a nova vegetação acrescenta geometria. Não extrapolar estes números para uma placa gráfica real. As métricas por cena, consultas de GPU, amostras e heap ficam em evidencias/benchmark.json. As taxas muito baixas por software limitam o número de quadros e a robustez de 1% lows; leia a contagem de amostras, sem atribuir precisão de hardware físico a estes percentis. Heap JavaScript não equivale à memória total da GPU.
+**120 FPS não aprovados.** Todos estes ensaios foram por SwiftShader. Não há GPU física exposta nesta nuvem. As taxas baixas e contagens reduzidas limitam a robustez de lows; nenhum 0,1% low é estimado para uma amostra abaixo de 1000 quadros. O benchmark local registra n e retorna null nessa situação.
 
-O ensaio controlado de lotes móveis reduziu 60→12 chamadas e preservou os pixels. A indexação reduziu aproximadamente 40–50% dos buffers de geometria nas três vistas verificadas, preservando atributos, triângulos e pixels; isso não é uma medição de redução da VRAM total nem prova de 60 FPS. Caches mantêm limites de 24 MiB de fontes CPU e 16 MiB de lotes GPU, além dos limites de objetos.
+A edição 7 registrou historicamente 1,20–3,07 FPS, também por software. Esses dados são apresentados com sua origem; não formam um experimento causal controlado entre datas. O ensaio cirúrgico das sombras de contato verificou zero pixels divergentes e zero realocações após aquecimento. A redução de alocações não é apresentada como prova de 120 FPS.
 
-Reprodução: `PLAYWRIGHT_BROWSERS_PATH=/tmp/chronos-browsers STUDIO_SECONDS=60 STUDIO_REPEATS=3 npm run bench:studio -- docs/recuperacao-7/evidencias/benchmark.json`. Esse comando força software por padrão. `STUDIO_GPU=native` remove a opção de SwiftShader; a saída ainda deve identificar o renderizador observado. Para teste pessoal, use o benchmark no menu conforme GUIA-TESTER.md. O preset Baixo preserva o limite de 30 FPS do projeto; use Alto/Ultra e limite compatível para investigar 60–90 FPS.
+O perfil inicial do processo de submissão aquecido registrou aproximadamente 1,34 ms médios, com simulação por volta de 0,19 ms. Esses intervalos não medem o tempo completo até apresentação. A chamada finish do diagnóstico antigo não é uma medição confiável do frame observado nesta configuração. Consultas assíncronas por passagem mediram o driver: sólidos cerca de 185–381 ms nas posições testadas; terreno cerca de 80–129 ms. Não se trata de hardware acelerado.
+
+Os dados completos de 1% low, P95/P99, máximo, transições, draw calls, triângulos, CPU de submissão, consultas de GPU, resolução e heap estão em benchmark.json, incluindo as amostras por quadro. Valores de GPU indisponíveis permanecem ausentes/nulos nos agregados. Desconsidere as consultas de uma passagem com gpuDisjoint=true, mesmo que algumas linhas brutas contenham valores anteriores ao sinal de invalidação. Heap JS, bytes de buffers e texturas não equivalem à VRAM total.
+
+A comparação de pré-passagem foi inconclusiva: false 1,30/1,55 FPS, true 1,50/1,55 FPS. Chamadas extras não tiveram benefício consistente; experimento não integrado. A medição de 20 s desse laboratório tem alcance menor que os ensaios finais de 60 s.
+
+O benchmark técnico executa a rota original de quatro setores durante exploração com simulação ativa. O benchmark integrado da edição 8 oferece um percurso guiado de 12 vistas, com simulação pausada, e outro modo de exploração normal. Esses escopos são distintos; os dados sintéticos dos testes de agendador/percurso não são métricas reais de FPS.
+
+## Ensaios complementares reais
+
+Cinco comandos complementares terminaram com código zero e o mesmo SHA da build: diagnóstico nativo, A/B dos buffers, percurso integrado, capturas da interface e perfil final de CPU. Isso comprova sua execução, sem aprovar automaticamente a meta de FPS.
+
+- Sem a flag que força SwiftShader, o diagnóstico nativo continuou identificando SwiftShader. A API WebGPU estava presente, mas não retornou um adaptador. Nenhuma GPU física ou nó de dispositivo gráfico foi exposto. Consulte grafica-nativa.json.
+- A/B contrabalanceado de 20 s, ordem anterior/novo/novo/anterior: caminho anterior 2.05/2.00 FPS; caminho novo 2.00/1.95 FPS. Não demonstrou ganho global consistente de FPS. O resultado não valida o comportamento de bufferSubData em GPU física; o possível custo de sincronização permanece uma limitação a medir. A redução de realocações e a equivalência de pixels têm seus próprios ensaios.
+- O benchmark integrado executou 60 s e registrou 135 intervalos nas 12 vistas: 2.28 FPS, média de 438.99 ms, P95 683.3 ms e P99 899.9 ms. O JSON foi baixado pelo botão real e comparado com o relatório em memória. A simulação estava pausada; não representa custo de IA. benchmark-integrado-exportado.json é o arquivo efetivamente exportado.
+- O perfil final aquecido observou simulação média de 0.27 ms e submissão média de 0.84 ms, P95 de 0.90 ms. Amostra curta, com ordem de aquecimento: não corresponde ao frame time total nem constitui comparação causal de ganho. gl.finish não serve como substituto do intervalo real nesta configuração.
+- As capturas Configurações/diagnóstico são imagens reais do jogo. A captura inicial do painel era precoce; foi substituída por outra após pelo menos 50 intervalos, sem inserir métricas artificiais. Nenhuma captura de UI substitui a bateria de benchmark.

@@ -1,0 +1,51 @@
+[
+  {
+    "teste": "grafica-nativa",
+    "status": 0,
+    "htmlSha256": "65e0725167712789dc287fc7bcbd9d5c7ef2c2a2e44127383ed7b45841493e1e",
+    "command": [
+      "node",
+      "tools/probe-native-graphics.cjs",
+      "/workspace/work/jogoeducativo/docs/performance-8/evidencias/grafica-nativa.json"
+    ]
+  },
+  {
+    "teste": "buffer-ab",
+    "status": 0,
+    "htmlSha256": "65e0725167712789dc287fc7bcbd9d5c7ef2c2a2e44127383ed7b45841493e1e",
+    "command": [
+      "node",
+      "tools/buffer-streaming-benchmark.cjs",
+      "/workspace/work/jogoeducativo/docs/performance-8/evidencias/buffer-ab.json"
+    ]
+  },
+  {
+    "teste": "benchmark-integrado",
+    "status": 0,
+    "htmlSha256": "65e0725167712789dc287fc7bcbd9d5c7ef2c2a2e44127383ed7b45841493e1e",
+    "command": [
+      "node",
+      "tools/benchmark-integrated8.cjs"
+    ]
+  },
+  {
+    "teste": "capturas-ui",
+    "status": 0,
+    "htmlSha256": "65e0725167712789dc287fc7bcbd9d5c7ef2c2a2e44127383ed7b45841493e1e",
+    "command": [
+      "node",
+      "tools/capture-performance8.cjs"
+    ]
+  },
+  {
+    "teste": "perfil-final",
+    "status": 0,
+    "htmlSha256": "65e0725167712789dc287fc7bcbd9d5c7ef2c2a2e44127383ed7b45841493e1e",
+    "command": [
+      "node",
+      "tools/profile-engine.cjs",
+      "dist/chronos.html",
+      "/workspace/work/jogoeducativo/docs/performance-8/evidencias/perfil-final.json"
+    ]
+  }
+]

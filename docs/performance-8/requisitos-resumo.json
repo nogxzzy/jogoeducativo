@@ -1,0 +1,14 @@
+{
+  "enunciadosSegmentadosPorLinha": 763,
+  "contextos": 17,
+  "requisitosAplicaveis": 746,
+  "estados": {
+    "PENDENTE": 608,
+    "BLOQUEADO": 3,
+    "EM TESTE": 77,
+    "VALIDADO": 17,
+    "IMPLEMENTADO": 41
+  },
+  "conformidadeValidadaPercentual": 2.28,
+  "limite": "Matriz por enunciado textual, incluindo listas de papéis/tecnologias ainda sem revisão semântica individual. Não certifica todos os protocolos anteriores."
+}

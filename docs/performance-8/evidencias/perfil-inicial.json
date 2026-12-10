@@ -1,0 +1,954 @@
+{
+  "htmlSha256": "99d64bc1ea9c90bf2c77e2e5390d2b17cab9c0a32b7877bc7ed2e1b4e137a28f",
+  "profile": {
+    "hardware": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "antialias": true,
+      "samples": 4,
+      "webgpu": false,
+      "raf": {
+        "animate": 13
+      }
+    },
+    "samples": [
+      {
+        "mode": "normal",
+        "rows": [
+          {
+            "simulation": 0.599999999627471,
+            "submit": 2.099999999627471,
+            "finish": 0.09999999962747097,
+            "total": 2.799999998882413,
+            "drawCalls": 11,
+            "triangles": 68215,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0.09999999962747097,
+            "submit": 22,
+            "finish": 0.10000000149011612,
+            "total": 22.200000001117587,
+            "drawCalls": 11,
+            "triangles": 68215,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0.09999999962747097,
+            "submit": 1.599999999627471,
+            "finish": 0,
+            "total": 1.699999999254942,
+            "drawCalls": 12,
+            "triangles": 140525,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 53,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0.19999999925494194,
+            "submit": 1.6000000014901161,
+            "finish": 0.09999999962747097,
+            "total": 1.900000000372529,
+            "drawCalls": 11,
+            "triangles": 68215,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 1.099999999627471,
+            "submit": 2.699999999254942,
+            "finish": 0,
+            "total": 3.799999998882413,
+            "drawCalls": 12,
+            "triangles": 140525,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 53,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0.30000000074505806,
+            "submit": 2.699999999254942,
+            "finish": 0,
+            "total": 3,
+            "drawCalls": 11,
+            "triangles": 68215,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0.2000000011175871,
+            "submit": 3.699999999254942,
+            "finish": 0,
+            "total": 3.900000000372529,
+            "drawCalls": 11,
+            "triangles": 68215,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          }
+        ],
+        "summary": {
+          "simulation": {
+            "mean": 0.371428571375353,
+            "p95": 1.099999999627471
+          },
+          "submit": {
+            "mean": 5.199999999787126,
+            "p95": 22
+          },
+          "finish": {
+            "mean": 0.042857142963579724,
+            "p95": 0.10000000149011612
+          },
+          "total": {
+            "mean": 5.614285714126059,
+            "p95": 22.200000001117587
+          }
+        },
+        "methods": {
+          "bufferData": {
+            "mean": 0.025999999977648257,
+            "p95": 0.10000000149011612
+          },
+          "visibleLandscape": {
+            "mean": 0.24000000003725291,
+            "p95": 1.699999999254942
+          },
+          "begin": {
+            "mean": 0.24000000003725291,
+            "p95": 1.699999999254942
+          },
+          "texSubImage2D": {
+            "mean": 0.05,
+            "p95": 0.10000000149011612
+          },
+          "shadowPass": {
+            "mean": 1.4,
+            "p95": 13.599999999627471
+          },
+          "drawContactShadows": {
+            "mean": 1.0200000001117586,
+            "p95": 3.699999999254942
+          },
+          "billboardPass": {
+            "mean": 0.1899999998509884,
+            "p95": 0.6999999992549419
+          },
+          "render": {
+            "mean": 7.089999999850988,
+            "p95": 32.20000000111759
+          }
+        }
+      },
+      {
+        "mode": "no-sprites",
+        "rows": [
+          {
+            "simulation": 0.30000000074505806,
+            "submit": 1.5,
+            "finish": 0,
+            "total": 1.800000000745058,
+            "drawCalls": 11,
+            "triangles": 140433,
+            "billboards": 0,
+            "spriteOverflow": 0,
+            "shadows": 53,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0.7999999988824129,
+            "submit": 2,
+            "finish": 0.10000000149011612,
+            "total": 2.900000000372529,
+            "drawCalls": 10,
+            "triangles": 68123,
+            "billboards": 0,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0,
+            "submit": 1.099999999627471,
+            "finish": 0,
+            "total": 1.099999999627471,
+            "drawCalls": 11,
+            "triangles": 140433,
+            "billboards": 0,
+            "spriteOverflow": 0,
+            "shadows": 53,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0.09999999962747097,
+            "submit": 1.300000000745058,
+            "finish": 0,
+            "total": 1.400000000372529,
+            "drawCalls": 10,
+            "triangles": 68123,
+            "billboards": 0,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0.09999999962747097,
+            "submit": 3,
+            "finish": 0.09999999962747097,
+            "total": 3.199999999254942,
+            "drawCalls": 10,
+            "triangles": 68123,
+            "billboards": 0,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0.09999999962747097,
+            "submit": 5.300000000745058,
+            "finish": 0.09999999962747097,
+            "total": 5.5,
+            "drawCalls": 10,
+            "triangles": 68123,
+            "billboards": 0,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0.09999999962747097,
+            "submit": 1,
+            "finish": 0.09999999962747097,
+            "total": 1.199999999254942,
+            "drawCalls": 11,
+            "triangles": 140433,
+            "billboards": 0,
+            "spriteOverflow": 0,
+            "shadows": 53,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          }
+        ],
+        "summary": {
+          "simulation": {
+            "mean": 0.21428571401962213,
+            "p95": 0.7999999988824129
+          },
+          "submit": {
+            "mean": 2.1714285715882267,
+            "p95": 5.300000000745058
+          },
+          "finish": {
+            "mean": 0.05714285719607558,
+            "p95": 0.10000000149011612
+          },
+          "total": {
+            "mean": 2.4428571428039243,
+            "p95": 5.5
+          }
+        },
+        "methods": {
+          "visibleLandscape": {
+            "mean": 0.049999999813735485,
+            "p95": 0.09999999962747097
+          },
+          "begin": {
+            "mean": 0.049999999813735485,
+            "p95": 0.09999999962747097
+          },
+          "texSubImage2D": {
+            "mean": 0,
+            "p95": 0
+          },
+          "shadowPass": {
+            "mean": 0.009999999962747096,
+            "p95": 0.09999999962747097
+          },
+          "bufferData": {
+            "mean": 0.11999999992549419,
+            "p95": 1.199999999254942
+          },
+          "drawContactShadows": {
+            "mean": 0.5199999999254942,
+            "p95": 1.599999999627471
+          },
+          "billboardPass": {
+            "mean": 0,
+            "p95": 0
+          },
+          "render": {
+            "mean": 1.2800000000745058,
+            "p95": 2.700000001117587
+          }
+        }
+      },
+      {
+        "mode": "no-world",
+        "rows": [
+          {
+            "simulation": 0.19999999925494194,
+            "submit": 1.300000000745058,
+            "finish": 0,
+            "total": 1.5,
+            "drawCalls": 2,
+            "triangles": 1512,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0.09999999962747097,
+            "submit": 1.1000000014901161,
+            "finish": 0,
+            "total": 1.200000001117587,
+            "drawCalls": 2,
+            "triangles": 1512,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0.09999999962747097,
+            "submit": 1.099999999627471,
+            "finish": 0.09999999962747097,
+            "total": 1.299999998882413,
+            "drawCalls": 2,
+            "triangles": 1512,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0.2000000011175871,
+            "submit": 2.899999998509884,
+            "finish": 0.10000000149011612,
+            "total": 3.200000001117587,
+            "drawCalls": 2,
+            "triangles": 1512,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0.19999999925494194,
+            "submit": 1.099999999627471,
+            "finish": 0.09999999962747097,
+            "total": 1.3999999985098839,
+            "drawCalls": 2,
+            "triangles": 1512,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0.7000000011175871,
+            "submit": 1.099999999627471,
+            "finish": 0,
+            "total": 1.800000000745058,
+            "drawCalls": 2,
+            "triangles": 1512,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0.19999999925494194,
+            "submit": 1.1000000014901161,
+            "finish": 0.09999999962747097,
+            "total": 1.400000000372529,
+            "drawCalls": 2,
+            "triangles": 1512,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          }
+        ],
+        "summary": {
+          "simulation": {
+            "mean": 0.242857142750706,
+            "p95": 0.7000000011175871
+          },
+          "submit": {
+            "mean": 1.385714285873941,
+            "p95": 2.899999998509884
+          },
+          "finish": {
+            "mean": 0.05714285719607558,
+            "p95": 0.10000000149011612
+          },
+          "total": {
+            "mean": 1.6857142858207226,
+            "p95": 3.200000001117587
+          }
+        },
+        "methods": {
+          "visibleLandscape": {
+            "mean": 0.05,
+            "p95": 0.10000000149011612
+          },
+          "begin": {
+            "mean": 0.05,
+            "p95": 0.10000000149011612
+          },
+          "texSubImage2D": {
+            "mean": 0.029999999888241292,
+            "p95": 0.09999999962747097
+          },
+          "shadowPass": {
+            "mean": 0,
+            "p95": 0
+          },
+          "bufferData": {
+            "mean": 0.009999999962747096,
+            "p95": 0.09999999962747097
+          },
+          "drawContactShadows": {
+            "mean": 0.4200000001117587,
+            "p95": 0.900000000372529
+          },
+          "billboardPass": {
+            "mean": 0.4199999999254942,
+            "p95": 3.599999999627471
+          },
+          "render": {
+            "mean": 1.7399999998509883,
+            "p95": 4.900000000372529
+          }
+        }
+      },
+      {
+        "mode": "no-shadow",
+        "rows": [
+          {
+            "simulation": 0.10000000149011612,
+            "submit": 1.099999999627471,
+            "finish": 0,
+            "total": 1.200000001117587,
+            "drawCalls": 11,
+            "triangles": 68215,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0.19999999925494194,
+            "submit": 1.300000000745058,
+            "finish": 0.09999999962747097,
+            "total": 1.599999999627471,
+            "drawCalls": 11,
+            "triangles": 68215,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 1.400000000372529,
+            "submit": 1.299999998882413,
+            "finish": 0,
+            "total": 2.699999999254942,
+            "drawCalls": 11,
+            "triangles": 68215,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0.2000000011175871,
+            "submit": 1.099999999627471,
+            "finish": 0.09999999962747097,
+            "total": 1.400000000372529,
+            "drawCalls": 11,
+            "triangles": 68215,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0.09999999962747097,
+            "submit": 1.1000000014901161,
+            "finish": 0,
+            "total": 1.200000001117587,
+            "drawCalls": 11,
+            "triangles": 68215,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0.09999999962747097,
+            "submit": 2.5,
+            "finish": 0.09999999962747097,
+            "total": 2.699999999254942,
+            "drawCalls": 11,
+            "triangles": 68215,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0,
+            "submit": 1.099999999627471,
+            "finish": 0,
+            "total": 1.099999999627471,
+            "drawCalls": 11,
+            "triangles": 68215,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          }
+        ],
+        "summary": {
+          "simulation": {
+            "mean": 0.3000000002128737,
+            "p95": 1.400000000372529
+          },
+          "submit": {
+            "mean": 1.3571428571428572,
+            "p95": 2.5
+          },
+          "finish": {
+            "mean": 0.04285714269748756,
+            "p95": 0.09999999962747097
+          },
+          "total": {
+            "mean": 1.7000000000532185,
+            "p95": 2.699999999254942
+          }
+        },
+        "methods": {
+          "visibleLandscape": {
+            "mean": 0.030000000074505807,
+            "p95": 0.10000000149011612
+          },
+          "begin": {
+            "mean": 0.0400000000372529,
+            "p95": 0.10000000149011612
+          },
+          "texSubImage2D": {
+            "mean": 0.009999999962747096,
+            "p95": 0.09999999962747097
+          },
+          "shadowPass": {
+            "mean": 0,
+            "p95": 0
+          },
+          "bufferData": {
+            "mean": 0.010000000055879355,
+            "p95": 0.09999999962747097
+          },
+          "drawContactShadows": {
+            "mean": 0.3400000002235174,
+            "p95": 0.5
+          },
+          "billboardPass": {
+            "mean": 2.8799999998882413,
+            "p95": 28.09999999962747
+          },
+          "render": {
+            "mean": 3.8100000001490115,
+            "p95": 28.799999998882413
+          }
+        }
+      },
+      {
+        "mode": "no-ground",
+        "rows": [
+          {
+            "simulation": 0.09999999962747097,
+            "submit": 1.800000000745058,
+            "finish": 0.900000000372529,
+            "total": 2.800000000745058,
+            "drawCalls": 11,
+            "triangles": 128546,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 53,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0,
+            "submit": 1.099999999627471,
+            "finish": 0,
+            "total": 1.099999999627471,
+            "drawCalls": 10,
+            "triangles": 56236,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0.09999999962747097,
+            "submit": 1.199999999254942,
+            "finish": 0,
+            "total": 1.299999998882413,
+            "drawCalls": 11,
+            "triangles": 128546,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 53,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0,
+            "submit": 1.300000000745058,
+            "finish": 0,
+            "total": 1.300000000745058,
+            "drawCalls": 10,
+            "triangles": 56236,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0.09999999962747097,
+            "submit": 1,
+            "finish": 0,
+            "total": 1.099999999627471,
+            "drawCalls": 10,
+            "triangles": 56236,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0.09999999962747097,
+            "submit": 1.1000000014901161,
+            "finish": 0,
+            "total": 1.200000001117587,
+            "drawCalls": 10,
+            "triangles": 56236,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 1,
+            "submit": 1.099999999627471,
+            "finish": 0,
+            "total": 2.099999999627471,
+            "drawCalls": 11,
+            "triangles": 128546,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 53,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          }
+        ],
+        "summary": {
+          "simulation": {
+            "mean": 0.19999999978712626,
+            "p95": 1
+          },
+          "submit": {
+            "mean": 1.2285714287843024,
+            "p95": 1.800000000745058
+          },
+          "finish": {
+            "mean": 0.12857142862464702,
+            "p95": 0.900000000372529
+          },
+          "total": {
+            "mean": 1.5571428571960755,
+            "p95": 2.800000000745058
+          }
+        },
+        "methods": {
+          "visibleLandscape": {
+            "mean": 0.06000000014901161,
+            "p95": 0.10000000149011612
+          },
+          "begin": {
+            "mean": 0.06000000014901161,
+            "p95": 0.10000000149011612
+          },
+          "texSubImage2D": {
+            "mean": 0.009999999962747096,
+            "p95": 0.09999999962747097
+          },
+          "shadowPass": {
+            "mean": 0.07000000029802322,
+            "p95": 0.10000000149011612
+          },
+          "bufferData": {
+            "mean": 0.07500000009313226,
+            "p95": 0.10000000149011612
+          },
+          "drawContactShadows": {
+            "mean": 0.4099999999627471,
+            "p95": 1
+          },
+          "billboardPass": {
+            "mean": 0.07000000029802322,
+            "p95": 0.2000000011175871
+          },
+          "render": {
+            "mean": 0.9300000004470348,
+            "p95": 1.599999999627471
+          }
+        }
+      },
+      {
+        "mode": "normal",
+        "rows": [
+          {
+            "simulation": 0.09999999962747097,
+            "submit": 1.099999999627471,
+            "finish": 0.09999999962747097,
+            "total": 1.299999998882413,
+            "drawCalls": 11,
+            "triangles": 68215,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0.10000000149011612,
+            "submit": 1.3999999985098839,
+            "finish": 0,
+            "total": 1.5,
+            "drawCalls": 11,
+            "triangles": 68215,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0.10000000149011612,
+            "submit": 1.199999999254942,
+            "finish": 0,
+            "total": 1.300000000745058,
+            "drawCalls": 12,
+            "triangles": 140525,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 53,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0.6999999992549419,
+            "submit": 1.1000000014901161,
+            "finish": 0,
+            "total": 1.800000000745058,
+            "drawCalls": 12,
+            "triangles": 140525,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 53,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0.09999999962747097,
+            "submit": 1,
+            "finish": 0,
+            "total": 1.099999999627471,
+            "drawCalls": 11,
+            "triangles": 68215,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0.09999999962747097,
+            "submit": 2.5,
+            "finish": 0,
+            "total": 2.599999999627471,
+            "drawCalls": 11,
+            "triangles": 68215,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          },
+          {
+            "simulation": 0.09999999962747097,
+            "submit": 1.099999999627471,
+            "finish": 0,
+            "total": 1.199999999254942,
+            "drawCalls": 11,
+            "triangles": 68215,
+            "billboards": 46,
+            "spriteOverflow": 0,
+            "shadows": 0,
+            "reflections": 0,
+            "resolution": 59,
+            "spriteUploadBytes": 4935680
+          }
+        ],
+        "summary": {
+          "simulation": {
+            "mean": 0.18571428582072258,
+            "p95": 0.6999999992549419
+          },
+          "submit": {
+            "mean": 1.342857142644269,
+            "p95": 2.5
+          },
+          "finish": {
+            "mean": 0.014285714232495852,
+            "p95": 0.09999999962747097
+          },
+          "total": {
+            "mean": 1.5428571426974875,
+            "p95": 2.599999999627471
+          }
+        },
+        "methods": {
+          "visibleLandscape": {
+            "mean": 0.019999999925494193,
+            "p95": 0.09999999962747097
+          },
+          "begin": {
+            "mean": 0.019999999925494193,
+            "p95": 0.09999999962747097
+          },
+          "texSubImage2D": {
+            "mean": 0.029999999888241292,
+            "p95": 0.09999999962747097
+          },
+          "shadowPass": {
+            "mean": 0.019999999925494193,
+            "p95": 0.09999999962747097
+          },
+          "bufferData": {
+            "mean": 0.029999999888241292,
+            "p95": 0.19999999925494194
+          },
+          "drawContactShadows": {
+            "mean": 0.5099999999627471,
+            "p95": 1.700000001117587
+          },
+          "billboardPass": {
+            "mean": 0.0400000000372529,
+            "p95": 0.10000000149011612
+          },
+          "render": {
+            "mean": 0.9800000000745058,
+            "p95": 2.300000000745058
+          }
+        }
+      }
+    ],
+    "models": 86,
+    "terrain": 31,
+    "batchBytes": 10259778,
+    "sourceBytes": 10355184,
+    "glError": 0,
+    "heap": 86400000
+  },
+  "errors": []
+}

@@ -1,0 +1,5053 @@
+{
+  "htmlSha256": "65e0725167712789dc287fc7bcbd9d5c7ef2c2a2e44127383ed7b45841493e1e",
+  "report": {
+    "version": 8,
+    "status": "concluído",
+    "scope": "Percurso de câmera com simulação pausada; não mede custo de IA durante exploração.",
+    "hardware": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "software": true,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+      "cores": 3,
+      "viewport": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "antialias": true,
+      "deviceMemoryGiB": null,
+      "cpuModel": null,
+      "physicalRefreshHz": null,
+      "screen": [
+        1280,
+        720
+      ]
+    },
+    "initialConditions": {
+      "hour": 480.60000000000014,
+      "weather": "Céu Limpo",
+      "season": 0,
+      "position": [
+        0,
+        54
+      ]
+    },
+    "settings": {
+      "immersiveHud": false,
+      "enableGamepad": true,
+      "difficulty": "adventure",
+      "warningScale": 100,
+      "recoveryScale": 100,
+      "damageScale": 100,
+      "particles": 2,
+      "shadows": 1,
+      "reflections": 2,
+      "lighting": 2,
+      "environment": true,
+      "resolution": 100,
+      "fps": 120,
+      "camera": false,
+      "flashes": false,
+      "contrast": false,
+      "hitStop": true,
+      "adaptiveEffects": false,
+      "season": "auto",
+      "renderer": "webgl",
+      "size": 100,
+      "music": 55,
+      "ambience": 42,
+      "effects": 65,
+      "muted": true,
+      "keys": {}
+    },
+    "durationMs": 60029.60000000149,
+    "frames": 135,
+    "route": [
+      {
+        "name": "Praça",
+        "position": [
+          0,
+          48
+        ]
+      },
+      {
+        "name": "Residências",
+        "position": [
+          -25,
+          47
+        ]
+      },
+      {
+        "name": "Comércio",
+        "position": [
+          -12,
+          48
+        ]
+      },
+      {
+        "name": "Floresta",
+        "position": [
+          -24,
+          -34
+        ]
+      },
+      {
+        "name": "Trilha",
+        "position": [
+          -27,
+          -43
+        ]
+      },
+      {
+        "name": "Margens do rio",
+        "position": [
+          26,
+          27
+        ]
+      },
+      {
+        "name": "Ponte",
+        "position": [
+          0,
+          21.4
+        ]
+      },
+      {
+        "name": "Montanhas",
+        "position": [
+          -95,
+          -125
+        ]
+      },
+      {
+        "name": "Fazendeiros e animais",
+        "position": [
+          -52,
+          52
+        ]
+      },
+      {
+        "name": "Monstros",
+        "position": [
+          0,
+          -14
+        ]
+      },
+      {
+        "name": "Cais",
+        "position": [
+          35,
+          24
+        ]
+      },
+      {
+        "name": "Residências ao entardecer",
+        "position": [
+          -25,
+          47
+        ]
+      }
+    ],
+    "summary": {
+      "frames": 135,
+      "fps": 2.277931233474452,
+      "meanFrameMs": 438.9948148148149,
+      "low1": 1.0170353419781337,
+      "low01": null,
+      "low01MinimumFrames": 1000,
+      "p50": 416.6999999999971,
+      "p95": 683.2999999999956,
+      "p99": 899.9000000000015,
+      "max": 1066.5999999999985,
+      "stallsOver50Ms": 127
+    },
+    "byScene": {
+      "Praça": {
+        "frames": 8,
+        "fps": 1.7391682427878876,
+        "meanFrameMs": 574.9874999999997,
+        "low1": 1.6666666666666667,
+        "low01": null,
+        "low01MinimumFrames": 1000,
+        "p50": 583.2999999999993,
+        "p95": 600,
+        "p99": 600,
+        "max": 600,
+        "stallsOver50Ms": 8
+      },
+      "Residências": {
+        "frames": 9,
+        "fps": 1.7476406850751478,
+        "meanFrameMs": 572.2000000000003,
+        "low1": 1.666944490748454,
+        "low01": null,
+        "low01MinimumFrames": 1000,
+        "p50": 583.1999999999971,
+        "p95": 599.9000000000015,
+        "p99": 599.9000000000015,
+        "max": 599.9000000000015,
+        "stallsOver50Ms": 9
+      },
+      "Comércio": {
+        "frames": 8,
+        "fps": 1.764796717478106,
+        "meanFrameMs": 566.6374999999998,
+        "low1": 1.6217969510217263,
+        "low01": null,
+        "low01MinimumFrames": 1000,
+        "p50": 566.7000000000007,
+        "p95": 616.6000000000022,
+        "p99": 616.6000000000022,
+        "max": 616.6000000000022,
+        "stallsOver50Ms": 8
+      },
+      "Floresta": {
+        "frames": 9,
+        "fps": 1.661620264382246,
+        "meanFrameMs": 601.8222222222224,
+        "low1": 1.5001500150015035,
+        "low01": null,
+        "low01MinimumFrames": 1000,
+        "p50": 599.8999999999978,
+        "p95": 666.5999999999985,
+        "p99": 666.5999999999985,
+        "max": 666.5999999999985,
+        "stallsOver50Ms": 9
+      },
+      "Trilha": {
+        "frames": 8,
+        "fps": 1.7021638758271447,
+        "meanFrameMs": 587.4875000000002,
+        "low1": 1.499925003749819,
+        "low01": null,
+        "low01MinimumFrames": 1000,
+        "p50": 583.2999999999956,
+        "p95": 666.6999999999971,
+        "p99": 666.6999999999971,
+        "max": 666.6999999999971,
+        "stallsOver50Ms": 8
+      },
+      "Margens do rio": {
+        "frames": 10,
+        "fps": 1.8692287562151872,
+        "meanFrameMs": 534.9799999999996,
+        "low1": 0.9375585974123396,
+        "low01": null,
+        "low01MinimumFrames": 1000,
+        "p50": 466.6999999999971,
+        "p95": 1066.5999999999985,
+        "p99": 1066.5999999999985,
+        "max": 1066.5999999999985,
+        "stallsOver50Ms": 9
+      },
+      "Ponte": {
+        "frames": 14,
+        "fps": 2.896691564420352,
+        "meanFrameMs": 345.2214285714285,
+        "low1": 2,
+        "low01": null,
+        "low01MinimumFrames": 1000,
+        "p50": 399.90000000000146,
+        "p95": 500,
+        "p99": 500,
+        "max": 500,
+        "stallsOver50Ms": 13
+      },
+      "Montanhas": {
+        "frames": 12,
+        "fps": 2.4490795542675197,
+        "meanFrameMs": 408.3166666666669,
+        "low1": 1.8181818181818181,
+        "low01": null,
+        "low01MinimumFrames": 1000,
+        "p50": 400,
+        "p95": 550,
+        "p99": 550,
+        "max": 550,
+        "stallsOver50Ms": 12
+      },
+      "Fazendeiros e animais": {
+        "frames": 11,
+        "fps": 2.20746121891995,
+        "meanFrameMs": 453.0090909090908,
+        "low1": 1.276650070215749,
+        "low01": null,
+        "low01MinimumFrames": 1000,
+        "p50": 400,
+        "p95": 783.3000000000029,
+        "p99": 783.3000000000029,
+        "max": 783.3000000000029,
+        "stallsOver50Ms": 9
+      },
+      "Monstros": {
+        "frames": 17,
+        "fps": 3.248490407398912,
+        "meanFrameMs": 307.8352941176473,
+        "low1": 1.2768130745658883,
+        "low01": null,
+        "low01MinimumFrames": 1000,
+        "p50": 333.29999999999563,
+        "p95": 783.1999999999971,
+        "p99": 783.1999999999971,
+        "max": 783.1999999999971,
+        "stallsOver50Ms": 13
+      },
+      "Cais": {
+        "frames": 15,
+        "fps": 3.0718191312895553,
+        "meanFrameMs": 325.5399999999994,
+        "low1": 1.935359009096171,
+        "low01": null,
+        "low01MinimumFrames": 1000,
+        "p50": 283.3000000000029,
+        "p95": 516.7000000000044,
+        "p99": 516.7000000000044,
+        "max": 516.7000000000044,
+        "stallsOver50Ms": 15
+      },
+      "Residências ao entardecer": {
+        "frames": 14,
+        "fps": 2.989472785120963,
+        "meanFrameMs": 334.50714285714326,
+        "low1": 2.0004000800160266,
+        "low01": null,
+        "low01MinimumFrames": 1000,
+        "p50": 316.70000000001164,
+        "p95": 499.8999999999942,
+        "p99": 499.8999999999942,
+        "max": 499.8999999999942,
+        "stallsOver50Ms": 14
+      }
+    },
+    "samples": [
+      {
+        "ms": 583.2999999999993,
+        "renderMs": 10.699999999254942,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Praça",
+        "calls": 122,
+        "triangles": 155863,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 22,
+          "triangles": 155602,
+          "visibleMeshes": 64,
+          "renderedActors": 22,
+          "billboards": 54,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 16.474037170410156,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 4222.599999998511
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 600,
+        "renderMs": 2.400000002235174,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Praça",
+        "calls": 122,
+        "triangles": 155759,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 122,
+          "triangles": 155759,
+          "visibleMeshes": 65,
+          "renderedActors": 23,
+          "billboards": 56,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 16.577747344970703,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 5405.89999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 566.7000000000007,
+        "renderMs": 2.5,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Praça",
+        "calls": 87,
+        "triangles": 150664,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 122,
+          "triangles": 155759,
+          "visibleMeshes": 65,
+          "renderedActors": 23,
+          "billboards": 56,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 16.577747344970703,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 5405.89999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 599.8999999999996,
+        "renderMs": 2.300000000745058,
+        "simulationMs": 0.09999999776482582,
+        "paused": false,
+        "scene": "Praça",
+        "calls": 13,
+        "triangles": 154197,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 13,
+          "triangles": 154197,
+          "visibleMeshes": 63,
+          "renderedActors": 20,
+          "billboards": 52,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 16.577747344970703,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 6572.49999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 533.3000000000011,
+        "renderMs": 3.600000001490116,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Praça",
+        "calls": 79,
+        "triangles": 151548,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 13,
+          "triangles": 154197,
+          "visibleMeshes": 63,
+          "renderedActors": 20,
+          "billboards": 52,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 16.577747344970703,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 6572.49999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 583.2999999999993,
+        "renderMs": 2.100000001490116,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Praça",
+        "calls": 80,
+        "triangles": 153352,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 80,
+          "triangles": 153352,
+          "visibleMeshes": 62,
+          "renderedActors": 20,
+          "billboards": 48,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 16.577747344970703,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 7689.099999998511
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 533.3999999999978,
+        "renderMs": 5.300000000745058,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Praça",
+        "calls": 66,
+        "triangles": 151542,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 80,
+          "triangles": 153352,
+          "visibleMeshes": 62,
+          "renderedActors": 20,
+          "billboards": 48,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 16.577747344970703,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 7689.099999998511
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 600,
+        "renderMs": 4.400000002235174,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Praça",
+        "calls": 13,
+        "triangles": 154197,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 13,
+          "triangles": 154197,
+          "visibleMeshes": 63,
+          "renderedActors": 20,
+          "billboards": 52,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 17.436513900756836,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 8822.499999998508
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 583.3000000000029,
+        "renderMs": 21,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Residências",
+        "calls": 88,
+        "triangles": 121592,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 13,
+          "triangles": 154197,
+          "visibleMeshes": 63,
+          "renderedActors": 20,
+          "billboards": 52,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 17.436513900756836,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 8822.499999998508
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 583.1999999999971,
+        "renderMs": 1.800000000745058,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Residências",
+        "calls": 86,
+        "triangles": 118848,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 86,
+          "triangles": 118848,
+          "visibleMeshes": 51,
+          "renderedActors": 22,
+          "billboards": 52,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 17.662935256958008,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 9988.999999998508
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 583.4000000000015,
+        "renderMs": 103.69999999925494,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Residências",
+        "calls": 49,
+        "triangles": 118848,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 86,
+          "triangles": 118848,
+          "visibleMeshes": 51,
+          "renderedActors": 22,
+          "billboards": 52,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 17.662935256958008,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 9988.999999998508
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 599.9000000000015,
+        "renderMs": 1.7000000029802322,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Residências",
+        "calls": 52,
+        "triangles": 121576,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 52,
+          "triangles": 121576,
+          "visibleMeshes": 51,
+          "renderedActors": 21,
+          "billboards": 52,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 20.5235538482666,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 11172.299999998511
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 533.3999999999978,
+        "renderMs": 1.8999999985098839,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Residências",
+        "calls": 80,
+        "triangles": 121667,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 52,
+          "triangles": 121576,
+          "visibleMeshes": 51,
+          "renderedActors": 21,
+          "billboards": 52,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 20.5235538482666,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 11172.299999998511
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 583.2999999999993,
+        "renderMs": 20.799999997019768,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Residências",
+        "calls": 45,
+        "triangles": 121691,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 45,
+          "triangles": 121691,
+          "visibleMeshes": 51,
+          "renderedActors": 20,
+          "billboards": 52,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 18.175020217895508,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 12288.999999998508
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 549.9000000000015,
+        "renderMs": 58.79999999701977,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Residências",
+        "calls": 26,
+        "triangles": 120296,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 45,
+          "triangles": 121691,
+          "visibleMeshes": 51,
+          "renderedActors": 20,
+          "billboards": 52,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 18.175020217895508,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 12288.999999998508
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 566.7000000000007,
+        "renderMs": 1.6000000014901161,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Residências",
+        "calls": 22,
+        "triangles": 121667,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 22,
+          "triangles": 121667,
+          "visibleMeshes": 51,
+          "renderedActors": 20,
+          "billboards": 52,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 19.60282325744629,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 13405.59999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 566.7000000000007,
+        "renderMs": 1.5,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Residências",
+        "calls": 31,
+        "triangles": 121581,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 22,
+          "triangles": 121667,
+          "visibleMeshes": 51,
+          "renderedActors": 20,
+          "billboards": 52,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 19.60282325744629,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 13405.59999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 550,
+        "renderMs": 6.300000000745058,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Comércio",
+        "calls": 102,
+        "triangles": 138643,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 102,
+          "triangles": 138643,
+          "visibleMeshes": 57,
+          "renderedActors": 22,
+          "billboards": 52,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 19.60764503479004,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 14522.299999998511
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 583.1999999999971,
+        "renderMs": 1.8999999985098839,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Comércio",
+        "calls": 103,
+        "triangles": 139057,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 102,
+          "triangles": 138643,
+          "visibleMeshes": 57,
+          "renderedActors": 22,
+          "billboards": 52,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 19.60764503479004,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 14522.299999998511
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 566.7000000000007,
+        "renderMs": 106.30000000074506,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Comércio",
+        "calls": 19,
+        "triangles": 139059,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 19,
+          "triangles": 139059,
+          "visibleMeshes": 58,
+          "renderedActors": 22,
+          "billboards": 53,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 20.27779197692871,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 15672.19999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 616.6000000000022,
+        "renderMs": 1.8999999985098839,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Comércio",
+        "calls": 77,
+        "triangles": 131355,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 19,
+          "triangles": 139059,
+          "visibleMeshes": 58,
+          "renderedActors": 22,
+          "billboards": 53,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 20.27779197692871,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 15672.19999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 533.2999999999993,
+        "renderMs": 1.699999999254942,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Comércio",
+        "calls": 86,
+        "triangles": 130221,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 86,
+          "triangles": 130221,
+          "visibleMeshes": 54,
+          "renderedActors": 23,
+          "billboards": 51,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 20.27779197692871,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 16822.09999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 566.7000000000007,
+        "renderMs": 14.599999997764826,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Comércio",
+        "calls": 72,
+        "triangles": 130534,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 86,
+          "triangles": 130221,
+          "visibleMeshes": 54,
+          "renderedActors": 23,
+          "billboards": 51,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 20.27779197692871,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 16822.09999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 533.2999999999993,
+        "renderMs": 2.5,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Comércio",
+        "calls": 68,
+        "triangles": 130803,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 68,
+          "triangles": 130803,
+          "visibleMeshes": 52,
+          "renderedActors": 23,
+          "billboards": 51,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 20.11243438720703,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 17922.09999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 583.2999999999993,
+        "renderMs": 9.199999999254942,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Comércio",
+        "calls": 67,
+        "triangles": 129685,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 68,
+          "triangles": 130803,
+          "visibleMeshes": 52,
+          "renderedActors": 23,
+          "billboards": 51,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 20.11243438720703,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 17922.09999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 566.5999999999985,
+        "renderMs": 313.80000000074506,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Floresta",
+        "calls": 104,
+        "triangles": 154439,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 104,
+          "triangles": 154439,
+          "visibleMeshes": 59,
+          "renderedActors": 11,
+          "billboards": 17,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 24.929649353027344,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 19071.99999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 633.4000000000015,
+        "renderMs": 7.5,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Floresta",
+        "calls": 104,
+        "triangles": 153270,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 104,
+          "triangles": 154439,
+          "visibleMeshes": 59,
+          "renderedActors": 11,
+          "billboards": 17,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 24.929649353027344,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 19071.99999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 583.2999999999993,
+        "renderMs": 8.600000001490116,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Floresta",
+        "calls": 88,
+        "triangles": 155100,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 88,
+          "triangles": 155100,
+          "visibleMeshes": 58,
+          "renderedActors": 11,
+          "billboards": 17,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 25.293659210205078,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 20288.69999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 583.2999999999993,
+        "renderMs": 99.39999999850988,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Floresta",
+        "calls": 62,
+        "triangles": 153901,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 88,
+          "triangles": 155100,
+          "visibleMeshes": 58,
+          "renderedActors": 11,
+          "billboards": 17,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 25.293659210205078,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 20288.69999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 533.3000000000029,
+        "renderMs": 1.5,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Floresta",
+        "calls": 89,
+        "triangles": 153808,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 89,
+          "triangles": 153808,
+          "visibleMeshes": 59,
+          "renderedActors": 11,
+          "billboards": 17,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 24.262407302856445,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 21405.29999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 599.8999999999978,
+        "renderMs": 9.100000001490116,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Floresta",
+        "calls": 79,
+        "triangles": 153083,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 89,
+          "triangles": 153808,
+          "visibleMeshes": 59,
+          "renderedActors": 11,
+          "billboards": 17,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 24.262407302856445,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 21405.29999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 633.4000000000015,
+        "renderMs": 33.30000000074506,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Floresta",
+        "calls": 70,
+        "triangles": 154391,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 70,
+          "triangles": 154391,
+          "visibleMeshes": 60,
+          "renderedActors": 11,
+          "billboards": 16,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 23.539304733276367,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 22638.59999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 666.5999999999985,
+        "renderMs": 30.199999999254942,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Floresta",
+        "calls": 31,
+        "triangles": 153083,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 70,
+          "triangles": 154391,
+          "visibleMeshes": 60,
+          "renderedActors": 11,
+          "billboards": 16,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 23.539304733276367,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 22638.59999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 616.6000000000022,
+        "renderMs": 34.899999998509884,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Floresta",
+        "calls": 71,
+        "triangles": 154439,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 71,
+          "triangles": 154439,
+          "visibleMeshes": 59,
+          "renderedActors": 11,
+          "billboards": 17,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 23.986942291259766,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 23921.79999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 666.6999999999971,
+        "renderMs": 20,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Trilha",
+        "calls": 92,
+        "triangles": 128992,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 71,
+          "triangles": 154439,
+          "visibleMeshes": 59,
+          "renderedActors": 11,
+          "billboards": 17,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 23.986942291259766,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 23921.79999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 600,
+        "renderMs": 1.300000000745058,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Trilha",
+        "calls": 92,
+        "triangles": 128992,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 92,
+          "triangles": 128992,
+          "visibleMeshes": 54,
+          "renderedActors": 12,
+          "billboards": 17,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 23.863876342773438,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 25188.49999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 533.3000000000029,
+        "renderMs": 95.60000000149012,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Trilha",
+        "calls": 14,
+        "triangles": 128992,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 92,
+          "triangles": 128992,
+          "visibleMeshes": 54,
+          "renderedActors": 12,
+          "billboards": 17,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 23.863876342773438,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 25188.49999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 583.2999999999956,
+        "renderMs": 2.199999999254942,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Trilha",
+        "calls": 74,
+        "triangles": 127562,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 74,
+          "triangles": 127562,
+          "visibleMeshes": 55,
+          "renderedActors": 12,
+          "billboards": 17,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 26.36852264404297,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 26305.099999998507
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 583.3000000000029,
+        "renderMs": 1.800000000745058,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Trilha",
+        "calls": 74,
+        "triangles": 127562,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 74,
+          "triangles": 127562,
+          "visibleMeshes": 55,
+          "renderedActors": 12,
+          "billboards": 17,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 26.36852264404297,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 26305.099999998507
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 533.3000000000029,
+        "renderMs": 45.5,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Trilha",
+        "calls": 65,
+        "triangles": 128998,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 65,
+          "triangles": 128998,
+          "visibleMeshes": 56,
+          "renderedActors": 13,
+          "billboards": 18,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 25.803131103515625,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 27421.699999998513
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 666.5999999999985,
+        "renderMs": 3.699999999254942,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Trilha",
+        "calls": 65,
+        "triangles": 128998,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 65,
+          "triangles": 128998,
+          "visibleMeshes": 56,
+          "renderedActors": 13,
+          "billboards": 18,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 25.803131103515625,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 27421.699999998513
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 533.4000000000015,
+        "renderMs": 1.5,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Trilha",
+        "calls": 63,
+        "triangles": 127562,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 63,
+          "triangles": 127562,
+          "visibleMeshes": 55,
+          "renderedActors": 12,
+          "billboards": 17,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 25.803131103515625,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 28621.699999998513
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 1066.5999999999985,
+        "renderMs": 50.5,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Margens do rio",
+        "calls": 130,
+        "triangles": 91405,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 130,
+          "triangles": 91405,
+          "visibleMeshes": 72,
+          "renderedActors": 14,
+          "billboards": 45,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 26.502750396728516,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 29688.29999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 400,
+        "renderMs": 5.300000000745058,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Margens do rio",
+        "calls": 130,
+        "triangles": 91381,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 130,
+          "triangles": 91405,
+          "visibleMeshes": 72,
+          "renderedActors": 14,
+          "billboards": 45,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 26.502750396728516,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 29688.29999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 416.59999999999854,
+        "renderMs": 101.30000000074506,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Margens do rio",
+        "calls": 18,
+        "triangles": 91381,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 130,
+          "triangles": 91405,
+          "visibleMeshes": 72,
+          "renderedActors": 14,
+          "billboards": 45,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 26.502750396728516,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 29688.29999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 500,
+        "renderMs": 3.400000002235174,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Margens do rio",
+        "calls": 51,
+        "triangles": 91332,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 51,
+          "triangles": 91332,
+          "visibleMeshes": 71,
+          "renderedActors": 14,
+          "billboards": 46,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 24.16710662841797,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 31004.89999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 600,
+        "renderMs": 2.199999999254942,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Margens do rio",
+        "calls": 106,
+        "triangles": 91508,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 51,
+          "triangles": 91332,
+          "visibleMeshes": 71,
+          "renderedActors": 14,
+          "billboards": 46,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 24.16710662841797,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 31004.89999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 466.6999999999971,
+        "renderMs": 2.800000000745058,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Margens do rio",
+        "calls": 74,
+        "triangles": 91574,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 74,
+          "triangles": 91574,
+          "visibleMeshes": 70,
+          "renderedActors": 14,
+          "billboards": 47,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 24.36857795715332,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 32071.599999998507
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 899.9000000000015,
+        "renderMs": 7.900000002235174,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Margens do rio",
+        "calls": 61,
+        "triangles": 91896,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 74,
+          "triangles": 91574,
+          "visibleMeshes": 70,
+          "renderedActors": 14,
+          "billboards": 47,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 24.36857795715332,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 32071.599999998507
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 33.30000000000291,
+        "renderMs": 1.800000000745058,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Margens do rio",
+        "calls": 19,
+        "triangles": 58696,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 74,
+          "triangles": 91574,
+          "visibleMeshes": 70,
+          "renderedActors": 14,
+          "billboards": 47,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 24.36857795715332,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 32071.599999998507
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 466.6999999999971,
+        "renderMs": 2.800000000745058,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Margens do rio",
+        "calls": 56,
+        "triangles": 91532,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 56,
+          "triangles": 91532,
+          "visibleMeshes": 70,
+          "renderedActors": 14,
+          "billboards": 46,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 25.79828453063965,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 33471.49999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 500,
+        "renderMs": 2.099999997764826,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Margens do rio",
+        "calls": 56,
+        "triangles": 91508,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 56,
+          "triangles": 91532,
+          "visibleMeshes": 70,
+          "renderedActors": 14,
+          "billboards": 46,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 25.79828453063965,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 33471.49999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 433.3000000000029,
+        "renderMs": 20.400000002235174,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Ponte",
+        "calls": 101,
+        "triangles": 101384,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 56,
+          "triangles": 91532,
+          "visibleMeshes": 70,
+          "renderedActors": 14,
+          "billboards": 46,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 25.79828453063965,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 33471.49999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 483.29999999999563,
+        "renderMs": 7.399999998509884,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Ponte",
+        "calls": 103,
+        "triangles": 97439,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 103,
+          "triangles": 97439,
+          "visibleMeshes": 45,
+          "renderedActors": 15,
+          "billboards": 46,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 25.213260650634766,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 34888.09999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 500,
+        "renderMs": 21,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Ponte",
+        "calls": 76,
+        "triangles": 97313,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 103,
+          "triangles": 97439,
+          "visibleMeshes": 45,
+          "renderedActors": 15,
+          "billboards": 46,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 25.213260650634766,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 34888.09999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 433.3000000000029,
+        "renderMs": 7.199999999254942,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Ponte",
+        "calls": 64,
+        "triangles": 96935,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 103,
+          "triangles": 97439,
+          "visibleMeshes": 45,
+          "renderedActors": 15,
+          "billboards": 46,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 25.213260650634766,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 34888.09999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 416.59999999999854,
+        "renderMs": 1.800000000745058,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Ponte",
+        "calls": 75,
+        "triangles": 101382,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 75,
+          "triangles": 101382,
+          "visibleMeshes": 43,
+          "renderedActors": 15,
+          "billboards": 47,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 25.97193145751953,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 36237.99999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 400,
+        "renderMs": 1.9000000022351742,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Ponte",
+        "calls": 64,
+        "triangles": 101067,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 75,
+          "triangles": 101382,
+          "visibleMeshes": 43,
+          "renderedActors": 15,
+          "billboards": 47,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 25.97193145751953,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 36237.99999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 383.40000000000146,
+        "renderMs": 1.6000000014901161,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Ponte",
+        "calls": 80,
+        "triangles": 101313,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 75,
+          "triangles": 101382,
+          "visibleMeshes": 43,
+          "renderedActors": 15,
+          "billboards": 47,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 25.97193145751953,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 36237.99999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 83.19999999999709,
+        "renderMs": 3.199999999254942,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Ponte",
+        "calls": 79,
+        "triangles": 96404,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 75,
+          "triangles": 101382,
+          "visibleMeshes": 43,
+          "renderedActors": 15,
+          "billboards": 47,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 25.97193145751953,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 36237.99999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 383.40000000000146,
+        "renderMs": 4.199999999254942,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Ponte",
+        "calls": 67,
+        "triangles": 98401,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 67,
+          "triangles": 98401,
+          "visibleMeshes": 43,
+          "renderedActors": 15,
+          "billboards": 43,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 26.001495361328125,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 37487.99999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 16.700000000004366,
+        "renderMs": 1.199999999254942,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Ponte",
+        "calls": 32,
+        "triangles": 56635,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 67,
+          "triangles": 98401,
+          "visibleMeshes": 43,
+          "renderedActors": 15,
+          "billboards": 43,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 26.001495361328125,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 37487.99999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 416.59999999999854,
+        "renderMs": 46.900000002235174,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Ponte",
+        "calls": 51,
+        "triangles": 98401,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 67,
+          "triangles": 98401,
+          "visibleMeshes": 43,
+          "renderedActors": 15,
+          "billboards": 43,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 26.001495361328125,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 37487.99999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 399.90000000000146,
+        "renderMs": 1.6000000014901161,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Ponte",
+        "calls": 51,
+        "triangles": 95892,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 67,
+          "triangles": 98401,
+          "visibleMeshes": 43,
+          "renderedActors": 15,
+          "billboards": 43,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 26.001495361328125,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 37487.99999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 183.39999999999418,
+        "renderMs": 3,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Ponte",
+        "calls": 64,
+        "triangles": 101313,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 64,
+          "triangles": 101313,
+          "visibleMeshes": 43,
+          "renderedActors": 15,
+          "billboards": 43,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 24.370288848876953,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 38504.59999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 300,
+        "renderMs": 6.900000002235174,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Ponte",
+        "calls": 63,
+        "triangles": 101025,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 64,
+          "triangles": 101313,
+          "visibleMeshes": 43,
+          "renderedActors": 15,
+          "billboards": 43,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 24.370288848876953,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 38504.59999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 400,
+        "renderMs": 91.5,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Montanhas",
+        "calls": 78,
+        "triangles": 89908,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 64,
+          "triangles": 101313,
+          "visibleMeshes": 43,
+          "renderedActors": 15,
+          "billboards": 43,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 24.370288848876953,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 38504.59999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 433.3000000000029,
+        "renderMs": 3.2000000029802322,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Montanhas",
+        "calls": 78,
+        "triangles": 92396,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 78,
+          "triangles": 92396,
+          "visibleMeshes": 45,
+          "renderedActors": 5,
+          "billboards": 7,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 25.207304000854492,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 39637.89999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 433.3000000000029,
+        "renderMs": 10.5,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Montanhas",
+        "calls": 52,
+        "triangles": 91441,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 78,
+          "triangles": 92396,
+          "visibleMeshes": 45,
+          "renderedActors": 5,
+          "billboards": 7,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 25.207304000854492,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 39637.89999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 366.59999999999854,
+        "renderMs": 21.900000002235174,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Montanhas",
+        "calls": 18,
+        "triangles": 91441,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 78,
+          "triangles": 92396,
+          "visibleMeshes": 45,
+          "renderedActors": 5,
+          "billboards": 7,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 25.207304000854492,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 39637.89999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 250,
+        "renderMs": 16.5,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Montanhas",
+        "calls": 8,
+        "triangles": 91391,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 8,
+          "triangles": 91391,
+          "visibleMeshes": 44,
+          "renderedActors": 5,
+          "billboards": 7,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 25.096769332885742,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 40687.79999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 400,
+        "renderMs": 0.8999999985098839,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Montanhas",
+        "calls": 19,
+        "triangles": 92396,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 8,
+          "triangles": 91391,
+          "visibleMeshes": 44,
+          "renderedActors": 5,
+          "billboards": 7,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 25.096769332885742,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 40687.79999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 550,
+        "renderMs": 2.800000000745058,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Montanhas",
+        "calls": 52,
+        "triangles": 86413,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 8,
+          "triangles": 91391,
+          "visibleMeshes": 44,
+          "renderedActors": 5,
+          "billboards": 7,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 25.096769332885742,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 40687.79999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 433.29999999999563,
+        "renderMs": 15.5,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Montanhas",
+        "calls": 62,
+        "triangles": 90417,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 62,
+          "triangles": 90417,
+          "visibleMeshes": 44,
+          "renderedActors": 4,
+          "billboards": 6,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 25.544811248779297,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 42071.09999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 400,
+        "renderMs": 5,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Montanhas",
+        "calls": 66,
+        "triangles": 87572,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 62,
+          "triangles": 90417,
+          "visibleMeshes": 44,
+          "renderedActors": 4,
+          "billboards": 6,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 25.544811248779297,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 42071.09999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 400,
+        "renderMs": 10.599999997764826,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Montanhas",
+        "calls": 55,
+        "triangles": 87572,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 62,
+          "triangles": 90417,
+          "visibleMeshes": 44,
+          "renderedActors": 4,
+          "billboards": 6,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 25.544811248779297,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 42071.09999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 416.6000000000058,
+        "renderMs": 19.299999997019768,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Montanhas",
+        "calls": 8,
+        "triangles": 87929,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 8,
+          "triangles": 87929,
+          "visibleMeshes": 44,
+          "renderedActors": 4,
+          "billboards": 6,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 25.75655174255371,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 43287.69999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 416.6999999999971,
+        "renderMs": 1,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Montanhas",
+        "calls": 48,
+        "triangles": 88934,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 8,
+          "triangles": 87929,
+          "visibleMeshes": 44,
+          "renderedActors": 4,
+          "billboards": 6,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 25.75655174255371,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 43287.69999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 400,
+        "renderMs": 31.199999999254942,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Fazendeiros e animais",
+        "calls": 68,
+        "triangles": 61621,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 8,
+          "triangles": 87929,
+          "visibleMeshes": 44,
+          "renderedActors": 4,
+          "billboards": 6,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 25.75655174255371,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 43287.69999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 383.3000000000029,
+        "renderMs": 2.2000000029802322,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Fazendeiros e animais",
+        "calls": 67,
+        "triangles": 57828,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 67,
+          "triangles": 57828,
+          "visibleMeshes": 50,
+          "renderedActors": 24,
+          "billboards": 73,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 26.030166625976562,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 44487.69999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 33.299999999995634,
+        "renderMs": 55.20000000298023,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Fazendeiros e animais",
+        "calls": 11,
+        "triangles": 35047,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 67,
+          "triangles": 57828,
+          "visibleMeshes": 50,
+          "renderedActors": 24,
+          "billboards": 73,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 26.030166625976562,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 44487.69999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 783.3000000000029,
+        "renderMs": 5.199999999254942,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Fazendeiros e animais",
+        "calls": 24,
+        "triangles": 57828,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 67,
+          "triangles": 57828,
+          "visibleMeshes": 50,
+          "renderedActors": 24,
+          "billboards": 73,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 26.030166625976562,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 44487.69999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 33.400000000001455,
+        "renderMs": 2.199999999254942,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Fazendeiros e animais",
+        "calls": 9,
+        "triangles": 35047,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 67,
+          "triangles": 57828,
+          "visibleMeshes": 50,
+          "renderedActors": 24,
+          "billboards": 73,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 26.030166625976562,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 44487.69999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 683.2999999999956,
+        "renderMs": 39.5,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Fazendeiros e animais",
+        "calls": 24,
+        "triangles": 57828,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 24,
+          "triangles": 57828,
+          "visibleMeshes": 50,
+          "renderedActors": 24,
+          "billboards": 73,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 27.211708068847656,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 46020.99999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 416.59999999999854,
+        "renderMs": 5.699999999254942,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Fazendeiros e animais",
+        "calls": 39,
+        "triangles": 62133,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 24,
+          "triangles": 57828,
+          "visibleMeshes": 50,
+          "renderedActors": 24,
+          "billboards": 73,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 27.211708068847656,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 46020.99999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 400,
+        "renderMs": 7.300000000745058,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Fazendeiros e animais",
+        "calls": 25,
+        "triangles": 62131,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 24,
+          "triangles": 57828,
+          "visibleMeshes": 50,
+          "renderedActors": 24,
+          "billboards": 73,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 27.211708068847656,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 46020.99999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 749.9000000000015,
+        "renderMs": 4.100000001490116,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Fazendeiros e animais",
+        "calls": 38,
+        "triangles": 60393,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 38,
+          "triangles": 60393,
+          "visibleMeshes": 51,
+          "renderedActors": 23,
+          "billboards": 74,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 26.52060890197754,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 47587.49999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 700.0999999999985,
+        "renderMs": 1.699999999254942,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Fazendeiros e animais",
+        "calls": 39,
+        "triangles": 60957,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 38,
+          "triangles": 60393,
+          "visibleMeshes": 51,
+          "renderedActors": 23,
+          "billboards": 74,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 26.52060890197754,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 47587.49999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 399.90000000000146,
+        "renderMs": 6,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Fazendeiros e animais",
+        "calls": 22,
+        "triangles": 62131,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 22,
+          "triangles": 62131,
+          "visibleMeshes": 52,
+          "renderedActors": 23,
+          "billboards": 73,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 26.52060890197754,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 48687.49999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 333.40000000000146,
+        "renderMs": 276.3999999985099,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Monstros",
+        "calls": 76,
+        "triangles": 126502,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 22,
+          "triangles": 62131,
+          "visibleMeshes": 52,
+          "renderedActors": 23,
+          "billboards": 73,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 26.52060890197754,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 48687.49999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 783.1999999999971,
+        "renderMs": 8.300000000745058,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Monstros",
+        "calls": 74,
+        "triangles": 114106,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 74,
+          "triangles": 114106,
+          "visibleMeshes": 33,
+          "renderedActors": 4,
+          "billboards": 7,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 30.955522537231445,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 49804.09999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 383.3000000000029,
+        "renderMs": 1.199999999254942,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Monstros",
+        "calls": 73,
+        "triangles": 113101,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 74,
+          "triangles": 114106,
+          "visibleMeshes": 33,
+          "renderedActors": 4,
+          "billboards": 7,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 30.955522537231445,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 49804.09999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 33.400000000001455,
+        "renderMs": 52.900000002235174,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Monstros",
+        "calls": 24,
+        "triangles": 78997,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 74,
+          "triangles": 114106,
+          "visibleMeshes": 33,
+          "renderedActors": 4,
+          "billboards": 7,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 30.955522537231445,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 49804.09999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 650,
+        "renderMs": 1,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Monstros",
+        "calls": 63,
+        "triangles": 116082,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 63,
+          "triangles": 116082,
+          "visibleMeshes": 33,
+          "renderedActors": 4,
+          "billboards": 7,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 31.306827545166016,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 50870.79999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 333.29999999999563,
+        "renderMs": 1.300000000745058,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Monstros",
+        "calls": 75,
+        "triangles": 126259,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 63,
+          "triangles": 116082,
+          "visibleMeshes": 33,
+          "renderedActors": 4,
+          "billboards": 7,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 31.306827545166016,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 50870.79999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 33.30000000000291,
+        "renderMs": 0.8999999985098839,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Monstros",
+        "calls": 36,
+        "triangles": 89174,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 63,
+          "triangles": 116082,
+          "visibleMeshes": 33,
+          "renderedActors": 4,
+          "billboards": 7,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 31.306827545166016,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 50870.79999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 333.3000000000029,
+        "renderMs": 18.699999999254942,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Monstros",
+        "calls": 64,
+        "triangles": 126476,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 63,
+          "triangles": 116082,
+          "visibleMeshes": 33,
+          "renderedActors": 4,
+          "billboards": 7,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 31.306827545166016,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 50870.79999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 33.39999999999418,
+        "renderMs": 1.5999999977648258,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Monstros",
+        "calls": 64,
+        "triangles": 125845,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 63,
+          "triangles": 116082,
+          "visibleMeshes": 33,
+          "renderedActors": 4,
+          "billboards": 7,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 31.306827545166016,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 50870.79999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 316.6000000000058,
+        "renderMs": 1.199999999254942,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Monstros",
+        "calls": 63,
+        "triangles": 125168,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 63,
+          "triangles": 125168,
+          "visibleMeshes": 34,
+          "renderedActors": 4,
+          "billboards": 6,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 30.9835262298584,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 51920.69999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 350.09999999999854,
+        "renderMs": 2.800000000745058,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Monstros",
+        "calls": 74,
+        "triangles": 114445,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 63,
+          "triangles": 125168,
+          "visibleMeshes": 34,
+          "renderedActors": 4,
+          "billboards": 6,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 30.9835262298584,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 51920.69999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 33.299999999995634,
+        "renderMs": 1.300000000745058,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Monstros",
+        "calls": 74,
+        "triangles": 114445,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 63,
+          "triangles": 125168,
+          "visibleMeshes": 34,
+          "renderedActors": 4,
+          "billboards": 6,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 30.9835262298584,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 51920.69999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 316.6000000000058,
+        "renderMs": 64.19999999925494,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Monstros",
+        "calls": 62,
+        "triangles": 114445,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 63,
+          "triangles": 125168,
+          "visibleMeshes": 34,
+          "renderedActors": 4,
+          "billboards": 6,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 30.9835262298584,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 51920.69999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 350,
+        "renderMs": 1.300000000745058,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Monstros",
+        "calls": 62,
+        "triangles": 114445,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 62,
+          "triangles": 114445,
+          "visibleMeshes": 34,
+          "renderedActors": 4,
+          "billboards": 6,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 30.741361618041992,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 52970.69999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 333.29999999999563,
+        "renderMs": 1.199999999254942,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Monstros",
+        "calls": 74,
+        "triangles": 110827,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 62,
+          "triangles": 114445,
+          "visibleMeshes": 34,
+          "renderedActors": 4,
+          "billboards": 6,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 30.741361618041992,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 52970.69999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 316.59999999999854,
+        "renderMs": 1.300000000745058,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Monstros",
+        "calls": 63,
+        "triangles": 125168,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 62,
+          "triangles": 114445,
+          "visibleMeshes": 34,
+          "renderedActors": 4,
+          "billboards": 6,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 30.741361618041992,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 52970.69999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 300.1000000000058,
+        "renderMs": 1.5,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Monstros",
+        "calls": 64,
+        "triangles": 126476,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 62,
+          "triangles": 114445,
+          "visibleMeshes": 34,
+          "renderedActors": 4,
+          "billboards": 6,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 30.741361618041992,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 52970.69999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 283.1999999999971,
+        "renderMs": 20.200000002980232,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Cais",
+        "calls": 120,
+        "triangles": 70461,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 120,
+          "triangles": 70461,
+          "visibleMeshes": 64,
+          "renderedActors": 13,
+          "billboards": 38,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 30.447856903076172,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 54203.89999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 266.6999999999971,
+        "renderMs": 5,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Cais",
+        "calls": 120,
+        "triangles": 69245,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 120,
+          "triangles": 70461,
+          "visibleMeshes": 64,
+          "renderedActors": 13,
+          "billboards": 38,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 30.447856903076172,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 54203.89999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 500,
+        "renderMs": 16.100000001490116,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Cais",
+        "calls": 89,
+        "triangles": 69163,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 120,
+          "triangles": 70461,
+          "visibleMeshes": 64,
+          "renderedActors": 13,
+          "billboards": 38,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 30.447856903076172,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 54203.89999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 516.6000000000058,
+        "renderMs": 10.199999999254942,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Cais",
+        "calls": 54,
+        "triangles": 69163,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 54,
+          "triangles": 69163,
+          "visibleMeshes": 62,
+          "renderedActors": 14,
+          "billboards": 37,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 31.005474090576172,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 55487.19999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 283.29999999999563,
+        "renderMs": 1.5999999977648258,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Cais",
+        "calls": 55,
+        "triangles": 69203,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 54,
+          "triangles": 69163,
+          "visibleMeshes": 62,
+          "renderedActors": 14,
+          "billboards": 37,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 31.005474090576172,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 55487.19999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 516.7000000000044,
+        "renderMs": 1.5999999977648258,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Cais",
+        "calls": 91,
+        "triangles": 70461,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 54,
+          "triangles": 69163,
+          "visibleMeshes": 62,
+          "renderedActors": 14,
+          "billboards": 37,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 31.005474090576172,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 55487.19999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 250,
+        "renderMs": 1.5,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Cais",
+        "calls": 92,
+        "triangles": 70635,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 92,
+          "triangles": 70635,
+          "visibleMeshes": 65,
+          "renderedActors": 13,
+          "billboards": 38,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 31.005474090576172,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 56537.19999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 283.3999999999942,
+        "renderMs": 14.400000002235174,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Cais",
+        "calls": 57,
+        "triangles": 70637,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 92,
+          "triangles": 70635,
+          "visibleMeshes": 65,
+          "renderedActors": 13,
+          "billboards": 38,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 31.005474090576172,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 56537.19999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 283.1999999999971,
+        "renderMs": 2,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Cais",
+        "calls": 58,
+        "triangles": 70957,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 92,
+          "triangles": 70635,
+          "visibleMeshes": 65,
+          "renderedActors": 13,
+          "billboards": 38,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 31.005474090576172,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 56537.19999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 283.3000000000029,
+        "renderMs": 1.7999999970197678,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Cais",
+        "calls": 58,
+        "triangles": 70849,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 92,
+          "triangles": 70635,
+          "visibleMeshes": 65,
+          "renderedActors": 13,
+          "billboards": 38,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 31.005474090576172,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 56537.19999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 250,
+        "renderMs": 1.5,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Cais",
+        "calls": 57,
+        "triangles": 70774,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 57,
+          "triangles": 70774,
+          "visibleMeshes": 65,
+          "renderedActors": 14,
+          "billboards": 41,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 30.89840316772461,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 57637.09999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 283.40000000000873,
+        "renderMs": 1.5,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Cais",
+        "calls": 57,
+        "triangles": 70774,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 57,
+          "triangles": 70774,
+          "visibleMeshes": 65,
+          "renderedActors": 14,
+          "billboards": 41,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 30.89840316772461,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 57637.09999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 283.29999999998836,
+        "renderMs": 1.8999999985098839,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Cais",
+        "calls": 58,
+        "triangles": 70849,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 57,
+          "triangles": 70774,
+          "visibleMeshes": 65,
+          "renderedActors": 14,
+          "billboards": 41,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 30.89840316772461,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 57637.09999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 300,
+        "renderMs": 1.9000000022351742,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Cais",
+        "calls": 58,
+        "triangles": 70955,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 57,
+          "triangles": 70774,
+          "visibleMeshes": 65,
+          "renderedActors": 14,
+          "billboards": 41,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 30.89840316772461,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 57637.09999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 300,
+        "renderMs": 1.5999999977648258,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Cais",
+        "calls": 57,
+        "triangles": 70635,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 57,
+          "triangles": 70635,
+          "visibleMeshes": 65,
+          "renderedActors": 13,
+          "billboards": 38,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 30.89840316772461,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 58803.799999998504
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 283.40000000000873,
+        "renderMs": 86.89999999850988,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Residências ao entardecer",
+        "calls": 90,
+        "triangles": 121752,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 57,
+          "triangles": 70635,
+          "visibleMeshes": 65,
+          "renderedActors": 13,
+          "billboards": 38,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 30.89840316772461,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 58803.799999998504
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 316.5,
+        "renderMs": 2.800000000745058,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Residências ao entardecer",
+        "calls": 90,
+        "triangles": 121592,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 57,
+          "triangles": 70635,
+          "visibleMeshes": 65,
+          "renderedActors": 13,
+          "billboards": 38,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 30.89840316772461,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 58803.799999998504
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 283.3999999999942,
+        "renderMs": 2.699999999254942,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Residências ao entardecer",
+        "calls": 85,
+        "triangles": 121156,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 57,
+          "triangles": 70635,
+          "visibleMeshes": 65,
+          "renderedActors": 13,
+          "billboards": 38,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 30.89840316772461,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 58803.799999998504
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 333.3000000000029,
+        "renderMs": 75.40000000223517,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Residências ao entardecer",
+        "calls": 60,
+        "triangles": 118848,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 60,
+          "triangles": 118848,
+          "visibleMeshes": 51,
+          "renderedActors": 22,
+          "billboards": 52,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 28.40113639831543,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 60020.39999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 350,
+        "renderMs": 1.699999999254942,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Residências ao entardecer",
+        "calls": 60,
+        "triangles": 118848,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 60,
+          "triangles": 118848,
+          "visibleMeshes": 51,
+          "renderedActors": 22,
+          "billboards": 52,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 28.40113639831543,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 60020.39999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 316.6999999999971,
+        "renderMs": 1.5,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Residências ao entardecer",
+        "calls": 61,
+        "triangles": 121180,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 60,
+          "triangles": 118848,
+          "visibleMeshes": 51,
+          "renderedActors": 22,
+          "billboards": 52,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 28.40113639831543,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 60020.39999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 316.6000000000058,
+        "renderMs": 2.400000002235174,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Residências ao entardecer",
+        "calls": 61,
+        "triangles": 121178,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 60,
+          "triangles": 118848,
+          "visibleMeshes": 51,
+          "renderedActors": 22,
+          "billboards": 52,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 28.40113639831543,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 60020.39999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 316.6999999999971,
+        "renderMs": 1.7999999970197678,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Residências ao entardecer",
+        "calls": 83,
+        "triangles": 121766,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 83,
+          "triangles": 121766,
+          "visibleMeshes": 51,
+          "renderedActors": 21,
+          "billboards": 52,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 28.40113639831543,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 61320.39999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 349.8999999999942,
+        "renderMs": 2.199999999254942,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Residências ao entardecer",
+        "calls": 88,
+        "triangles": 122243,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 83,
+          "triangles": 121766,
+          "visibleMeshes": 51,
+          "renderedActors": 21,
+          "billboards": 52,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 28.40113639831543,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 61320.39999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 333.3000000000029,
+        "renderMs": 33,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Residências ao entardecer",
+        "calls": 77,
+        "triangles": 121667,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 83,
+          "triangles": 121766,
+          "visibleMeshes": 51,
+          "renderedActors": 21,
+          "billboards": 52,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 28.40113639831543,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 61320.39999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 316.8000000000029,
+        "renderMs": 8.800000000745058,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Residências ao entardecer",
+        "calls": 66,
+        "triangles": 121145,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 66,
+          "triangles": 121145,
+          "visibleMeshes": 51,
+          "renderedActors": 20,
+          "billboards": 52,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 27.117359161376953,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 62320.39999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 349.8999999999942,
+        "renderMs": 1.8999999985098839,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Residências ao entardecer",
+        "calls": 65,
+        "triangles": 120296,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 66,
+          "triangles": 121145,
+          "visibleMeshes": 51,
+          "renderedActors": 20,
+          "billboards": 52,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 27.117359161376953,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 62320.39999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 316.70000000001164,
+        "renderMs": 1.800000000745058,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Residências ao entardecer",
+        "calls": 62,
+        "triangles": 121143,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 66,
+          "triangles": 121145,
+          "visibleMeshes": 51,
+          "renderedActors": 20,
+          "billboards": 52,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 27.117359161376953,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 62320.39999999851
+        },
+        "heapMiB": 87.45193481445312
+      },
+      {
+        "ms": 499.8999999999942,
+        "renderMs": 1.699999999254942,
+        "simulationMs": 0,
+        "paused": false,
+        "scene": "Residências ao entardecer",
+        "calls": 66,
+        "triangles": 121667,
+        "pixels": [
+          754,
+          424
+        ],
+        "graphics": {
+          "backend": "WebGL 2",
+          "software": true,
+          "profile": "performance120",
+          "fpsLimit": 120,
+          "pixels": [
+            754,
+            424
+          ],
+          "calls": 66,
+          "triangles": 121667,
+          "visibleMeshes": 51,
+          "renderedActors": 20,
+          "billboards": 52,
+          "npcsLoaded": 160,
+          "textureObjects": 3,
+          "materialLayers": 13,
+          "geometryBufferMiB": 27.125198364257812,
+          "heapMiB": 87.45193481445312,
+          "sampledAtMs": 63486.89999999851
+        },
+        "heapMiB": 87.45193481445312
+      }
+    ]
+  },
+  "gl": 0,
+  "downloadVerified": true,
+  "errors": []
+}

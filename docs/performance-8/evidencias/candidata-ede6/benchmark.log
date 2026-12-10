@@ -1,0 +1,14 @@
+{"pass":1,"preset":"low","fps":4.266645333440079,"p95":391.40000000037253,"frames":256}
+{"pass":1,"preset":"medium","fps":2.41665458339372,"p95":829.5,"frames":145}
+{"pass":1,"preset":"high","fps":1.9666601111329873,"p95":951.3000000007451,"frames":118}
+{"pass":1,"preset":"ultra","fps":1.6666638888935288,"p95":1136,"frames":100}
+{"pass":1,"preset":"performance120","fps":1.983323416716225,"p95":1092.699999999255,"frames":119}
+{"pass":1,"preset":"competitive","fps":2.0333265555781734,"p95":981.5,"frames":122}
+{"pass":1,"preset":"economy","fps":4.283326194456502,"p95":493.79999999701977,"frames":257}
+page.evaluate: Target page, context or browser has been closed
+    at measure (/workspace/work/jogoeducativo/tools/studio-benchmark.cjs:21:15)
+    at /workspace/work/jogoeducativo/tools/studio-benchmark.cjs:153:28
+    at async withBrowser (/workspace/work/jogoeducativo/tests/browser.cjs:29:16)
+    at async /workspace/work/jogoeducativo/tools/studio-benchmark.cjs:145:3 {
+  log: []
+}

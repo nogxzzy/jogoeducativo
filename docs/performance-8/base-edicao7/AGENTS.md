@@ -1,0 +1,14 @@
+# Trabalho em Chronos
+
+Preserve nomes, personagens, história, missões, sistemas, controles e compatibilidade de saves.
+Leia REQUIREMENTS.md e PROGRESS.md antes de modificar o remaster.
+O jogo usa WebGL 2 nativo e fallback Canvas. A build é gerada por python3 build.py.
+Mantenha a projeção de malhas, sprites, seleção, recortes e efeitos baseada em projectRelief e reliefPickGround.
+Grandes buffers de vértices devem ser concatenados sem expansão em argumentos.
+Execute testes pertinentes, incluindo npm test, test:studio, test:studio-aim e tests/reconstrucao-regression.cjs.
+Registre limitações reais. Capturas do motor comprovam a implementação. Aceitação artística e 60–90 FPS exigem evidências próprias.
+As alterações estão em branch local. Publicação e gastos pagos exigem autorização.
+
+A edição 6 registra evidências em docs/reconstrucao-6. npm run test:release reúne regressões e testes de reconstrução; tools/validar-entrega-edicao6.py também executa capturas e benchmark. Para comparação dos lotes, configure CHRONOS_BASELINE_HTML com a build preservada de 4dafc17. Não atribua validação de FPS em GPU física às medições SwiftShader.
+
+A recuperação 7 fica em lab/recuperacao-edicao7. Leia docs/recuperacao-7/DIAGNOSTICO.md, PORTOES.md e PROGRESS.md. tools/qa-recuperacao7.py executa sequencialmente a validação e registra SHA256 por grupo; não rode workloads gráficos concorrentes durante benchmarks. tests/tall-house-visibility.cjs cobre a abertura de visibilidade atrás de telhados altos. tests/benchmark-mobile.cjs impede o painel de medição durante exploração de cobrir controles. Preserve o vetor oficial em art/institucional e sua proveniência. Não recrie a marca manualmente. Não substitua evidências históricas nem classifique arte/60–90 FPS como aprovados por testes funcionais. O laboratório privado é separado do Site anterior.

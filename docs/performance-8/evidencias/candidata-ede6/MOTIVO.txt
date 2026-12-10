@@ -1,0 +1,1 @@
+Candidata intermediária ede6f1d. Benchmark interrompido para corrigir contador de atores sem billboards, sincronizar ARIA e registrar condições iniciais. Medições parciais não aprovam a versão final.

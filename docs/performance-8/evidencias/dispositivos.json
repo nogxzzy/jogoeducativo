@@ -1,0 +1,16 @@
+{
+  "devices": [
+    {
+      "path": "/dev/dri",
+      "exists": false
+    },
+    {
+      "path": "/dev/nvidia0",
+      "exists": false
+    },
+    {
+      "path": "/dev/nvidiactl",
+      "exists": false
+    }
+  ]
+}

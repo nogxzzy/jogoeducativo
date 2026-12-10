@@ -5,6 +5,28 @@ sha=hashlib.sha256((root/'dist/chronos.html').read_bytes()).hexdigest();tests=js
 assert len(tests)==20 and all(t['status']==0 and t['htmlSha256']==sha for t in tests)
 assert b['htmlSha256']==sha and len(b['runs'])==21 and b['requested']['seconds']==60 and b['requested']['repeats']==3
 caps=json.loads((d/'capturas/capturas.json').read_text());assert caps['sourceSha256']==sha
+extra=json.loads((e/'complementos.json').read_text())
+assert len(extra)==5 and all(t['status']==0 and t['htmlSha256']==sha for t in extra)
+native=json.loads((e/'grafica-nativa.json').read_text())
+ab=json.loads((e/'buffer-ab.json').read_text())
+integrated=json.loads((e/'benchmark-integrado.json').read_text())
+final_profile=json.loads((e/'perfil-final.json').read_text())
+assert all(item['htmlSha256']==sha for item in [native,ab,integrated,final_profile])
+assert integrated['downloadVerified'] and not integrated['errors'] and integrated['gl']==0
+guided=integrated['report'];assert len(guided['byScene'])==12 and guided['frames']>=100
+ab_old=[r['averageFps'] for r in ab['runs'] if not r['streaming']]
+ab_new=[r['averageFps'] for r in ab['runs'] if r['streaming']]
+last_profile=final_profile['profile']['samples'][-1]['summary']
+extra_text=f'''## Ensaios complementares reais
+
+Cinco comandos complementares terminaram com código zero e o mesmo SHA da build: diagnóstico nativo, A/B dos buffers, percurso integrado, capturas da interface e perfil final de CPU. Isso comprova sua execução, sem aprovar automaticamente a meta de FPS.
+
+- Sem a flag que força SwiftShader, o diagnóstico nativo continuou identificando SwiftShader. A API WebGPU estava presente, mas não retornou um adaptador. Nenhuma GPU física ou nó de dispositivo gráfico foi exposto. Consulte grafica-nativa.json.
+- A/B contrabalanceado de 20 s, ordem anterior/novo/novo/anterior: caminho anterior {ab_old[0]:.2f}/{ab_old[1]:.2f} FPS; caminho novo {ab_new[0]:.2f}/{ab_new[1]:.2f} FPS. Não demonstrou ganho global consistente de FPS. O resultado não valida o comportamento de bufferSubData em GPU física; o possível custo de sincronização permanece uma limitação a medir. A redução de realocações e a equivalência de pixels têm seus próprios ensaios.
+- O benchmark integrado executou 60 s e registrou {guided['frames']} intervalos nas 12 vistas: {guided['summary']['fps']:.2f} FPS, média de {guided['summary']['meanFrameMs']:.2f} ms, P95 {guided['summary']['p95']:.1f} ms e P99 {guided['summary']['p99']:.1f} ms. O JSON foi baixado pelo botão real e comparado com o relatório em memória. A simulação estava pausada; não representa custo de IA. benchmark-integrado-exportado.json é o arquivo efetivamente exportado.
+- O perfil final aquecido observou simulação média de {last_profile['simulation']['mean']:.2f} ms e submissão média de {last_profile['submit']['mean']:.2f} ms, P95 de {last_profile['submit']['p95']:.2f} ms. Amostra curta, com ordem de aquecimento: não corresponde ao frame time total nem constitui comparação causal de ganho. gl.finish não serve como substituto do intervalo real nesta configuração.
+- As capturas Configurações/diagnóstico são imagens reais do jogo. A captura inicial do painel era precoce; foi substituída por outra após pelo menos 50 intervalos, sem inserir métricas artificiais. Nenhuma captura de UI substitui a bateria de benchmark.
+'''
 m=json.loads((d/'requisitos-resumo.json').read_text())
 heaps=[row['heapMiB'] for run in b['runs'] for row in run['memory'] if row.get('heapMiB') is not None]
 summary=[];lines=['# Medições de desempenho · edição 8','',f'Build `{sha}`. {b["platform"]}. Browser/driver, resolução efetiva, MSAA, hardware e amostras são registrados por execução no JSON. O arquivo é separado das medições históricas.','', '| Perfil | FPS médio dos 3 percursos | Faixa FPS | P95 (ms), faixa | Quadros, total |','|---|---:|---:|---:|---:|']
@@ -12,7 +34,7 @@ for name in b['requested']['presetNames']:
  runs=[r for r in b['runs'] if r['preset']==name];values=[r['averageFps'] for r in runs];p95=[r['all']['p95'] for r in runs];summary.append({'profile':name,'meanFps':statistics.mean(values),'minFps':min(values),'maxFps':max(values),'p95Min':min(p95),'p95Max':max(p95),'frames':sum(r['all']['frames'] for r in runs)})
  r=summary[-1];lines.append(f'| {name} | {r["meanFps"]:.2f} | {r["minFps"]:.2f}–{r["maxFps"]:.2f} | {r["p95Min"]:.1f}–{r["p95Max"]:.1f} | {r["frames"]} |')
 lines+=['','**120 FPS não aprovados.** Todos estes ensaios foram por SwiftShader. Não há GPU física exposta nesta nuvem. As taxas baixas e contagens reduzidas limitam a robustez de lows; nenhum 0,1% low é estimado para uma amostra abaixo de 1000 quadros. O benchmark local registra n e retorna null nessa situação.','', 'A edição 7 registrou historicamente 1,20–3,07 FPS, também por software. Esses dados são apresentados com sua origem; não formam um experimento causal controlado entre datas. O ensaio cirúrgico das sombras de contato verificou zero pixels divergentes e zero realocações após aquecimento. A redução de alocações não é apresentada como prova de 120 FPS.','', 'O perfil inicial do processo de submissão aquecido registrou aproximadamente 1,34 ms médios, com simulação por volta de 0,19 ms. Esses intervalos não medem o tempo completo até apresentação. A chamada finish do diagnóstico antigo não é uma medição confiável do frame observado nesta configuração. Consultas assíncronas por passagem mediram o driver: sólidos cerca de 185–381 ms nas posições testadas; terreno cerca de 80–129 ms. Não se trata de hardware acelerado.','', 'Os dados completos de 1% low, P95/P99, máximo, transições, draw calls, triângulos, CPU de submissão, consultas de GPU, resolução e heap estão em benchmark.json, incluindo as amostras por quadro. Valores de GPU indisponíveis permanecem ausentes/nulos nos agregados. Desconsidere as consultas de uma passagem com gpuDisjoint=true, mesmo que algumas linhas brutas contenham valores anteriores ao sinal de invalidação. Heap JS, bytes de buffers e texturas não equivalem à VRAM total.','', 'A comparação de pré-passagem foi inconclusiva: false 1,30/1,55 FPS, true 1,50/1,55 FPS. Chamadas extras não tiveram benefício consistente; experimento não integrado. A medição de 20 s desse laboratório tem alcance menor que os ensaios finais de 60 s.','', 'O benchmark técnico executa a rota original de quatro setores durante exploração com simulação ativa. O benchmark integrado da edição 8 oferece um percurso guiado de 12 vistas, com simulação pausada, e outro modo de exploração normal. Esses escopos são distintos; os dados sintéticos dos testes de agendador/percurso não são métricas reais de FPS.']
-(d/'PERFORMANCE_REPORT.md').write_text('\n'.join(lines)+'\n');(root/'PERFORMANCE_REPORT.md').write_text('\n'.join(lines)+'\n');(e/'resumo-perfis.json').write_text(json.dumps(summary,indent=2)+'\n')
+(d/'PERFORMANCE_REPORT.md').write_text('\n'.join(lines)+'\n\n'+extra_text);(root/'PERFORMANCE_REPORT.md').write_text('\n'.join(lines)+'\n\n'+extra_text);(e/'resumo-perfis.json').write_text(json.dumps(summary,indent=2)+'\n')
 # Scientific plot; the target remains visible without compressing the measured bars to zero.
 import matplotlib;matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -56,7 +78,7 @@ Os 11 recursos do manifesto artístico da edição 7 permaneceram com os mesmos 
 
 As doze frentes de revisão estão em CICLOS.md. A compatibilidade de Three.js/WebGPU/Babylon/Pixi/Phaser, física, workers/WASM e compressão está em TECNOLOGIAS.md. Trata-se de avaliação arquitetônica, sem alegar benchmarks de backends não implementados. Novos cinco LODs gerais, streaming assíncrono completo e controlador novo de resolução dinâmica permanecem pendentes; a adaptação existente foi preservada.
 
-A matriz por linhas tem {m['enunciadosSegmentadosPorLinha']} enunciados, dos quais {m['contextos']} papéis de contexto são excluídos do denominador. Há {m['requisitosAplicaveis']} aplicáveis, com estados {json.dumps(m['estados'],ensure_ascii=False)}. A segmentação inclui listas ainda sem revisão semântica individual; não é uma certificação de todos os requisitos. Nenhum requisito abrangente recebe aprovação por simples menção.
+A matriz por linhas tem {m['enunciadosSegmentadosPorLinha']} enunciados, dos quais {m['contextos']} papéis de contexto são excluídos do denominador. Há {m['requisitosAplicaveis']} aplicáveis, com estados {json.dumps(m['estados'],ensure_ascii=False)}. A conformidade estritamente validada é {m['conformidadeValidadaPercentual']:.2f}% nessa matriz, mantendo bloqueados no denominador. A segmentação inclui listas ainda sem revisão semântica individual; não é uma certificação de todos os requisitos ou protocolos anteriores. Nenhum requisito abrangente recebe aprovação por simples menção.
 
 ## Ferramentas e arquivos
 
@@ -70,8 +92,8 @@ Leia GUIA-TESTER.md. Escolha o backend Remaster 2.5D, mantenha resolução/esta�
 
 Pendências: medir hardware de referência com aceleração real, alcançar o orçamento de 8,33 ms com evidências, concluir a avaliação artística anterior e implementar apenas futuras otimizações que mostrem benefício. Esta etapa não recebe aprovação definitiva de performance.
 '''
-(d/'RELATORIO.md').write_text(report)
-(root/'TEST_REPORT.md').write_text('# Testes da edição 8\n\n'+f'Build {sha}. '+str(len(tests))+' grupos com código zero; benchmark abaixo da meta.\n\n'+''.join('- '+t['teste']+': `'+ ' '.join(t['command'])+'`\n' for t in tests)+'\nEvidências e limites em docs/performance-8/RELATORIO.md.\n')
+(d/'RELATORIO.md').write_text(report+'\n'+extra_text)
+(root/'TEST_REPORT.md').write_text('# Testes da edição 8\n\n'+f'Build {sha}. '+str(len(tests))+' grupos e cinco ensaios complementares com código zero; benchmark abaixo da meta.\n\n'+''.join('- '+t['teste']+': `'+ ' '.join(t['command'])+'`\n' for t in tests+extra)+'\nEvidências e limites em docs/performance-8/RELATORIO.md.\n')
 (root/'PROGRESS.md').write_text(f'# Progresso real de Chronos\n\nA edição 8 parte de a98e3ee em lab/performance-edicao8. Foram implementados buffers reutilizáveis, limites até 240 FPS/sem limite, novos perfis, painel opcional e benchmark de 12 vistas. Build {sha}. Vinte grupos executaram com código zero, com medições reais por software abaixo da meta. 120 FPS físicos não aprovados.\n\nLeia docs/performance-8/RELATORIO.md, PROGRESSO.md, requisitos.xlsx e GUIA-TESTER.md. O cenário e os 11 recursos do manifesto artístico foram preservados. Arte e exigências abrangentes dos protocolos anteriores permanecem pendentes. A implantação privada e o checkpoint são registrados nas evidências quando confirmados.\n')
 (root/'REQUIREMENTS.md').write_text('# Requisitos de Chronos\n\nO documento 2.0 e os protocolos anteriores permanecem preservados. A edição 8, em docs/performance-8/PROTOCOLO-8.md, eleva a meta para 120 FPS em hardware compatível. A matriz por enunciados está em requisitos.tsv/requisitos.xlsx; não há aprovação sem evidências. FPS configurável não é FPS atingido. O motor HD-2.5D e os sistemas originais devem ser mantidos.\n')
 (root/'GRAPHICS_AUDIT.md').write_text('# Auditoria gráfica\n\nA edição 8 preserva a arte da edição 7 e otimiza buffers/instrumentação. Onze recursos com hashes intactos. Experimento de pré-passagem rejeitado por benefício inconsistente. comparacao.html e capturas reais em docs/performance-8. A remasterização artística integral permanece pendente.\n')

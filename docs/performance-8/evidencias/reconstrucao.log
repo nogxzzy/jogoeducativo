@@ -1,0 +1,308 @@
+
+> chronos-cronicas-do-vale@14.0.0 test:reconstruction
+> node tests/movimento-suave.cjs && node tests/colisoes-continuas.cjs && node tests/hero-poses.cjs && node tests/trajes.cjs && node tests/fauna-art.cjs && node tests/quest-guidance.cjs && node tests/render-batches.cjs && node tests/navegacao-rio.cjs
+
+{
+  "runs": [
+    {
+      "hz": 30,
+      "held": 5.859000004330014,
+      "settled": 6.199961574217525,
+      "stop": 0.3409615698875115,
+      "first": [
+        1.5504196178810048,
+        3.6636745279284355,
+        4.816445706580765,
+        5.445277270635245
+      ]
+    },
+    {
+      "hz": 60,
+      "held": 5.859000004330056,
+      "settled": 6.199961574217525,
+      "stop": 0.34096156988746884,
+      "first": [
+        0.8512795872385936,
+        2.249559648523416,
+        3.282296742723645,
+        4.045052313133226
+      ]
+    },
+    {
+      "hz": 90,
+      "held": 5.859000004330042,
+      "settled": 6.199961574217525,
+      "stop": 0.34096156988748305,
+      "first": [
+        0.586136744809238,
+        1.6130334749485087,
+        2.4520886338852677,
+        3.1376624984001467
+      ]
+    },
+    {
+      "hz": 120,
+      "held": 5.859000004330099,
+      "settled": 6.199961574217596,
+      "stop": 0.34096156988749726,
+      "first": [
+        0.44684690755730117,
+        1.2557122669198861,
+        1.9508550885592513,
+        2.5482642084875806
+      ]
+    },
+    {
+      "hz": 144,
+      "held": 5.859000004330028,
+      "settled": 6.199961574217554,
+      "stop": 0.3409615698875257,
+      "first": [
+        0.37544762419656763,
+        1.0663365615241673,
+        1.6752745620365204,
+        2.2119823719808664
+      ]
+    },
+    {
+      "hz": 165,
+      "held": 5.859000004330056,
+      "settled": 6.199963634074194,
+      "stop": 0.3409636297441381,
+      "first": [
+        0.32938875920109467,
+        0.9419201080084605,
+        1.49054079438379,
+        1.9819191672736025
+      ]
+    },
+    {
+      "hz": 240,
+      "held": 5.859000004330014,
+      "settled": 6.1999615742174825,
+      "stop": 0.34096156988746884,
+      "first": [
+        0.22902860739009157,
+        0.6646652077245108,
+        1.0685181609642314,
+        1.4429063728721303
+      ]
+    }
+  ],
+  "errors": []
+}
+{"houses":28,"wallTrials":109,"longSweeps":27,"animals":8,"failed":[]}
+{
+  "bodies": 1664,
+  "grips": 3328,
+  "combat": 1536,
+  "field": 128,
+  "distinctWeapons": 432,
+  "minFoot": 59,
+  "maxFoot": 59,
+  "perHero": {
+    "bjorn": 832,
+    "agnes": 832
+  },
+  "modes": 13,
+  "paths": [
+    "WebGL",
+    "Canvas"
+  ]
+}
+{"heroes":2,"directions":8,"npcViews":4,"animation":true,"blocksWorld":true,"errors":[]}
+[{"renderer":"classic","entries":26,"visible":["Porco","Galinha","Ovelha","Vaca","Cachorro","Gato","Cavalo","Pato","triz","brak","neri","fenn","grakthar","orven","morveth","soren","sem-cabeca","velkan","sarga","azur","boreal","valkar","ignis"],"sceneCount":18},{"renderer":"webgl","entries":26,"visible":["Galinha","Porco","Ovelha","Vaca","Cachorro","Gato","Cavalo","Pato","triz","neri","dorga","brak","grakthar","orven","morveth","soren","sem-cabeca","sarga","azur","boreal","valkar","ignis"],"sceneCount":18}]
+{
+  "initial": {
+    "id": "q1",
+    "kind": "next",
+    "npc": "elder",
+    "name": "Ancião Aldric",
+    "x": -2.5,
+    "z": 46
+  },
+  "accepted": {
+    "id": "water",
+    "kind": "next",
+    "npc": "miller",
+    "name": "Mila do Moinho",
+    "x": 17,
+    "z": 34.8
+  },
+  "movement": {
+    "start": {
+      "x": 17,
+      "z": 34.8
+    },
+    "actual": {
+      "x": 17.599999999999994,
+      "z": 34.8
+    },
+    "pin": {
+      "x": 17.599999999999994,
+      "z": 34.8
+    }
+  },
+  "edge": {
+    "x": 19.864039805641525,
+    "y": 55.32883684334011,
+    "offscreen": true,
+    "angle": -2.7522759317566523,
+    "gold": 240,
+    "distance": "Mila do Moinho · 84 m"
+  },
+  "next": {
+    "id": "water",
+    "kind": "next",
+    "npc": "porter",
+    "name": "Nuno das Barcas",
+    "x": 26.2,
+    "z": 29.8
+  },
+  "restored": {
+    "id": "water",
+    "npc": "porter",
+    "actual": true
+  },
+  "deliver": {
+    "npc": "elder",
+    "kind": "turnin"
+  },
+  "chain": {
+    "id": "q2",
+    "kind": "area",
+    "hidden": false,
+    "lockedRejected": true
+  },
+  "errors": []
+}
+praça 147 → 13 chamadas 180887 → 157936 triângulos 0 pixels diferentes
+vila 118 → 12 chamadas 149625 → 129970 triângulos 0 pixels diferentes
+cais 177 → 19 chamadas 125812 → 107627 triângulos 0 pixels diferentes
+bosque 117 → 13 chamadas 191722 → 175372 triângulos 0 pixels diferentes
+montanhas 84 → 8 chamadas 121557 → 104944 triângulos 0 pixels diferentes
+castelo 43 → 9 chamadas 50426 → 44453 triângulos 0 pixels diferentes
+{"bytesWhileMoving":62980,"stableMotionBytes":0,"candidateCount":70}
+[
+  {
+    "name": "Mestre Elias em serviço",
+    "passableGoal": true,
+    "arrived": true,
+    "dry": true,
+    "enteredWater": false,
+    "hitSolid": false,
+    "maxStep": 0.21000000000000577,
+    "limit": 0.21000000000000002,
+    "crossings": [
+      0
+    ]
+  },
+  {
+    "name": "Mestre Elias volta para casa",
+    "passableGoal": true,
+    "arrived": true,
+    "dry": true,
+    "enteredWater": false,
+    "hitSolid": false,
+    "maxStep": 0.21000000000000563,
+    "limit": 0.21000000000000002,
+    "crossings": [
+      0
+    ]
+  },
+  {
+    "name": "Margem do cais, fora do corredor de busca antigo",
+    "passableGoal": true,
+    "arrived": true,
+    "dry": true,
+    "enteredWater": false,
+    "hitSolid": false,
+    "maxStep": 1.1550000000000011,
+    "limit": 1.1550000000000002,
+    "crossings": [
+      0
+    ]
+  },
+  {
+    "name": "Ponte oeste",
+    "passableGoal": true,
+    "arrived": true,
+    "dry": true,
+    "enteredWater": false,
+    "hitSolid": false,
+    "maxStep": 0.21000000000000085,
+    "limit": 0.21000000000000002,
+    "crossings": [
+      -62
+    ]
+  },
+  {
+    "name": "Ponte leste",
+    "passableGoal": true,
+    "arrived": true,
+    "dry": true,
+    "enteredWater": false,
+    "hitSolid": false,
+    "maxStep": 0.21000000000000085,
+    "limit": 0.21000000000000002,
+    "crossings": [
+      68
+    ]
+  },
+  {
+    "name": "Cristal fechado",
+    "passableGoal": true,
+    "arrived": true,
+    "dry": true,
+    "enteredWater": false,
+    "hitSolid": false,
+    "maxStep": 0.21000000000000563,
+    "limit": 0.21000000000000002,
+    "crossings": [
+      68
+    ]
+  },
+  {
+    "name": "Cristal liberado",
+    "passableGoal": true,
+    "arrived": true,
+    "dry": true,
+    "enteredWater": false,
+    "hitSolid": false,
+    "maxStep": 0.21000000000000085,
+    "limit": 0.21000000000000002,
+    "crossings": [
+      "cristal"
+    ]
+  },
+  {
+    "name": "Recuperação de posição antiga dentro do rio",
+    "passableGoal": true,
+    "arrived": true,
+    "dry": true,
+    "enteredWater": false,
+    "hitSolid": false,
+    "maxStep": 0.2100000000000024,
+    "limit": 0.21000000000000002,
+    "crossings": [
+      0
+    ]
+  },
+  {
+    "name": "Local de pesca histórico de Jonas",
+    "passableGoal": true,
+    "arrived": true,
+    "dry": true,
+    "enteredWater": false,
+    "hitSolid": false,
+    "bank": {
+      "x": 24.61418070123307,
+      "z": 47.42597485145237
+    }
+  }
+]
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

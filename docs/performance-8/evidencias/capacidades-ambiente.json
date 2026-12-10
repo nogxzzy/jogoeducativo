@@ -1,0 +1,11 @@
+{
+  "environment_id": "ccarenv_b64_Y2NhcmVudl84Mjk0OWU2YTViZDQ4MTkxOTBjMDFiMjk4MWY1OTUwZg",
+  "availableChangeCategories": [
+    "env_vars",
+    "network_policy",
+    "network_secrets",
+    "repositories"
+  ],
+  "gpuAllocationExposedByTools": false,
+  "note": "Catálogo de ferramentas acessíveis consultado nesta sessão. Não há operação de alocação de GPU exposta; isso não afirma ausência de GPU em todos os serviços ou ambientes possíveis. Nenhuma configuração nem permissão foi alterada."
+}
