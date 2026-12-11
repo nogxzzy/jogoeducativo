@@ -1,0 +1,12 @@
+{
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpuAffinityThreads": 3,
+  "cpuCgroupLimit": "200000 100000",
+  "memoryCgroupLimit": "8589934592",
+  "graphicsNodes": {
+    "/dev/dri": false,
+    "/dev/nvidia0": false,
+    "/dev/nvidiactl": false
+  },
+  "note": "Detecção de dispositivos expostos ao container; não descreve o computador do usuário."
+}

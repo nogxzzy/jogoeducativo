@@ -1,0 +1,3 @@
+{"lap":0,"heapAfterGcMiB":7.900814056396484,"last":{"preset":"ultra","at":[-25,47],"programs":24,"pending":0,"failures":0,"evictions":6,"creationMaxMs":2284.7999999998137,"cpuSubmissionMs":209.90000000037253,"gl":0,"active":true}}
+{"lap":1,"heapAfterGcMiB":8.2027587890625,"last":{"preset":"ultra","at":[-25,47],"programs":24,"pending":0,"failures":0,"evictions":34,"creationMaxMs":469.6999999997206,"cpuSubmissionMs":213.79999999981374,"gl":0,"active":true}}
+{"lap":2,"heapAfterGcMiB":8.273048400878906,"last":{"preset":"ultra","at":[-25,47],"programs":24,"pending":0,"failures":0,"evictions":62,"creationMaxMs":252.60000000009313,"cpuSubmissionMs":301.8000000002794,"gl":0,"active":true}}

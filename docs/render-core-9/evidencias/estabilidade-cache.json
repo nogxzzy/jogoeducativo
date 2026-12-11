@@ -1,0 +1,745 @@
+{
+  "htmlSha256": "04a6540f88f2096d8c179dc14a007def133ceb4ca8b2fbb525732ad2461c4a1e",
+  "scope": "48 changes of scene/profile, three submissions each; simulation frozen, explicit GC. CPU submission is not total frame time. No claim of absence of every memory leak.",
+  "laps": [
+    {
+      "lap": 0,
+      "rows": [
+        {
+          "preset": "low",
+          "at": [
+            0,
+            48
+          ],
+          "programs": 5,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 0,
+          "creationMaxMs": 2284.7999999998137,
+          "cpuSubmissionMs": 134.8000000002794,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "low",
+          "at": [
+            -25,
+            -34
+          ],
+          "programs": 7,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 0,
+          "creationMaxMs": 2284.7999999998137,
+          "cpuSubmissionMs": 179,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "low",
+          "at": [
+            26,
+            27
+          ],
+          "programs": 7,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 0,
+          "creationMaxMs": 2284.7999999998137,
+          "cpuSubmissionMs": 85.60000000009313,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "low",
+          "at": [
+            -25,
+            47
+          ],
+          "programs": 9,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 0,
+          "creationMaxMs": 2284.7999999998137,
+          "cpuSubmissionMs": 196.20000000018626,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "medium",
+          "at": [
+            0,
+            48
+          ],
+          "programs": 11,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 0,
+          "creationMaxMs": 2284.7999999998137,
+          "cpuSubmissionMs": 212.5,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "medium",
+          "at": [
+            -25,
+            -34
+          ],
+          "programs": 13,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 0,
+          "creationMaxMs": 2284.7999999998137,
+          "cpuSubmissionMs": 236.20000000018626,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "medium",
+          "at": [
+            26,
+            27
+          ],
+          "programs": 13,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 0,
+          "creationMaxMs": 2284.7999999998137,
+          "cpuSubmissionMs": 35.799999999813735,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "medium",
+          "at": [
+            -25,
+            47
+          ],
+          "programs": 15,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 0,
+          "creationMaxMs": 2284.7999999998137,
+          "cpuSubmissionMs": 105.5,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "high",
+          "at": [
+            0,
+            48
+          ],
+          "programs": 15,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 0,
+          "creationMaxMs": 2284.7999999998137,
+          "cpuSubmissionMs": 116.79999999981374,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "high",
+          "at": [
+            -25,
+            -34
+          ],
+          "programs": 18,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 0,
+          "creationMaxMs": 2284.7999999998137,
+          "cpuSubmissionMs": 223.79999999981374,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "high",
+          "at": [
+            26,
+            27
+          ],
+          "programs": 19,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 0,
+          "creationMaxMs": 2284.7999999998137,
+          "cpuSubmissionMs": 240.70000000018626,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "high",
+          "at": [
+            -25,
+            47
+          ],
+          "programs": 21,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 0,
+          "creationMaxMs": 2284.7999999998137,
+          "cpuSubmissionMs": 79.59999999962747,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "ultra",
+          "at": [
+            0,
+            48
+          ],
+          "programs": 23,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 0,
+          "creationMaxMs": 2284.7999999998137,
+          "cpuSubmissionMs": 120.89999999990687,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "ultra",
+          "at": [
+            -25,
+            -34
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 2,
+          "creationMaxMs": 2284.7999999998137,
+          "cpuSubmissionMs": 265.5,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "ultra",
+          "at": [
+            26,
+            27
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 4,
+          "creationMaxMs": 2284.7999999998137,
+          "cpuSubmissionMs": 73.60000000009313,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "ultra",
+          "at": [
+            -25,
+            47
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 6,
+          "creationMaxMs": 2284.7999999998137,
+          "cpuSubmissionMs": 209.90000000037253,
+          "gl": 0,
+          "active": true
+        }
+      ],
+      "heapAfterGcMiB": 7.900814056396484
+    },
+    {
+      "lap": 1,
+      "rows": [
+        {
+          "preset": "low",
+          "at": [
+            0,
+            48
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 8,
+          "creationMaxMs": 2284.7999999998137,
+          "cpuSubmissionMs": 525,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "low",
+          "at": [
+            -25,
+            -34
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 10,
+          "creationMaxMs": 2284.7999999998137,
+          "cpuSubmissionMs": 463.89999999990687,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "low",
+          "at": [
+            26,
+            27
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 10,
+          "creationMaxMs": 2284.7999999998137,
+          "cpuSubmissionMs": 82.29999999981374,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "low",
+          "at": [
+            -25,
+            47
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 12,
+          "creationMaxMs": 2284.7999999998137,
+          "cpuSubmissionMs": 204.89999999990687,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "medium",
+          "at": [
+            0,
+            48
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 14,
+          "creationMaxMs": 2284.7999999998137,
+          "cpuSubmissionMs": 701.5,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "medium",
+          "at": [
+            -25,
+            -34
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 16,
+          "creationMaxMs": 2284.7999999998137,
+          "cpuSubmissionMs": 681.6999999997206,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "medium",
+          "at": [
+            26,
+            27
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 16,
+          "creationMaxMs": 2284.7999999998137,
+          "cpuSubmissionMs": 23.5,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "medium",
+          "at": [
+            -25,
+            47
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 18,
+          "creationMaxMs": 469.6999999997206,
+          "cpuSubmissionMs": 147.10000000009313,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "high",
+          "at": [
+            0,
+            48
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 19,
+          "creationMaxMs": 469.6999999997206,
+          "cpuSubmissionMs": 226.39999999990687,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "high",
+          "at": [
+            -25,
+            -34
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 22,
+          "creationMaxMs": 469.6999999997206,
+          "cpuSubmissionMs": 221.90000000037253,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "high",
+          "at": [
+            26,
+            27
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 24,
+          "creationMaxMs": 469.6999999997206,
+          "cpuSubmissionMs": 282.89999999990687,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "high",
+          "at": [
+            -25,
+            47
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 26,
+          "creationMaxMs": 469.6999999997206,
+          "cpuSubmissionMs": 165.89999999990687,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "ultra",
+          "at": [
+            0,
+            48
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 27,
+          "creationMaxMs": 469.6999999997206,
+          "cpuSubmissionMs": 105.6999999997206,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "ultra",
+          "at": [
+            -25,
+            -34
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 30,
+          "creationMaxMs": 469.6999999997206,
+          "cpuSubmissionMs": 310.5,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "ultra",
+          "at": [
+            26,
+            27
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 32,
+          "creationMaxMs": 469.6999999997206,
+          "cpuSubmissionMs": 316.20000000018626,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "ultra",
+          "at": [
+            -25,
+            47
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 34,
+          "creationMaxMs": 469.6999999997206,
+          "cpuSubmissionMs": 213.79999999981374,
+          "gl": 0,
+          "active": true
+        }
+      ],
+      "heapAfterGcMiB": 8.2027587890625
+    },
+    {
+      "lap": 2,
+      "rows": [
+        {
+          "preset": "low",
+          "at": [
+            0,
+            48
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 36,
+          "creationMaxMs": 247.89999999990687,
+          "cpuSubmissionMs": 600,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "low",
+          "at": [
+            -25,
+            -34
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 38,
+          "creationMaxMs": 252,
+          "cpuSubmissionMs": 340.20000000018626,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "low",
+          "at": [
+            26,
+            27
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 38,
+          "creationMaxMs": 252,
+          "cpuSubmissionMs": 16.399999999906868,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "low",
+          "at": [
+            -25,
+            47
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 40,
+          "creationMaxMs": 582.5,
+          "cpuSubmissionMs": 627.6999999997206,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "medium",
+          "at": [
+            0,
+            48
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 42,
+          "creationMaxMs": 582.5,
+          "cpuSubmissionMs": 988,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "medium",
+          "at": [
+            -25,
+            -34
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 44,
+          "creationMaxMs": 582.5,
+          "cpuSubmissionMs": 423.6999999997206,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "medium",
+          "at": [
+            26,
+            27
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 44,
+          "creationMaxMs": 582.5,
+          "cpuSubmissionMs": 54.799999999813735,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "medium",
+          "at": [
+            -25,
+            47
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 46,
+          "creationMaxMs": 582.5,
+          "cpuSubmissionMs": 167.89999999990687,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "high",
+          "at": [
+            0,
+            48
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 47,
+          "creationMaxMs": 582.5,
+          "cpuSubmissionMs": 262.40000000037253,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "high",
+          "at": [
+            -25,
+            -34
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 50,
+          "creationMaxMs": 582.5,
+          "cpuSubmissionMs": 294.10000000009313,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "high",
+          "at": [
+            26,
+            27
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 52,
+          "creationMaxMs": 582.5,
+          "cpuSubmissionMs": 38.10000000009313,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "high",
+          "at": [
+            -25,
+            47
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 54,
+          "creationMaxMs": 582.5,
+          "cpuSubmissionMs": 72.89999999990687,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "ultra",
+          "at": [
+            0,
+            48
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 55,
+          "creationMaxMs": 582.5,
+          "cpuSubmissionMs": 145.39999999990687,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "ultra",
+          "at": [
+            -25,
+            -34
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 58,
+          "creationMaxMs": 582.5,
+          "cpuSubmissionMs": 316.10000000009313,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "ultra",
+          "at": [
+            26,
+            27
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 60,
+          "creationMaxMs": 582.5,
+          "cpuSubmissionMs": 44.89999999990687,
+          "gl": 0,
+          "active": true
+        },
+        {
+          "preset": "ultra",
+          "at": [
+            -25,
+            47
+          ],
+          "programs": 24,
+          "pending": 0,
+          "failures": 0,
+          "evictions": 62,
+          "creationMaxMs": 252.60000000009313,
+          "cpuSubmissionMs": 301.8000000002794,
+          "gl": 0,
+          "active": true
+        }
+      ],
+      "heapAfterGcMiB": 8.273048400878906
+    }
+  ],
+  "errors": []
+}

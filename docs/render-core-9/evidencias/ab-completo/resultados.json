@@ -1,0 +1,80 @@
+[
+  {
+    "order": 1,
+    "version": "antes",
+    "status": 0,
+    "htmlSha256": "65e0725167712789dc287fc7bcbd9d5c7ef2c2a2e44127383ed7b45841493e1e",
+    "file": "docs/render-core-9/evidencias/ab-completo/01-antes.json",
+    "command": [
+      "node",
+      "tools/studio-benchmark.cjs",
+      "/workspace/work/jogoeducativo/docs/render-core-9/evidencias/ab-completo/01-antes.json",
+      "/workspace/Chronos-Edicao8-Baseline.html"
+    ]
+  },
+  {
+    "order": 2,
+    "version": "depois",
+    "status": 0,
+    "htmlSha256": "04a6540f88f2096d8c179dc14a007def133ceb4ca8b2fbb525732ad2461c4a1e",
+    "file": "docs/render-core-9/evidencias/ab-completo/02-depois.json",
+    "command": [
+      "node",
+      "tools/studio-benchmark.cjs",
+      "/workspace/work/jogoeducativo/docs/render-core-9/evidencias/ab-completo/02-depois.json",
+      "/workspace/work/jogoeducativo/dist/chronos.html"
+    ]
+  },
+  {
+    "order": 3,
+    "version": "depois",
+    "status": 0,
+    "htmlSha256": "04a6540f88f2096d8c179dc14a007def133ceb4ca8b2fbb525732ad2461c4a1e",
+    "file": "docs/render-core-9/evidencias/ab-completo/03-depois.json",
+    "command": [
+      "node",
+      "tools/studio-benchmark.cjs",
+      "/workspace/work/jogoeducativo/docs/render-core-9/evidencias/ab-completo/03-depois.json",
+      "/workspace/work/jogoeducativo/dist/chronos.html"
+    ]
+  },
+  {
+    "order": 4,
+    "version": "antes",
+    "status": 0,
+    "htmlSha256": "65e0725167712789dc287fc7bcbd9d5c7ef2c2a2e44127383ed7b45841493e1e",
+    "file": "docs/render-core-9/evidencias/ab-completo/04-antes.json",
+    "command": [
+      "node",
+      "tools/studio-benchmark.cjs",
+      "/workspace/work/jogoeducativo/docs/render-core-9/evidencias/ab-completo/04-antes.json",
+      "/workspace/Chronos-Edicao8-Baseline.html"
+    ]
+  },
+  {
+    "order": 5,
+    "version": "antes",
+    "status": 0,
+    "htmlSha256": "65e0725167712789dc287fc7bcbd9d5c7ef2c2a2e44127383ed7b45841493e1e",
+    "file": "docs/render-core-9/evidencias/ab-completo/05-antes.json",
+    "command": [
+      "node",
+      "tools/studio-benchmark.cjs",
+      "/workspace/work/jogoeducativo/docs/render-core-9/evidencias/ab-completo/05-antes.json",
+      "/workspace/Chronos-Edicao8-Baseline.html"
+    ]
+  },
+  {
+    "order": 6,
+    "version": "depois",
+    "status": 0,
+    "htmlSha256": "04a6540f88f2096d8c179dc14a007def133ceb4ca8b2fbb525732ad2461c4a1e",
+    "file": "docs/render-core-9/evidencias/ab-completo/06-depois.json",
+    "command": [
+      "node",
+      "tools/studio-benchmark.cjs",
+      "/workspace/work/jogoeducativo/docs/render-core-9/evidencias/ab-completo/06-depois.json",
+      "/workspace/work/jogoeducativo/dist/chronos.html"
+    ]
+  }
+]

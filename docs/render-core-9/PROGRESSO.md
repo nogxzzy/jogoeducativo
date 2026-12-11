@@ -1,9 +1,5 @@
-# Recuperação do núcleo gráfico · edição 9
+# Progresso verificável · edição 9
 
-Base preservada: c86250e (edição 8), branch lab/render-core-edicao9. O protocolo recebido está integralmente em PROTOCOLO-9.md. Não há aceite de 120 FPS.
+Build 04a6540f88f2096d8c179dc14a007def133ceb4ca8b2fbb525732ad2461c4a1e. 30 grupos com código zero; A/B de seis passagens e bateria de 21 percursos concluídos. Ganho agregado +59.7% em SwiftShader. 120 FPS não aprovados. Cache de shaders, consulta de recorte, descarte em erro e benchmark corrigido estão implementados; sete vistas com zero pixels divergentes.
 
-O diagnóstico nativo desta sessão continuou identificando SwiftShader, sem adaptador WebGPU. A cena mínima usa o mesmo RemasterScene, câmera, contexto e pipeline, com uma única geometria; herda recursos já carregados, portanto não é um ensaio de memória vazia. Mediu aproximadamente 46 FPS. O jogo completo, com simulação congelada para isolar renderização, ficou perto de 1,9 FPS nessa vista.
-
-Retirar sólidos apenas no laboratório levou a 6,5 FPS; retirar terreno levou a 2,3 FPS. Substituir o fragment shader por cor simples levou a 8,5 FPS, com perda artística inaceitável; esse modo não será integrado. A remoção individual de amostragens de sombras, textura de material, conversão sRGB ou normais derivadas não trouxe melhoria robusta. Ordenar por proximidade aumentou chamadas sem ganho. Os controles completos inicial/final e as amostras brutas estão em evidencias/isolamento-*.json.
-
-Próxima hipótese: o programa monolítico compila caminhos de água, clareira, reflexão e diferentes qualidades para todas as passagens. Investigar especialização de programas preservando a matemática e os dados. Somente integrar após A/B e comparação de pixels. O perfil amostral V8 será separado do benchmark por causa de seu overhead.
+Veja RELATORIO.md, PERFORMANCE_REPORT.md, GUIA-TESTER.md, comparacao.html e os dados brutos. Arte e requisitos abrangentes ainda pendentes permanecem abertos.

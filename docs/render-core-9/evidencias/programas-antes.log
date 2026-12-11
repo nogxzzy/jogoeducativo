@@ -1,0 +1,10 @@
+AssertionError [ERR_ASSERTION]: Falta o cache de programas especializado.
+    at /workspace/work/jogoeducativo/tests/mesh-program-cache.cjs:5:8
+    at async withBrowser (/workspace/work/jogoeducativo/tests/browser.cjs:29:16) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

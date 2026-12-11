@@ -1,0 +1,15 @@
+/workspace/work/jogoeducativo/tests/mesh-program-cache.cjs:6
+const rows=[];for(const [name,x,z,hour,preset,season,forcedDaylight]of [['praca',0,48,10,'high',0],['floresta',-25,-34,8,'high',0],['cais',26,27,17,'ultra',0],['noite',-25,47,21,'ultra',0],['inverno',0,48,10,'medium',3],['baixo',0,48,10,'low',0],['limiar-luz',0,48,10,'high',0,.7399999999]].filter(row=>!process.env.MESH_TEST_ONLY||row[0]===process.env.MESH_TEST_ONLY))){
+                                                                                                                                                                                                                                                                                                                                                                                 ^
+
+SyntaxError: Unexpected token ')'
+    at wrapSafe (node:internal/modules/cjs/loader:1861:18)
+    at Module._compile (node:internal/modules/cjs/loader:1903:20)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v24.22.3

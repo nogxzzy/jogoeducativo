@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/nogxzzy/jogoeducativo",
+  "branch": "lab/render-core-edicao9",
+  "codeCheckpoint": "edf136d0f0490e4608b9dcc20e8593d348d20bbf",
+  "htmlSha256": "04a6540f88f2096d8c179dc14a007def133ceb4ca8b2fbb525732ad2461c4a1e",
+  "siteSourceCommit": "4e9603e2473cebfd514a4bc99f080bae651a39f0",
+  "deployment": "appgdep_6b1be624331c8191b4056dfe8309b91b",
+  "url": "https://chronos-laboratorio-recuperacao-7.cloudlesscucumber64.chatgpt.site",
+  "tests": 30,
+  "controlledPasses": 6,
+  "finalPasses": 21,
+  "gainPercent": 59.72612653019584,
+  "target120Approved": false,
+  "note": "O commit que inclui este recibo é consultável no histórico da branch; não se tenta registrar seu próprio hash."
+}

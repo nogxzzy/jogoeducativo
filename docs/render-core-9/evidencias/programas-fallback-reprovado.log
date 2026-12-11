@@ -1,0 +1,11 @@
+{"name":"praca","preset":"high","season":0,"different":0,"maxDelta":0,"over1":0,"original":{"contactAllocations":1,"contactUploadBytes":137760,"drawCalls":12,"triangles":81729,"billboards":53,"actorBillboards":21,"spriteOverflow":0,"shadows":0,"reflections":0,"resolution":59,"variantDraws":0,"genericDraws":10,"spriteUploadBytes":5402624},"optimized":{"contactAllocations":1,"contactUploadBytes":137760,"drawCalls":12,"triangles":81729,"billboards":53,"actorBillboards":21,"spriteOverflow":0,"shadows":0,"reflections":0,"resolution":59,"variantDraws":0,"genericDraws":10,"spriteUploadBytes":5402624},"gl":[0,0],"programs":0,"pending":0,"parallel":false,"limit":24}
+AssertionError [ERR_ASSERTION]: A candidata precisa usar os shaders novos, inclusive sem compilação paralela.
+    at /workspace/work/jogoeducativo/tests/mesh-program-cache.cjs:12:85
+    at async withBrowser (/workspace/work/jogoeducativo/tests/browser.cjs:29:16) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

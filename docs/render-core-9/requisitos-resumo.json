@@ -1,0 +1,14 @@
+{
+  "enunciadosPorLinha": 624,
+  "aplicaveis": 624,
+  "naoAplicaveis": 0,
+  "estados": {
+    "PENDENTE": 563,
+    "VALIDADO": 48,
+    "EM TESTE": 5,
+    "IMPLEMENTADO": 1,
+    "BLOQUEADO": 7
+  },
+  "validadoPercentual": 7.69,
+  "limite": "Rastreio conservador por enunciado textual, incluindo tabelas; requer revisão semântica para decompor compostos. Não é conformidade global dos protocolos anteriores. Bloqueados e pendentes continuam no denominador."
+}

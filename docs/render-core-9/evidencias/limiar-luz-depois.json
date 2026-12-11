@@ -1,0 +1,52 @@
+{
+  "htmlSha256": "04a6540f88f2096d8c179dc14a007def133ceb4ca8b2fbb525732ad2461c4a1e",
+  "rows": [
+    {
+      "name": "limiar-luz",
+      "preset": "high",
+      "season": 0,
+      "different": 0,
+      "maxDelta": 0,
+      "over1": 0,
+      "original": {
+        "contactAllocations": 1,
+        "contactUploadBytes": 137760,
+        "drawCalls": 12,
+        "triangles": 81729,
+        "billboards": 53,
+        "actorBillboards": 21,
+        "spriteOverflow": 0,
+        "shadows": 0,
+        "reflections": 0,
+        "resolution": 59,
+        "variantDraws": 0,
+        "genericDraws": 10,
+        "spriteUploadBytes": 5402624
+      },
+      "optimized": {
+        "contactAllocations": 1,
+        "contactUploadBytes": 137760,
+        "drawCalls": 9,
+        "triangles": 81729,
+        "billboards": 53,
+        "actorBillboards": 21,
+        "spriteOverflow": 0,
+        "shadows": 0,
+        "reflections": 0,
+        "resolution": 59,
+        "variantDraws": 7,
+        "genericDraws": 0,
+        "spriteUploadBytes": 5402624
+      },
+      "gl": [
+        0,
+        0
+      ],
+      "programs": 3,
+      "pending": 0,
+      "parallel": false,
+      "limit": 24
+    }
+  ],
+  "errors": []
+}

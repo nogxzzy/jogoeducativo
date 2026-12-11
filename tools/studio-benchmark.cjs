@@ -83,7 +83,9 @@ async function measure(page,preset){
       if(!warm){
         row.cpu=performance.now()-cpuStart;
         const {stats,canvas}=painter.remaster;
-        Object.assign(row,{calls:stats.drawCalls,triangles:stats.triangles,pixels:[canvas.width,canvas.height]});
+        Object.assign(row,{calls:stats.drawCalls,triangles:stats.triangles,pixels:[canvas.width,canvas.height],
+          actors:stats.actorBillboards??null,npcsLoaded:npcs.length,enemiesLoaded:enemies.length,animalsLoaded:world.animals.length,
+          variantGroups:stats.variantDraws??null,genericGroups:stats.genericDraws??null});
         frames.push(row);
         if(frame>=nextMemory){
           memory.push({ms:frame-epoch,heapMiB:performance.memory?.usedJSHeapSize/2**20||null});

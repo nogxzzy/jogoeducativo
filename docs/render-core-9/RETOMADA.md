@@ -23,3 +23,9 @@ Após QA: corrigir eventuais falhas, repetir os testes afetados e uma rodada fin
 Site laboratório: appgprj_6b153049c870819185a0f41af77900a6. URL https://chronos-laboratorio-recuperacao-7.cloudlesscucumber64.chatgpt.site. Checkout /workspace/sites/chronos-laboratorio7. Versão 8 publicada com Site commit e72ba6675cc1a67d1845187c62d001b7510ca847. Ler skill Sites para fluxo, renovar credencial nativa, passar token somente stdin sem eco. O Site original permanece separado. Não repetir implantação intermediária sem necessidade.
 
 Ferramentas reais nesta etapa: Git, Context7 (3 consultas já usadas: MDN/WebGL, CDP Profiler, KHR parallel), Superpowers depuração/TDD, Playwright/Chromium/CDP, Python. Não chamar Context7 mais vezes para esta pergunta. Nenhum agente novo; não delegar sem autorização específica. Não usar FAL/Adobe/etc decorativamente ou consumir créditos pagos. CUA não foi utilizado nesta etapa.
+
+Checkpoint do código já enviado ao GitHub: edf136d0f0490e4608b9dcc20e8593d348d20bbf. HTML final congelado: 04a6540f88f2096d8c179dc14a007def133ceb4ca8b2fbb525732ad2461c4a1e. QA completo iniciado; status /tmp/chronos-qa9-status.log e evidencias/resultados.json, sessão original 89652. Não modificar runtime/build até terminar ou falhar.
+
+QA concluído: 30 grupos zero, seis passagens no A/B completo e 21 passagens finais. Fonte HTML 04a6540f88f2096d8c179dc14a007def133ceb4ca8b2fbb525732ad2461c4a1e reproduzida também em /tmp/chronos-final7. Ganho A/B 59,726%, 2,00→3,194 FPS por SwiftShader; 120 físicos não aprovados. Relatórios finais e matriz já gerados. Preparando implantação do Site privado e ZIPs; confirmar recibos antes de declarar enviados.
+
+Site 9 confirmado: appgdep_6b1be624331c8191b4056dfe8309b91b, fonte 4e9603e2473cebfd514a4bc99f080bae651a39f0, URL https://chronos-laboratorio-recuperacao-7.cloudlesscucumber64.chatgpt.site. A audiência owner-only permaneceu inalterada. Não repetir implantação.

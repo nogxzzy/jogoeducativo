@@ -1,0 +1,20 @@
+{
+  "id": "appgdep_6b1be624331c8191b4056dfe8309b91b",
+  "project_id": "appgprj_6b153049c870819185a0f41af77900a6",
+  "title": "Chronos · Laboratório de recuperação 7",
+  "version_id": "appgprj_6b153049c870819185a0f41af77900a6~appgver_7e34012c5fd0819185d178cee5300d31",
+  "type": "publish",
+  "status": "succeeded",
+  "url": "https://chronos-laboratorio-recuperacao-7.cloudlesscucumber64.chatgpt.site",
+  "has_mcp": false,
+  "screenshot_asset_pointer": null,
+  "provider_deployment_id": "release---6b158b861cb881919d428aa03e392a8d",
+  "failure_message": null,
+  "env_set_revision": 0,
+  "updated_at": "2026-12-11T12:01:57.076996+00:00",
+  "htmlSha256": "04a6540f88f2096d8c179dc14a007def133ceb4ca8b2fbb525732ad2461c4a1e",
+  "siteSourceCommit": "4e9603e2473cebfd514a4bc99f080bae651a39f0",
+  "audience": "owner-only; policy revision 1 unchanged",
+  "codeCheckpoint": "edf136d0f0490e4608b9dcc20e8593d348d20bbf",
+  "target120Approved": false
+}

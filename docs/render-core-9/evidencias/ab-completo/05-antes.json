@@ -1,0 +1,2612 @@
+{
+  "scenario": "Percurso de câmera reproduzível com Björn e Agnes, transições e diferentes horários",
+  "htmlSha256": "65e0725167712789dc287fc7bcbd9d5c7ef2c2a2e44127383ed7b45841493e1e",
+  "platform": {
+    "release": "6.18.64",
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "ramGiB": 9.73,
+    "availableThreads": 2
+  },
+  "requested": {
+    "repeats": 1,
+    "seconds": 60,
+    "width": 1280,
+    "height": 720,
+    "presetNames": [
+      "performance120"
+    ]
+  },
+  "runs": [
+    {
+      "pass": 1,
+      "preset": "performance120",
+      "hardware": {
+        "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "css": [
+          1280,
+          720
+        ],
+        "dpr": 1,
+        "cores": 3,
+        "gpuTimer": true,
+        "antialias": true,
+        "framebufferSamples": 4,
+        "maxTextureSize": 8192
+      },
+      "elapsed": 60000.299999999814,
+      "averageFps": 2.0499897500512563,
+      "refreshObservedMedianMs": 483.40000000000146,
+      "all": {
+        "frames": 123,
+        "fpsFromIntervals": 2.0440612481172145,
+        "low1": 0.9272137227630969,
+        "median": 491.79999999981374,
+        "p95": 920.6999999997206,
+        "p99": 1076,
+        "max": 1081,
+        "over50ms": 119,
+        "cpuP95": 87.39999999990687,
+        "gpuP95": 547.635049,
+        "calls": 55.94308943089431,
+        "triangles": 124976.9593495935
+      },
+      "stable": {
+        "frames": 119,
+        "fpsFromIntervals": 2.0369875863580327,
+        "low1": 0.9272137227630969,
+        "median": 492.60000000009313,
+        "p95": 956.6999999997206,
+        "p99": 1076,
+        "max": 1081,
+        "over50ms": 116,
+        "cpuP95": 87.39999999990687,
+        "gpuP95": 547.635049,
+        "calls": 54.1764705882353,
+        "triangles": 124959.16806722688
+      },
+      "transitions": [
+        {
+          "scene": "centro",
+          "transition": true,
+          "dt": null,
+          "cpu": 4.699999999720603,
+          "calls": 115,
+          "triangles": 150602,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 22,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 464.266633
+        },
+        {
+          "scene": "cais",
+          "transition": true,
+          "dt": 490.10000000009313,
+          "cpu": 43.200000000186265,
+          "calls": 133,
+          "triangles": 92976,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 17,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 409.238727
+        },
+        {
+          "scene": "bosque",
+          "transition": true,
+          "dt": 322.3000000002794,
+          "cpu": 297.8000000002794,
+          "calls": 97,
+          "triangles": 136730,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 13,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "residencias",
+          "transition": true,
+          "dt": 453.10000000009313,
+          "cpu": 62.8000000002794,
+          "calls": 89,
+          "triangles": 121717,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 21,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 588.310044
+        }
+      ],
+      "byScene": {
+        "centro": {
+          "frames": 25,
+          "fpsFromIntervals": 1.680131050221961,
+          "low1": 0.9250693802035153,
+          "median": 524.7000000001863,
+          "p95": 1004.5,
+          "p99": 1081,
+          "max": 1081,
+          "over50ms": 24,
+          "cpuP95": 96.70000000018626,
+          "gpuP95": 547.635049,
+          "calls": 72.76,
+          "triangles": 147723.8
+        },
+        "cais": {
+          "frames": 38,
+          "fpsFromIntervals": 2.5015634771732334,
+          "low1": 1.462415911084515,
+          "median": 386.10000000009313,
+          "p95": 633.1000000000931,
+          "p99": 683.8000000002794,
+          "max": 683.8000000002794,
+          "over50ms": 37,
+          "cpuP95": 49.59999999962747,
+          "gpuP95": 387.245424,
+          "calls": 39.36842105263158,
+          "triangles": 89730.44736842105
+        },
+        "bosque": {
+          "frames": 33,
+          "fpsFromIntervals": 2.171909964459655,
+          "low1": 0.9558401835215705,
+          "median": 484.10000000009313,
+          "p95": 676.1999999997206,
+          "p99": 1046.1999999997206,
+          "max": 1046.1999999997206,
+          "over50ms": 32,
+          "cpuP95": 87.39999999990687,
+          "gpuP95": 490.790184,
+          "calls": 47.303030303030305,
+          "triangles": 150916.75757575757
+        },
+        "residencias": {
+          "frames": 27,
+          "fpsFromIntervals": 1.7980820458177944,
+          "low1": 0.929368029739777,
+          "median": 551,
+          "p95": 1072.8000000002794,
+          "p99": 1076,
+          "max": 1076,
+          "over50ms": 26,
+          "cpuP95": 39.39999999990687,
+          "gpuP95": 588.310044,
+          "calls": 74.25925925925925,
+          "triangles": 121817.07407407407
+        }
+      },
+      "memory": [
+        {
+          "ms": 229,
+          "heapMiB": 77.62908935546875
+        },
+        {
+          "ms": 3051.5999999996275,
+          "heapMiB": 77.62908935546875
+        },
+        {
+          "ms": 5420.5,
+          "heapMiB": 77.62908935546875
+        },
+        {
+          "ms": 7924.5,
+          "heapMiB": 77.62908935546875
+        },
+        {
+          "ms": 10039,
+          "heapMiB": 77.62908935546875
+        },
+        {
+          "ms": 12515.399999999907,
+          "heapMiB": 77.62908935546875
+        },
+        {
+          "ms": 15003.69999999972,
+          "heapMiB": 77.62908935546875
+        },
+        {
+          "ms": 17044.099999999627,
+          "heapMiB": 77.62908935546875
+        },
+        {
+          "ms": 19535.099999999627,
+          "heapMiB": 77.62908935546875
+        },
+        {
+          "ms": 22059.69999999972,
+          "heapMiB": 77.62908935546875
+        },
+        {
+          "ms": 24417.299999999814,
+          "heapMiB": 77.62908935546875
+        },
+        {
+          "ms": 26535,
+          "heapMiB": 77.62908935546875
+        },
+        {
+          "ms": 28706.5,
+          "heapMiB": 77.62908935546875
+        },
+        {
+          "ms": 31147.399999999907,
+          "heapMiB": 77.62908935546875
+        },
+        {
+          "ms": 33312.39999999991,
+          "heapMiB": 77.62908935546875
+        },
+        {
+          "ms": 35458.19999999972,
+          "heapMiB": 77.62908935546875
+        },
+        {
+          "ms": 37956.69999999972,
+          "heapMiB": 77.62908935546875
+        },
+        {
+          "ms": 40004.39999999991,
+          "heapMiB": 77.62908935546875
+        },
+        {
+          "ms": 42462.299999999814,
+          "heapMiB": 77.62908935546875
+        },
+        {
+          "ms": 44898.09999999963,
+          "heapMiB": 77.62908935546875
+        },
+        {
+          "ms": 47308.19999999972,
+          "heapMiB": 77.62908935546875
+        },
+        {
+          "ms": 49635.69999999972,
+          "heapMiB": 77.62908935546875
+        },
+        {
+          "ms": 51998.19999999972,
+          "heapMiB": 77.62908935546875
+        },
+        {
+          "ms": 54326.19999999972,
+          "heapMiB": 77.62908935546875
+        },
+        {
+          "ms": 56520.69999999972,
+          "heapMiB": 77.62908935546875
+        },
+        {
+          "ms": 58838.09999999963,
+          "heapMiB": 77.62908935546875
+        }
+      ],
+      "samples": [
+        {
+          "scene": "centro",
+          "transition": true,
+          "dt": null,
+          "cpu": 4.699999999720603,
+          "calls": 115,
+          "triangles": 150602,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 22,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 464.266633
+        },
+        {
+          "scene": "centro",
+          "transition": false,
+          "dt": 121.09999999962747,
+          "cpu": 2,
+          "calls": 115,
+          "triangles": 150602,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 22,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 472.369271
+        },
+        {
+          "scene": "centro",
+          "transition": false,
+          "dt": 558.8000000002794,
+          "cpu": 92.6999999997206,
+          "calls": 64,
+          "triangles": 154494,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 22,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 442.369977
+        },
+        {
+          "scene": "centro",
+          "transition": false,
+          "dt": 558,
+          "cpu": 28.600000000093132,
+          "calls": 72,
+          "triangles": 155646,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 22,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 441.339366
+        },
+        {
+          "scene": "centro",
+          "transition": false,
+          "dt": 695.2999999998137,
+          "cpu": 34.10000000009313,
+          "calls": 83,
+          "triangles": 154295,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 21,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 547.635049
+        },
+        {
+          "scene": "centro",
+          "transition": false,
+          "dt": 889.3999999999069,
+          "cpu": 4.5,
+          "calls": 87,
+          "triangles": 151207,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 21,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 478.603662
+        },
+        {
+          "scene": "centro",
+          "transition": false,
+          "dt": 1081,
+          "cpu": 9.700000000186265,
+          "calls": 76,
+          "triangles": 148459,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 21,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 463.263183
+        },
+        {
+          "scene": "centro",
+          "transition": false,
+          "dt": 598.7000000001863,
+          "cpu": 3.3999999999068677,
+          "calls": 89,
+          "triangles": 149483,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 21,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 476.9546
+        },
+        {
+          "scene": "centro",
+          "transition": false,
+          "dt": 689.2000000001863,
+          "cpu": 87.6999999997206,
+          "calls": 25,
+          "triangles": 149431,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 20,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "centro",
+          "transition": false,
+          "dt": 920.6999999997206,
+          "cpu": 5.300000000279397,
+          "calls": 75,
+          "triangles": 151025,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 20,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "centro",
+          "transition": false,
+          "dt": 578.8000000002794,
+          "cpu": 1.5,
+          "calls": 93,
+          "triangles": 146134,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 20,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "centro",
+          "transition": false,
+          "dt": 1004.5,
+          "cpu": 8.599999999627471,
+          "calls": 81,
+          "triangles": 144328,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 21,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 470.004407
+        },
+        {
+          "scene": "centro",
+          "transition": false,
+          "dt": 510.59999999962747,
+          "cpu": 74.10000000009313,
+          "calls": 63,
+          "triangles": 144328,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 21,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "centro",
+          "transition": false,
+          "dt": 491.3000000002794,
+          "cpu": 6.7999999998137355,
+          "calls": 81,
+          "triangles": 143931,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 22,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 432.751878
+        },
+        {
+          "scene": "centro",
+          "transition": false,
+          "dt": 90.1999999997206,
+          "cpu": 1.7000000001862645,
+          "calls": 81,
+          "triangles": 143931,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 22,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 428.781517
+        },
+        {
+          "scene": "centro",
+          "transition": false,
+          "dt": 497.70000000018626,
+          "cpu": 111.70000000018626,
+          "calls": 12,
+          "triangles": 143929,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 21,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 453.207256
+        },
+        {
+          "scene": "centro",
+          "transition": false,
+          "dt": 524.7000000001863,
+          "cpu": 5.5,
+          "calls": 20,
+          "triangles": 145332,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 22,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 419.257357
+        },
+        {
+          "scene": "centro",
+          "transition": false,
+          "dt": 498.89999999990687,
+          "cpu": 2,
+          "calls": 71,
+          "triangles": 144734,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 23,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 471.968499
+        },
+        {
+          "scene": "centro",
+          "transition": false,
+          "dt": 505.60000000009313,
+          "cpu": 9.599999999627471,
+          "calls": 73,
+          "triangles": 140898,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 23,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 448.013924
+        },
+        {
+          "scene": "centro",
+          "transition": false,
+          "dt": 704.7999999998137,
+          "cpu": 9.200000000186265,
+          "calls": 105,
+          "triangles": 147674,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 23,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 480.484623
+        },
+        {
+          "scene": "centro",
+          "transition": false,
+          "dt": 767.1000000000931,
+          "cpu": 2.099999999627471,
+          "calls": 105,
+          "triangles": 147570,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 23,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "centro",
+          "transition": false,
+          "dt": 484.6999999997206,
+          "cpu": 96.70000000018626,
+          "calls": 17,
+          "triangles": 147596,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 23,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "centro",
+          "transition": false,
+          "dt": 522.5,
+          "cpu": 4.600000000093132,
+          "calls": 69,
+          "triangles": 147582,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 23,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 448.633502
+        },
+        {
+          "scene": "centro",
+          "transition": false,
+          "dt": 491,
+          "cpu": 4.400000000372529,
+          "calls": 68,
+          "triangles": 144694,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 24,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "centro",
+          "transition": false,
+          "dt": 500,
+          "cpu": 3.6000000000931323,
+          "calls": 79,
+          "triangles": 145190,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 24,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 458.526498
+        },
+        {
+          "scene": "cais",
+          "transition": true,
+          "dt": 490.10000000009313,
+          "cpu": 43.200000000186265,
+          "calls": 133,
+          "triangles": 92976,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 17,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 409.238727
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 522.3999999999069,
+          "cpu": 2.3000000002793968,
+          "calls": 133,
+          "triangles": 92976,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 17,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 366.547874
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 501.40000000037253,
+          "cpu": 95.5,
+          "calls": 52,
+          "triangles": 93051,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 17,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 372.898701
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 504.09999999962747,
+          "cpu": 2.6000000000931323,
+          "calls": 63,
+          "triangles": 93625,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 17,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 363.485636
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 512.5,
+          "cpu": 5.100000000093132,
+          "calls": 30,
+          "triangles": 93625,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 17,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 357.866868
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 499.5,
+          "cpu": 11.300000000279397,
+          "calls": 19,
+          "triangles": 93625,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 16,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 356.394347
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 514.4000000003725,
+          "cpu": 1.8999999999068677,
+          "calls": 19,
+          "triangles": 93625,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 16,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 480.6999999997206,
+          "cpu": 2.2000000001862645,
+          "calls": 66,
+          "triangles": 94911,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 16,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 488.5,
+          "cpu": 8.200000000186265,
+          "calls": 65,
+          "triangles": 92556,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 17,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 317.240275
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 507.89999999990687,
+          "cpu": 14.200000000186265,
+          "calls": 68,
+          "triangles": 91924,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 17,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 520.4000000003725,
+          "cpu": 49.59999999962747,
+          "calls": 31,
+          "triangles": 91764,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 17,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 324.265523
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 77.6999999997206,
+          "cpu": 10.5,
+          "calls": 21,
+          "triangles": 91764,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 17,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 420.10000000009313,
+          "cpu": 4.7000000001862645,
+          "calls": 18,
+          "triangles": 91600,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 16,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 311.568125
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 394.29999999981374,
+          "cpu": 2.5,
+          "calls": 56,
+          "triangles": 91560,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 16,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 306.590658
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 479,
+          "cpu": 1.6000000000931323,
+          "calls": 56,
+          "triangles": 91560,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 16,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 309.011604
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 633.1000000000931,
+          "cpu": 41.60000000009313,
+          "calls": 18,
+          "triangles": 91560,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 16,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 312.954774
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 397.8000000002794,
+          "cpu": 2.1999999997206032,
+          "calls": 18,
+          "triangles": 91536,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 16,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 313.371216
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 84.29999999981374,
+          "cpu": 2.1000000000931323,
+          "calls": 18,
+          "triangles": 91536,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 16,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 326.573028
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 386.10000000009313,
+          "cpu": 1.8999999999068677,
+          "calls": 18,
+          "triangles": 91536,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 16,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 391.6999999997206,
+          "cpu": 2.1000000000931323,
+          "calls": 24,
+          "triangles": 91376,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 16,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 683.8000000002794,
+          "cpu": 1.6000000000931323,
+          "calls": 35,
+          "triangles": 91936,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 16,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 301.999938
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 47,
+          "cpu": 1.6999999997206032,
+          "calls": 26,
+          "triangles": 58936,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 16,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 366.89999999990687,
+          "cpu": 17.399999999906868,
+          "calls": 61,
+          "triangles": 91360,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 16,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 304.844794
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 335.5,
+          "cpu": 1.7999999998137355,
+          "calls": 95,
+          "triangles": 91433,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 16,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 375.89999999990687,
+          "cpu": 17.100000000093132,
+          "calls": 52,
+          "triangles": 91433,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 16,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 305.521158
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 327.20000000018626,
+          "cpu": 4.399999999906868,
+          "calls": 18,
+          "triangles": 91409,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 16,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 306.079262
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 359,
+          "cpu": 2.7999999998137355,
+          "calls": 18,
+          "triangles": 91409,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 16,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 342.1999999997206,
+          "cpu": 3.900000000372529,
+          "calls": 24,
+          "triangles": 87597,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 16,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 387.245424
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 377.90000000037253,
+          "cpu": 3.2999999998137355,
+          "calls": 24,
+          "triangles": 87597,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 16,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 310.690704
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 428.1999999997206,
+          "cpu": 41.89999999990687,
+          "calls": 18,
+          "triangles": 87597,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 16,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 299.263516
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 362.39999999990687,
+          "cpu": 1.900000000372529,
+          "calls": 18,
+          "triangles": 87597,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 16,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 305.820832
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 317.90000000037253,
+          "cpu": 6.199999999720603,
+          "calls": 18,
+          "triangles": 87595,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 16,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 356.09999999962747,
+          "cpu": 6.400000000372529,
+          "calls": 32,
+          "triangles": 86732,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 16,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 318.079418
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 326.8000000002794,
+          "cpu": 1.5,
+          "calls": 32,
+          "triangles": 86732,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 16,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 380.10000000009313,
+          "cpu": 3.3999999999068677,
+          "calls": 29,
+          "triangles": 86154,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 16,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 309.259748
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 331,
+          "cpu": 3.599999999627471,
+          "calls": 29,
+          "triangles": 86156,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 17,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 308.89999999990687,
+          "cpu": 10.699999999720603,
+          "calls": 18,
+          "triangles": 86156,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 17,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 300.905371
+        },
+        {
+          "scene": "cais",
+          "transition": false,
+          "dt": 357.6999999997206,
+          "cpu": 3.3000000002793968,
+          "calls": 23,
+          "triangles": 83242,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 17,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 301.689798
+        },
+        {
+          "scene": "bosque",
+          "transition": true,
+          "dt": 322.3000000002794,
+          "cpu": 297.8000000002794,
+          "calls": 97,
+          "triangles": 136730,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 13,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 491.79999999981374,
+          "cpu": 2.3999999999068677,
+          "calls": 97,
+          "triangles": 136752,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 12,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 425.367265
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 629.2000000001863,
+          "cpu": 87.39999999990687,
+          "calls": 51,
+          "triangles": 137427,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 11,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 428.158544
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 456.5,
+          "cpu": 3.1999999997206032,
+          "calls": 62,
+          "triangles": 137913,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 10,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 451.66154
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 335,
+          "cpu": 65.39999999990687,
+          "calls": 24,
+          "triangles": 137913,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 10,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 411.962786
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 676.1999999997206,
+          "cpu": 36.10000000009313,
+          "calls": 13,
+          "triangles": 137913,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 10,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 426.786054
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 321.20000000018626,
+          "cpu": 16.399999999906868,
+          "calls": 52,
+          "triangles": 138590,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 10,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 452.889085
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 376.10000000009313,
+          "cpu": 2,
+          "calls": 52,
+          "triangles": 138590,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 10,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 326.60000000009313,
+          "cpu": 62.09999999962747,
+          "calls": 13,
+          "triangles": 138590,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 10,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 97.59999999962747,
+          "cpu": 1.8000000002793968,
+          "calls": 13,
+          "triangles": 138590,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 10,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 471.564047
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 317.90000000037253,
+          "cpu": 8.199999999720603,
+          "calls": 60,
+          "triangles": 143020,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 10,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 506.156475
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 468,
+          "cpu": 27.5,
+          "calls": 75,
+          "triangles": 143699,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 11,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 500.89999999990687,
+          "cpu": 12.100000000093132,
+          "calls": 28,
+          "triangles": 143701,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 12,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 439.72151
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 434.79999999981374,
+          "cpu": 41.299999999813735,
+          "calls": 51,
+          "triangles": 143024,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 12,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 430.452477
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 482.20000000018626,
+          "cpu": 2.6999999997206032,
+          "calls": 66,
+          "triangles": 145512,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 12,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 469.068763
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 477.5,
+          "cpu": 1.7999999998137355,
+          "calls": 66,
+          "triangles": 145512,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 12,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 490.790184
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 492.60000000009313,
+          "cpu": 39.5,
+          "calls": 24,
+          "triangles": 153670,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 12,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 470.907342
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 1046.1999999997206,
+          "cpu": 2.5,
+          "calls": 25,
+          "triangles": 159620,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 12,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 465.269444
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 491.20000000018626,
+          "cpu": 1.5,
+          "calls": 25,
+          "triangles": 159620,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 12,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 550.1999999997206,
+          "cpu": 38.700000000186265,
+          "calls": 13,
+          "triangles": 159620,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 12,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 475.731209
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 520.3000000002794,
+          "cpu": 2.6999999997206032,
+          "calls": 66,
+          "triangles": 161538,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 12,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 431.503324
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 486,
+          "cpu": 1.6999999997206032,
+          "calls": 67,
+          "triangles": 162215,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 12,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 640.7999999998137,
+          "cpu": 50.3000000002794,
+          "calls": 40,
+          "triangles": 158838,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 13,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 427.347105
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 301.20000000018626,
+          "cpu": 10.5,
+          "calls": 24,
+          "triangles": 158838,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 13,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 479.50582
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 466.39999999990687,
+          "cpu": 41.60000000009313,
+          "calls": 67,
+          "triangles": 161326,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 13,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 45,
+          "cpu": 2.7999999998137355,
+          "calls": 68,
+          "triangles": 162003,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 13,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 478.43206
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 494.29999999981374,
+          "cpu": 6,
+          "calls": 52,
+          "triangles": 161979,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 13,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 454.13083
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 510.20000000018626,
+          "cpu": 1.7000000001862645,
+          "calls": 53,
+          "triangles": 162105,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 13,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 421.352437
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 464.60000000009313,
+          "cpu": 3.3999999999068677,
+          "calls": 53,
+          "triangles": 162081,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 13,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 416.636375
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 499.39999999990687,
+          "cpu": 11.200000000186265,
+          "calls": 13,
+          "triangles": 162081,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 13,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 497.10000000009313,
+          "cpu": 1.1999999997206032,
+          "calls": 13,
+          "triangles": 162081,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 13,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 412.753814
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 484.10000000009313,
+          "cpu": 3.8999999999068677,
+          "calls": 69,
+          "triangles": 164569,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 13,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 418.749004
+        },
+        {
+          "scene": "bosque",
+          "transition": false,
+          "dt": 490.59999999962747,
+          "cpu": 1.3000000002793968,
+          "calls": 69,
+          "triangles": 164593,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 13,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "residencias",
+          "transition": true,
+          "dt": 453.10000000009313,
+          "cpu": 62.8000000002794,
+          "calls": 89,
+          "triangles": 121717,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 21,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 588.310044
+        },
+        {
+          "scene": "residencias",
+          "transition": false,
+          "dt": 505.10000000009313,
+          "cpu": 1.7000000001862645,
+          "calls": 89,
+          "triangles": 121721,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 23,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 519.578229
+        },
+        {
+          "scene": "residencias",
+          "transition": false,
+          "dt": 495.20000000018626,
+          "cpu": 9,
+          "calls": 73,
+          "triangles": 121745,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 23,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "residencias",
+          "transition": false,
+          "dt": 956.6999999997206,
+          "cpu": 2.2000000001862645,
+          "calls": 73,
+          "triangles": 121747,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 24,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 536.463865
+        },
+        {
+          "scene": "residencias",
+          "transition": false,
+          "dt": 492,
+          "cpu": 5,
+          "calls": 73,
+          "triangles": 121747,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 24,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 555.401507
+        },
+        {
+          "scene": "residencias",
+          "transition": false,
+          "dt": 444.39999999990687,
+          "cpu": 4.600000000093132,
+          "calls": 73,
+          "triangles": 121747,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 24,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 512.757404
+        },
+        {
+          "scene": "residencias",
+          "transition": false,
+          "dt": 478.90000000037253,
+          "cpu": 3.5,
+          "calls": 84,
+          "triangles": 121661,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 24,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 530.975524
+        },
+        {
+          "scene": "residencias",
+          "transition": false,
+          "dt": 436.1999999997206,
+          "cpu": 39.39999999990687,
+          "calls": 84,
+          "triangles": 121661,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 24,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 514.169805
+        },
+        {
+          "scene": "residencias",
+          "transition": false,
+          "dt": 476,
+          "cpu": 11.5,
+          "calls": 72,
+          "triangles": 121661,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 24,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 547.894665
+        },
+        {
+          "scene": "residencias",
+          "transition": false,
+          "dt": 580.8999999999069,
+          "cpu": 6.5,
+          "calls": 73,
+          "triangles": 121834,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 26,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "residencias",
+          "transition": false,
+          "dt": 88.10000000009313,
+          "cpu": 2.8000000002793968,
+          "calls": 73,
+          "triangles": 121834,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 26,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "residencias",
+          "transition": false,
+          "dt": 591.8999999999069,
+          "cpu": 2.3000000002793968,
+          "calls": 73,
+          "triangles": 121824,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 26,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 553.860408
+        },
+        {
+          "scene": "residencias",
+          "transition": false,
+          "dt": 530.5,
+          "cpu": 7.600000000093132,
+          "calls": 73,
+          "triangles": 121824,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 26,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 522.096277
+        },
+        {
+          "scene": "residencias",
+          "transition": false,
+          "dt": 571.1000000000931,
+          "cpu": 8,
+          "calls": 71,
+          "triangles": 121822,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 25,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "residencias",
+          "transition": false,
+          "dt": 561.2000000001863,
+          "cpu": 1.6999999997206032,
+          "calls": 72,
+          "triangles": 121862,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 25,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 509.754987
+        },
+        {
+          "scene": "residencias",
+          "transition": false,
+          "dt": 643.1999999997206,
+          "cpu": 2.5,
+          "calls": 71,
+          "triangles": 121450,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 26,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 512.400032
+        },
+        {
+          "scene": "residencias",
+          "transition": false,
+          "dt": 535.6000000000931,
+          "cpu": 1.8000000002793968,
+          "calls": 69,
+          "triangles": 121450,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 26,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null,
+          "gpu": 545.208549
+        },
+        {
+          "scene": "residencias",
+          "transition": false,
+          "dt": 588,
+          "cpu": 3.6000000000931323,
+          "calls": 69,
+          "triangles": 121424,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 25,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "residencias",
+          "transition": false,
+          "dt": 1072.8000000002794,
+          "cpu": 1.599999999627471,
+          "calls": 68,
+          "triangles": 119090,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 24,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "residencias",
+          "transition": false,
+          "dt": 551,
+          "cpu": 1.2999999998137355,
+          "calls": 68,
+          "triangles": 120869,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 24,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "residencias",
+          "transition": false,
+          "dt": 570.6999999997206,
+          "cpu": 1.6000000000931323,
+          "calls": 69,
+          "triangles": 120835,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 24,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "residencias",
+          "transition": false,
+          "dt": 591.6000000000931,
+          "cpu": 6.2999999998137355,
+          "calls": 70,
+          "triangles": 121411,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 24,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "residencias",
+          "transition": false,
+          "dt": 42.10000000009313,
+          "cpu": 1.6999999997206032,
+          "calls": 70,
+          "triangles": 121411,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 24,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "residencias",
+          "transition": false,
+          "dt": 580.6000000000931,
+          "cpu": 3.2999999998137355,
+          "calls": 82,
+          "triangles": 123685,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 24,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "residencias",
+          "transition": false,
+          "dt": 569.0999999996275,
+          "cpu": 3.3000000002793968,
+          "calls": 82,
+          "triangles": 123683,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 23,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "residencias",
+          "transition": false,
+          "dt": 534,
+          "cpu": 6.300000000279397,
+          "calls": 71,
+          "triangles": 123685,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 24,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        },
+        {
+          "scene": "residencias",
+          "transition": false,
+          "dt": 1076,
+          "cpu": 3.2000000001862645,
+          "calls": 71,
+          "triangles": 123661,
+          "pixels": [
+            754,
+            424
+          ],
+          "actors": 24,
+          "npcsLoaded": 160,
+          "enemiesLoaded": 24,
+          "animalsLoaded": 8,
+          "variantGroups": null,
+          "genericGroups": null
+        }
+      ],
+      "gpuDisjoint": false,
+      "error": 0
+    }
+  ],
+  "bootMs": 4005.5,
+  "errors": []
+}

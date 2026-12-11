@@ -1,0 +1,11 @@
+{"night":{"scene":11,"actual":0.24337685501712814,"target":0.31448275862069,"hour":1224},"restored":true,"livePreserved":true}
+AssertionError [ERR_ASSERTION]: O percurso noturno deve medir iluminação noturna, mesmo com a simulação pausada.
+    at /workspace/work/jogoeducativo/tests/benchmark-lighting.cjs:4:173
+    at async withBrowser (/workspace/work/jogoeducativo/tests/browser.cjs:29:16) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

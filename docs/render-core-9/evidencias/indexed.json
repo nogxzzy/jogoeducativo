@@ -1,0 +1,56 @@
+[
+  {
+    "x": 0,
+    "z": 48,
+    "before": {
+      "bytes": 12875016,
+      "references": 459822,
+      "unique": 459822,
+      "calls": 8
+    },
+    "after": {
+      "bytes": 6480024,
+      "references": 459822,
+      "unique": 198585,
+      "calls": 8
+    },
+    "different": 0,
+    "gl": 0
+  },
+  {
+    "x": -25,
+    "z": -34,
+    "before": {
+      "bytes": 14724192,
+      "references": 525864,
+      "unique": 525864,
+      "calls": 20
+    },
+    "after": {
+      "bytes": 8774514,
+      "references": 525864,
+      "unique": 265548,
+      "calls": 20
+    },
+    "different": 0,
+    "gl": 0
+  },
+  {
+    "x": 26,
+    "z": 27,
+    "before": {
+      "bytes": 8340024,
+      "references": 297858,
+      "unique": 297858,
+      "calls": 15
+    },
+    "after": {
+      "bytes": 4610664,
+      "references": 297858,
+      "unique": 143391,
+      "calls": 15
+    },
+    "different": 0,
+    "gl": 0
+  }
+]

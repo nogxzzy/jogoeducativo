@@ -1,0 +1,14 @@
+{"reused":true,"evicted":true,"size":2,"evictions":1,"disposed":0,"failedFallback":true,"failures":1,"shadersCreated":2,"shadersDeleted":0,"pendingFallback":true,"wait":1,"ready":true,"emulatedCompletion":true,"realParallelExtension":false,"gl":0}
+AssertionError [ERR_ASSERTION]: Shaders de uma compilação reprovada precisam ser descartados.
+
+2 !== 0
+
+    at /workspace/work/jogoeducativo/tests/mesh-program-lifecycle.cjs:9:308
+    at async withBrowser (/workspace/work/jogoeducativo/tests/browser.cjs:29:16) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 2,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
