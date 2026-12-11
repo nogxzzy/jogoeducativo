@@ -7,6 +7,7 @@ TEST_REPORT.md
 VISUAL_COMPARISON.md
 dist/Chronos-Remaster-25D.zip
 dist/chronos.html
+docs/render-core-9/CICLOS.md
 docs/render-core-9/GUIA-TESTER.md
 docs/render-core-9/PERFORMANCE_REPORT.md
 docs/render-core-9/PORTOES.md
