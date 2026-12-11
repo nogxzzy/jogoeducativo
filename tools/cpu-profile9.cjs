@@ -1,0 +1,10 @@
+const fs=require('node:fs'),crypto=require('node:crypto');
+const {withBrowser,start}=require('../tests/browser.cjs');process.env.CHRONOS_WEBGL='1';
+const book=process.argv[2]||'dist/chronos.html',dest=process.argv[3]||'docs/render-core-9/evidencias/cpu-antes';
+withBrowser(book,async(open,errors)=>{const {page,context}=await open({viewport:{width:1280,height:720}},()=>localStorage.setItem('chronos.settings',JSON.stringify({renderer:'webgl',muted:true,camera:false,adaptiveEffects:false})));
+await start(page);await page.evaluate(()=>{Object.assign(uiSettings,qualityPresets.high,{adaptiveEffects:false});applySettings();});await page.waitForTimeout(8000);
+const cdp=await context.newCDPSession(page);await cdp.send('Performance.enable');await cdp.send('Profiler.enable');await cdp.send('Profiler.setSamplingInterval',{interval:1000});
+const before=await cdp.send('Performance.getMetrics');await cdp.send('Profiler.start');await page.waitForTimeout(20000);const {profile}=await cdp.send('Profiler.stop');const after=await cdp.send('Performance.getMetrics');
+fs.writeFileSync(dest+'.cpuprofile',JSON.stringify(profile));const nodes=new Map(profile.nodes.map(n=>[n.id,n]));const self=new Map();for(let i=0;i<(profile.samples||[]).length;i++){const id=profile.samples[i];self.set(id,(self.get(id)||0)+(profile.timeDeltas[i]||0));}
+const top=[...self].map(([id,us])=>({function:nodes.get(id)?.callFrame.functionName||'(anonymous)',line:nodes.get(id)?.callFrame.lineNumber,selfMs:us/1000})).sort((a,b)=>b.selfMs-a.selfMs).slice(0,35);
+const r={htmlSha256:crypto.createHash('sha256').update(fs.readFileSync(book)).digest('hex'),samplingIntervalUs:1000,elapsedMs:(profile.endTime-profile.startTime)/1000,scope:'V8 CPU sampled during real gameplay; profiler overhead is present; does not measure GPU execution.',top,before,after,errors};fs.writeFileSync(dest+'.json',JSON.stringify(r,null,2));console.log(JSON.stringify({top:top.slice(0,12),errors}));if(errors.length)throw Error('Erros no perfil');await context.close();}).catch(e=>{console.error(e);process.exitCode=1});

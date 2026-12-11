@@ -311,3 +311,20 @@
         color=vec4(mix(texel.rgb*uTint*shade,uFog,vMist),texel.a);
       }
     `;
+
+    // Specialize only discrete renderer state. Time, light colors, camera and
+    // entity positions remain uniforms; no visual feature is disabled here.
+    function remasterMeshVariantKey(state){
+      return [state.material,state.shadow,state.water,Number(state.glen),Number(state.reflection),
+        Number(state.fade),Number(state.wind),Number(state.lamps)].join('/');
+    }
+
+    function remasterMeshVariantFragment(state){
+      let source=remasterMeshFragment;
+      for(const [type,name,value] of [['int','MaterialQuality',state.material],['int','ShadowQuality',state.shadow],
+        ['int','WaterQuality',state.water],['bool','Glen',state.glen],['bool','Reflection',state.reflection],
+        ['bool','Fade',state.fade],['bool','Wind',state.wind]]){
+        source=source.replace('uniform '+type+' u'+name+';','const '+type+' u'+name+'='+value+';');
+      }
+      return source.replace('if(uDaylight<.74)','if('+Boolean(state.lamps)+')');
+    }

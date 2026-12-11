@@ -170,23 +170,35 @@
 
     const remasterHarborCrates=[[18.4,29.2],[18.8,30],[27.9,29.4],[28.5,29.5],[31,32.9],[30.6,33.1],[25.05,34],[29.1,34.65]];
 
-    function makeRemasterPipeline(gl,vertex,fragment,names) {
+    function finishRemasterPipeline(gl,pipeline,names){
+      if(!gl.getProgramParameter(pipeline.program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pipeline.program));
+      pipeline.u=Object.fromEntries(names.map(name=>[name,gl.getUniformLocation(pipeline.program,'u'+name)]));
+      pipeline.pending=false;
+      return pipeline;
+    }
+
+    function makeRemasterPipeline(gl,vertex,fragment,names,parallel=null) {
       const compile=(type,source)=>{
         const shader=gl.createShader(type);
         gl.shaderSource(shader,source);
         gl.compileShader(shader);
-        if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+        if(!parallel&&!gl.getShaderParameter(shader,gl.COMPILE_STATUS)){
+          const message=gl.getShaderInfoLog(shader);gl.deleteShader(shader);throw new Error(message);
+        }
         return shader;
       };
-      const vs=compile(gl.VERTEX_SHADER,vertex),fs=compile(gl.FRAGMENT_SHADER,fragment);
-      const program=gl.createProgram();
-      gl.attachShader(program,vs);
-      gl.attachShader(program,fs);
-      gl.linkProgram(program);
-      gl.deleteShader(vs);
-      gl.deleteShader(fs);
-      if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
-      return {program,u:Object.fromEntries(names.map(name=>[name,gl.getUniformLocation(program,'u'+name)]))};
+      let vs=null,fs=null,program=null;
+      try{
+        vs=compile(gl.VERTEX_SHADER,vertex);fs=compile(gl.FRAGMENT_SHADER,fragment);
+        program=gl.createProgram();
+        gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);
+        gl.deleteShader(vs);gl.deleteShader(fs);vs=fs=null;
+        const pipeline={program,u:null,pending:Boolean(parallel)};
+        return parallel?pipeline:finishRemasterPipeline(gl,pipeline,names);
+      }catch(error){
+        if(vs)gl.deleteShader(vs);if(fs)gl.deleteShader(fs);if(program)gl.deleteProgram(program);
+        throw error;
+      }
     }
 
     function remasterLayout(gl,buffer,stride,sizes) {
@@ -240,6 +252,7 @@
         this.canvas.addEventListener('webglcontextlost',event=>{
           event.preventDefault();
           this.lost=true;
+          this.meshPrograms=null;
           this.canvas.hidden=true;
         });
         this.canvas.addEventListener('webglcontextrestored',()=>{
@@ -259,6 +272,10 @@
         this.mesh=makeRemasterPipeline(gl,remasterMeshVertex,remasterMeshFragment,
           ['Center','HalfView','Projection','Time','Wind','Sun','SunColor','Ambient','ShadowArea','SunTangent','Shadow','ShadowStep','Materials',
            'ShadowQuality','WaterQuality','MaterialQuality','Hero','Sight[0]','Fade','Reflection','Rotor','Daylight','Mist','Glen','FogColor','Lamps[0]']);
+        this.meshPrograms?.dispose();
+        this.meshPrograms=new RemasterMeshPrograms(gl,Object.keys(this.mesh.u));
+        this.meshProgramState={};
+        this.occlusionBroadphase??=true;
         this.light=makeRemasterPipeline(gl,remasterShadowVertex,remasterShadowFragment,['ShadowArea','SunTangent','Time','Wind','Rotor']);
         this.sprite=makeRemasterPipeline(gl,remasterSpriteVertex,remasterSpriteFragment,['HalfView','Atlas','Tint','Fog','Shadow','ShadowStrength','ShadowStep']);
         this.materialTexture=makeRemasterMaterials(gl);
@@ -397,7 +414,7 @@
           +(weatherState==='Névoa Mística'?.27:weatherState==='Chuva Suave'?.10:0):.035;
         this.fog=meshColor(this.sunlight<.41?'#697993':this.inForest?'#789e95':'#c9ccaa');
         this.frameModels.length=0;
-        Object.assign(this.stats,{drawCalls:0,triangles:0,billboards:0,actorBillboards:0,spriteOverflow:0,shadows:0,reflections:0});
+        Object.assign(this.stats,{drawCalls:0,triangles:0,billboards:0,actorBillboards:0,spriteOverflow:0,shadows:0,reflections:0,variantDraws:0,genericDraws:0});
         const adaptive=[1,.84,.70][this.adaptiveLevel];
         const factor=[.82,.86,.92,1][this.detail]*uiSettings.resolution*.01*adaptive;
         const limit=this.software?820:this.detail>=3?2560:1920;
@@ -412,6 +429,7 @@
         }
         this.stats.resolution=Math.round(sizing*100);
         this.visibleLandscape();
+        this.meshPrograms.poll();
       }
 
       visibleLandscape(){
@@ -723,6 +741,17 @@
         const gl=this.gl;
         const run=[];
         const submit=()=>{
+          if(!run.length)return;
+          let drawU=u;
+          if(u===this.mesh.u){
+            const state=this.meshProgramState;
+            state.fade=fade;state.reflection=pass==='reflection';
+            const program=this.specializePrograms===false?null:this.meshPrograms.request(state);
+            drawU=this.bindMeshProgram(program||this.mesh,state.reflection);
+            this.stats[program?'variantDraws':'genericDraws']++;
+          }
+          if(drawU.Fade)gl.uniform1i(drawU.Fade,fade);
+          gl.uniform4fv(drawU.Rotor,rotor?[...millPivot,this.time*1.18]:[0,0,0,0]);
           const batch=this.batchModels(run);
           if(batch)this.drawMesh(batch);
           else for(const model of run)this.drawMesh(model);
@@ -732,19 +761,32 @@
         for(const item of items) {
           const nextRotor=item.layer==='rotor'&&this.wind;
           if(!item.model.count||!nextRotor&&!this.modelVisible(item.model,pass))continue;
-          const nextFade=Boolean(u.Fade&&!this.preview&&!showStudioGeometry&&item.fade);
+          const nextFade=Boolean(u.Fade&&!this.preview&&!showStudioGeometry&&item.fade
+            &&(pass!=='world'||this.occlusionBroadphase!==true||this.modelNeedsFade(item.model)));
           if(fade!==nextFade||rotor!==nextRotor)submit();
-          if(u.Fade&&fade!==nextFade)gl.uniform1i(u.Fade,nextFade);
           fade=nextFade;
-          if(rotor!==nextRotor){
-            gl.uniform4fv(u.Rotor,nextRotor?[...millPivot,this.time*1.18]:[0,0,0,0]);
-            rotor=nextRotor;
-          }
+          rotor=nextRotor;
           run.push(item.model);
           visible++;
         }
         submit();
         return visible;
+      }
+
+      modelNeedsFade(model){
+        const [x,y,z]=model.center,[ex,ey,ez]=model.extent;
+        const center=projectRelief(x,z,this.x,this.z,y);
+        // Conservative projected bounds include wind and player displacement.
+        const width=ex*reliefYawCos+ez*reliefYawSin+.4;
+        const height=(ex*reliefYawSin+ez*reliefYawCos)*reliefGroundScale+ey*reliefHeightScale+.4;
+        for(let i=0;i<3;i++){
+          const at=i*4,size=this.sight[at+3];if(!size)continue;
+          const target=projectRelief(this.sight[at],this.sight[at+2],this.x,this.z,this.sight[at+1]);
+          if(Math.abs(center.x-target.x)>width+.94)continue;
+          if(center.z+height<target.z-size*.97||center.z-height>target.z+size*.05)continue;
+          return true;
+        }
+        return false;
       }
 
       drawWaterAndReflections(water,u){
@@ -764,9 +806,7 @@
         gl.disable(gl.DEPTH_TEST);
         gl.enable(gl.BLEND);
         gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-        gl.uniform1i(u.Reflection,true);
         this.stats.reflections=this.drawWorldModels(reflected,u,'reflection');
-        gl.uniform1i(u.Reflection,false);
         gl.disable(gl.BLEND);
         gl.stencilMask(0xFF);
         gl.disable(gl.STENCIL_TEST);
@@ -789,8 +829,40 @@
         gl.viewport(0,0,this.canvas.width,this.canvas.height);
         gl.clearColor(.22,.32,.29,1);
         gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT|gl.STENCIL_BUFFER_BIT);
-        gl.useProgram(this.mesh.program);
-        const {u}=this.mesh;
+        Object.assign(this.meshProgramState,{material:this.detail,shadow,
+          water:Math.max(0,uiSettings.reflections-Math.max(combatEffectTier,this.adaptiveLevel)),
+          glen:this.inForest&&!showStudioGeometry&&Boolean(uiSettings.lighting),wind:this.wind,
+          lamps:Math.fround(this.sunlight)<Math.fround(.74)});
+        this.sight.fill(0);
+        const targets=[player,duoEnabled?partyCompanion:null,focusedInteraction?.obj];
+        for(let i=0;i<targets.length;i++){
+          const actor=targets[i];
+          if(!actor?.pos||!actor.sprite?.visible) continue;
+          const {x,z}=actor.pos;
+          this.sight.set([x,reliefFoot(this.world,x,z),z,Math.max(1.6,actor.sprite.size)],i*4);
+        }
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D,this.shadowDepth);
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D_ARRAY,this.materialTexture);
+        const u=this.mesh.u;
+        this.drawWorldModels(this.frameModels.filter(item=>item.layer==='ground'),u);
+        this.drawWaterAndReflections(this.frameModels.filter(item=>item.layer==='water'),u);
+        const solids=this.frameModels.filter(item=>item.layer==='solid'||item.layer==='rotor');
+        this.drawWorldModels(solids,u);
+        gl.depthMask(true);
+        this.bindMeshProgram(this.mesh,false);
+        gl.uniform4f(u.Rotor,0,0,0,0);
+        this.drawContactShadows(queue,u);
+        this.billboardPass(queue,preparedSprites);
+      }
+
+      bindMeshProgram(pipeline,reflection=false){
+        const gl=this.gl,u=pipeline.u;
+        gl.useProgram(pipeline.program);
+        gl.uniform1i(u.Reflection,reflection);
+        if(pipeline.uniformFrame===this.painter.frame)return u;
+        pipeline.uniformFrame=this.painter.frame;
         gl.uniform2f(u.Center,this.x,this.z);
         gl.uniform2f(u.HalfView,this.halfX,this.halfZ);
         gl.uniform2f(u.Projection,reliefGroundScale,reliefHeightScale);
@@ -803,37 +875,18 @@
         gl.uniform1f(u.Daylight,this.sunlight);
         gl.uniform1f(u.Mist,this.mist);
         gl.uniform1i(u.Glen,this.inForest&&!showStudioGeometry&&Boolean(uiSettings.lighting));
-        gl.uniform1i(u.WaterQuality,Math.max(0,uiSettings.reflections-Math.max(combatEffectTier,this.adaptiveLevel)));
+        gl.uniform1i(u.WaterQuality,this.meshProgramState.water);
         gl.uniform1i(u.MaterialQuality,this.detail);
-        gl.uniform1i(u.Reflection,false);
         gl.uniform4fv(u['Lamps[0]'],this.lamps);
         gl.uniform3f(u.Hero,player.pos.x,reliefFoot(this.world,player.pos.x,player.pos.z),player.pos.z);
-        this.sight.fill(0);
-        const targets=[player,duoEnabled?partyCompanion:null,focusedInteraction?.obj];
-        for(let i=0;i<targets.length;i++){
-          const actor=targets[i];
-          if(!actor?.pos||!actor.sprite?.visible) continue;
-          const {x,z}=actor.pos;
-          this.sight.set([x,reliefFoot(this.world,x,z),z,Math.max(1.6,actor.sprite.size)],i*4);
-        }
         gl.uniform4fv(u['Sight[0]'],this.sight);
         gl.uniform4fv(u.ShadowArea,this.shadowArea||[0,0,1,1]);
         gl.uniform2fv(u.SunTangent,this.sunTangent||[0,0]);
-        gl.uniform1i(u.ShadowQuality,shadow);
-        gl.uniform1f(u.ShadowStep,(shadow===2?1.45:.88)/this.shadowSize);
-        gl.activeTexture(gl.TEXTURE0);
-        gl.bindTexture(gl.TEXTURE_2D,this.shadowDepth);
+        gl.uniform1i(u.ShadowQuality,this.meshProgramState.shadow);
+        gl.uniform1f(u.ShadowStep,(this.meshProgramState.shadow===2?1.45:.88)/this.shadowSize);
         gl.uniform1i(u.Shadow,0);
-        gl.activeTexture(gl.TEXTURE1);
-        gl.bindTexture(gl.TEXTURE_2D_ARRAY,this.materialTexture);
         gl.uniform1i(u.Materials,1);
-        this.drawWorldModels(this.frameModels.filter(item=>item.layer==='ground'),u);
-        this.drawWaterAndReflections(this.frameModels.filter(item=>item.layer==='water'),u);
-        const solids=this.frameModels.filter(item=>item.layer==='solid'||item.layer==='rotor');
-        this.drawWorldModels(solids,u);
-        gl.depthMask(true);
-        this.drawContactShadows(queue,u);
-        this.billboardPass(queue,preparedSprites);
+        return u;
       }
 
       drawContactShadows(queue,u){

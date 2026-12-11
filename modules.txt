@@ -71,6 +71,7 @@ recovery-botany
 remaster-materials
 remaster-shaders
 remaster-renderer
+remaster-programs
 remaster-effects
 studio-geometry
 local-benchmark
